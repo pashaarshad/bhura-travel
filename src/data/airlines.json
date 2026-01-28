@@ -1,0 +1,154 @@
+{
+    "airlines": [
+        {
+            "code": "AI",
+            "name": "Air India",
+            "logo": "/images/airlines/air-india.png"
+        },
+        {
+            "code": "UK",
+            "name": "Vistara",
+            "logo": "/images/airlines/vistara.png"
+        },
+        {
+            "code": "6E",
+            "name": "IndiGo",
+            "logo": "/images/airlines/indigo.png"
+        },
+        {
+            "code": "SG",
+            "name": "SpiceJet",
+            "logo": "/images/airlines/spicejet.png"
+        },
+        {
+            "code": "G8",
+            "name": "Go First",
+            "logo": "/images/airlines/gofirst.png"
+        },
+        {
+            "code": "I5",
+            "name": "AirAsia India",
+            "logo": "/images/airlines/airasia.png"
+        },
+        {
+            "code": "EK",
+            "name": "Emirates",
+            "logo": "/images/airlines/emirates.png"
+        },
+        {
+            "code": "QR",
+            "name": "Qatar Airways",
+            "logo": "/images/airlines/qatar.png"
+        },
+        {
+            "code": "EY",
+            "name": "Etihad Airways",
+            "logo": "/images/airlines/etihad.png"
+        },
+        {
+            "code": "SQ",
+            "name": "Singapore Airlines",
+            "logo": "/images/airlines/singapore.png"
+        },
+        {
+            "code": "TG",
+            "name": "Thai Airways",
+            "logo": "/images/airlines/thai.png"
+        },
+        {
+            "code": "MH",
+            "name": "Malaysia Airlines",
+            "logo": "/images/airlines/malaysia.png"
+        },
+        {
+            "code": "CX",
+            "name": "Cathay Pacific",
+            "logo": "/images/airlines/cathay.png"
+        },
+        {
+            "code": "BA",
+            "name": "British Airways",
+            "logo": "/images/airlines/british.png"
+        },
+        {
+            "code": "LH",
+            "name": "Lufthansa",
+            "logo": "/images/airlines/lufthansa.png"
+        },
+        {
+            "code": "AF",
+            "name": "Air France",
+            "logo": "/images/airlines/airfrance.png"
+        },
+        {
+            "code": "KL",
+            "name": "KLM",
+            "logo": "/images/airlines/klm.png"
+        },
+        {
+            "code": "TK",
+            "name": "Turkish Airlines",
+            "logo": "/images/airlines/turkish.png"
+        },
+        {
+            "code": "VS",
+            "name": "Virgin Atlantic",
+            "logo": "/images/airlines/virgin.png"
+        },
+        {
+            "code": "AA",
+            "name": "American Airlines",
+            "logo": "/images/airlines/american.png"
+        },
+        {
+            "code": "UA",
+            "name": "United Airlines",
+            "logo": "/images/airlines/united.png"
+        },
+        {
+            "code": "DL",
+            "name": "Delta Air Lines",
+            "logo": "/images/airlines/delta.png"
+        },
+        {
+            "code": "JL",
+            "name": "Japan Airlines",
+            "logo": "/images/airlines/jal.png"
+        },
+        {
+            "code": "NH",
+            "name": "All Nippon Airways",
+            "logo": "/images/airlines/ana.png"
+        },
+        {
+            "code": "OZ",
+            "name": "Asiana Airlines",
+            "logo": "/images/airlines/asiana.png"
+        },
+        {
+            "code": "KE",
+            "name": "Korean Air",
+            "logo": "/images/airlines/korean.png"
+        },
+        {
+            "code": "QF",
+            "name": "Qantas",
+            "logo": "/images/airlines/qantas.png"
+        },
+        {
+            "code": "SV",
+            "name": "Saudia",
+            "logo": "/images/airlines/saudia.png"
+        },
+        {
+            "code": "MS",
+            "name": "EgyptAir",
+            "logo": "/images/airlines/egyptair.png"
+        },
+        {
+            "code": "WY",
+            "name": "Oman Air",
+            "logo": "/images/airlines/omanair.png"
+        }
+    ]
+}
