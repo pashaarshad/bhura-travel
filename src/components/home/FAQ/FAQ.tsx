@@ -8,66 +8,68 @@ interface FAQItem {
     answer: string;
 }
 
-const faqItems: FAQItem[] = [
-    {
-        question: 'How do I find the cheapest flights on Bhura Travel?',
-        answer: 'To find cheap flights, be flexible with your travel dates and use our "Explore everywhere" feature. You can also set up price alerts to be notified when prices drop for your preferred route. Flying mid-week and avoiding peak holiday periods often results in lower fares.'
-    },
-    {
-        question: 'Can I book one-way tickets?',
-        answer: 'Yes, you can book one-way flights on Bhura Travel. Simply select "One way" in our search widget, enter your departure and destination cities, select your travel date, and click search to see all available one-way flight options.'
-    },
-    {
-        question: 'How do I know if my booking is confirmed?',
-        answer: 'Once your booking is confirmed, you will receive a confirmation email with your booking reference number and e-ticket. You can also view your booking details in the "My bookings" section of your Bhura Travel account. We recommend saving or printing your e-ticket for reference.'
-    },
-    {
-        question: 'What payment methods do you accept?',
-        answer: 'We accept various payment methods including PayPal, major credit cards (Visa, Mastercard, American Express), and debit cards. PayPal provides an extra layer of security for your transactions. All payments are processed securely with industry-standard encryption.'
-    },
-    {
-        question: 'Can I change or cancel my flight booking?',
-        answer: 'Cancellation and change policies depend on the airline and fare type you purchased. Some tickets are fully refundable, while others may have fees or restrictions. Check your booking confirmation for specific terms, or contact our customer support for assistance with changes.'
-    },
-    {
-        question: 'Is Bhura Travel a travel agency or an airline?',
-        answer: 'Bhura Travel is a travel search platform. We help you compare prices across multiple airlines and booking sites to find the best deals. When you book through us, your booking is typically completed directly with the airline or one of our trusted partner agencies.'
-    },
-];
+const ChevronDown = ({ isOpen }: { isOpen: boolean }) => (
+    <svg
+        className={`${styles.chevron} ${isOpen ? styles.open : ''}`}
+        viewBox="0 0 24 24"
+        fill="currentColor"
+    >
+        <path d="M7 10l5 5 5-5z" />
+    </svg>
+);
 
 export default function FAQ() {
-    const [openIndex, setOpenIndex] = useState<number | null>(null);
+    const [openItems, setOpenItems] = useState<Set<number>>(new Set());
+
+    const leftColumn: FAQItem[] = [
+        { question: "How does Skyscanner work?", answer: "Skyscanner searches millions of flights, hotels, and car hire deals to find you the best prices." },
+        { question: "How can I find the cheapest flight using Skyscanner?", answer: "Use our 'Everywhere' search to find the cheapest destinations." },
+        { question: "Do I book my flight with Skyscanner?", answer: "Skyscanner is a search engine - we redirect you to their site to complete your booking." },
+        { question: "What happens after I have booked my flight?", answer: "You'll receive a confirmation email from the airline or travel agent." },
+    ];
+
+    const rightColumn: FAQItem[] = [
+        { question: "Does Skyscanner do hotels too?", answer: "Yes! Skyscanner searches and compares hotel deals from hundreds of travel sites." },
+        { question: "What about car hire?", answer: "We compare car hire prices from all the major brands and local suppliers." },
+        { question: "Can I book a flexible flight ticket?", answer: "Many airlines offer flexible tickets. Look for the 'flexible' tag." },
+        { question: "Can I book flights that emit less CO₂?", answer: "Look for our 'Greener choice' labels on flights that emit less CO₂." },
+    ];
 
     const toggleItem = (index: number) => {
-        setOpenIndex(openIndex === index ? null : index);
+        const newOpenItems = new Set(openItems);
+        if (newOpenItems.has(index)) {
+            newOpenItems.delete(index);
+        } else {
+            newOpenItems.add(index);
+        }
+        setOpenItems(newOpenItems);
     };
+
+    const renderItem = (item: FAQItem, index: number) => (
+        <div key={index} className={styles.item}>
+            <button
+                onClick={() => toggleItem(index)}
+                className={styles.trigger}
+            >
+                <span className={styles.question}>{item.question}</span>
+                <ChevronDown isOpen={openItems.has(index)} />
+            </button>
+            {openItems.has(index) && (
+                <div className={styles.answer}>{item.answer}</div>
+            )}
+        </div>
+    );
 
     return (
         <section className={styles.section}>
             <div className={styles.container}>
-                <h2 className={styles.title}>Frequently asked questions</h2>
-                <div className={styles.accordion}>
-                    {faqItems.map((item, index) => (
-                        <div key={index} className={styles.item}>
-                            <button
-                                className={styles.trigger}
-                                onClick={() => toggleItem(index)}
-                                aria-expanded={openIndex === index}
-                            >
-                                <span className={styles.question}>{item.question}</span>
-                                <svg
-                                    className={`${styles.chevron} ${openIndex === index ? styles.open : ''}`}
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                >
-                                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
-                                </svg>
-                            </button>
-                            <div className={`${styles.content} ${openIndex === index ? styles.open : ''}`}>
-                                <p className={styles.answer}>{item.answer}</p>
-                            </div>
-                        </div>
-                    ))}
+                <h2 className={styles.title}>
+                    Booking flights with Bhura Travel
+                </h2>
+
+                <div className={styles.grid}>
+                    <div>{leftColumn.map((item, i) => renderItem(item, i))}</div>
+                    <div>{rightColumn.map((item, i) => renderItem(item, i + 10))}</div>
                 </div>
             </div>
         </section>

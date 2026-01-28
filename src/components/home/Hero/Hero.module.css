@@ -1,556 +1,384 @@
+/* Hero.module.css */
 .hero {
-    background-color: var(--color-bg-dark);
-    min-height: 420px;
     position: relative;
+    min-height: 480px;
+    padding-top: 32px;
+    /* pt-8 */
+    padding-bottom: 80px;
+    /* pb-20 */
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-family);
+    background-color: var(--color-bg-dark);
+    /* Fallback */
+    transition: background-image 0.5s ease;
 }
 
-/* Optional: Add a subtle gradient overlay for depth */
-.hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(180deg, rgba(5, 32, 60, 0) 0%, rgba(5, 32, 60, 0.1) 100%);
-    pointer-events: none;
+@media (min-width: 1024px) {
+    .hero {
+        padding-top: 48px;
+        /* lg:pt-12 */
+    }
 }
 
 .container {
-    max-width: var(--container-xl);
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1248px;
     margin: 0 auto;
-    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xxl);
-    position: relative;
-    z-index: 1;
+    padding: 0 16px;
 }
 
-.title {
-    font-size: clamp(28px, 5vw, 42px);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text-white);
-    text-align: center;
-    margin-bottom: var(--spacing-xl);
-    line-height: var(--line-height-tight);
+@media (min-width: 640px) {
+    .container {
+        padding: 0 24px;
+    }
 }
 
-/* Trip Type Selector Row */
-.tripTypeRow {
+.headline {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+@media (min-width: 640px) {
+    .headline {
+        font-size: 44px;
+    }
+}
+
+/* Flight Form Container */
+.flightFormContainer {
+    background-color: #05203c;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@media (min-width: 1024px) {
+    .flightFormContainer {
+        padding: 24px;
+    }
+}
+
+/* Options / Trip Type */
+.tripOptions {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--spacing-md);
-    margin-bottom: var(--spacing-lg);
     flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
 }
 
-.tripTypeBtn {
+.optionBtn {
     display: flex;
     align-items: center;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-sm) var(--spacing-lg);
-    background-color: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: var(--radius-full);
-    color: var(--color-text-white);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
+    gap: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: transparent;
+    border: none;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: background-color 0.2s;
 }
 
-.tripTypeBtn:hover {
+.optionBtn:hover {
     background-color: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.5);
 }
 
-.tripTypeBtn.active {
-    background-color: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.6);
+.chevronIcon {
+    width: 16px;
+    height: 16px;
 }
 
-/* Search Form Container */
-.searchForm {
-    display: flex;
-    gap: 2px;
-    background-color: var(--color-bg-primary);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: var(--shadow-xl);
-}
-
-/* Input Fields */
-.inputGroup {
-    flex: 1;
-    position: relative;
-}
-
-.inputWrapper {
+/* Search Row */
+.searchRow {
     display: flex;
     flex-direction: column;
-    background-color: var(--color-bg-primary);
-    padding: var(--spacing-md) var(--spacing-lg);
-    min-height: 72px;
-    border-right: 1px solid var(--color-border);
-    cursor: pointer;
-    transition: background-color var(--transition-fast);
+    gap: 4px;
 }
 
-.inputWrapper:hover {
-    background-color: var(--color-bg-secondary);
+@media (min-width: 1024px) {
+    .searchRow {
+        flex-direction: row;
+    }
 }
 
-.inputWrapper:focus-within {
-    background-color: var(--color-bg-secondary);
-    box-shadow: inset 0 0 0 2px var(--color-primary);
-}
-
-.inputWrapper:last-child {
-    border-right: none;
-}
-
-.inputLabel {
-    font-size: var(--font-size-xs);
-    color: var(--color-text-secondary);
-    font-weight: var(--font-weight-medium);
-    margin-bottom: var(--spacing-xxs);
-    text-transform: capitalize;
-}
-
-.inputValue {
+/* Input Wrappers */
+.field {
+    background-color: white;
+    border-radius: 4px;
+    padding: 8px 12px;
+    height: 66px;
     display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-}
-
-.input {
-    border: none;
-    outline: none;
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
-    background: transparent;
-    width: 100%;
+    flex-direction: column;
+    justify-content: center;
     cursor: pointer;
-}
-
-.input::placeholder {
-    color: var(--color-text-muted);
-    font-weight: var(--font-weight-normal);
-}
-
-.inputIcon {
-    color: var(--color-text-secondary);
-    flex-shrink: 0;
-}
-
-/* Location Group with Swap */
-.locationGroup {
-    display: flex;
-    flex: 2.5;
+    transition: background-color 0.2s;
     position: relative;
 }
 
-.locationInput {
-    flex: 1;
+.field:hover {
+    background-color: #f3f4f6;
+    /* gray-100 */
+}
+
+.label {
+    font-size: 12px;
+    color: #64748b;
+    /* slate-500 */
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.value {
+    color: #05203c;
+    font-weight: 700;
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.textInput {
+    width: 100%;
+    font-size: 18px;
+    font-weight: 700;
+    color: #05203c;
+    border: none;
+    background: transparent;
+    outline: none;
+}
+
+.textInput::placeholder {
+    color: #9ca3af;
+}
+
+/* From Field (Flex 2) */
+.fromField {
+    flex: 2;
+    min-width: 200px;
+    position: relative;
+}
+
+/* To Field (Flex 2) */
+.toField {
+    flex: 2;
+    min-width: 200px;
+}
+
+/* Swap Button */
+.swapWrapper {
+    position: absolute;
+    top: 50%;
+    right: -18px;
+    transform: translateY(-50%);
+    z-index: 20;
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .swapWrapper {
+        display: block;
+    }
 }
 
 .swapBtn {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-full);
-    background-color: var(--color-bg-primary);
-    border: 2px solid var(--color-border);
+    background-color: white;
+    color: #00a698;
+    padding: 6px;
+    border-radius: 9999px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f3f4f6;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    color: var(--color-text-primary);
-    box-shadow: var(--shadow-md);
+    transition: transform 0.3s;
 }
 
 .swapBtn:hover {
-    background-color: var(--color-bg-secondary);
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+    transform: rotate(180deg);
 }
 
-/* Date Group */
-.dateGroup {
-    flex: 1.5;
+/* Dates Group (Flex 2) */
+.datesGroup {
+    flex: 2;
+    min-width: 240px;
     display: flex;
+    gap: 4px;
 }
 
-.dateInput {
+.dateField {
     flex: 1;
 }
 
-/* Passengers Group */
-.passengersGroup {
-    flex: 1.2;
+.dateValue {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
 }
 
-/* Search Button */
-.searchBtn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-md) var(--spacing-xl);
-    background-color: var(--color-primary);
-    border: none;
-    color: var(--color-text-white);
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-semibold);
-    cursor: pointer;
-    transition: background-color var(--transition-fast);
+.dateDay {
+    color: #05203c;
+    font-weight: 700;
+    font-size: 30px;
+}
+
+.dateMonth {
+    color: #05203c;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Travellers Field (Flex 1.5) */
+.travellersField {
+    flex: 1.5;
+    min-width: 180px;
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .travellersField {
+        display: flex;
+    }
+}
+
+/* Search Button Wrapper (Min 120px) */
+.searchBtnWrapper {
     min-width: 120px;
 }
 
-.searchBtn:hover {
-    background-color: var(--color-primary-hover);
-}
-
-.searchIcon {
-    width: 20px;
-    height: 20px;
-}
-
-/* Options Row */
-.optionsRow {
+.searchBtn {
+    width: 100%;
+    height: 66px;
+    background-color: #00a698;
+    color: white;
+    font-weight: 700;
+    font-size: 24px;
+    padding: 0 24px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--spacing-xl);
-    margin-top: var(--spacing-lg);
-    flex-wrap: wrap;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
-.checkbox {
+.searchBtn:hover {
+    background-color: #008f82;
+}
+
+/* Checkboxes */
+.checkboxRow {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--spacing-sm);
-    cursor: pointer;
-}
-
-.checkboxInput {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--color-secondary);
-    cursor: pointer;
+    column-gap: 24px;
+    row-gap: 12px;
+    margin-top: 20px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
 }
 
 .checkboxLabel {
-    font-size: var(--font-size-sm);
-    color: var(--color-text-white);
-    font-weight: var(--font-weight-medium);
-}
-
-/* Autocomplete Dropdown */
-.autocomplete {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    right: 0;
-    background-color: var(--color-bg-primary);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-xl);
-    z-index: var(--z-dropdown);
-    max-height: 320px;
-    overflow-y: auto;
-    border: 1px solid var(--color-border);
-}
-
-.autocompleteItem {
     display: flex;
     align-items: center;
-    gap: var(--spacing-md);
-    padding: var(--spacing-md) var(--spacing-lg);
+    gap: 8px;
     cursor: pointer;
-    transition: background-color var(--transition-fast);
-    border-bottom: 1px solid var(--color-border);
+    user-select: none;
 }
 
-.autocompleteItem:last-child {
-    border-bottom: none;
-}
-
-.autocompleteItem:hover {
-    background-color: var(--color-primary-light);
-}
-
-.airportIcon {
-    width: 24px;
-    height: 24px;
-    color: var(--color-primary);
-    flex-shrink: 0;
-}
-
-.airportCode {
-    font-weight: var(--font-weight-bold);
-    color: var(--color-primary);
-    font-size: var(--font-size-sm);
-    min-width: 44px;
-    background-color: var(--color-primary-light);
-    padding: 2px 8px;
-    border-radius: var(--radius-sm);
-}
-
-.airportDetails {
-    flex: 1;
-}
-
-.airportName {
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-primary);
-}
-
-.airportCity {
-    font-size: var(--font-size-xs);
-    color: var(--color-text-secondary);
-}
-
-/* Passengers Modal */
-.passengersModal {
-    position: absolute;
-    top: calc(100% + 4px);
-    right: 0;
-    background-color: var(--color-bg-primary);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-xl);
-    z-index: var(--z-dropdown);
-    padding: var(--spacing-lg);
-    min-width: 340px;
-    border: 1px solid var(--color-border);
-}
-
-.modalTitle {
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
-    margin-bottom: var(--spacing-md);
-}
-
-.passengerRow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--spacing-md) 0;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.passengerRow:last-of-type {
-    border-bottom: none;
-}
-
-.passengerInfo {
-    display: flex;
-    flex-direction: column;
-}
-
-.passengerType {
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-primary);
-    font-size: var(--font-size-sm);
-}
-
-.passengerAge {
-    font-size: var(--font-size-xs);
-    color: var(--color-text-secondary);
-}
-
-.passengerCounter {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-}
-
-.counterBtn {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-full);
-    border: 2px solid var(--color-border);
-    background-color: var(--color-bg-primary);
+.checkboxBox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid white;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-primary);
-    transition: all var(--transition-fast);
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
-.counterBtn:hover:not(:disabled) {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary-light);
+.checkboxBox.checked {
+    background-color: #00a698;
+    border-color: #00a698;
 }
 
-.counterBtn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    color: var(--color-text-muted);
+.checkIcon {
+    width: 14px;
+    height: 14px;
+    color: white;
 }
 
-.counterValue {
-    font-weight: var(--font-weight-semibold);
-    min-width: 32px;
-    text-align: center;
-    font-size: var(--font-size-md);
+.mlAuto {
+    margin-left: auto;
 }
 
-.divider {
-    height: 1px;
-    background-color: var(--color-border);
-    margin: var(--spacing-md) 0;
+/* Hotel/Car Search Form */
+.otherFormContainer {
+    background-color: rgba(5, 32, 60, 0.9);
+    padding: 16px;
+    border-radius: 8px;
 }
 
-.cabinClassLabel {
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-primary);
-    margin-bottom: var(--spacing-sm);
+@media (min-width: 1024px) {
+    .otherFormContainer {
+        background-color: #05203c;
+        padding: 4px;
+    }
 }
 
-.cabinClassSelect {
-    width: 100%;
-    padding: var(--spacing-sm) var(--spacing-md);
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-md);
-    font-size: var(--font-size-sm);
-    background-color: var(--color-bg-primary);
-    cursor: pointer;
-    transition: border-color var(--transition-fast);
+/* Quick Links */
+.quickLinks {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 32px;
 }
 
-.cabinClassSelect:hover,
-.cabinClassSelect:focus {
-    border-color: var(--color-primary);
-    outline: none;
+@media (min-width: 640px) {
+    .quickLinks {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
-.doneBtn {
-    width: 100%;
-    padding: var(--spacing-md);
-    background-color: var(--color-primary);
+.quickLinkBtn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #1a3a5c;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
     border: none;
-    border-radius: var(--radius-md);
-    color: var(--color-text-white);
-    font-weight: var(--font-weight-semibold);
-    font-size: var(--font-size-md);
     cursor: pointer;
-    margin-top: var(--spacing-lg);
-    transition: background-color var(--transition-fast);
+    text-align: left;
 }
 
-.doneBtn:hover {
-    background-color: var(--color-primary-hover);
+.quickLinkBtn:hover {
+    background-color: #254a6f;
 }
 
-/* ===== RESPONSIVE STYLES ===== */
-@media (max-width: 1200px) {
-    .searchForm {
-        flex-wrap: wrap;
-        border-radius: var(--radius-lg);
-    }
-
-    .locationGroup {
-        flex: 1 1 100%;
-    }
-
-    .dateGroup {
-        flex: 1 1 50%;
-    }
-
-    .passengersGroup {
-        flex: 1 1 50%;
-    }
-
-    .searchBtn {
-        flex: 1 1 100%;
-        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-    }
+.quickLinkText {
+    font-weight: 700;
+    font-size: 18px;
+    transition: transform 0.2s;
 }
 
-@media (max-width: 768px) {
-    .hero {
-        min-height: auto;
-    }
-
-    .container {
-        padding: var(--spacing-lg) var(--spacing-md) var(--spacing-xl);
-    }
-
-    .title {
-        font-size: var(--font-size-2xl);
-        margin-bottom: var(--spacing-lg);
-    }
-
-    .tripTypeRow {
-        gap: var(--spacing-sm);
-    }
-
-    .tripTypeBtn {
-        padding: var(--spacing-xs) var(--spacing-md);
-        font-size: var(--font-size-xs);
-    }
-
-    .searchForm {
-        flex-direction: column;
-        gap: 0;
-    }
-
-    .locationGroup {
-        flex-direction: column;
-    }
-
-    .swapBtn {
-        top: auto;
-        bottom: -20px;
-        left: 50%;
-        z-index: 3;
-    }
-
-    .locationInput .inputWrapper {
-        border-right: none;
-        border-bottom: 1px solid var(--color-border);
-    }
-
-    .dateGroup {
-        flex-direction: column;
-    }
-
-    .dateInput .inputWrapper {
-        border-right: none;
-        border-bottom: 1px solid var(--color-border);
-    }
-
-    .passengersGroup .inputWrapper {
-        border-right: none;
-        border-bottom: 1px solid var(--color-border);
-    }
-
-    .searchBtn {
-        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-        padding: var(--spacing-lg);
-    }
-
-    .optionsRow {
-        flex-direction: column;
-        gap: var(--spacing-md);
-        align-items: flex-start;
-        padding: 0 var(--spacing-sm);
-    }
-
-    .passengersModal {
-        left: 0;
-        right: 0;
-        min-width: auto;
-    }
+.quickLinkBtn:hover .quickLinkText {
+    transform: translateX(4px);
 }

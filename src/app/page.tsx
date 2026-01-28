@@ -1,8 +1,7 @@
 import { Header } from '@/components/common/Header';
 import { Footer } from '@/components/common/Footer';
 import { Hero } from '@/components/home/Hero';
-import { ServiceCards } from '@/components/home/ServiceCards';
-import { PromoCalendar } from '@/components/home/PromoCalendar';
+import { FlightDeals } from '@/components/home/FlightDeals';
 import { FAQ } from '@/components/home/FAQ';
 
 export default function HomePage() {
@@ -16,8 +15,7 @@ export default function HomePage() {
 
       {/* Main content */}
       <main>
-        <ServiceCards />
-        <PromoCalendar />
+        <FlightDeals />
         <FAQ />
       </main>
 
