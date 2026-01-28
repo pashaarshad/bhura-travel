@@ -560,3 +560,30 @@
     font-family: inherit;
     cursor: pointer;
 }
+/* Service Tabs */
+.tabsRow {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+.tabBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background-color: transparent;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+.tabBtn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.tabBtnActive {
+    background-color: #0770e3;
+    color: white;
+}

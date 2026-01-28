@@ -87,19 +87,6 @@ export default function Header() {
                     </div>
                 </div>
 
-                {/* Tab Row */}
-                <div className={styles.tabsRow}>
-                    {services.map((service) => (
-                        <button
-                            key={service.key}
-                            onClick={() => setActiveService(service.key)}
-                            className={`${styles.tabBtn} ${activeService === service.key ? styles.active : ''}`}
-                        >
-                            <service.icon />
-                            <span>{service.label}</span>
-                        </button>
-                    ))}
-                </div>
             </div>
         </header>
     );
