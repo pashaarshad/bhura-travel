@@ -46,7 +46,7 @@ const deals = [
         country: "UAE",
         date: "Mon, 2 Feb",
         price: "₹ 11,482",
-        image: "/images/flights/deal-dubai.jpg",
+        image: "/images/flights/deal-dubai.png",
         airline: "Emirates",
         direct: true
     },
