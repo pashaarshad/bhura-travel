@@ -10,7 +10,7 @@ const deals = [
         country: "India",
         date: "Mon, 26 Jan",
         price: "₹ 1,878",
-        image: "/images/flights/deal-india.jpg",
+        image: "/images/flights/deal-india.png",
         airline: "IndiGo",
         direct: true
     },
@@ -19,7 +19,7 @@ const deals = [
         country: "Thailand",
         date: "Mon, 2 Mar",
         price: "₹ 12,600",
-        image: "/images/flights/deal-bangkok.jpg",
+        image: "/images/flights/deal-bangkok.png",
         airline: "Thai AirAsia",
         direct: true
     },
@@ -37,7 +37,7 @@ const deals = [
         country: "Singapore",
         date: "Tue, 3 Feb",
         price: "₹ 16,678",
-        image: "/images/flights/deal-singapore.jpg",
+        image: "/images/flights/deal-singapore.png",
         airline: "Singapore Airlines",
         direct: true
     },

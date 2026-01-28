@@ -1,0 +1,59 @@
+.section {
+    background-color: #05203c;
+    /* Match Hero bg */
+    padding-bottom: 32px;
+}
+
+.container {
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+@media (min-width: 640px) {
+    .container {
+        padding: 0 24px;
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+@media (min-width: 640px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #1a3a5c;
+    /* Slightly lighter than bg */
+    color: white;
+    padding: 16px 20px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+}
+
+.btn:hover {
+    background-color: #254a6f;
+}
+
+.text {
+    font-weight: 700;
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+
+.btn:hover .text {
+    transform: translateX(4px);
+}
