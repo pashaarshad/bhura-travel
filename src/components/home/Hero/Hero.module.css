@@ -1,0 +1,556 @@
+.hero {
+    background-color: var(--color-bg-dark);
+    min-height: 420px;
+    position: relative;
+}
+
+/* Optional: Add a subtle gradient overlay for depth */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(5, 32, 60, 0) 0%, rgba(5, 32, 60, 0.1) 100%);
+    pointer-events: none;
+}
+
+.container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xxl);
+    position: relative;
+    z-index: 1;
+}
+
+.title {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-white);
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    line-height: var(--line-height-tight);
+}
+
+/* Trip Type Selector Row */
+.tripTypeRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.tripTypeBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-full);
+    color: var(--color-text-white);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tripTypeBtn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.tripTypeBtn.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Search Form Container */
+.searchForm {
+    display: flex;
+    gap: 2px;
+    background-color: var(--color-bg-primary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+/* Input Fields */
+.inputGroup {
+    flex: 1;
+    position: relative;
+}
+
+.inputWrapper {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-primary);
+    padding: var(--spacing-md) var(--spacing-lg);
+    min-height: 72px;
+    border-right: 1px solid var(--color-border);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.inputWrapper:hover {
+    background-color: var(--color-bg-secondary);
+}
+
+.inputWrapper:focus-within {
+    background-color: var(--color-bg-secondary);
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.inputWrapper:last-child {
+    border-right: none;
+}
+
+.inputLabel {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--spacing-xxs);
+    text-transform: capitalize;
+}
+
+.inputValue {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.input {
+    border: none;
+    outline: none;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    background: transparent;
+    width: 100%;
+    cursor: pointer;
+}
+
+.input::placeholder {
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-normal);
+}
+
+.inputIcon {
+    color: var(--color-text-secondary);
+    flex-shrink: 0;
+}
+
+/* Location Group with Swap */
+.locationGroup {
+    display: flex;
+    flex: 2.5;
+    position: relative;
+}
+
+.locationInput {
+    flex: 1;
+}
+
+.swapBtn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-primary);
+    border: 2px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.swapBtn:hover {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* Date Group */
+.dateGroup {
+    flex: 1.5;
+    display: flex;
+}
+
+.dateInput {
+    flex: 1;
+}
+
+/* Passengers Group */
+.passengersGroup {
+    flex: 1.2;
+}
+
+/* Search Button */
+.searchBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background-color: var(--color-primary);
+    border: none;
+    color: var(--color-text-white);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    min-width: 120px;
+}
+
+.searchBtn:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.searchIcon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Options Row */
+.optionsRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    cursor: pointer;
+}
+
+.checkboxInput {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-secondary);
+    cursor: pointer;
+}
+
+.checkboxLabel {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-white);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Autocomplete Dropdown */
+.autocomplete {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background-color: var(--color-bg-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    z-index: var(--z-dropdown);
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+}
+
+.autocompleteItem {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.autocompleteItem:last-child {
+    border-bottom: none;
+}
+
+.autocompleteItem:hover {
+    background-color: var(--color-primary-light);
+}
+
+.airportIcon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.airportCode {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    min-width: 44px;
+    background-color: var(--color-primary-light);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+}
+
+.airportDetails {
+    flex: 1;
+}
+
+.airportName {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+.airportCity {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+/* Passengers Modal */
+.passengersModal {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    background-color: var(--color-bg-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    z-index: var(--z-dropdown);
+    padding: var(--spacing-lg);
+    min-width: 340px;
+    border: 1px solid var(--color-border);
+}
+
+.modalTitle {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.passengerRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.passengerRow:last-of-type {
+    border-bottom: none;
+}
+
+.passengerInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.passengerType {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+}
+
+.passengerAge {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+.passengerCounter {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.counterBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-border);
+    background-color: var(--color-bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    transition: all var(--transition-fast);
+}
+
+.counterBtn:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.counterBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    color: var(--color-text-muted);
+}
+
+.counterValue {
+    font-weight: var(--font-weight-semibold);
+    min-width: 32px;
+    text-align: center;
+    font-size: var(--font-size-md);
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--color-border);
+    margin: var(--spacing-md) 0;
+}
+
+.cabinClassLabel {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.cabinClassSelect {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    background-color: var(--color-bg-primary);
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.cabinClassSelect:hover,
+.cabinClassSelect:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+.doneBtn {
+    width: 100%;
+    padding: var(--spacing-md);
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--color-text-white);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-md);
+    cursor: pointer;
+    margin-top: var(--spacing-lg);
+    transition: background-color var(--transition-fast);
+}
+
+.doneBtn:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+@media (max-width: 1200px) {
+    .searchForm {
+        flex-wrap: wrap;
+        border-radius: var(--radius-lg);
+    }
+
+    .locationGroup {
+        flex: 1 1 100%;
+    }
+
+    .dateGroup {
+        flex: 1 1 50%;
+    }
+
+    .passengersGroup {
+        flex: 1 1 50%;
+    }
+
+    .searchBtn {
+        flex: 1 1 100%;
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: auto;
+    }
+
+    .container {
+        padding: var(--spacing-lg) var(--spacing-md) var(--spacing-xl);
+    }
+
+    .title {
+        font-size: var(--font-size-2xl);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .tripTypeRow {
+        gap: var(--spacing-sm);
+    }
+
+    .tripTypeBtn {
+        padding: var(--spacing-xs) var(--spacing-md);
+        font-size: var(--font-size-xs);
+    }
+
+    .searchForm {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .locationGroup {
+        flex-direction: column;
+    }
+
+    .swapBtn {
+        top: auto;
+        bottom: -20px;
+        left: 50%;
+        z-index: 3;
+    }
+
+    .locationInput .inputWrapper {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .dateGroup {
+        flex-direction: column;
+    }
+
+    .dateInput .inputWrapper {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .passengersGroup .inputWrapper {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .searchBtn {
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        padding: var(--spacing-lg);
+    }
+
+    .optionsRow {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        align-items: flex-start;
+        padding: 0 var(--spacing-sm);
+    }
+
+    .passengersModal {
+        left: 0;
+        right: 0;
+        min-width: auto;
+    }
+}
