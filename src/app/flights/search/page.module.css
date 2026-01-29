@@ -208,7 +208,6 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     cursor: pointer;
     margin-top: -8px;
-    /* You need to specify a margin in Chrome, but in Firefox and IE it is automatic */
     pointer-events: auto;
     position: relative;
     z-index: 20;
@@ -232,7 +231,6 @@
     height: 4px;
     cursor: pointer;
     background: transparent;
-    /* Track is handled by custom div */
     border-radius: 2px;
 }
 
@@ -241,7 +239,6 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    /* Tighter list like Skyscanner */
 }
 
 .resultsHeader {
@@ -267,7 +264,6 @@
 .sortOptions {
     display: flex;
     gap: 1px;
-    /* Divider effect */
     background: #e5e7eb;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
@@ -282,7 +278,6 @@
     border: none;
     cursor: pointer;
     text-align: left;
-    /* Skyscanner style */
     transition: all 0.2s;
     display: flex;
     flex-direction: column;
@@ -297,7 +292,6 @@
     background: #fff;
     box-shadow: inset 0 -4px 0 0 #0770e3;
     padding-bottom: 8px;
-    /* Offset for border */
 }
 
 .sortLabel {
@@ -479,6 +473,45 @@
     to {
         transform: rotate(360deg);
     }
+}
+
+/* Progress Bar */
+.progressBarContainer {
+    background: transparent;
+    padding: 8px 0;
+    margin-bottom: 8px;
+}
+
+.progressText {
+    font-size: 14px;
+    color: #444560;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progressBarSpinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #e5e7eb;
+    border-top-color: #0770e3;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.progressBarTrack {
+    height: 4px;
+    background: #e5e7eb;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progressBarFill {
+    height: 100%;
+    background: #0770e3;
+    transition: width 0.2s ease;
+    border-radius: 2px;
 }
 
 /* No Results */

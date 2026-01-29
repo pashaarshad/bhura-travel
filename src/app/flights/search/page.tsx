@@ -92,6 +92,7 @@ function SearchResultsContent() {
     // State
     const [flights, setFlights] = useState<FlightResult[]>([]);
     const [loading, setLoading] = useState(true);
+    const [progress, setProgress] = useState(0);
     const [selectedDateIndex, setSelectedDateIndex] = useState(3);
     const [filters, setFilters] = useState({
         stops: { direct: true, oneStop: true, twoPlus: true },
@@ -120,16 +121,31 @@ function SearchResultsContent() {
     });
 
     useEffect(() => {
-        // Simulate API call
+        // Simulate API call with Progress Bar
         setLoading(true);
+        setProgress(0);
+
+        let currentProgress = 0;
+        // Increment progress every 50ms to simulate scanning providers
+        const interval = setInterval(() => {
+            currentProgress += Math.floor(Math.random() * 3) + 1;
+            if (currentProgress > 45) currentProgress = 45;
+            setProgress(currentProgress);
+        }, 50);
+
         const startTime = Date.now();
         setTimeout(() => {
+            clearInterval(interval);
+            setProgress(45);
+
             const results = generateMockFlights(origin, destination);
             setFlights(results);
             setLoading(false);
             const duration = Date.now() - startTime;
             showToast(`Found ${results.length} flights in ${duration}ms`, 'success');
-        }, 800);
+        }, 2000);
+
+        return () => clearInterval(interval);
     }, [origin, destination, departureDate, showToast]);
 
     const filteredFlights = flights.filter((flight) => {
@@ -315,45 +331,62 @@ function SearchResultsContent() {
                 {/* Results */}
                 <main className={styles.results}>
                     {/* Results Header */}
-                    <div className={styles.resultsHeader}>
-                        <span>{sortedFlights.length} results sorted by <strong>{sortBy}</strong></span>
-                        <a href="#" className={styles.showMonth}>Show whole month</a>
-                    </div>
+                    {!loading && (
+                        <div className={styles.resultsHeader}>
+                            <span>{sortedFlights.length} results sorted by <strong>{sortBy}</strong></span>
+                            <a href="#" className={styles.showMonth}>Show whole month</a>
+                        </div>
+                    )}
 
                     {/* Sort Options */}
-                    <div className={styles.sortOptions}>
-                        <button
-                            className={`${styles.sortBtn} ${sortBy === 'best' ? styles.active : ''}`}
-                            onClick={() => setSortBy('best')}
-                        >
-                            <div className={styles.sortLabel}>Best</div>
-                            <div className={styles.sortPrice}>₹{flights[0]?.price.toLocaleString('en-IN') || '-'}</div>
-                        </button>
-                        <button
-                            className={`${styles.sortBtn} ${sortBy === 'price' ? styles.active : ''}`}
-                            onClick={() => setSortBy('price')}
-                        >
-                            <div className={styles.sortLabel}>Cheapest</div>
-                            <div className={styles.sortPrice}>₹{flights[0]?.price.toLocaleString('en-IN') || '-'}</div>
-                        </button>
-                        <button
-                            className={`${styles.sortBtn} ${sortBy === 'duration' ? styles.active : ''}`}
-                            onClick={() => setSortBy('duration')}
-                        >
-                            <div className={styles.sortLabel}>Fastest</div>
-                            <div className={styles.sortPrice}>{flights[0]?.outbound.duration || '-'}</div>
-                        </button>
-                    </div>
-
-                    {/* Loading State - Skeleton Cards */}
-                    {loading && (
-                        <div className={styles.loadingSkeletons}>
-                            <FlightCardSkeleton />
-                            <FlightCardSkeleton />
-                            <FlightCardSkeleton />
-                            <FlightCardSkeleton />
-                            <FlightCardSkeleton />
+                    {!loading && (
+                        <div className={styles.sortOptions}>
+                            <button
+                                className={`${styles.sortBtn} ${sortBy === 'best' ? styles.active : ''}`}
+                                onClick={() => setSortBy('best')}
+                            >
+                                <div className={styles.sortLabel}>Best</div>
+                                <div className={styles.sortPrice}>₹{flights[0]?.price.toLocaleString('en-IN') || '-'}</div>
+                            </button>
+                            <button
+                                className={`${styles.sortBtn} ${sortBy === 'price' ? styles.active : ''}`}
+                                onClick={() => setSortBy('price')}
+                            >
+                                <div className={styles.sortLabel}>Cheapest</div>
+                                <div className={styles.sortPrice}>₹{flights[0]?.price.toLocaleString('en-IN') || '-'}</div>
+                            </button>
+                            <button
+                                className={`${styles.sortBtn} ${sortBy === 'duration' ? styles.active : ''}`}
+                                onClick={() => setSortBy('duration')}
+                            >
+                                <div className={styles.sortLabel}>Fastest</div>
+                                <div className={styles.sortPrice}>{flights[0]?.outbound.duration || '-'}</div>
+                            </button>
                         </div>
+                    )}
+
+                    {/* Loading State - Progress & Skeletons */}
+                    {loading && (
+                        <>
+                            <div className={styles.progressBarContainer}>
+                                <div className={styles.progressText}>
+                                    <div className={styles.progressBarSpinner}></div>
+                                    (Checked {progress} of 45 providers)
+                                    <a href="#" className={styles.showMonth} style={{ marginLeft: 'auto' }}>Show whole month</a>
+                                </div>
+                                <div className={styles.progressBarTrack}>
+                                    <div className={styles.progressBarFill} style={{ width: `${(progress / 45) * 100}%` }}></div>
+                                </div>
+                            </div>
+
+                            <div className={styles.loadingSkeletons}>
+                                <FlightCardSkeleton />
+                                <FlightCardSkeleton />
+                                <FlightCardSkeleton />
+                                <FlightCardSkeleton />
+                                <FlightCardSkeleton />
+                            </div>
+                        </>
                     )}
 
                     {/* Flight Cards */}
