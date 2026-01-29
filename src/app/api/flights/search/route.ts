@@ -1,0 +1,117 @@
+import { NextRequest, NextResponse } from 'next/server';
+
+// Mock flight data generator
+const AIRLINES = [
+    { code: '6E', name: 'IndiGo', color: '#0C2D83' },
+    { code: 'AI', name: 'Air India', color: '#DA2128' },
+    { code: 'UK', name: 'Vistara', color: '#50286B' },
+    { code: 'SG', name: 'SpiceJet', color: '#FF0000' },
+    { code: 'QP', name: 'Akasa Air', color: '#FF6B35' },
+];
+
+function generateMockFlights(
+    origin: string,
+    destination: string,
+    departureDate: string,
+    returnDate: string | null,
+    adults: number
+) {
+    const flights = [];
+
+    for (let i = 0; i < 20; i++) {
+        const airline = AIRLINES[Math.floor(Math.random() * AIRLINES.length)];
+        const depHour = 6 + Math.floor(Math.random() * 16);
+        const duration = 1 + Math.floor(Math.random() * 3);
+        const durationMins = Math.floor(Math.random() * 60);
+        const arrHour = (depHour + duration) % 24;
+        const stops = Math.random() > 0.7 ? 1 : 0;
+        const basePrice = 3500 + Math.floor(Math.random() * 12000);
+
+        const outbound = {
+            airline: airline.code,
+            airlineName: airline.name,
+            airlineColor: airline.color,
+            flightNumber: `${airline.code}${100 + Math.floor(Math.random() * 900)}`,
+            departureTime: `${String(depHour).padStart(2, '0')}:${Math.random() > 0.5 ? '00' : '30'}`,
+            arrivalTime: `${String(arrHour).padStart(2, '0')}:${Math.random() > 0.5 ? '15' : '45'}`,
+            departureAirport: origin,
+            arrivalAirport: destination,
+            duration: `${duration}h ${durationMins}m`,
+            stops,
+            stopCities: stops > 0 ? ['HYD'] : [],
+        };
+
+        let inbound = null;
+        if (returnDate) {
+            const returnAirline = AIRLINES[Math.floor(Math.random() * AIRLINES.length)];
+            const returnDepHour = 6 + Math.floor(Math.random() * 16);
+            const returnDuration = 1 + Math.floor(Math.random() * 3);
+            const returnDurationMins = Math.floor(Math.random() * 60);
+            const returnArrHour = (returnDepHour + returnDuration) % 24;
+
+            inbound = {
+                airline: returnAirline.code,
+                airlineName: returnAirline.name,
+                airlineColor: returnAirline.color,
+                flightNumber: `${returnAirline.code}${100 + Math.floor(Math.random() * 900)}`,
+                departureTime: `${String(returnDepHour).padStart(2, '0')}:${Math.random() > 0.5 ? '00' : '30'}`,
+                arrivalTime: `${String(returnArrHour).padStart(2, '0')}:${Math.random() > 0.5 ? '15' : '45'}`,
+                departureAirport: destination,
+                arrivalAirport: origin,
+                duration: `${returnDuration}h ${returnDurationMins}m`,
+                stops: Math.random() > 0.7 ? 1 : 0,
+                stopCities: [],
+            };
+        }
+
+        flights.push({
+            id: `flight-${i}-${Date.now()}`,
+            outbound,
+            inbound,
+            price: basePrice * adults,
+            pricePerPerson: basePrice,
+            currency: 'INR',
+            seatsAvailable: Math.floor(Math.random() * 9) + 1,
+            baggage: {
+                cabin: '7 kg',
+                checked: stops === 0 ? '15 kg' : '23 kg',
+            },
+            refundable: Math.random() > 0.5,
+            deepLink: `https://example.com/book/${airline.code}${100 + i}`,
+        });
+    }
+
+    return flights.sort((a, b) => a.price - b.price);
+}
+
+export async function GET(request: NextRequest) {
+    const { searchParams } = new URL(request.url);
+
+    const origin = searchParams.get('origin') || 'DEL';
+    const destination = searchParams.get('destination') || 'BOM';
+    const departureDate = searchParams.get('departureDate') || new Date().toISOString().split('T')[0];
+    const returnDate = searchParams.get('returnDate');
+    const adults = parseInt(searchParams.get('adults') || '1');
+
+    // Simulate API delay
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
+    const flights = generateMockFlights(origin, destination, departureDate, returnDate, adults);
+
+    return NextResponse.json({
+        success: true,
+        data: {
+            flights,
+            meta: {
+                origin,
+                destination,
+                departureDate,
+                returnDate,
+                adults,
+                totalResults: flights.length,
+                currency: 'INR',
+                market: 'IN',
+            },
+        },
+    });
+}

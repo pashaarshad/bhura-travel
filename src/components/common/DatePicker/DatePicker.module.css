@@ -1,0 +1,273 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.picker {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+    max-width: 600px;
+    width: 95%;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e7eb;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tripTypeToggle {
+    font-size: 14px;
+    color: #374151;
+}
+
+.dateTypeToggle {
+    display: flex;
+    background: #f3f4f6;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.toggleBtn {
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+    transition: all 0.2s;
+}
+
+.toggleBtn.active {
+    background: #05203c;
+    color: white;
+}
+
+.priceLegend {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legendDot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.legendDot.low {
+    background: #0cce6b;
+}
+
+.legendDot.medium {
+    background: #ff9332;
+}
+
+.legendDot.high {
+    background: #ff5a5f;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+}
+
+.navBtn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: #f3f4f6;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    color: #374151;
+    transition: background 0.2s;
+}
+
+.navBtn:hover {
+    background: #e5e7eb;
+}
+
+.monthTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    flex: 1;
+    text-align: center;
+}
+
+.calendars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 0 20px 20px;
+}
+
+@media (max-width: 600px) {
+    .calendars {
+        grid-template-columns: 1fr;
+    }
+}
+
+.month {
+    /* Single month container */
+    display: block;
+}
+
+.monthHeader {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #111827;
+    display: none;
+    /* Hidden since we have navigation titles */
+}
+
+.weekDays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.weekDay {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0770e3;
+    padding: 4px;
+}
+
+.daysGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    background: transparent;
+    color: #111827;
+    position: relative;
+}
+
+.day:hover:not(:disabled) {
+    background: #e5e7eb;
+}
+
+.day:disabled {
+    cursor: not-allowed;
+    opacity: 0.3;
+}
+
+.day.otherMonth {
+    visibility: hidden;
+}
+
+.day.past {
+    color: #9ca3af;
+    background: transparent !important;
+    cursor: not-allowed;
+}
+
+/* Price level colors */
+.day.low {
+    background: #0cce6b;
+    color: white;
+}
+
+.day.medium {
+    background: #ff9332;
+    color: white;
+}
+
+.day.high {
+    background: #ff5a5f;
+    color: white;
+}
+
+/* Selected states */
+.day.selected,
+.day.departure,
+.day.return {
+    background: #0770e3 !important;
+    color: white !important;
+}
+
+.day.departure {
+    border-radius: 50% 0 0 50%;
+}
+
+.day.return {
+    border-radius: 0 50% 50% 0;
+}
+
+.day.inRange {
+    background: rgba(7, 112, 227, 0.15);
+    border-radius: 0;
+}
+
+.dayNumber {
+    position: relative;
+    z-index: 1;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.searchLabel {
+    font-size: 14px;
+    color: #0770e3;
+}
+
+.applyBtn {
+    padding: 10px 24px;
+    background: #0770e3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.applyBtn:hover {
+    background: #0560c0;
+}

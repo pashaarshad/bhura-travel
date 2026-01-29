@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { format } from 'date-fns';
+import { useRouter } from 'next/navigation';
+import { format, parseISO } from 'date-fns';
 import { useSearchStore } from '@/store/searchStore';
 import { Airport, CabinClass, TripType } from '@/types/flight';
+import { DatePicker } from '@/components/common/DatePicker';
 import airportsData from '@/data/airports.json';
 import styles from './Hero.module.css';
 
@@ -58,6 +60,7 @@ const tripTypeLabels: Record<TripType, string> = {
 };
 
 export default function Hero() {
+    const router = useRouter();
     const {
         activeService, setActiveService,
         flightSearch, setFlightSearch, swapFlightLocations,
@@ -71,6 +74,7 @@ export default function Hero() {
     const [showPassengersModal, setShowPassengersModal] = useState(false);
     const [showTripTypeDropdown, setShowTripTypeDropdown] = useState(false);
     const [showHotelGuestsModal, setShowHotelGuestsModal] = useState(false);
+    const [showDatePicker, setShowDatePicker] = useState(false);
 
     // Inputs State
     const [originQuery, setOriginQuery] = useState(flightSearch?.originName || '');
@@ -181,13 +185,34 @@ export default function Hero() {
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
-        const serviceMap = {
-            flights: flightSearch,
-            hotels: hotelSearch,
-            cars: carSearch
-        };
-        console.log(`Searching ${activeService}:`, serviceMap[activeService]);
-        alert(`Searching ${activeService}... Check console for details.`);
+
+        if (activeService === 'flights') {
+            // Build search URL with query params
+            const params = new URLSearchParams({
+                origin: flightSearch.origin || 'DEL',
+                originName: flightSearch.originName || 'New Delhi',
+                destination: flightSearch.destination || 'BOM',
+                destinationName: flightSearch.destinationName || 'Mumbai',
+                departureDate: flightSearch.departureDate || format(new Date(), 'yyyy-MM-dd'),
+                adults: String(flightSearch.passengers.adults),
+                children: String(flightSearch.passengers.children),
+                infants: String(flightSearch.passengers.infants),
+                cabinClass: flightSearch.cabinClass,
+                tripType: flightSearch.tripType,
+            });
+
+            if (flightSearch.returnDate) {
+                params.set('returnDate', flightSearch.returnDate);
+            }
+
+            router.push(`/flights/search?${params.toString()}`);
+        } else if (activeService === 'hotels') {
+            console.log('Hotels search:', hotelSearch);
+            alert('Hotels search coming soon!');
+        } else {
+            console.log('Cars search:', carSearch);
+            alert('Car hire search coming soon!');
+        }
     };
 
     // Background Image
@@ -305,27 +330,43 @@ export default function Hero() {
                                 <div className={styles.datesGroup}>
                                     <div className={`${styles.field} ${styles.dateField}`}>
                                         <label className={styles.label}>Depart</label>
-                                        <input
-                                            type="date"
-                                            className={styles.datepickerInput}
-                                            value={flightSearch.departureDate}
-                                            onChange={(e) => setFlightSearch({ departureDate: e.target.value })}
-                                            min={format(new Date(), 'yyyy-MM-dd')}
-                                        />
+                                        <button
+                                            type="button"
+                                            className={styles.dateBtn}
+                                            onClick={() => setShowDatePicker(true)}
+                                        >
+                                            {flightSearch.departureDate
+                                                ? format(parseISO(flightSearch.departureDate), 'EEE, d MMM')
+                                                : 'Select date'}
+                                        </button>
                                     </div>
                                     <div className={`${styles.field} ${styles.dateField}`}>
                                         <label className={styles.label}>Return</label>
-                                        <input
-                                            type="date"
-                                            className={styles.datepickerInput}
-                                            value={flightSearch.returnDate || ''}
-                                            onChange={(e) => setFlightSearch({ returnDate: e.target.value })}
-                                            min={flightSearch.departureDate || format(new Date(), 'yyyy-MM-dd')}
+                                        <button
+                                            type="button"
+                                            className={styles.dateBtn}
+                                            onClick={() => setShowDatePicker(true)}
                                             disabled={flightSearch.tripType === 'one_way'}
                                             style={flightSearch.tripType === 'one_way' ? { opacity: 0.5 } : {}}
-                                        />
+                                        >
+                                            {flightSearch.returnDate
+                                                ? format(parseISO(flightSearch.returnDate), 'EEE, d MMM')
+                                                : flightSearch.tripType === 'one_way' ? 'One way' : 'Select date'}
+                                        </button>
                                     </div>
                                 </div>
+
+                                {/* DatePicker Modal */}
+                                {showDatePicker && (
+                                    <DatePicker
+                                        departureDate={flightSearch.departureDate ? parseISO(flightSearch.departureDate) : null}
+                                        returnDate={flightSearch.returnDate ? parseISO(flightSearch.returnDate) : null}
+                                        onDepartureChange={(date) => setFlightSearch({ departureDate: format(date, 'yyyy-MM-dd') })}
+                                        onReturnChange={(date) => setFlightSearch({ returnDate: date ? format(date, 'yyyy-MM-dd') : '' })}
+                                        isRoundTrip={flightSearch.tripType !== 'one_way'}
+                                        onClose={() => setShowDatePicker(false)}
+                                    />
+                                )}
 
                                 <div className={`${styles.field} ${styles.travellersField}`} ref={passengersRef}>
                                     <label className={styles.label}>Travellers & Cabin Class</label>

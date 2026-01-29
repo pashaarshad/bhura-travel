@@ -1,0 +1,428 @@
+'use client';
+
+import React, { useState, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { format, parseISO, addDays } from 'date-fns';
+import { Header } from '@/components/common/Header';
+import { Footer } from '@/components/common/Footer';
+import styles from './page.module.css';
+
+// Mock flight data (will be replaced with API call)
+interface FlightLeg {
+    airline: string;
+    airlineLogo: string;
+    departureTime: string;
+    arrivalTime: string;
+    departureAirport: string;
+    arrivalAirport: string;
+    duration: string;
+    stops: number;
+}
+
+interface FlightResult {
+    id: string;
+    outbound: FlightLeg;
+    inbound?: FlightLeg;
+    price: number;
+    currency: string;
+    deepLink: string;
+}
+
+// Airlines data
+const AIRLINES: Record<string, { name: string; color: string }> = {
+    '6E': { name: 'IndiGo', color: '#0C2D83' },
+    'AI': { name: 'Air India', color: '#DA2128' },
+    'UK': { name: 'Vistara', color: '#50286B' },
+    'SG': { name: 'SpiceJet', color: '#FF0000' },
+    'QP': { name: 'Akasa Air', color: '#FF6B35' },
+    'I5': { name: 'AirAsia India', color: '#FF0000' },
+};
+
+// Generate mock flights
+function generateMockFlights(origin: string, destination: string): FlightResult[] {
+    const airlines = Object.keys(AIRLINES);
+    const flights: FlightResult[] = [];
+
+    for (let i = 0; i < 15; i++) {
+        const airlineCode = airlines[Math.floor(Math.random() * airlines.length)];
+        const depHour = 6 + Math.floor(Math.random() * 16);
+        const durationHrs = 1 + Math.floor(Math.random() * 3);
+        const durationMins = Math.floor(Math.random() * 60);
+        const arrHour = (depHour + durationHrs) % 24;
+        const stops = Math.random() > 0.7 ? 1 : 0;
+
+        flights.push({
+            id: `flight-${i}`,
+            outbound: {
+                airline: airlineCode,
+                airlineLogo: `/images/airlines/${airlineCode.toLowerCase()}.png`,
+                departureTime: `${String(depHour).padStart(2, '0')}:${Math.random() > 0.5 ? '00' : '30'}`,
+                arrivalTime: `${String(arrHour).padStart(2, '0')}:${Math.random() > 0.5 ? '15' : '45'}`,
+                departureAirport: origin,
+                arrivalAirport: destination,
+                duration: `${durationHrs}h ${durationMins}m`,
+                stops,
+            },
+            price: 3500 + Math.floor(Math.random() * 12000),
+            currency: 'INR',
+            deepLink: '#',
+        });
+    }
+
+    return flights.sort((a, b) => a.price - b.price);
+}
+
+function SearchResultsContent() {
+    const searchParams = useSearchParams();
+
+    // Get search params
+    const origin = searchParams.get('origin') || 'DEL';
+    const originName = searchParams.get('originName') || 'New Delhi';
+    const destination = searchParams.get('destination') || 'BOM';
+    const destinationName = searchParams.get('destinationName') || 'Mumbai';
+    const departureDate = searchParams.get('departureDate') || format(new Date(), 'yyyy-MM-dd');
+    const returnDate = searchParams.get('returnDate');
+    const adults = parseInt(searchParams.get('adults') || '1');
+    const cabinClass = searchParams.get('cabinClass') || 'economy';
+
+    // State
+    const [flights, setFlights] = useState<FlightResult[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [selectedDateIndex, setSelectedDateIndex] = useState(3);
+    const [filters, setFilters] = useState({
+        stops: { direct: true, oneStop: true, twoPlus: true },
+        airlines: Object.keys(AIRLINES).reduce((acc, key) => ({ ...acc, [key]: true }), {} as Record<string, boolean>),
+        departureTimeRange: [0, 24],
+        priceRange: [0, 20000],
+    });
+    const [sortBy, setSortBy] = useState<'best' | 'price' | 'duration'>('best');
+
+    // Generate date options
+    const dateOptions = Array.from({ length: 7 }, (_, i) => {
+        const date = addDays(parseISO(departureDate), i - 3);
+        return {
+            date: format(date, 'yyyy-MM-dd'),
+            display: format(date, 'd MMM'),
+            dayName: format(date, 'EEE'),
+            price: 5000 + Math.floor(Math.random() * 5000),
+        };
+    });
+
+    useEffect(() => {
+        // Simulate API call
+        setLoading(true);
+        setTimeout(() => {
+            setFlights(generateMockFlights(origin, destination));
+            setLoading(false);
+        }, 1000);
+    }, [origin, destination, departureDate]);
+
+    const filteredFlights = flights.filter((flight) => {
+        // Filter by stops
+        if (flight.outbound.stops === 0 && !filters.stops.direct) return false;
+        if (flight.outbound.stops === 1 && !filters.stops.oneStop) return false;
+        if (flight.outbound.stops >= 2 && !filters.stops.twoPlus) return false;
+
+        // Filter by airline
+        if (!filters.airlines[flight.outbound.airline]) return false;
+
+        // Filter by price
+        if (flight.price < filters.priceRange[0] || flight.price > filters.priceRange[1]) return false;
+
+        return true;
+    });
+
+    const sortedFlights = [...filteredFlights].sort((a, b) => {
+        if (sortBy === 'price') return a.price - b.price;
+        if (sortBy === 'duration') {
+            const aDur = parseInt(a.outbound.duration);
+            const bDur = parseInt(b.outbound.duration);
+            return aDur - bDur;
+        }
+        return a.price - b.price; // Default: best (price)
+    });
+
+    return (
+        <div className={styles.page}>
+            <Header />
+
+            {/* Search Summary Bar */}
+            <div className={styles.searchBar}>
+                <div className={styles.searchSummary}>
+                    <button className={styles.searchIcon}>🔍</button>
+                    <div className={styles.routeInfo}>
+                        {originName} ({origin}) – {destinationName} ({destination}) • {adults} adult{adults > 1 ? 's' : ''}, {cabinClass}
+                    </div>
+                    <div className={styles.dateNav}>
+                        <button className={styles.dateNavBtn}>‹</button>
+                        <span>{format(parseISO(departureDate), 'EEE, d MMM')}</span>
+                        <button className={styles.dateNavBtn}>›</button>
+                    </div>
+                    {returnDate && (
+                        <div className={styles.dateNav}>
+                            <button className={styles.dateNavBtn}>‹</button>
+                            <span>{format(parseISO(returnDate), 'EEE, d MMM')}</span>
+                            <button className={styles.dateNavBtn}>›</button>
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {/* Date Carousel */}
+            <div className={styles.dateCarousel}>
+                {dateOptions.map((opt, i) => (
+                    <button
+                        key={opt.date}
+                        className={`${styles.dateOption} ${i === selectedDateIndex ? styles.active : ''}`}
+                        onClick={() => setSelectedDateIndex(i)}
+                    >
+                        <div className={styles.dateRange}>{opt.dayName}, {opt.display}</div>
+                        <div className={styles.datePrice}>₹{opt.price.toLocaleString('en-IN')}</div>
+                    </button>
+                ))}
+                <button className={styles.dateOption}>
+                    <div className={styles.dateRange}>Flexible dates</div>
+                </button>
+            </div>
+
+            <div className={styles.content}>
+                {/* Filters Sidebar */}
+                <aside className={styles.filters}>
+                    <div className={styles.filterSection}>
+                        <button className={styles.priceAlertBtn}>
+                            🔔 Get Price Alerts
+                        </button>
+                    </div>
+
+                    <div className={styles.filterSection}>
+                        <h3 className={styles.filterTitle}>Stops</h3>
+                        <label className={styles.filterOption}>
+                            <input
+                                type="checkbox"
+                                checked={filters.stops.direct}
+                                onChange={(e) => setFilters({ ...filters, stops: { ...filters.stops, direct: e.target.checked } })}
+                            />
+                            <span>Direct</span>
+                        </label>
+                        <label className={styles.filterOption}>
+                            <input
+                                type="checkbox"
+                                checked={filters.stops.oneStop}
+                                onChange={(e) => setFilters({ ...filters, stops: { ...filters.stops, oneStop: e.target.checked } })}
+                            />
+                            <span>1 stop</span>
+                        </label>
+                        <label className={styles.filterOption}>
+                            <input
+                                type="checkbox"
+                                checked={filters.stops.twoPlus}
+                                onChange={(e) => setFilters({ ...filters, stops: { ...filters.stops, twoPlus: e.target.checked } })}
+                            />
+                            <span>2+ stops</span>
+                        </label>
+                    </div>
+
+                    <div className={styles.filterSection}>
+                        <h3 className={styles.filterTitle}>Baggage</h3>
+                        <label className={styles.filterOption}>
+                            <input type="checkbox" />
+                            <span>Cabin bag</span>
+                        </label>
+                        <label className={styles.filterOption}>
+                            <input type="checkbox" />
+                            <span>Checked bag</span>
+                        </label>
+                    </div>
+
+                    <div className={styles.filterSection}>
+                        <h3 className={styles.filterTitle}>Departure times</h3>
+                        <div className={styles.timeSlider}>
+                            <div className={styles.sliderLabel}>
+                                <span>Outbound</span>
+                                <span>00:00 - 23:59</span>
+                            </div>
+                            <input type="range" min="0" max="24" className={styles.slider} />
+                        </div>
+                    </div>
+
+                    <div className={styles.filterSection}>
+                        <h3 className={styles.filterTitle}>Airlines</h3>
+                        {Object.entries(AIRLINES).map(([code, { name }]) => (
+                            <label key={code} className={styles.filterOption}>
+                                <input
+                                    type="checkbox"
+                                    checked={filters.airlines[code]}
+                                    onChange={(e) => setFilters({
+                                        ...filters,
+                                        airlines: { ...filters.airlines, [code]: e.target.checked }
+                                    })}
+                                />
+                                <span>{name}</span>
+                                <span className={styles.airlineOnly}>Only</span>
+                            </label>
+                        ))}
+                    </div>
+                </aside>
+
+                {/* Results */}
+                <main className={styles.results}>
+                    {/* Results Header */}
+                    <div className={styles.resultsHeader}>
+                        <span>{sortedFlights.length} results sorted by <strong>{sortBy}</strong></span>
+                        <a href="#" className={styles.showMonth}>Show whole month</a>
+                    </div>
+
+                    {/* Sort Options */}
+                    <div className={styles.sortOptions}>
+                        <button
+                            className={`${styles.sortBtn} ${sortBy === 'best' ? styles.active : ''}`}
+                            onClick={() => setSortBy('best')}
+                        >
+                            <div className={styles.sortLabel}>Best</div>
+                            <div className={styles.sortPrice}>₹{flights[0]?.price.toLocaleString('en-IN') || '-'}</div>
+                        </button>
+                        <button
+                            className={`${styles.sortBtn} ${sortBy === 'price' ? styles.active : ''}`}
+                            onClick={() => setSortBy('price')}
+                        >
+                            <div className={styles.sortLabel}>Cheapest</div>
+                            <div className={styles.sortPrice}>₹{flights[0]?.price.toLocaleString('en-IN') || '-'}</div>
+                        </button>
+                        <button
+                            className={`${styles.sortBtn} ${sortBy === 'duration' ? styles.active : ''}`}
+                            onClick={() => setSortBy('duration')}
+                        >
+                            <div className={styles.sortLabel}>Fastest</div>
+                            <div className={styles.sortPrice}>{flights[0]?.outbound.duration || '-'}</div>
+                        </button>
+                    </div>
+
+                    {/* Loading State */}
+                    {loading && (
+                        <div className={styles.loading}>
+                            <div className={styles.spinner}></div>
+                            <p>Searching flights...</p>
+                        </div>
+                    )}
+
+                    {/* Flight Cards */}
+                    {!loading && sortedFlights.map((flight) => (
+                        <div key={flight.id} className={styles.flightCard}>
+                            <div className={styles.flightInfo}>
+                                {/* Outbound */}
+                                <div className={styles.flightLeg}>
+                                    <div className={styles.airlineBadge} style={{ backgroundColor: AIRLINES[flight.outbound.airline]?.color }}>
+                                        {flight.outbound.airline}
+                                    </div>
+                                    <div className={styles.legDetails}>
+                                        <div className={styles.legTime}>
+                                            <strong>{flight.outbound.departureTime}</strong>
+                                            <span className={styles.airportCode}>{flight.outbound.departureAirport}</span>
+                                        </div>
+                                        <div className={styles.legDuration}>
+                                            <span>{flight.outbound.duration}</span>
+                                            <div className={styles.durationLine}></div>
+                                            <span className={styles.stopsLabel}>
+                                                {flight.outbound.stops === 0 ? 'Direct' : `${flight.outbound.stops} stop`}
+                                            </span>
+                                        </div>
+                                        <div className={styles.legTime}>
+                                            <strong>{flight.outbound.arrivalTime}</strong>
+                                            <span className={styles.airportCode}>{flight.outbound.arrivalAirport}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Return (if round trip) */}
+                                {flight.inbound && (
+                                    <div className={styles.flightLeg}>
+                                        <div className={styles.airlineBadge} style={{ backgroundColor: AIRLINES[flight.inbound.airline]?.color }}>
+                                            {flight.inbound.airline}
+                                        </div>
+                                        <div className={styles.legDetails}>
+                                            <div className={styles.legTime}>
+                                                <strong>{flight.inbound.departureTime}</strong>
+                                                <span className={styles.airportCode}>{flight.inbound.departureAirport}</span>
+                                            </div>
+                                            <div className={styles.legDuration}>
+                                                <span>{flight.inbound.duration}</span>
+                                                <div className={styles.durationLine}></div>
+                                                <span className={styles.stopsLabel}>
+                                                    {flight.inbound.stops === 0 ? 'Direct' : `${flight.inbound.stops} stop`}
+                                                </span>
+                                            </div>
+                                            <div className={styles.legTime}>
+                                                <strong>{flight.inbound.arrivalTime}</strong>
+                                                <span className={styles.airportCode}>{flight.inbound.arrivalAirport}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className={styles.flightPrice}>
+                                <button className={styles.favoriteBtn}>♡</button>
+                                <div className={styles.priceAmount}>
+                                    <span className={styles.dealCount}>{Math.floor(Math.random() * 15) + 5} deals from</span>
+                                    <strong>₹{flight.price.toLocaleString('en-IN')}</strong>
+                                </div>
+                                <button className={styles.selectBtn}>
+                                    Select →
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+
+                    {/* No Results */}
+                    {!loading && sortedFlights.length === 0 && (
+                        <div className={styles.noResults}>
+                            <p>No flights found matching your criteria.</p>
+                            <button onClick={() => setFilters({
+                                stops: { direct: true, oneStop: true, twoPlus: true },
+                                airlines: Object.keys(AIRLINES).reduce((acc, key) => ({ ...acc, [key]: true }), {} as Record<string, boolean>),
+                                departureTimeRange: [0, 24],
+                                priceRange: [0, 20000],
+                            })}>
+                                Reset Filters
+                            </button>
+                        </div>
+                    )}
+
+                    {/* Track Prices CTA */}
+                    <div className={styles.trackPrices}>
+                        <div className={styles.trackContent}>
+                            <h3>Like these flights?</h3>
+                            <p>We&apos;ll let you know when prices go up or down.</p>
+                            <button className={styles.trackBtn}>Track prices</button>
+                        </div>
+                        <div className={styles.trackImage}>📱</div>
+                    </div>
+                </main>
+
+                {/* Right Sidebar - Hotels Promo */}
+                <aside className={styles.sidebar}>
+                    <div className={styles.promoCard}>
+                        <div className={styles.promoLogos}>
+                            <span>B</span>
+                            <span>Trip</span>
+                            <span>♦</span>
+                        </div>
+                        <h3>Found flights? Now find a hotel</h3>
+                        <p>Get results from all the top hotel sites right here on Bhura Travel.</p>
+                        <button className={styles.promoBtn}>Explore hotels</button>
+                    </div>
+                </aside>
+            </div>
+
+            <Footer />
+        </div>
+    );
+}
+
+export default function FlightSearchPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <SearchResultsContent />
+        </Suspense>
+    );
+}
