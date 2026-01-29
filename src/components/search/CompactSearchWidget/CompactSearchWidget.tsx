@@ -255,144 +255,146 @@ export default function CompactSearchWidget() {
             <form className={styles.searchForm} onSubmit={handleSearch}>
                 {/* Inputs Row */}
                 <div className={styles.inputsRow}>
-                    {/* Origin & Destination */}
-                    <div className={styles.locationGroup}>
-                        <div className={styles.inputWrapper} ref={originRef}>
-                            <label className={styles.floatingLabel}>From</label>
-                            <input
-                                type="text"
-                                className={styles.textInput}
-                                value={originQuery}
-                                onChange={handleOriginChange}
-                                onFocus={() => {
-                                    setShowOriginDropdown(true);
-                                    filterAirports(originQuery);
-                                }}
-                                placeholder="Country, city or airport"
-                            />
-                            {showOriginDropdown && filteredAirports.length > 0 && (
-                                <div className={styles.autocomplete}>
-                                    {filteredAirports.map((airport) => (
-                                        <div
-                                            key={airport.code}
-                                            className={styles.autocompleteItem}
-                                            onClick={() => selectOrigin(airport)}
-                                        >
-                                            <PlaneIcon />
-                                            <div>
-                                                <div className={styles.airportCity}>{airport.city} ({airport.code})</div>
-                                                <div className={styles.airportName}>{airport.name}</div>
+                    <div className={styles.barContainer}>
+                        {/* Origin & Destination */}
+                        <div className={styles.locationGroup}>
+                            <div className={styles.inputWrapper} ref={originRef}>
+                                <label className={styles.floatingLabel}>From</label>
+                                <input
+                                    type="text"
+                                    className={styles.textInput}
+                                    value={originQuery}
+                                    onChange={handleOriginChange}
+                                    onFocus={() => {
+                                        setShowOriginDropdown(true);
+                                        filterAirports(originQuery);
+                                    }}
+                                    placeholder="Country, city or airport"
+                                />
+                                {showOriginDropdown && filteredAirports.length > 0 && (
+                                    <div className={styles.autocomplete}>
+                                        {filteredAirports.map((airport) => (
+                                            <div
+                                                key={airport.code}
+                                                className={styles.autocompleteItem}
+                                                onClick={() => selectOrigin(airport)}
+                                            >
+                                                <PlaneIcon />
+                                                <div>
+                                                    <div className={styles.airportCity}>{airport.city} ({airport.code})</div>
+                                                    <div className={styles.airportName}>{airport.name}</div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-
-                        <button type="button" className={styles.swapBtn} onClick={handleSwap}>
-                            <SwapIcon />
-                        </button>
-
-                        <div className={styles.inputWrapper} ref={destRef}>
-                            <label className={styles.floatingLabel}>To</label>
-                            <input
-                                type="text"
-                                className={styles.textInput}
-                                value={destQuery}
-                                onChange={handleDestChange}
-                                onFocus={() => {
-                                    setShowDestDropdown(true);
-                                    filterAirports(destQuery);
-                                }}
-                                placeholder="Country, city or airport"
-                            />
-                            {showDestDropdown && filteredAirports.length > 0 && (
-                                <div className={styles.autocomplete}>
-                                    {filteredAirports.map((airport) => (
-                                        <div
-                                            key={airport.code}
-                                            className={styles.autocompleteItem}
-                                            onClick={() => selectDestination(airport)}
-                                        >
-                                            <PlaneIcon />
-                                            <div>
-                                                <div className={styles.airportCity}>{airport.city} ({airport.code})</div>
-                                                <div className={styles.airportName}>{airport.name}</div>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Dates */}
-                    <div className={styles.dateGroup}>
-                        <div className={styles.inputWrapper} onClick={() => setShowDatePicker(true)}>
-                            <label className={styles.floatingLabel}>Depart</label>
-                            <button type="button" className={styles.dateBtn}>
-                                {flightSearch.departureDate
-                                    ? format(parseISO(flightSearch.departureDate), 'dd/MM/yyyy')
-                                    : 'Add date'}
-                            </button>
-                        </div>
-                        <div className={styles.inputWrapper} onClick={() => setShowDatePicker(true)}>
-                            <label className={styles.floatingLabel}>Return</label>
-                            <button type="button" className={styles.dateBtn}>
-                                {flightSearch.returnDate
-                                    ? format(parseISO(flightSearch.returnDate), 'dd/MM/yyyy')
-                                    : 'Add return date'}
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Travellers */}
-                    <div className={styles.passengersGroup} ref={passengersRef}>
-                        <div
-                            className={styles.inputWrapper}
-                            onClick={() => setShowPassengersModal(!showPassengersModal)}
-                        >
-                            <label className={styles.floatingLabel}>Travellers and cabin class</label>
-                            <button type="button" className={styles.passengersBtn}>
-                                {getTotalPassengers()}
-                            </button>
-                        </div>
-
-                        {showPassengersModal && (
-                            <div className={styles.passengersModal}>
-                                {/* Passenger counters - simplified for compact view */}
-                                <div className={styles.passengerRow}>
-                                    <span>Adults (16+)</span>
-                                    <div className={styles.counter}>
-                                        <button type="button" onClick={() => updatePassengers('adults', -1)} disabled={flightSearch.passengers.adults <= 1}>-</button>
-                                        <span>{flightSearch.passengers.adults}</span>
-                                        <button type="button" onClick={() => updatePassengers('adults', 1)}>+</button>
+                                        ))}
                                     </div>
-                                </div>
-                                <div className={styles.passengerRow}>
-                                    <span>Children (0-15)</span>
-                                    <div className={styles.counter}>
-                                        <button type="button" onClick={() => updatePassengers('children', -1)} disabled={flightSearch.passengers.children <= 0}>-</button>
-                                        <span>{flightSearch.passengers.children}</span>
-                                        <button type="button" onClick={() => updatePassengers('children', 1)}>+</button>
-                                    </div>
-                                </div>
-                                <div className={styles.divider} />
-                                <div className={styles.classSelector}>
-                                    <label>Cabin Class</label>
-                                    <select
-                                        value={flightSearch.cabinClass}
-                                        onChange={(e) => setFlightSearch({ cabinClass: e.target.value as CabinClass })}
-                                    >
-                                        <option value="economy">Economy</option>
-                                        <option value="premium_economy">Premium Economy</option>
-                                        <option value="business">Business Class</option>
-                                        <option value="first">First Class</option>
-                                    </select>
-                                </div>
-                                <button type="button" className={styles.doneBtn} onClick={() => setShowPassengersModal(false)}>Apply</button>
+                                )}
                             </div>
-                        )}
+
+                            <button type="button" className={styles.swapBtn} onClick={handleSwap}>
+                                <SwapIcon />
+                            </button>
+
+                            <div className={styles.inputWrapper} ref={destRef}>
+                                <label className={styles.floatingLabel}>To</label>
+                                <input
+                                    type="text"
+                                    className={styles.textInput}
+                                    value={destQuery}
+                                    onChange={handleDestChange}
+                                    onFocus={() => {
+                                        setShowDestDropdown(true);
+                                        filterAirports(destQuery);
+                                    }}
+                                    placeholder="Country, city or airport"
+                                />
+                                {showDestDropdown && filteredAirports.length > 0 && (
+                                    <div className={styles.autocomplete}>
+                                        {filteredAirports.map((airport) => (
+                                            <div
+                                                key={airport.code}
+                                                className={styles.autocompleteItem}
+                                                onClick={() => selectDestination(airport)}
+                                            >
+                                                <PlaneIcon />
+                                                <div>
+                                                    <div className={styles.airportCity}>{airport.city} ({airport.code})</div>
+                                                    <div className={styles.airportName}>{airport.name}</div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Dates */}
+                        <div className={styles.dateGroup}>
+                            <div className={styles.inputWrapper} onClick={() => setShowDatePicker(true)}>
+                                <label className={styles.floatingLabel}>Depart</label>
+                                <button type="button" className={styles.dateBtn}>
+                                    {flightSearch.departureDate
+                                        ? format(parseISO(flightSearch.departureDate), 'dd/MM/yyyy')
+                                        : 'Add date'}
+                                </button>
+                            </div>
+                            <div className={styles.inputWrapper} onClick={() => setShowDatePicker(true)}>
+                                <label className={styles.floatingLabel}>Return</label>
+                                <button type="button" className={styles.dateBtn}>
+                                    {flightSearch.returnDate
+                                        ? format(parseISO(flightSearch.returnDate), 'dd/MM/yyyy')
+                                        : 'Add return date'}
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Travellers */}
+                        <div className={styles.passengersGroup} ref={passengersRef}>
+                            <div
+                                className={styles.inputWrapper}
+                                onClick={() => setShowPassengersModal(!showPassengersModal)}
+                            >
+                                <label className={styles.floatingLabel}>Travellers and cabin class</label>
+                                <button type="button" className={styles.passengersBtn}>
+                                    {getTotalPassengers()}
+                                </button>
+                            </div>
+
+                            {showPassengersModal && (
+                                <div className={styles.passengersModal}>
+                                    {/* Passenger counters - simplified for compact view */}
+                                    <div className={styles.passengerRow}>
+                                        <span>Adults (16+)</span>
+                                        <div className={styles.counter}>
+                                            <button type="button" onClick={() => updatePassengers('adults', -1)} disabled={flightSearch.passengers.adults <= 1}>-</button>
+                                            <span>{flightSearch.passengers.adults}</span>
+                                            <button type="button" onClick={() => updatePassengers('adults', 1)}>+</button>
+                                        </div>
+                                    </div>
+                                    <div className={styles.passengerRow}>
+                                        <span>Children (0-15)</span>
+                                        <div className={styles.counter}>
+                                            <button type="button" onClick={() => updatePassengers('children', -1)} disabled={flightSearch.passengers.children <= 0}>-</button>
+                                            <span>{flightSearch.passengers.children}</span>
+                                            <button type="button" onClick={() => updatePassengers('children', 1)}>+</button>
+                                        </div>
+                                    </div>
+                                    <div className={styles.divider} />
+                                    <div className={styles.classSelector}>
+                                        <label>Cabin Class</label>
+                                        <select
+                                            value={flightSearch.cabinClass}
+                                            onChange={(e) => setFlightSearch({ cabinClass: e.target.value as CabinClass })}
+                                        >
+                                            <option value="economy">Economy</option>
+                                            <option value="premium_economy">Premium Economy</option>
+                                            <option value="business">Business Class</option>
+                                            <option value="first">First Class</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" className={styles.doneBtn} onClick={() => setShowPassengersModal(false)}>Apply</button>
+                                </div>
+                            )}
+                        </div>
                     </div>
 
                     {/* Search Button */}

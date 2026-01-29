@@ -1,11 +1,13 @@
 .container {
     background: #05203c;
-    padding: 16px 24px;
+    padding: 24px 0;
+    /* Expanded padding for better spacing */
     color: white;
 }
 
 .topRow {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px;
 }
 
 .tripTypeWrapper {
@@ -22,7 +24,13 @@
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.tripTypeBtn:hover {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .dropdownMenu {
@@ -30,8 +38,8 @@
     top: 100%;
     left: 0;
     background: white;
-    border-radius: 4px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     z-index: 100;
     min-width: 150px;
     padding: 8px 0;
@@ -55,48 +63,70 @@
 .searchForm {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
 }
 
+/* Merged Bar Layout */
 .inputsRow {
+    /* Reset from previous */
     display: flex;
-    gap: 4px;
-    align-items: stretch;
+    background: transparent;
+    gap: 8px;
+    /* Gap between Bar and Button */
+    align-items: flex-start;
 }
 
+.barContainer {
+    flex: 1;
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    gap: 1px;
+    background: #ccc;
+    /* Divider lines */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Individual Groups within the Bar */
 .locationGroup,
 .dateGroup,
 .passengersGroup {
     display: flex;
     gap: 1px;
-    /* Gap between inputs */
-    background: #0770e3;
-    /* Border color visually */
-    border-radius: 4px;
-    overflow: hidden;
+    background: #ccc;
+    /* Divider color */
 }
 
 .locationGroup {
     flex: 2;
-    position: relative;
+    /* 2 Inputs */
 }
 
 .dateGroup {
-    flex: 1.5;
+    flex: 2;
+    /* 2 Inputs */
 }
 
 .passengersGroup {
-    flex: 1.5;
+    flex: 1;
+    /* 1 Input */
     position: relative;
 }
 
+/* Wrappers are white blocks */
 .inputWrapper {
     flex: 1;
     background: white;
-    padding: 6px 12px;
+    padding: 10px 14px;
     cursor: pointer;
     position: relative;
     min-width: 0;
+    transition: background 0.2s;
+    height: 70px;
+    /* Fixed height for consistency */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .inputWrapper:hover {
@@ -107,7 +137,8 @@
     display: block;
     font-size: 12px;
     color: #444560;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
+    white-space: nowrap;
 }
 
 .textInput {
@@ -115,11 +146,12 @@
     border: none;
     outline: none;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     color: #111236;
     background: transparent;
     padding: 0;
     text-overflow: ellipsis;
+    line-height: 1.5;
 }
 
 .textInput::placeholder {
@@ -133,7 +165,7 @@
     border: none;
     padding: 0;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     color: #111236;
     cursor: pointer;
     width: 100%;
@@ -141,23 +173,35 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    line-height: 1.5;
 }
 
+/* Swap Button on the divider */
 .swapBtn {
-    width: 32px;
+    width: 24px;
+    height: 24px;
     background: white;
-    border: none;
+    border: 1px solid #dfe1e5;
+    border-radius: 50%;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #444560;
-    z-index: 2;
+    z-index: 10;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.swapBtn:hover {
-    background: #f1f2f8;
-    color: #0770e3;
+/* Override location group for visual merging */
+.locationGroup {
+    position: relative;
+    background: #ccc;
+    display: flex;
+    gap: 1px;
 }
 
 /* Autocomplete */
@@ -167,12 +211,12 @@
     left: 0;
     right: 0;
     background: white;
-    border-radius: 0 0 4px 4px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     z-index: 50;
     max-height: 300px;
     overflow-y: auto;
-    margin-top: 4px;
+    margin-top: 8px;
 }
 
 .autocompleteItem {
@@ -280,19 +324,23 @@
 }
 
 .searchBtn {
-    background: #0770e3;
+    background: #0067b8;
+    /* Skyscanner Blue */
     color: white;
     border: none;
-    border-radius: 4px;
-    padding: 0 24px;
+    border-radius: 8px;
+    padding: 0 32px;
+    height: 70px;
+    /* Match input height */
     font-weight: 700;
-    font-size: 18px;
+    font-size: 20px;
     cursor: pointer;
     transition: background 0.2s;
+    flex-shrink: 0;
 }
 
 .searchBtn:hover {
-    background: #0666cc;
+    background: #005a9e;
 }
 
 /* Bottom Options */
@@ -300,6 +348,7 @@
     display: flex;
     gap: 24px;
     margin-top: 4px;
+    padding-left: 2px;
 }
 
 .checkbox {
@@ -308,28 +357,46 @@
     gap: 8px;
     font-size: 14px;
     cursor: pointer;
+    font-weight: 600;
 }
 
 .checkbox input {
     width: 18px;
     height: 18px;
     border-radius: 4px;
-    accent-color: #ffffff;
+    accent-color: #0067b8;
 }
 
 @media (max-width: 1024px) {
     .inputsRow {
         flex-direction: column;
-        gap: 12px;
+    }
+
+    .barContainer {
+        flex-direction: column;
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    .searchBtn {
+        width: 100%;
+        border-radius: 8px;
     }
 
     .locationGroup,
     .dateGroup,
     .passengersGroup {
-        width: 100%;
+        flex-direction: column;
     }
 
-    .searchBtn {
-        padding: 16px;
+    .inputWrapper {
+        height: 60px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .locationGroup .swapBtn {
+        right: 16px;
+        left: auto;
+        transform: translateY(-50%);
     }
 }
