@@ -1,0 +1,115 @@
+.section {
+    padding: 60px 0;
+    background: #f9fafb;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #05203c;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #68778d;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-align: left;
+    width: 100%;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.cardImage {
+    height: 160px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+}
+
+.priceTag {
+    display: flex;
+    flex-direction: column;
+    color: white;
+}
+
+.fromText {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.cardContent {
+    padding: 16px;
+}
+
+.route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.city {
+    font-size: 16px;
+    font-weight: 600;
+    color: #05203c;
+}
+
+.arrow {
+    color: #0770e3;
+    font-weight: 600;
+}
+
+.airline {
+    font-size: 14px;
+    color: #68778d;
+}

@@ -5,6 +5,8 @@ import { useSearchParams } from 'next/navigation';
 import { format, parseISO, addDays } from 'date-fns';
 import { Header } from '@/components/common/Header';
 import { Footer } from '@/components/common/Footer';
+import { FlightCardSkeleton } from '@/components/common/Skeleton';
+import { useToast } from '@/components/common/Toast';
 import styles from './page.module.css';
 
 // Mock flight data (will be replaced with API call)
@@ -74,6 +76,7 @@ function generateMockFlights(origin: string, destination: string): FlightResult[
 
 function SearchResultsContent() {
     const searchParams = useSearchParams();
+    const { showToast } = useToast();
 
     // Get search params
     const origin = searchParams.get('origin') || 'DEL';
@@ -111,11 +114,15 @@ function SearchResultsContent() {
     useEffect(() => {
         // Simulate API call
         setLoading(true);
+        const startTime = Date.now();
         setTimeout(() => {
-            setFlights(generateMockFlights(origin, destination));
+            const results = generateMockFlights(origin, destination);
+            setFlights(results);
             setLoading(false);
-        }, 1000);
-    }, [origin, destination, departureDate]);
+            const duration = Date.now() - startTime;
+            showToast(`Found ${results.length} flights in ${duration}ms`, 'success');
+        }, 800);
+    }, [origin, destination, departureDate, showToast]);
 
     const filteredFlights = flights.filter((flight) => {
         // Filter by stops
@@ -297,11 +304,14 @@ function SearchResultsContent() {
                         </button>
                     </div>
 
-                    {/* Loading State */}
+                    {/* Loading State - Skeleton Cards */}
                     {loading && (
-                        <div className={styles.loading}>
-                            <div className={styles.spinner}></div>
-                            <p>Searching flights...</p>
+                        <div className={styles.loadingSkeletons}>
+                            <FlightCardSkeleton />
+                            <FlightCardSkeleton />
+                            <FlightCardSkeleton />
+                            <FlightCardSkeleton />
+                            <FlightCardSkeleton />
                         </div>
                     )}
 

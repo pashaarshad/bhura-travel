@@ -4,6 +4,7 @@ import { Hero } from '@/components/home/Hero';
 import { FlightDeals } from '@/components/home/FlightDeals';
 import { SingaporePromo, HotelPromo } from '@/components/home/Promos';
 import { QuickLinks } from '@/components/home/QuickLinks';
+import { PopularRoutes } from '@/components/home/PopularRoutes';
 import { FAQ } from '@/components/home/FAQ';
 
 export default function HomePage() {
@@ -18,6 +19,9 @@ export default function HomePage() {
       {/* Promo & Links Section - Dark Themed */}
       <SingaporePromo />
       <QuickLinks />
+
+      {/* Popular Routes */}
+      <PopularRoutes />
 
       {/* Main content - Light/White */}
       <HotelPromo />
