@@ -1,37 +1,52 @@
+/* Main Container */
 .container {
     background: #05203c;
-    padding: 24px;
+    padding: 24px 0 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.innerContainer {
+    max-width: 1152px;
+    /* max-w-6xl */
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Headline */
+.headline {
     color: white;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
 }
 
-.topRow {
-    margin: 0 auto 8px auto;
-    padding-left: 2px;
-    max-width: 1248px;
-    width: 100%;
+@media (min-width: 768px) {
+    .headline {
+        font-size: 30px;
+    }
 }
 
-.tripTypeWrapper {
-    position: relative;
-    display: inline-block;
+/* Trip Type Selector */
+.tripTypeSection {
+    margin-bottom: 16px;
 }
 
 .tripTypeBtn {
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px;
-    border-radius: 4px;
+    gap: 8px;
+    background: #1a3a5c;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .tripTypeBtn:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: #254569;
 }
 
 .dropdownMenu {
@@ -61,179 +76,223 @@
     background: #f1f2f8;
 }
 
-.searchForm {
+/* Search Bar Unified Container */
+.searchBar {
+    background: white;
+    border-radius: 12px;
+    /* rounded-xl */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    /* shadow-2xl */
+    overflow: visible;
+    /* Needed for dropdowns */
+    position: relative;
+}
+
+.barRow {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    max-width: 1248px;
-    margin: 0 auto;
-    width: 100%;
 }
 
-/* Merged Bar Layout */
-/* Merged Bar Layout */
-.inputsRow {
-    display: flex;
-    background: transparent;
-    gap: 8px;
-    /* Gap between separate groups */
-    align-items: flex-start;
+@media (min-width: 1024px) {
+    .barRow {
+        flex-direction: row;
+    }
 }
 
-.barContainer {
-    display: none;
-}
-
-/* Individual Groups styled as separate floating islands */
-.locationGroup,
-.dateGroup,
-.passengersGroup {
-    display: flex;
-    background: #dfe1e5;
-    /* The divider line color */
-    border-radius: 8px;
-    /* Rounded corners for the whole group */
-    gap: 1px;
-    /* The 1px gap creates the divider line */
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-/* Apply rounded corners to internal inputs so they match the group */
-.locationGroup .inputWrapper:first-of-type,
-.dateGroup .inputWrapper:first-of-type,
-.passengersGroup .inputWrapper:first-of-type {
-    border-top-left-radius: 8px;
-    border-bottom-left-radius: 8px;
-}
-
-.locationGroup .inputWrapper:last-of-type,
-.dateGroup .inputWrapper:last-of-type,
-.passengersGroup .inputWrapper:last-of-type {
-    border-top-right-radius: 8px;
-    border-bottom-right-radius: 8px;
-}
-
-.passengersGroup .inputWrapper {
-    border-radius: 8px;
-}
-
-/* Specific Flex Widths */
-.locationGroup {
-    flex: 2.2;
-    position: relative;
-}
-
-.dateGroup {
-    flex: 2.2;
-}
-
-.passengersGroup {
-    flex: 1.6;
-    position: relative;
-}
-
-.placeholderText {
-    color: #6b7280;
-    font-weight: 400;
-}
-
-/* Wrappers are white blocks */
-.inputWrapper {
+/* Common Field Styles */
+.field {
     flex: 1;
-    background: white;
-    padding: 10px 14px;
-    cursor: pointer;
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
     position: relative;
-    min-width: 0;
-    transition: all 0.2s ease;
-    height: 70px;
+    min-height: 80px;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
-.inputWrapper:hover {
-    background: #f1f5f9;
+@media (min-width: 1024px) {
+    .field {
+        border-bottom: none;
+        border-right: 1px solid #e5e7eb;
+    }
+
+    .field:last-child {
+        border-right: none;
+    }
 }
 
-.inputWrapper:focus-within {
-    background: #f1f5f9;
-    box-shadow: inset 0 0 0 2px #0770e3;
-    z-index: 5;
-}
-
-.floatingLabel {
+.label {
     display: block;
     font-size: 12px;
-    color: #444560;
-    margin-bottom: 2px;
-    white-space: nowrap;
+    color: #6b7280;
+    /* text-gray-500 */
+    margin-bottom: 4px;
+    font-weight: 400;
 }
 
 .textInput {
     width: 100%;
+    color: #05203c;
+    font-weight: 500;
+    font-size: 16px;
     border: none;
     outline: none;
-    font-size: 16px;
-    font-weight: 700;
-    color: #111236;
     background: transparent;
     padding: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    height: 24px;
 }
 
-.textInput::placeholder {
-    color: #b2b2b2;
-    font-weight: 400;
+.textInput::placeholder,
+.placeholderText {
+    color: #9ca3af;
+    /* text-gray-400 */
 }
 
-.dateBtn,
-.passengersBtn {
-    background: transparent;
-    border: none;
-    padding: 0;
-    font-size: 16px;
-    font-weight: 700;
-    color: #111236;
-    cursor: pointer;
-    width: 100%;
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    height: 24px;
-    line-height: 24px;
+/* Specific Fields */
+.fieldFrom {
+    position: relative;
+    z-index: 20;
 }
 
-/* Swap Button on the divider */
+.fieldTo {
+    position: relative;
+    z-index: 10;
+}
+
+/* Swap Button */
 .swapBtn {
-    width: 24px;
-    height: 24px;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translate(50%, -50%);
+    /* Center on the border */
+    z-index: 30;
     background: white;
-    border: 1px solid #dfe1e5;
+    border: 2px solid #e5e7eb;
     border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
     cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+}
+
+.swapBtn:hover {
+    border-color: #0ea5e9;
+    /* sky-500 */
+    color: #0ea5e9;
+}
+
+@media (min-width: 1024px) {
+    .swapBtn {
+        display: flex;
+    }
+}
+
+/* Travellers + Search Section */
+.searchActionField {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 16px;
+    /* Slightly different padding to fit button */
+}
+
+.travellersInfo {
+    flex: 1;
+    cursor: pointer;
+}
+
+.searchBtn {
+    background: #00a698;
+    /* Using user request color or fallback */
+    color: white;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+    height: 48px;
+    font-size: 16px;
+}
+
+.searchBtn:hover {
+    background: #008f82;
+}
+
+/* Bottom Options */
+.optionsRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    margin-top: 16px;
+    color: white;
+    font-size: 14px;
+}
+
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkboxBox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #9ca3af;
+    border-radius: 4px;
+    /* rounded */
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #444560;
-    z-index: 10;
+    transition: all 0.2s;
+}
+
+.checkboxLabel:hover .checkboxBox {
+    border-color: white;
+}
+
+.checkboxInput:checked+.checkboxBox,
+.checkboxBox.checked {
+    background: #0ea5e9;
+    /* sky-500 */
+    border-color: #0ea5e9;
+    color: white;
+}
+
+.checkboxInput {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    width: 0;
+    height: 0;
 }
 
-/* Override location group for swap button positioning */
-.locationGroup {
-    position: relative;
+.hotelOption {
+    margin-left: auto;
+    /* Push to right on large screens */
 }
 
-/* Autocomplete */
+@media (max-width: 1024px) {
+    .hotelOption {
+        margin-left: 0;
+        width: 100%;
+        margin-top: 8px;
+    }
+}
+
+/* Autocomplete Dropdown - Adapting previous styles */
 .autocomplete {
     position: absolute;
     top: 100%;
@@ -246,6 +305,7 @@
     max-height: 300px;
     overflow-y: auto;
     margin-top: 8px;
+    border: 1px solid #e5e7eb;
 }
 
 .autocompleteItem {
@@ -283,8 +343,10 @@
     min-width: 320px;
     color: #111236;
     margin-top: 8px;
+    border: 1px solid #e5e7eb;
 }
 
+/* Reuse existing passenger modal internal styles */
 .passengerRow {
     display: flex;
     justify-content: space-between;
@@ -305,17 +367,14 @@
     background: white;
     color: #0770e3;
     border-radius: 50%;
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
 }
 
 .counter button:disabled {
     border-color: #ddd;
     color: #ddd;
-    cursor: not-allowed;
 }
 
 .divider {
@@ -326,12 +385,6 @@
 
 .classSelector {
     margin-bottom: 24px;
-}
-
-.classSelector label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
 }
 
 .classSelector select {
@@ -350,82 +403,4 @@
     border-radius: 4px;
     font-weight: 700;
     cursor: pointer;
-}
-
-.searchBtn {
-    background: #0067b8;
-    /* Skyscanner Blue */
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 0 32px;
-    height: 70px;
-    /* Match input height */
-    font-weight: 700;
-    font-size: 20px;
-    cursor: pointer;
-    transition: background 0.2s;
-    flex-shrink: 0;
-}
-
-.searchBtn:hover {
-    background: #005a9e;
-}
-
-/* Bottom Options */
-.optionsRow {
-    display: flex;
-    gap: 24px;
-    margin-top: 4px;
-    padding-left: 2px;
-}
-
-.checkbox {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.checkbox input {
-    width: 18px;
-    height: 18px;
-    border-radius: 4px;
-    accent-color: #0067b8;
-}
-
-@media (max-width: 1024px) {
-    .inputsRow {
-        flex-direction: column;
-    }
-
-    .barContainer {
-        flex-direction: column;
-        width: 100%;
-        border-radius: 8px;
-    }
-
-    .searchBtn {
-        width: 100%;
-        border-radius: 8px;
-    }
-
-    .locationGroup,
-    .dateGroup,
-    .passengersGroup {
-        flex-direction: column;
-    }
-
-    .inputWrapper {
-        height: 60px;
-        border-bottom: 1px solid #eee;
-    }
-
-    .locationGroup .swapBtn {
-        right: 16px;
-        left: auto;
-        transform: translateY(-50%);
-    }
 }

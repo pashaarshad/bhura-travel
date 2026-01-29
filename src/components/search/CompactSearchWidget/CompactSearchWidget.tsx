@@ -1,288 +1,232 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { format, parseISO } from 'date-fns';
-import { useSearchStore } from '@/store/searchStore';
-import { Airport, CabinClass, TripType } from '@/types/flight';
-import { DatePicker } from '@/components/common/DatePicker';
-import airportsData from '@/data/airports.json';
+import { format, addDays, parseISO } from 'date-fns';
 import styles from './CompactSearchWidget.module.css';
+import DatePicker from '@/components/common/DatePicker/DatePicker';
+import { useToast } from '@/components/common/Toast';
 
-// Icons
+// Inline Icons from request
 const SwapIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
         <path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z" />
     </svg>
 );
 
-const ChevronIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+const CheckIcon = () => (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
     </svg>
 );
 
-const PlaneIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
-    </svg>
-);
+type TripType = 'return' | 'one_way' | 'multi_city';
+type CabinClass = 'economy' | 'premium_economy' | 'business' | 'first';
 
-interface PassengerState {
-    adults: number;
-    children: number;
-    infants: number;
+interface Location {
+    code: string;
+    city: string;
+    airport: string;
+    country: string;
 }
 
-const cabinClassLabels: Record<CabinClass, string> = {
-    economy: 'Economy',
-    premium_economy: 'Premium Economy',
-    business: 'Business',
-    first: 'First Class',
-};
-
-const tripTypeLabels: Record<TripType, string> = {
-    one_way: 'One way',
-    round_trip: 'Return',
-    multi_city: 'Multi-city',
-};
+const AIRPORTS: Location[] = [
+    { code: 'BOM', city: 'Mumbai', airport: 'Chhatrapati Shivaji Maharaj Int\'l', country: 'India' },
+    { code: 'DEL', city: 'New Delhi', airport: 'Indira Gandhi International', country: 'India' },
+    { code: 'BLR', city: 'Bengaluru', airport: 'Kempegowda International', country: 'India' },
+    { code: 'DXB', city: 'Dubai', airport: 'Dubai International', country: 'UAE' },
+    { code: 'LHR', city: 'London', airport: 'Heathrow', country: 'UK' },
+    { code: 'SIN', city: 'Singapore', airport: 'Changi', country: 'Singapore' },
+    { code: 'MAA', city: 'Chennai', airport: 'Chennai International', country: 'India' },
+    { code: 'CCU', city: 'Kolkata', airport: 'Netaji Subhash Chandra Bose', country: 'India' },
+];
 
 export default function CompactSearchWidget() {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const { flightSearch, setFlightSearch, swapFlightLocations } = useSearchStore();
+    const { showToast } = useToast();
 
-    // Local state for UI
+    // State
+    const [tripType, setTripType] = useState<TripType>('return');
+    const [originQuery, setOriginQuery] = useState('Mumbai (BOM)');
+    const [destQuery, setDestQuery] = useState('New Delhi (DEL)');
+
+    // Initialize dates as empty to avoid server/client mismatch (Hydration Error)
+    const [departureDate, setDepartureDate] = useState('');
+    const [returnDate, setReturnDate] = useState('');
+
+    // Passengers
+    const [passengers, setPassengers] = useState({ adults: 1, children: 0, infants: 0 });
+    const [cabinClass, setCabinClass] = useState<CabinClass>('economy');
+
+    // Checkboxes (New UI)
+    const [addNearbyFrom, setAddNearbyFrom] = useState(false);
+    const [addNearbyTo, setAddNearbyTo] = useState(false);
+    const [directFlights, setDirectFlights] = useState(false);
+    const [addHotel, setAddHotel] = useState(false);
+
+    // UI state
     const [showOriginDropdown, setShowOriginDropdown] = useState(false);
     const [showDestDropdown, setShowDestDropdown] = useState(false);
+    const [showDatePicker, setShowDatePicker] = useState(false);
     const [showPassengersModal, setShowPassengersModal] = useState(false);
     const [showTripTypeDropdown, setShowTripTypeDropdown] = useState(false);
-    const [showDatePicker, setShowDatePicker] = useState(false);
 
-    const [originQuery, setOriginQuery] = useState(flightSearch.originName || '');
-    const [destQuery, setDestQuery] = useState(flightSearch.destinationName || '');
-    const [filteredAirports, setFilteredAirports] = useState<Airport[]>([]);
-
+    // Refs
     const originRef = useRef<HTMLDivElement>(null);
     const destRef = useRef<HTMLDivElement>(null);
+    const dateRef = useRef<HTMLDivElement>(null);
     const passengersRef = useRef<HTMLDivElement>(null);
-    const tripTypeRef = useRef<HTMLDivElement>(null);
 
-    // Sync URL params to store on mount
+    // Initialize Default Date on Client Side Only
     useEffect(() => {
-        const origin = searchParams.get('origin');
-        const destination = searchParams.get('destination');
-        const departureDate = searchParams.get('departureDate');
-
-        if (origin && destination && departureDate) {
-            // Only update if URL params exist
-            setFlightSearch({
-                origin,
-                originName: searchParams.get('originName') || '',
-                destination,
-                destinationName: searchParams.get('destinationName') || '',
-                departureDate,
-                returnDate: searchParams.get('returnDate') || '',
-                passengers: {
-                    adults: parseInt(searchParams.get('adults') || '1'),
-                    children: parseInt(searchParams.get('children') || '0'),
-                    infants: parseInt(searchParams.get('infants') || '0'),
-                },
-                cabinClass: (searchParams.get('cabinClass') as CabinClass) || 'economy',
-                tripType: (searchParams.get('tripType') as TripType) || 'one_way',
-            });
-            // Update local state to match
-            setOriginQuery(searchParams.get('originName') || '');
-            setDestQuery(searchParams.get('destinationName') || '');
-        } else {
-            // Fallback to store values if no URL params
-            setOriginQuery(flightSearch.originName || '');
-            setDestQuery(flightSearch.destinationName || '');
+        // If URL params exist, they are handled by the next useEffect.
+        // If NO URL param for date, set default to tomorrow.
+        if (!searchParams.get('date') && !departureDate) {
+            setDepartureDate(format(addDays(new Date(), 1), 'yyyy-MM-dd'));
         }
-    }, [searchParams, setFlightSearch]);
+    }, [searchParams, departureDate]);
 
-    // Close dropdowns when clicking outside
+    // Initialize from URL
     useEffect(() => {
-        const handleClickOutside = (e: MouseEvent) => {
-            if (originRef.current && !originRef.current.contains(e.target as Node)) {
-                setShowOriginDropdown(false);
-            }
-            if (destRef.current && !destRef.current.contains(e.target as Node)) {
-                setShowDestDropdown(false);
-            }
-            if (passengersRef.current && !passengersRef.current.contains(e.target as Node)) {
-                setShowPassengersModal(false);
-            }
-            if (tripTypeRef.current && !tripTypeRef.current.contains(e.target as Node)) {
-                setShowTripTypeDropdown(false);
-            }
-        };
+        if (searchParams.get('from')) setOriginQuery(searchParams.get('from')!);
+        if (searchParams.get('to')) setDestQuery(searchParams.get('to')!);
+        if (searchParams.get('date')) setDepartureDate(searchParams.get('date')!);
+        if (searchParams.get('return')) {
+            setReturnDate(searchParams.get('return')!);
+            setTripType('return');
+        }
+    }, [searchParams]);
 
+    // Click Outside Handling
+    useEffect(() => {
+        function handleClickOutside(event: MouseEvent) {
+            if (originRef.current && !originRef.current.contains(event.target as Node)) setShowOriginDropdown(false);
+            if (destRef.current && !destRef.current.contains(event.target as Node)) setShowDestDropdown(false);
+            if (dateRef.current && !dateRef.current.contains(event.target as Node)) setShowDatePicker(false);
+            if (passengersRef.current && !passengersRef.current.contains(event.target as Node)) setShowPassengersModal(false);
+        }
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
-    // Filter airports based on query
-    const filterAirports = useCallback((query: string) => {
-        if (!query.trim()) {
-            setFilteredAirports([]);
-            return;
-        }
-
-        const q = query.toLowerCase();
-        const filtered = (airportsData.airports as Airport[]).filter(
-            (airport) =>
-                airport.code.toLowerCase().includes(q) ||
-                airport.name.toLowerCase().includes(q) ||
-                airport.city.toLowerCase().includes(q)
-        ).slice(0, 8);
-
-        setFilteredAirports(filtered);
-    }, []);
-
-    const handleOriginChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value;
-        setOriginQuery(value);
-        filterAirports(value);
-        setShowOriginDropdown(true);
-    };
-
-    const handleDestChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value;
-        setDestQuery(value);
-        filterAirports(value);
-        setShowDestDropdown(true);
-    };
-
-    const selectOrigin = (airport: Airport) => {
-        setFlightSearch({
-            origin: airport.code,
-            originName: `${airport.city} (${airport.code})`,
-        });
-        setOriginQuery(`${airport.city} (${airport.code})`);
-        setShowOriginDropdown(false);
-    };
-
-    const selectDestination = (airport: Airport) => {
-        setFlightSearch({
-            destination: airport.code,
-            destinationName: `${airport.city} (${airport.code})`,
-        });
-        setDestQuery(`${airport.city} (${airport.code})`);
-        setShowDestDropdown(false);
-    };
-
-    const handleSwap = () => {
-        swapFlightLocations();
-        // Queries will be updated by useEffect
-    };
-
-    const updatePassengers = (type: keyof PassengerState, delta: number) => {
-        const current = flightSearch.passengers[type];
-        const newValue = Math.max(0, current + delta);
-
-        if (type === 'adults' && newValue < 1) return;
-        if (type === 'infants' && newValue > flightSearch.passengers.adults) return;
-
-        setFlightSearch({
-            passengers: {
-                ...flightSearch.passengers,
-                [type]: newValue,
-            },
-        });
-    };
-
-    const getTotalPassengers = () => {
-        const { adults, children, infants } = flightSearch.passengers;
-        const total = adults + children + infants;
-        return `${total} Adult${total !== 1 ? 's' : ''}, ${cabinClassLabels[flightSearch.cabinClass]}`;
-    };
-
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
+        const params = new URLSearchParams();
+        params.set('from', originQuery);
+        params.set('to', destQuery);
+        params.set('date', departureDate || format(addDays(new Date(), 1), 'yyyy-MM-dd')); // Fallback if still empty
+        if (returnDate) params.set('return', returnDate);
+        params.set('adults', passengers.adults.toString());
+        params.set('class', cabinClass);
+        if (directFlights) params.set('direct', 'true');
 
-        // Navigate to search results (refresh current page with new params)
-        const params = new URLSearchParams({
-            origin: flightSearch.origin || 'DEL',
-            originName: flightSearch.originName || 'New Delhi (DEL)',
-            destination: flightSearch.destination || 'BOM',
-            destinationName: flightSearch.destinationName || 'Mumbai (BOM)',
-            departureDate: flightSearch.departureDate || format(new Date(), 'yyyy-MM-dd'),
-            adults: flightSearch.passengers.adults.toString(),
-            children: flightSearch.passengers.children.toString(),
-            infants: flightSearch.passengers.infants.toString(),
-            cabinClass: flightSearch.cabinClass,
-            tripType: flightSearch.tripType,
-        });
-
-        if (flightSearch.returnDate) {
-            params.set('returnDate', flightSearch.returnDate);
-        }
-
+        showToast('Searching for flights...', 'info');
         router.push(`/flights/search?${params.toString()}`);
     };
 
+    const swapLocations = () => {
+        const temp = originQuery;
+        setOriginQuery(destQuery);
+        setDestQuery(temp);
+    };
+
+    const filteredOrigins = AIRPORTS.filter(a =>
+        a.city.toLowerCase().includes(originQuery.split(' (')[0].toLowerCase()) ||
+        a.code.toLowerCase().includes(originQuery.toLowerCase())
+    );
+
+    const filteredDests = AIRPORTS.filter(a =>
+        a.city.toLowerCase().includes(destQuery.split(' (')[0].toLowerCase()) ||
+        a.code.toLowerCase().includes(destQuery.toLowerCase())
+    );
+
+    const getPassengerText = () => {
+        const total = passengers.adults + passengers.children + passengers.infants;
+        const classLabel = cabinClass === 'economy' ? 'Economy' :
+            cabinClass === 'premium_economy' ? 'Prem Econ' :
+                cabinClass === 'business' ? 'Business' : 'First';
+        return `${total} ${total === 1 ? 'Adult' : 'Travellers'}, ${classLabel}`;
+    };
+
+    // Render Logic for Date Button to avoid hydration mismatch
+    // On server (SSR), departureDate is empty -> renders "Add date"
+    // On client first render, departureDate is empty -> renders "Add date"
+    // On client second render (after useEffect), departureDate is set -> renders Date
+    // This mismatches IF the server tried to render a date. But we initialize to empty, so server renders "Add date".
+    // Wait, if I want server to match client, client first render MUST match server.
+    // Server: '' -> "Add date".
+    // Client Init: '' -> "Add date".
+    // Client Effect: '2025-01-30' -> "Thu, 30 Jan".
+    // This is valid.
+
     return (
         <div className={styles.container}>
-            {/* Trip Type Dropdown */}
-            <div className={styles.topRow}>
-                <div className={styles.tripTypeWrapper} ref={tripTypeRef}>
-                    <button
-                        className={styles.tripTypeBtn}
-                        onClick={() => setShowTripTypeDropdown(!showTripTypeDropdown)}
-                    >
-                        {tripTypeLabels[flightSearch.tripType]} <ChevronIcon />
-                    </button>
-                    {showTripTypeDropdown && (
-                        <div className={styles.dropdownMenu}>
-                            {Object.entries(tripTypeLabels).map(([key, label]) => (
-                                <button
-                                    key={key}
-                                    className={styles.dropdownItem}
-                                    onClick={() => {
-                                        setFlightSearch({ tripType: key as TripType });
-                                        setShowTripTypeDropdown(false);
-                                    }}
-                                >
-                                    {label}
-                                </button>
-                            ))}
-                        </div>
-                    )}
-                </div>
-            </div>
+            <div className={styles.innerContainer}>
 
-            <form className={styles.searchForm} onSubmit={handleSearch}>
-                {/* Inputs Row */}
-                {/* Inputs Row */}
-                <div className={styles.inputsRow}>
-                    {/* Origin & Destination */}
-                    <div className={styles.locationGroup}>
-                        <div className={styles.inputWrapper} ref={originRef}>
-                            <label className={styles.floatingLabel}>From</label>
+                {/* Headline */}
+                <h1 className={styles.headline}>
+                    Millions of cheap flights. One simple search.
+                </h1>
+
+                {/* Trip Type Selector */}
+                <div className={styles.tripTypeSection}>
+                    <div className={styles.tripTypeWrapper}>
+                        <button
+                            type="button"
+                            className={styles.tripTypeBtn}
+                            onClick={() => setShowTripTypeDropdown(!showTripTypeDropdown)}
+                        >
+                            <span>{tripType === 'return' ? 'Return' : tripType === 'one_way' ? 'One way' : 'Multi-city'}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 10l5 5 5-5z" />
+                            </svg>
+                        </button>
+                        {showTripTypeDropdown && (
+                            <div className={styles.dropdownMenu}>
+                                <button className={styles.dropdownItem} onClick={() => { setTripType('return'); setShowTripTypeDropdown(false); }}>Return</button>
+                                <button className={styles.dropdownItem} onClick={() => { setTripType('one_way'); setReturnDate(''); setShowTripTypeDropdown(false); }}>One way</button>
+                                <button className={styles.dropdownItem} onClick={() => { setTripType('multi_city'); setShowTripTypeDropdown(false); }}>Multi-city</button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* Search Bar Unified Container */}
+                <form className={styles.searchBar} onSubmit={handleSearch}>
+                    <div className={styles.barRow}>
+
+                        {/* FROM Field */}
+                        <div className={`${styles.field} ${styles.fieldFrom}`} ref={originRef}>
+                            <label className={styles.label}>From</label>
                             <input
                                 type="text"
                                 className={styles.textInput}
                                 value={originQuery}
-                                onChange={handleOriginChange}
-                                onFocus={() => {
-                                    setShowOriginDropdown(true);
-                                    filterAirports(originQuery);
-                                }}
+                                onChange={(e) => { setOriginQuery(e.target.value); setShowOriginDropdown(true); }}
+                                onFocus={() => setShowOriginDropdown(true)}
                                 placeholder="Country, city or airport"
                             />
-                            {showOriginDropdown && filteredAirports.length > 0 && (
+                            {/* Swap Button */}
+                            <button type="button" className={styles.swapBtn} onClick={swapLocations}>
+                                <SwapIcon />
+                            </button>
+
+                            {/* Autocomplete */}
+                            {showOriginDropdown && originQuery && (
                                 <div className={styles.autocomplete}>
-                                    {filteredAirports.map((airport) => (
+                                    {filteredOrigins.map(airport => (
                                         <div
                                             key={airport.code}
                                             className={styles.autocompleteItem}
-                                            onClick={() => selectOrigin(airport)}
+                                            onClick={() => {
+                                                setOriginQuery(`${airport.city} (${airport.code})`);
+                                                setShowOriginDropdown(false);
+                                            }}
                                         >
-                                            <PlaneIcon />
                                             <div>
                                                 <div className={styles.airportCity}>{airport.city} ({airport.code})</div>
-                                                <div className={styles.airportName}>{airport.name}</div>
+                                                <div className={styles.airportName}>{airport.airport}, {airport.country}</div>
                                             </div>
                                         </div>
                                     ))}
@@ -290,144 +234,159 @@ export default function CompactSearchWidget() {
                             )}
                         </div>
 
-                        <button type="button" className={styles.swapBtn} onClick={handleSwap}>
-                            <SwapIcon />
-                        </button>
-
-                        <div className={styles.inputWrapper} ref={destRef}>
-                            <label className={styles.floatingLabel}>To</label>
+                        {/* TO Field */}
+                        <div className={`${styles.field} ${styles.fieldTo}`} ref={destRef}>
+                            <label className={styles.label}>To</label>
                             <input
                                 type="text"
                                 className={styles.textInput}
                                 value={destQuery}
-                                onChange={handleDestChange}
-                                onFocus={() => {
-                                    setShowDestDropdown(true);
-                                    filterAirports(destQuery);
-                                }}
+                                onChange={(e) => { setDestQuery(e.target.value); setShowDestDropdown(true); }}
+                                onFocus={() => setShowDestDropdown(true)}
                                 placeholder="Country, city or airport"
                             />
-                            {showDestDropdown && filteredAirports.length > 0 && (
+
+                            {showDestDropdown && destQuery && (
                                 <div className={styles.autocomplete}>
-                                    {filteredAirports.map((airport) => (
+                                    {filteredDests.map(airport => (
                                         <div
                                             key={airport.code}
                                             className={styles.autocompleteItem}
-                                            onClick={() => selectDestination(airport)}
+                                            onClick={() => {
+                                                setDestQuery(`${airport.city} (${airport.code})`);
+                                                setShowDestDropdown(false);
+                                            }}
                                         >
-                                            <PlaneIcon />
                                             <div>
                                                 <div className={styles.airportCity}>{airport.city} ({airport.code})</div>
-                                                <div className={styles.airportName}>{airport.name}</div>
+                                                <div className={styles.airportName}>{airport.airport}, {airport.country}</div>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
                             )}
                         </div>
-                    </div>
 
-                    {/* Dates */}
-                    <div className={styles.dateGroup}>
-                        <div className={styles.inputWrapper} onClick={() => setShowDatePicker(true)}>
-                            <label className={styles.floatingLabel}>Depart</label>
-                            <button type="button" className={styles.dateBtn}>
-                                {flightSearch.departureDate
-                                    ? format(parseISO(flightSearch.departureDate), 'EEE, dd MMM')
-                                    : 'Add date'}
-                            </button>
-                        </div>
-                        <div className={styles.inputWrapper} onClick={() => setShowDatePicker(true)}>
-                            <label className={styles.floatingLabel}>Return</label>
-                            <button type="button" className={`${styles.dateBtn} ${!flightSearch.returnDate ? styles.placeholderText : ''}`}>
-                                {flightSearch.returnDate
-                                    ? format(parseISO(flightSearch.returnDate), 'EEE, dd MMM')
-                                    : 'One way'}
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Travellers */}
-                    <div className={styles.passengersGroup} ref={passengersRef}>
-                        <div
-                            className={styles.inputWrapper}
-                            onClick={() => setShowPassengersModal(!showPassengersModal)}
-                        >
-                            <label className={styles.floatingLabel}>Travellers and cabin class</label>
-                            <button type="button" className={styles.passengersBtn}>
-                                {getTotalPassengers()}
-                            </button>
-                        </div>
-
-                        {showPassengersModal && (
-                            <div className={styles.passengersModal}>
-                                {/* Passenger counters - simplified for compact view */}
-                                <div className={styles.passengerRow}>
-                                    <span>Adults (16+)</span>
-                                    <div className={styles.counter}>
-                                        <button type="button" onClick={() => updatePassengers('adults', -1)} disabled={flightSearch.passengers.adults <= 1}>-</button>
-                                        <span>{flightSearch.passengers.adults}</span>
-                                        <button type="button" onClick={() => updatePassengers('adults', 1)}>+</button>
-                                    </div>
-                                </div>
-                                <div className={styles.passengerRow}>
-                                    <span>Children (0-15)</span>
-                                    <div className={styles.counter}>
-                                        <button type="button" onClick={() => updatePassengers('children', -1)} disabled={flightSearch.passengers.children <= 0}>-</button>
-                                        <span>{flightSearch.passengers.children}</span>
-                                        <button type="button" onClick={() => updatePassengers('children', 1)}>+</button>
-                                    </div>
-                                </div>
-                                <div className={styles.divider} />
-                                <div className={styles.classSelector}>
-                                    <label>Cabin Class</label>
-                                    <select
-                                        value={flightSearch.cabinClass}
-                                        onChange={(e) => setFlightSearch({ cabinClass: e.target.value as CabinClass })}
-                                    >
-                                        <option value="economy">Economy</option>
-                                        <option value="premium_economy">Premium Economy</option>
-                                        <option value="business">Business Class</option>
-                                        <option value="first">First Class</option>
-                                    </select>
-                                </div>
-                                <button type="button" className={styles.doneBtn} onClick={() => setShowPassengersModal(false)}>Apply</button>
+                        {/* DEPART Date */}
+                        <div className={`${styles.field} ${styles.fieldDate}`} onClick={() => setShowDatePicker(true)} ref={dateRef}>
+                            <label className={styles.label}>Depart</label>
+                            <div className={styles.textInput}>
+                                {departureDate ? format(parseISO(departureDate), 'EEE, dd MMM') : <span className={styles.placeholderText}>Add date</span>}
                             </div>
-                        )}
+                        </div>
+
+                        {/* RETURN Date */}
+                        <div className={`${styles.field} ${styles.fieldDate}`} onClick={() => setShowDatePicker(true)}>
+                            <label className={styles.label}>Return</label>
+                            <div className={styles.textInput}>
+                                {returnDate ? format(parseISO(returnDate), 'EEE, dd MMM') : <span className={styles.placeholderText}>{tripType === 'one_way' ? 'One way' : 'Add date'}</span>}
+                            </div>
+
+                            {showDatePicker && (
+                                <DatePicker
+                                    departureDate={departureDate ? parseISO(departureDate) : null}
+                                    returnDate={returnDate ? parseISO(returnDate) : null}
+                                    onDepartureChange={(date) => setDepartureDate(format(date, 'yyyy-MM-dd'))}
+                                    onReturnChange={(date) => {
+                                        if (date) {
+                                            setReturnDate(format(date, 'yyyy-MM-dd'));
+                                            setTripType('return');
+                                        } else {
+                                            setReturnDate('');
+                                        }
+                                    }}
+                                    isRoundTrip={tripType !== 'one_way'}
+                                    onClose={() => setShowDatePicker(false)}
+                                />
+                            )}
+                        </div>
+
+                        {/* Travellers + Search */}
+                        <div className={`${styles.field} ${styles.searchActionField}`} ref={passengersRef}>
+                            <div className={styles.travellersInfo} onClick={() => setShowPassengersModal(!showPassengersModal)}>
+                                <label className={styles.label}>Travellers and cabin class</label>
+                                <div className={styles.textInput}>{getPassengerText()}</div>
+                            </div>
+
+                            <button type="submit" className={styles.searchBtn}>
+                                Search
+                            </button>
+
+                            {/* Passengers Modal */}
+                            {showPassengersModal && (
+                                <div className={styles.passengersModal}>
+                                    <div className={styles.passengerRow}>
+                                        <span>Adults (16+)</span>
+                                        <div className={styles.counter}>
+                                            <button type="button" onClick={() => setPassengers(p => ({ ...p, adults: Math.max(1, p.adults - 1) }))} disabled={passengers.adults <= 1}>-</button>
+                                            <span>{passengers.adults}</span>
+                                            <button type="button" onClick={() => setPassengers(p => ({ ...p, adults: p.adults + 1 }))}>+</button>
+                                        </div>
+                                    </div>
+                                    <div className={styles.passengerRow}>
+                                        <span>Children (0-15)</span>
+                                        <div className={styles.counter}>
+                                            <button type="button" onClick={() => setPassengers(p => ({ ...p, children: Math.max(0, p.children - 1) }))} disabled={passengers.children <= 0}>-</button>
+                                            <span>{passengers.children}</span>
+                                            <button type="button" onClick={() => setPassengers(p => ({ ...p, children: p.children + 1 }))}>+</button>
+                                        </div>
+                                    </div>
+                                    <div className={styles.divider} />
+                                    <div className={styles.classSelector}>
+                                        <label>Cabin Class</label>
+                                        <select value={cabinClass} onChange={(e) => setCabinClass(e.target.value as CabinClass)}>
+                                            <option value="economy">Economy</option>
+                                            <option value="premium_economy">Premium Economy</option>
+                                            <option value="business">Business Class</option>
+                                            <option value="first">First Class</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" className={styles.doneBtn} onClick={() => setShowPassengersModal(false)}>Apply</button>
+                                </div>
+                            )}
+                        </div>
                     </div>
-                    {/* Search Button removed from inside barContainer (Wait, in logic it was outside, but let's confirm placement) */}
+                </form>
 
-                    {/* Search Button */}
-                    <button type="submit" className={styles.searchBtn}>Search</button>
-                </div>
-
-                {/* Bottom Options */}
+                {/* Bottom Options Row (Checkboxes) */}
                 <div className={styles.optionsRow}>
-                    <label className={styles.checkbox}>
-                        <input type="checkbox" /> Add nearby airports
+                    <label className={styles.checkboxLabel}>
+                        <input type="checkbox" className={styles.checkboxInput} checked={addNearbyFrom} onChange={e => setAddNearbyFrom(e.target.checked)} />
+                        {/* Correct usage of TSX module class if .checkboxBox has styling */}
+                        {/* We used .checkboxBox and .checked in CSS. CSS modules hash both. */}
+                        {/* If we toggle .checked class, we need styles.checked */}
+                        <div className={`${styles.checkboxBox} ${addNearbyFrom ? styles.checked : ''}`}>
+                            {addNearbyFrom && <CheckIcon />}
+                        </div>
+                        <span>Add nearby airports</span>
                     </label>
-                    <label className={styles.checkbox}>
-                        <input
-                            type="checkbox"
-                            checked={flightSearch.directOnly}
-                            onChange={(e) => setFlightSearch({ directOnly: e.target.checked })}
-                        />
-                        Direct flights
+
+                    <label className={styles.checkboxLabel}>
+                        <input type="checkbox" className={styles.checkboxInput} checked={addNearbyTo} onChange={e => setAddNearbyTo(e.target.checked)} />
+                        <div className={`${styles.checkboxBox} ${addNearbyTo ? styles.checked : ''}`}>
+                            {addNearbyTo && <CheckIcon />}
+                        </div>
+                        <span>Add nearby airports</span>
+                    </label>
+
+                    <label className={styles.checkboxLabel}>
+                        <input type="checkbox" className={styles.checkboxInput} checked={directFlights} onChange={e => setDirectFlights(e.target.checked)} />
+                        <div className={`${styles.checkboxBox} ${directFlights ? styles.checked : ''}`}>
+                            {directFlights && <CheckIcon />}
+                        </div>
+                        <span>Direct flights</span>
+                    </label>
+
+                    <label className={`${styles.checkboxLabel} ${styles.hotelOption}`}>
+                        <input type="checkbox" className={styles.checkboxInput} checked={addHotel} onChange={e => setAddHotel(e.target.checked)} />
+                        <div className={`${styles.checkboxBox} ${addHotel ? styles.checked : ''}`}>
+                            {addHotel && <CheckIcon />}
+                        </div>
+                        <span>Add a hotel</span>
                     </label>
                 </div>
-            </form>
 
-            {/* DatePicker Modal */}
-            {showDatePicker && (
-                <DatePicker
-                    departureDate={flightSearch.departureDate ? parseISO(flightSearch.departureDate) : null}
-                    returnDate={flightSearch.returnDate ? parseISO(flightSearch.returnDate) : null}
-                    onDepartureChange={(date) => setFlightSearch({ departureDate: format(date, 'yyyy-MM-dd') })}
-                    onReturnChange={(date) => setFlightSearch({ returnDate: date ? format(date, 'yyyy-MM-dd') : '' })}
-                    isRoundTrip={flightSearch.tripType !== 'one_way'}
-                    onClose={() => setShowDatePicker(false)}
-                />
-            )}
+            </div>
         </div>
     );
 }
