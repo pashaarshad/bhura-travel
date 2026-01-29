@@ -21,7 +21,7 @@ const popularRoutes: PopularRoute[] = [
         to: { code: 'BOM', city: 'Mumbai', country: 'India' },
         price: 4299,
         airline: 'IndiGo',
-        image: '/images/destinations/mumbai.jpg',
+        image: '/images/destinations/mumbai.png',
     },
     {
         id: '2',
@@ -29,7 +29,7 @@ const popularRoutes: PopularRoute[] = [
         to: { code: 'BLR', city: 'Bangalore', country: 'India' },
         price: 4899,
         airline: 'Vistara',
-        image: '/images/destinations/bangalore.jpg',
+        image: '/images/destinations/bangalore.png',
     },
     {
         id: '3',
@@ -37,7 +37,7 @@ const popularRoutes: PopularRoute[] = [
         to: { code: 'GOI', city: 'Goa', country: 'India' },
         price: 3499,
         airline: 'SpiceJet',
-        image: '/images/destinations/goa.jpg',
+        image: '/images/destinations/goa.png',
     },
     {
         id: '4',
@@ -45,7 +45,7 @@ const popularRoutes: PopularRoute[] = [
         to: { code: 'DXB', city: 'Dubai', country: 'UAE' },
         price: 12999,
         airline: 'Emirates',
-        image: '/images/destinations/dubai.jpg',
+        image: '/images/destinations/dubai.png',
     },
     {
         id: '5',
@@ -53,7 +53,7 @@ const popularRoutes: PopularRoute[] = [
         to: { code: 'SIN', city: 'Singapore', country: 'Singapore' },
         price: 15499,
         airline: 'Singapore Airlines',
-        image: '/images/destinations/singapore.jpg',
+        image: '/images/destinations/singapore.png',
     },
     {
         id: '6',
@@ -61,7 +61,7 @@ const popularRoutes: PopularRoute[] = [
         to: { code: 'BKK', city: 'Bangkok', country: 'Thailand' },
         price: 11999,
         airline: 'Thai Airways',
-        image: '/images/destinations/bangkok.jpg',
+        image: '/images/destinations/bangkok.png',
     },
 ];
 

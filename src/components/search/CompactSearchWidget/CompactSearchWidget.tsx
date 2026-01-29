@@ -407,9 +407,6 @@ export default function CompactSearchWidget() {
                         <input type="checkbox" /> Add nearby airports
                     </label>
                     <label className={styles.checkbox}>
-                        <input type="checkbox" /> Add nearby airports
-                    </label>
-                    <label className={styles.checkbox}>
                         <input
                             type="checkbox"
                             checked={flightSearch.directOnly}

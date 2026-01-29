@@ -199,7 +199,12 @@ export default function DatePicker({
                 {/* Header */}
                 <div className={styles.header}>
                     <div className={styles.tripTypeToggle}>
-                        <span>{isRoundTrip ? 'Return' : 'One way'} ▼</span>
+                        <button className={styles.tripTypeBtn}>
+                            {isRoundTrip ? 'Return' : 'One way'}
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+                            </svg>
+                        </button>
                     </div>
                     <div className={styles.dateTypeToggle}>
                         <button
@@ -263,8 +268,8 @@ export default function DatePicker({
                 <div className={styles.footer}>
                     <span className={styles.searchLabel}>
                         {dateType === 'specific'
-                            ? (selectingReturn ? 'Select return date' : 'Select departure date')
-                            : 'Select a month'}
+                            ? (isRoundTrip ? 'Search return' : 'Search one way')
+                            : `Search ${isRoundTrip ? 'return' : 'one way'}`}
                     </span>
                     <button className={styles.applyBtn} onClick={handleApply}>
                         Apply

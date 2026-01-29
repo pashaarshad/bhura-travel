@@ -21,33 +21,52 @@
 .header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     padding: 16px 20px;
     border-bottom: 1px solid #e5e7eb;
-    flex-wrap: wrap;
-    gap: 12px;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 .tripTypeToggle {
+    margin-right: auto;
+}
+
+.tripTypeBtn {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 12px;
     font-size: 14px;
-    color: #374151;
+    font-weight: 500;
+    color: #111236;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tripTypeBtn:hover {
+    background: #f1f2f8;
 }
 
 .dateTypeToggle {
     display: flex;
-    background: #f3f4f6;
-    border-radius: 8px;
-    overflow: hidden;
+    background: #f1f2f8;
+    border-radius: 6px;
+    padding: 2px;
 }
 
 .toggleBtn {
-    padding: 8px 16px;
+    padding: 6px 16px;
     border: none;
     background: transparent;
     cursor: pointer;
     font-size: 14px;
-    font-weight: 500;
-    color: #6b7280;
+    font-weight: 600;
+    color: #444560;
+    border-radius: 4px;
     transition: all 0.2s;
 }
 
@@ -61,6 +80,7 @@
     gap: 12px;
     font-size: 12px;
     color: #6b7280;
+    padding: 12px 20px 0;
 }
 
 .legendItem {
@@ -70,8 +90,8 @@
 }
 
 .legendDot {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
 }
 
@@ -91,38 +111,40 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 20px;
+    padding: 12px 24px;
 }
 
 .navBtn {
     width: 32px;
     height: 32px;
     border: none;
-    background: #f3f4f6;
-    border-radius: 50%;
+    background: transparent;
+    font-size: 24px;
     cursor: pointer;
-    font-size: 18px;
-    color: #374151;
-    transition: background 0.2s;
+    color: #0770e3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
 }
 
 .navBtn:hover {
-    background: #e5e7eb;
+    background: #f1f2f8;
 }
 
 .monthTitle {
     font-size: 16px;
-    font-weight: 600;
-    color: #111827;
+    font-weight: 700;
+    color: #111236;
     flex: 1;
     text-align: center;
 }
 
 .calendars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    padding: 0 20px 20px;
+    display: flex;
+    gap: 40px;
+    padding: 0 24px 24px;
+    overflow-x: auto;
 }
 
 @media (max-width: 600px) {
@@ -132,8 +154,8 @@
 }
 
 .month {
-    /* Single month container */
-    display: block;
+    flex: 1;
+    min-width: 280px;
 }
 
 .monthHeader {
@@ -142,13 +164,12 @@
     margin-bottom: 12px;
     color: #111827;
     display: none;
-    /* Hidden since we have navigation titles */
+    /* Handled by navigation title */
 }
 
 .weekDays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
     margin-bottom: 8px;
 }
 
@@ -156,34 +177,34 @@
     text-align: center;
     font-size: 12px;
     font-weight: 600;
-    color: #0770e3;
-    padding: 4px;
+    color: #6b7280;
+    padding-bottom: 8px;
 }
 
 .daysGrid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
+    gap: 2px;
 }
 
 .day {
     aspect-ratio: 1;
+    border: none;
+    background: transparent;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
+    position: relative;
+    border-radius: 4px;
     font-size: 14px;
     font-weight: 500;
-    transition: all 0.2s;
-    background: transparent;
-    color: #111827;
-    position: relative;
+    color: #111236;
 }
 
 .day:hover:not(:disabled) {
-    background: #e5e7eb;
+    background: #f1f2f8;
+    box-shadow: 0 0 0 2px #0770e3 inset;
 }
 
 .day:disabled {
@@ -196,8 +217,7 @@
 }
 
 .day.past {
-    color: #9ca3af;
-    background: transparent !important;
+    color: #ccc;
     cursor: not-allowed;
 }
 
@@ -218,9 +238,7 @@
 }
 
 /* Selected states */
-.day.selected,
-.day.departure,
-.day.return {
+.day.selected {
     background: #0770e3 !important;
     color: white !important;
 }
@@ -234,8 +252,7 @@
 }
 
 .day.inRange {
-    background: rgba(7, 112, 227, 0.15);
-    border-radius: 0;
+    background: #eef4fe;
 }
 
 .dayNumber {
@@ -243,27 +260,54 @@
     z-index: 1;
 }
 
+/* Price levels */
+.day.low::after {
+    background: #0cce6b;
+}
+
+.day.medium::after {
+    background: #ff9332;
+}
+
+.day.high::after {
+    background: #ff5a5f;
+}
+
+.day::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+}
+
 .footer {
-    padding: 16px 20px;
+    padding: 16px 24px;
     border-top: 1px solid #e5e7eb;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #f9fafb;
+    background: #fff;
+    position: sticky;
+    bottom: 0;
 }
 
 .searchLabel {
-    font-size: 14px;
-    color: #4b5563;
+    font-size: 15px;
+    font-weight: 600;
+    color: #111236;
 }
 
 .applyBtn {
-    padding: 10px 24px;
+    padding: 10px 32px;
     background: #0067b8;
     color: white;
     border: none;
     border-radius: 6px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     font-size: 16px;
     transition: background 0.2s;
@@ -276,49 +320,42 @@
 /* Flexible Dates Grid */
 .flexibleGrid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    /* 4 per row like screenshot? Or 3 */
-    gap: 12px;
-    padding: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 24px;
     max-height: 400px;
     overflow-y: auto;
 }
 
 .flexibleMonth {
     border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 16px 8px;
+    border-radius: 12px;
+    padding: 20px;
     text-align: center;
     cursor: pointer;
+    background: #fff;
     transition: all 0.2s;
-    background: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    min-height: 80px;
 }
 
 .flexibleMonth:hover {
-    border-color: #0067b8;
-    /* Skyscanner blue */
-    background: #f0f7ff;
+    border-color: #0770e3;
+    background: #f1f2f8;
 }
 
 .flexibleMonth.selected {
-    border-color: #0067b8;
-    background: #f0f7ff;
-    box-shadow: 0 0 0 1px #0067b8;
+    border-color: #0770e3;
+    background: #eef4fe;
+    box-shadow: 0 0 0 2px #0770e3;
 }
 
 .flexMonthName {
+    font-size: 16px;
     font-weight: 700;
     color: #111236;
-    font-size: 14px;
+    margin-bottom: 4px;
 }
 
 .flexYear {
-    font-size: 12px;
+    font-size: 14px;
     color: #6b7280;
 }
