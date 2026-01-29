@@ -7,7 +7,7 @@ import styles from './CompactSearchWidget.module.css';
 import DatePicker from '@/components/common/DatePicker/DatePicker';
 import { useToast } from '@/components/common/Toast';
 
-// Inline Icons from request
+// Inline Icons
 const SwapIcon = () => (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
         <path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z" />
@@ -17,6 +17,12 @@ const SwapIcon = () => (
 const CheckIcon = () => (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
         <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+    </svg>
+);
+
+const ChevronDownIcon = () => (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M7 10l5 5 5-5z" />
     </svg>
 );
 
@@ -51,7 +57,7 @@ export default function CompactSearchWidget() {
     const [originQuery, setOriginQuery] = useState('Mumbai (BOM)');
     const [destQuery, setDestQuery] = useState('New Delhi (DEL)');
 
-    // Initialize dates as empty to avoid server/client mismatch (Hydration Error)
+    // Initialize dates as empty to avoid server/client mismatch
     const [departureDate, setDepartureDate] = useState('');
     const [returnDate, setReturnDate] = useState('');
 
@@ -59,7 +65,7 @@ export default function CompactSearchWidget() {
     const [passengers, setPassengers] = useState({ adults: 1, children: 0, infants: 0 });
     const [cabinClass, setCabinClass] = useState<CabinClass>('economy');
 
-    // Checkboxes (New UI)
+    // Checkboxes
     const [addNearbyFrom, setAddNearbyFrom] = useState(false);
     const [addNearbyTo, setAddNearbyTo] = useState(false);
     const [directFlights, setDirectFlights] = useState(false);
@@ -80,14 +86,12 @@ export default function CompactSearchWidget() {
 
     // Initialize Default Date on Client Side Only
     useEffect(() => {
-        // If URL params exist, they are handled by the next useEffect.
-        // If NO URL param for date, set default to tomorrow.
         if (!searchParams.get('date') && !departureDate) {
             setDepartureDate(format(addDays(new Date(), 1), 'yyyy-MM-dd'));
         }
     }, [searchParams, departureDate]);
 
-    // Initialize from URL
+    // Initialize from URL overrides
     useEffect(() => {
         if (searchParams.get('from')) setOriginQuery(searchParams.get('from')!);
         if (searchParams.get('to')) setDestQuery(searchParams.get('to')!);
@@ -115,7 +119,7 @@ export default function CompactSearchWidget() {
         const params = new URLSearchParams();
         params.set('from', originQuery);
         params.set('to', destQuery);
-        params.set('date', departureDate || format(addDays(new Date(), 1), 'yyyy-MM-dd')); // Fallback if still empty
+        params.set('date', departureDate || format(addDays(new Date(), 1), 'yyyy-MM-dd'));
         if (returnDate) params.set('return', returnDate);
         params.set('adults', passengers.adults.toString());
         params.set('class', cabinClass);
@@ -146,28 +150,12 @@ export default function CompactSearchWidget() {
         const classLabel = cabinClass === 'economy' ? 'Economy' :
             cabinClass === 'premium_economy' ? 'Prem Econ' :
                 cabinClass === 'business' ? 'Business' : 'First';
-        return `${total} ${total === 1 ? 'Adult' : 'Travellers'}, ${classLabel}`;
+        return `${total} ${total === 1 ? 'Adult' : 'Traveller'}, ${classLabel}`; // Matching screenshot "1 Adult, Economy"
     };
-
-    // Render Logic for Date Button to avoid hydration mismatch
-    // On server (SSR), departureDate is empty -> renders "Add date"
-    // On client first render, departureDate is empty -> renders "Add date"
-    // On client second render (after useEffect), departureDate is set -> renders Date
-    // This mismatches IF the server tried to render a date. But we initialize to empty, so server renders "Add date".
-    // Wait, if I want server to match client, client first render MUST match server.
-    // Server: '' -> "Add date".
-    // Client Init: '' -> "Add date".
-    // Client Effect: '2025-01-30' -> "Thu, 30 Jan".
-    // This is valid.
 
     return (
         <div className={styles.container}>
             <div className={styles.innerContainer}>
-
-                {/* Headline */}
-                <h1 className={styles.headline}>
-                    Millions of cheap flights. One simple search.
-                </h1>
 
                 {/* Trip Type Selector */}
                 <div className={styles.tripTypeSection}>
@@ -178,9 +166,7 @@ export default function CompactSearchWidget() {
                             onClick={() => setShowTripTypeDropdown(!showTripTypeDropdown)}
                         >
                             <span>{tripType === 'return' ? 'Return' : tripType === 'one_way' ? 'One way' : 'Multi-city'}</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M7 10l5 5 5-5z" />
-                            </svg>
+                            <ChevronDownIcon />
                         </button>
                         {showTripTypeDropdown && (
                             <div className={styles.dropdownMenu}>
@@ -192,9 +178,11 @@ export default function CompactSearchWidget() {
                     </div>
                 </div>
 
-                {/* Search Bar Unified Container */}
-                <form className={styles.searchBar} onSubmit={handleSearch}>
-                    <div className={styles.barRow}>
+                {/* Main Form Row: contains Bar + Search Btn */}
+                <form className={styles.mainRow} onSubmit={handleSearch}>
+
+                    {/* The Unified Input Bar */}
+                    <div className={styles.searchBar}>
 
                         {/* FROM Field */}
                         <div className={`${styles.field} ${styles.fieldFrom}`} ref={originRef}>
@@ -207,10 +195,6 @@ export default function CompactSearchWidget() {
                                 onFocus={() => setShowOriginDropdown(true)}
                                 placeholder="Country, city or airport"
                             />
-                            {/* Swap Button */}
-                            <button type="button" className={styles.swapBtn} onClick={swapLocations}>
-                                <SwapIcon />
-                            </button>
 
                             {/* Autocomplete */}
                             {showOriginDropdown && originQuery && (
@@ -232,6 +216,11 @@ export default function CompactSearchWidget() {
                                     ))}
                                 </div>
                             )}
+
+                            {/* Floating Swap Button */}
+                            <button type="button" className={styles.swapBtn} onClick={swapLocations}>
+                                <SwapIcon />
+                            </button>
                         </div>
 
                         {/* TO Field */}
@@ -271,7 +260,7 @@ export default function CompactSearchWidget() {
                         <div className={`${styles.field} ${styles.fieldDate}`} onClick={() => setShowDatePicker(true)} ref={dateRef}>
                             <label className={styles.label}>Depart</label>
                             <div className={styles.textInput}>
-                                {departureDate ? format(parseISO(departureDate), 'EEE, dd MMM') : <span className={styles.placeholderText}>Add date</span>}
+                                {departureDate ? format(parseISO(departureDate), 'dd/MM/yyyy') : <span className={styles.placeholderText}>Select date</span>}
                             </div>
                         </div>
 
@@ -279,7 +268,7 @@ export default function CompactSearchWidget() {
                         <div className={`${styles.field} ${styles.fieldDate}`} onClick={() => setShowDatePicker(true)}>
                             <label className={styles.label}>Return</label>
                             <div className={styles.textInput}>
-                                {returnDate ? format(parseISO(returnDate), 'EEE, dd MMM') : <span className={styles.placeholderText}>{tripType === 'one_way' ? 'One way' : 'Add date'}</span>}
+                                {returnDate ? format(parseISO(returnDate), 'dd/MM/yyyy') : <span className={styles.placeholderText}>{tripType === 'one_way' ? 'One way' : 'Select date'}</span>}
                             </div>
 
                             {showDatePicker && (
@@ -301,20 +290,14 @@ export default function CompactSearchWidget() {
                             )}
                         </div>
 
-                        {/* Travellers + Search */}
-                        <div className={`${styles.field} ${styles.searchActionField}`} ref={passengersRef}>
-                            <div className={styles.travellersInfo} onClick={() => setShowPassengersModal(!showPassengersModal)}>
-                                <label className={styles.label}>Travellers and cabin class</label>
-                                <div className={styles.textInput}>{getPassengerText()}</div>
-                            </div>
-
-                            <button type="submit" className={styles.searchBtn}>
-                                Search
-                            </button>
+                        {/* Travellers */}
+                        <div className={`${styles.field} ${styles.travellersField}`} ref={passengersRef} onClick={() => setShowPassengersModal(!showPassengersModal)}>
+                            <label className={styles.label}>Travellers and cabin class</label>
+                            <div className={styles.textInput} style={{ fontSize: '14px' }}>{getPassengerText()}</div>
 
                             {/* Passengers Modal */}
                             {showPassengersModal && (
-                                <div className={styles.passengersModal}>
+                                <div className={styles.passengersModal} onClick={e => e.stopPropagation()}>
                                     <div className={styles.passengerRow}>
                                         <span>Adults (16+)</span>
                                         <div className={styles.counter}>
@@ -346,46 +329,47 @@ export default function CompactSearchWidget() {
                             )}
                         </div>
                     </div>
+
+                    {/* Separated Search Button */}
+                    <button type="submit" className={styles.searchBtn}>
+                        Search
+                    </button>
                 </form>
 
                 {/* Bottom Options Row (Checkboxes) */}
                 <div className={styles.optionsRow}>
                     <label className={styles.checkboxLabel}>
-                        <input type="checkbox" className={styles.checkboxInput} checked={addNearbyFrom} onChange={e => setAddNearbyFrom(e.target.checked)} />
-                        {/* Correct usage of TSX module class if .checkboxBox has styling */}
-                        {/* We used .checkboxBox and .checked in CSS. CSS modules hash both. */}
-                        {/* If we toggle .checked class, we need styles.checked */}
-                        <div className={`${styles.checkboxBox} ${addNearbyFrom ? styles.checked : ''}`}>
+                        <div className={`${styles.checkboxBox} ${addNearbyFrom ? styles.active : ''}`}>
+                            <input type="checkbox" className={styles.checkboxInput} checked={addNearbyFrom} onChange={e => setAddNearbyFrom(e.target.checked)} />
                             {addNearbyFrom && <CheckIcon />}
                         </div>
                         <span>Add nearby airports</span>
                     </label>
 
                     <label className={styles.checkboxLabel}>
-                        <input type="checkbox" className={styles.checkboxInput} checked={addNearbyTo} onChange={e => setAddNearbyTo(e.target.checked)} />
-                        <div className={`${styles.checkboxBox} ${addNearbyTo ? styles.checked : ''}`}>
+                        <div className={`${styles.checkboxBox} ${addNearbyTo ? styles.active : ''}`}>
+                            <input type="checkbox" className={styles.checkboxInput} checked={addNearbyTo} onChange={e => setAddNearbyTo(e.target.checked)} />
                             {addNearbyTo && <CheckIcon />}
                         </div>
                         <span>Add nearby airports</span>
                     </label>
 
                     <label className={styles.checkboxLabel}>
-                        <input type="checkbox" className={styles.checkboxInput} checked={directFlights} onChange={e => setDirectFlights(e.target.checked)} />
-                        <div className={`${styles.checkboxBox} ${directFlights ? styles.checked : ''}`}>
+                        <div className={`${styles.checkboxBox} ${directFlights ? styles.active : ''}`}>
+                            <input type="checkbox" className={styles.checkboxInput} checked={directFlights} onChange={e => setDirectFlights(e.target.checked)} />
                             {directFlights && <CheckIcon />}
                         </div>
                         <span>Direct flights</span>
                     </label>
 
-                    <label className={`${styles.checkboxLabel} ${styles.hotelOption}`}>
-                        <input type="checkbox" className={styles.checkboxInput} checked={addHotel} onChange={e => setAddHotel(e.target.checked)} />
-                        <div className={`${styles.checkboxBox} ${addHotel ? styles.checked : ''}`}>
+                    <label className={`${styles.checkboxLabel} ${styles.hotelOption}`} style={{ marginLeft: 'auto' }}>
+                        <div className={`${styles.checkboxBox} ${addHotel ? styles.active : ''}`}>
+                            <input type="checkbox" className={styles.checkboxInput} checked={addHotel} onChange={e => setAddHotel(e.target.checked)} />
                             {addHotel && <CheckIcon />}
                         </div>
                         <span>Add a hotel</span>
                     </label>
                 </div>
-
             </div>
         </div>
     );

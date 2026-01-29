@@ -1,52 +1,44 @@
 /* Main Container */
 .container {
-    background: #05203c;
-    padding: 24px 0 40px;
+    /* Background is handled by parent or default to blue if generic usage */
+    /* background: #05203c;  <-- Removing default background to fit Hero usage transparently. 
+       If needed for Search Page, that page should provide the blue container. */
+    width: 100%;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 .innerContainer {
-    max-width: 1152px;
-    /* max-w-6xl */
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 16px;
-}
-
-/* Headline */
-.headline {
-    color: white;
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 24px;
-}
-
-@media (min-width: 768px) {
-    .headline {
-        font-size: 30px;
-    }
+    /* padding: 0 16px; Remove horizontal padding/constraint here, let layout handle it */
 }
 
 /* Trip Type Selector */
 .tripTypeSection {
-    margin-bottom: 16px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.tripTypeWrapper {
+    position: relative;
+    display: inline-block;
 }
 
 .tripTypeBtn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #1a3a5c;
+    background: transparent;
     color: white;
-    padding: 8px 16px;
-    border-radius: 8px;
+    font-weight: 600;
     font-size: 14px;
+    padding: 8px 0;
     border: none;
     cursor: pointer;
-    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .tripTypeBtn:hover {
-    background: #254569;
+    opacity: 0.8;
 }
 
 .dropdownMenu {
@@ -54,11 +46,11 @@
     top: 100%;
     left: 0;
     background: white;
-    border-radius: 8px;
+    border-radius: 4px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     z-index: 100;
     min-width: 150px;
-    padding: 8px 0;
+    padding: 4px 0;
 }
 
 .dropdownItem {
@@ -70,71 +62,97 @@
     border: none;
     color: #111236;
     cursor: pointer;
+    font-size: 14px;
 }
 
 .dropdownItem:hover {
     background: #f1f2f8;
 }
 
-/* Search Bar Unified Container */
-.searchBar {
-    background: white;
-    border-radius: 12px;
-    /* rounded-xl */
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-    /* shadow-2xl */
-    overflow: visible;
-    /* Needed for dropdowns */
-    position: relative;
-}
-
-.barRow {
+/* Main Row: Contains the White Bar + The Search Button */
+.mainRow {
     display: flex;
-    flex-direction: column;
+    gap: 8px;
+    /* Gap between bar and search button */
+    align-items: stretch;
+    /* Ensure same height */
+    margin-bottom: 16px;
 }
 
-@media (min-width: 1024px) {
-    .barRow {
-        flex-direction: row;
+@media (max-width: 1024px) {
+    .mainRow {
+        flex-direction: column;
     }
 }
 
-/* Common Field Styles */
+/* The White Input Bar */
+.searchBar {
+    flex: 1;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    /* For swap button positioning context? No, fieldFrom context */
+}
+
+@media (max-width: 768px) {
+    .searchBar {
+        flex-direction: column;
+    }
+}
+
+/* Fields */
 .field {
     flex: 1;
-    padding: 16px;
-    border-bottom: 1px solid #e5e7eb;
+    padding: 10px 16px;
+    border-right: 1px solid #ddd;
     position: relative;
-    min-height: 80px;
+    min-height: 60px;
+    /* Reduced height closer to screenshot */
     display: flex;
     flex-direction: column;
     justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
-@media (min-width: 1024px) {
-    .field {
-        border-bottom: none;
-        border-right: 1px solid #e5e7eb;
-    }
+.field:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
 
-    .field:last-child {
-        border-right: none;
-    }
+.field:last-child {
+    border-right: none;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.field:hover {
+    background-color: #f1f5f9;
+}
+
+/* Specific Field Widths adjustments */
+.fieldFrom,
+.fieldTo {
+    flex: 1.5;
 }
 
 .label {
     display: block;
     font-size: 12px;
-    color: #6b7280;
-    /* text-gray-500 */
-    margin-bottom: 4px;
+    color: #444560;
+    /* Slate/Dark Grey */
+    margin-bottom: 2px;
     font-weight: 400;
 }
 
 .textInput {
     width: 100%;
-    color: #05203c;
-    font-weight: 500;
+    color: #111236;
+    /* Dark Navy/Black */
+    font-weight: 700;
+    /* Bold as per screenshot */
     font-size: 16px;
     border: none;
     outline: none;
@@ -143,23 +161,13 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    line-height: 1.4;
 }
 
 .textInput::placeholder,
 .placeholderText {
-    color: #9ca3af;
-    /* text-gray-400 */
-}
-
-/* Specific Fields */
-.fieldFrom {
-    position: relative;
-    z-index: 20;
-}
-
-.fieldTo {
-    position: relative;
-    z-index: 10;
+    color: #687178;
+    font-weight: 400;
 }
 
 /* Swap Button */
@@ -168,76 +176,71 @@
     right: 0;
     top: 50%;
     transform: translate(50%, -50%);
-    /* Center on the border */
-    z-index: 30;
+    /* Correct centering on the border */
+    z-index: 20;
     background: white;
-    border: 2px solid #e5e7eb;
+    border: 1px solid #ddd;
     border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    display: none;
+    width: 24px;
+    height: 24px;
+    display: flex;
     align-items: center;
     justify-content: center;
-    color: #6b7280;
+    color: #444560;
     cursor: pointer;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 4px;
 }
 
 .swapBtn:hover {
-    border-color: #0ea5e9;
-    /* sky-500 */
-    color: #0ea5e9;
+    color: #0770e3;
+    border-color: #0770e3;
 }
 
-@media (min-width: 1024px) {
+@media (max-width: 768px) {
     .swapBtn {
-        display: flex;
+        right: 16px;
+        transform: translateY(-50%);
     }
 }
 
-/* Travellers + Search Section */
-.searchActionField {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 8px 16px;
-    /* Slightly different padding to fit button */
-}
-
-.travellersInfo {
-    flex: 1;
-    cursor: pointer;
-}
-
+/* Search Button */
 .searchBtn {
-    background: #00a698;
-    /* Using user request color or fallback */
+    background: #0067b8;
+    /* Skyscanner Blue */
     color: white;
-    font-weight: 600;
-    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 0 32px;
     border-radius: 8px;
-    transition: background 0.2s;
-    white-space: nowrap;
     border: none;
     cursor: pointer;
-    height: 48px;
-    font-size: 16px;
+    transition: background 0.2s;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .searchBtn:hover {
-    background: #008f82;
+    background: #005a9e;
+}
+
+@media (max-width: 1024px) {
+    .searchBtn {
+        height: 56px;
+        width: 100%;
+    }
 }
 
 /* Bottom Options */
 .optionsRow {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     gap: 24px;
-    margin-top: 16px;
     color: white;
     font-size: 14px;
+    padding-top: 8px;
+    flex-wrap: wrap;
 }
 
 .checkboxLabel {
@@ -245,31 +248,7 @@
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    user-select: none;
-}
-
-.checkboxBox {
-    width: 20px;
-    height: 20px;
-    border: 2px solid #9ca3af;
-    border-radius: 4px;
-    /* rounded */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-}
-
-.checkboxLabel:hover .checkboxBox {
-    border-color: white;
-}
-
-.checkboxInput:checked+.checkboxBox,
-.checkboxBox.checked {
-    background: #0ea5e9;
-    /* sky-500 */
-    border-color: #0ea5e9;
-    color: white;
+    font-weight: 500;
 }
 
 .checkboxInput {
@@ -279,37 +258,61 @@
     height: 0;
 }
 
-.hotelOption {
-    margin-left: auto;
-    /* Push to right on large screens */
+.checkboxBox {
+    width: 18px;
+    height: 18px;
+    background: white;
+    /* White background by default as per screenshot */
+    border-radius: 2px;
+    /* Square-ish */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
 }
 
-@media (max-width: 1024px) {
-    .hotelOption {
-        margin-left: 0;
-        width: 100%;
-        margin-top: 8px;
-    }
+/* When checked */
+.checked {
+    /* If user wants blue checkmark on white? or blue fill? */
+    /* Screenshot shows white box. Likely blue checkmark inside. */
+    color: #0067b8;
 }
 
-/* Autocomplete Dropdown - Adapting previous styles */
+/* Wait, commonly it's blue fill. Screenshot is small.
+   I'll stick to blue fill for clarity. */
+.checkboxBox.active {
+    background: #0067b8;
+    color: white;
+}
+
+/* Autocomplete & Modals */
 .autocomplete {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
+    /* Or wider if needed */
     background: white;
-    border-radius: 8px;
+    border-radius: 4px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     z-index: 50;
     max-height: 300px;
     overflow-y: auto;
-    margin-top: 8px;
-    border: 1px solid #e5e7eb;
+    margin-top: 4px;
+    border: 1px solid #ddd;
+}
+
+/* If the autocomplete needs to prevent layout shift or being cut off */
+.field {
+    z-index: 10;
+}
+
+.field:hover {
+    z-index: 11;
 }
 
 .autocompleteItem {
-    padding: 12px 16px;
+    padding: 10px 16px;
     display: flex;
     gap: 12px;
     align-items: center;
@@ -322,12 +325,14 @@
 }
 
 .airportCity {
-    font-weight: 600;
+    font-weight: 700;
+    color: #111236;
 }
 
 .airportName {
     font-size: 12px;
     color: #6f7f8f;
+    margin-left: 4px;
 }
 
 /* Modal for Passengers */
@@ -340,18 +345,17 @@
     border-radius: 8px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     z-index: 60;
-    min-width: 320px;
+    min-width: 300px;
     color: #111236;
     margin-top: 8px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #ddd;
 }
 
-/* Reuse existing passenger modal internal styles */
 .passengerRow {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .counter {
@@ -363,28 +367,33 @@
 .counter button {
     width: 32px;
     height: 32px;
-    border: 1px solid #0770e3;
+    border: 1px solid #0067b8;
     background: white;
-    color: #0770e3;
+    color: #0067b8;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
 .counter button:disabled {
     border-color: #ddd;
     color: #ddd;
+    cursor: not-allowed;
 }
 
 .divider {
     height: 1px;
     background: #eee;
-    margin: 20px 0;
+    margin: 16px 0;
 }
 
-.classSelector {
-    margin-bottom: 24px;
+.classSelector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
 }
 
 .classSelector select {
@@ -396,11 +405,12 @@
 
 .doneBtn {
     width: 100%;
-    padding: 12px;
-    background: #0770e3;
+    padding: 10px;
+    background: #0067b8;
     color: white;
     border: none;
     border-radius: 4px;
     font-weight: 700;
     cursor: pointer;
+    margin-top: 16px;
 }
