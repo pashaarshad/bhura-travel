@@ -98,18 +98,18 @@
 }
 
 .locationGroup {
-    flex: 2;
-    /* 2 Inputs */
+    flex: 1.8;
+    /* Slightly reduced to give space to dates */
 }
 
 .dateGroup {
-    flex: 2;
-    /* 2 Inputs */
+    flex: 2.2;
+    /* Increased width for dates */
 }
 
 .passengersGroup {
-    flex: 1;
-    /* 1 Input */
+    flex: 1.2;
+    /* Slightly increased for longer text */
     position: relative;
 }
 

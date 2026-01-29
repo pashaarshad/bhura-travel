@@ -15,6 +15,7 @@ import {
     isAfter,
     isBefore,
     isToday,
+    isSameYear,
 } from 'date-fns';
 import styles from './DatePicker.module.css';
 
@@ -165,13 +166,40 @@ export default function DatePicker({
         onClose();
     };
 
+    const renderFlexibleMonths = () => {
+        const months = [];
+        for (let i = 0; i < 12; i++) {
+            months.push(addMonths(new Date(), i));
+        }
+        return (
+            <div className={styles.flexibleGrid}>
+                {months.map((m, i) => {
+                    const isSelected = (departureDate && isSameMonth(m, departureDate) && isSameYear(m, departureDate));
+                    return (
+                        <button
+                            key={i}
+                            className={`${styles.flexibleMonth} ${isSelected ? styles.selected : ''}`}
+                            onClick={() => handleDateClick(startOfMonth(m))}
+                        >
+                            <div className={styles.flexMonthName}>{format(m, 'MMMM')}</div>
+                            <div className={styles.flexYear}>{format(m, 'yyyy')}</div>
+                        </button>
+                    );
+                })}
+            </div>
+        );
+    };
+
     return (
-        <div className={styles.overlay}>
+        <div className={styles.overlay} onClick={(e) => {
+            // Close on overlay click
+            if (e.target === e.currentTarget) onClose();
+        }}>
             <div className={styles.picker} ref={pickerRef}>
                 {/* Header */}
                 <div className={styles.header}>
                     <div className={styles.tripTypeToggle}>
-                        <span>Return ▼</span>
+                        <span>{isRoundTrip ? 'Return' : 'One way'} ▼</span>
                     </div>
                     <div className={styles.dateTypeToggle}>
                         <button
@@ -187,47 +215,56 @@ export default function DatePicker({
                             Flexible dates
                         </button>
                     </div>
-                    <div className={styles.priceLegend}>
-                        <span className={styles.legendItem}>
-                            <span className={`${styles.legendDot} ${styles.low}`}></span> ₹
-                        </span>
-                        <span className={styles.legendItem}>
-                            <span className={`${styles.legendDot} ${styles.medium}`}></span> ₹₹
-                        </span>
-                        <span className={styles.legendItem}>
-                            <span className={`${styles.legendDot} ${styles.high}`}></span> ₹₹₹
-                        </span>
-                    </div>
                 </div>
 
-                {/* Navigation */}
-                <div className={styles.navigation}>
-                    <button
-                        className={styles.navBtn}
-                        onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
-                    >
-                        ‹
-                    </button>
-                    <div className={styles.monthTitle}>{format(currentMonth, 'MMMM')}</div>
-                    <div className={styles.monthTitle}>{format(addMonths(currentMonth, 1), 'MMMM')}</div>
-                    <button
-                        className={styles.navBtn}
-                        onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
-                    >
-                        ›
-                    </button>
-                </div>
+                {dateType === 'specific' ? (
+                    <>
+                        <div className={styles.priceLegend}>
+                            <span className={styles.legendItem}>
+                                <span className={`${styles.legendDot} ${styles.low}`}></span> ₹
+                            </span>
+                            <span className={styles.legendItem}>
+                                <span className={`${styles.legendDot} ${styles.medium}`}></span> ₹₹
+                            </span>
+                            <span className={styles.legendItem}>
+                                <span className={`${styles.legendDot} ${styles.high}`}></span> ₹₹₹
+                            </span>
+                        </div>
 
-                {/* Calendars */}
-                <div className={styles.calendars}>
-                    {renderMonth(currentMonth, month1Prices)}
-                    {renderMonth(addMonths(currentMonth, 1), month2Prices)}
-                </div>
+                        {/* Navigation */}
+                        <div className={styles.navigation}>
+                            <button
+                                className={styles.navBtn}
+                                onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
+                            >
+                                ‹
+                            </button>
+                            <div className={styles.monthTitle}>{format(currentMonth, 'MMMM yyyy')}</div>
+                            <div className={styles.monthTitle}>{format(addMonths(currentMonth, 1), 'MMMM yyyy')}</div>
+                            <button
+                                className={styles.navBtn}
+                                onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
+                            >
+                                ›
+                            </button>
+                        </div>
+
+                        {/* Calendars */}
+                        <div className={styles.calendars}>
+                            {renderMonth(currentMonth, month1Prices)}
+                            {renderMonth(addMonths(currentMonth, 1), month2Prices)}
+                        </div>
+                    </>
+                ) : (
+                    renderFlexibleMonths()
+                )}
 
                 {/* Footer */}
                 <div className={styles.footer}>
                     <span className={styles.searchLabel}>
-                        {selectingReturn ? 'Search for return' : 'Search for departure'}
+                        {dateType === 'specific'
+                            ? (selectingReturn ? 'Select return date' : 'Select departure date')
+                            : 'Select a month'}
                     </span>
                     <button className={styles.applyBtn} onClick={handleApply}>
                         Apply
