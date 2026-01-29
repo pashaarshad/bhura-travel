@@ -1,0 +1,335 @@
+.container {
+    background: #05203c;
+    padding: 16px 24px;
+    color: white;
+}
+
+.topRow {
+    margin-bottom: 12px;
+}
+
+.tripTypeWrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.tripTypeBtn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dropdownMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    min-width: 150px;
+    padding: 8px 0;
+}
+
+.dropdownItem {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 16px;
+    background: none;
+    border: none;
+    color: #111236;
+    cursor: pointer;
+}
+
+.dropdownItem:hover {
+    background: #f1f2f8;
+}
+
+.searchForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.inputsRow {
+    display: flex;
+    gap: 4px;
+    align-items: stretch;
+}
+
+.locationGroup,
+.dateGroup,
+.passengersGroup {
+    display: flex;
+    gap: 1px;
+    /* Gap between inputs */
+    background: #0770e3;
+    /* Border color visually */
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.locationGroup {
+    flex: 2;
+    position: relative;
+}
+
+.dateGroup {
+    flex: 1.5;
+}
+
+.passengersGroup {
+    flex: 1.5;
+    position: relative;
+}
+
+.inputWrapper {
+    flex: 1;
+    background: white;
+    padding: 6px 12px;
+    cursor: pointer;
+    position: relative;
+    min-width: 0;
+}
+
+.inputWrapper:hover {
+    background: #e6eef5;
+}
+
+.floatingLabel {
+    display: block;
+    font-size: 12px;
+    color: #444560;
+    margin-bottom: 2px;
+}
+
+.textInput {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111236;
+    background: transparent;
+    padding: 0;
+    text-overflow: ellipsis;
+}
+
+.textInput::placeholder {
+    color: #b2b2b2;
+    font-weight: 400;
+}
+
+.dateBtn,
+.passengersBtn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111236;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.swapBtn {
+    width: 32px;
+    background: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #444560;
+    z-index: 2;
+}
+
+.swapBtn:hover {
+    background: #f1f2f8;
+    color: #0770e3;
+}
+
+/* Autocomplete */
+.autocomplete {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 50;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-top: 4px;
+}
+
+.autocompleteItem {
+    padding: 12px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    color: #111236;
+}
+
+.autocompleteItem:hover {
+    background: #f1f2f8;
+}
+
+.airportCity {
+    font-weight: 600;
+}
+
+.airportName {
+    font-size: 12px;
+    color: #6f7f8f;
+}
+
+/* Modal for Passengers */
+.passengersModal {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    z-index: 60;
+    min-width: 320px;
+    color: #111236;
+    margin-top: 8px;
+}
+
+.passengerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.counter button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #0770e3;
+    background: white;
+    color: #0770e3;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.counter button:disabled {
+    border-color: #ddd;
+    color: #ddd;
+    cursor: not-allowed;
+}
+
+.divider {
+    height: 1px;
+    background: #eee;
+    margin: 20px 0;
+}
+
+.classSelector {
+    margin-bottom: 24px;
+}
+
+.classSelector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.classSelector select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.doneBtn {
+    width: 100%;
+    padding: 12px;
+    background: #0770e3;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.searchBtn {
+    background: #0770e3;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0 24px;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.searchBtn:hover {
+    background: #0666cc;
+}
+
+/* Bottom Options */
+.optionsRow {
+    display: flex;
+    gap: 24px;
+    margin-top: 4px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.checkbox input {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    accent-color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+    .inputsRow {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .locationGroup,
+    .dateGroup,
+    .passengersGroup {
+        width: 100%;
+    }
+
+    .searchBtn {
+        padding: 16px;
+    }
+}

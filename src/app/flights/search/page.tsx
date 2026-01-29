@@ -7,6 +7,7 @@ import { Header } from '@/components/common/Header';
 import { Footer } from '@/components/common/Footer';
 import { FlightCardSkeleton } from '@/components/common/Skeleton';
 import { useToast } from '@/components/common/Toast';
+import { CompactSearchWidget } from '@/components/search/CompactSearchWidget';
 import styles from './page.module.css';
 
 // Mock flight data (will be replaced with API call)
@@ -103,11 +104,18 @@ function SearchResultsContent() {
     // Generate date options
     const dateOptions = Array.from({ length: 7 }, (_, i) => {
         const date = addDays(parseISO(departureDate), i - 3);
+        const dateStr = format(date, 'yyyy-MM-dd');
+
+        // Create a deterministic "random" price based on the date string
+        // This prevents hydration errors by ensuring server and client generate the same price
+        const seed = dateStr.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+        const deterministicRandom = (Math.sin(seed) + 1) / 2;
+
         return {
-            date: format(date, 'yyyy-MM-dd'),
+            date: dateStr,
             display: format(date, 'd MMM'),
             dayName: format(date, 'EEE'),
-            price: 5000 + Math.floor(Math.random() * 5000),
+            price: 5000 + Math.floor(deterministicRandom * 5000),
         };
     });
 
@@ -136,6 +144,10 @@ function SearchResultsContent() {
         // Filter by price
         if (flight.price < filters.priceRange[0] || flight.price > filters.priceRange[1]) return false;
 
+        // Filter by departure time
+        const depHour = parseInt(flight.outbound.departureTime.split(':')[0]);
+        if (depHour < filters.departureTimeRange[0] || depHour > filters.departureTimeRange[1]) return false;
+
         return true;
     });
 
@@ -153,27 +165,8 @@ function SearchResultsContent() {
         <div className={styles.page}>
             <Header />
 
-            {/* Search Summary Bar */}
-            <div className={styles.searchBar}>
-                <div className={styles.searchSummary}>
-                    <button className={styles.searchIcon}>🔍</button>
-                    <div className={styles.routeInfo}>
-                        {originName} ({origin}) – {destinationName} ({destination}) • {adults} adult{adults > 1 ? 's' : ''}, {cabinClass}
-                    </div>
-                    <div className={styles.dateNav}>
-                        <button className={styles.dateNavBtn}>‹</button>
-                        <span>{format(parseISO(departureDate), 'EEE, d MMM')}</span>
-                        <button className={styles.dateNavBtn}>›</button>
-                    </div>
-                    {returnDate && (
-                        <div className={styles.dateNav}>
-                            <button className={styles.dateNavBtn}>‹</button>
-                            <span>{format(parseISO(returnDate), 'EEE, d MMM')}</span>
-                            <button className={styles.dateNavBtn}>›</button>
-                        </div>
-                    )}
-                </div>
-            </div>
+            {/* Search Widget - Compact for Result Page via CSS override module if needed, or defaults */}
+            <CompactSearchWidget />
 
             {/* Date Carousel */}
             <div className={styles.dateCarousel}>
@@ -210,6 +203,7 @@ function SearchResultsContent() {
                                 onChange={(e) => setFilters({ ...filters, stops: { ...filters.stops, direct: e.target.checked } })}
                             />
                             <span>Direct</span>
+                            <span className={styles.airlineOnly}>from ₹{Math.min(...flights.filter(f => f.outbound.stops === 0).map(f => f.price), 9999)}</span>
                         </label>
                         <label className={styles.filterOption}>
                             <input
@@ -246,9 +240,56 @@ function SearchResultsContent() {
                         <div className={styles.timeSlider}>
                             <div className={styles.sliderLabel}>
                                 <span>Outbound</span>
-                                <span>00:00 - 23:59</span>
+                                <span>{filters.departureTimeRange[0]}:00 - {filters.departureTimeRange[1]}:00</span>
                             </div>
-                            <input type="range" min="0" max="24" className={styles.slider} />
+                            {/* Dual slider simulation using two inputs */}
+                            <div style={{ position: 'relative', height: '20px' }}>
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max="24"
+                                    value={filters.departureTimeRange[0]}
+                                    onChange={(e) => {
+                                        const newMin = Math.min(parseInt(e.target.value), filters.departureTimeRange[1] - 1);
+                                        setFilters({ ...filters, departureTimeRange: [newMin, filters.departureTimeRange[1]] });
+                                    }}
+                                    className={styles.slider}
+                                    style={{ position: 'absolute', width: '100%', pointerEvents: 'none', zIndex: 10 }}
+                                />
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max="24"
+                                    value={filters.departureTimeRange[1]}
+                                    onChange={(e) => {
+                                        const newMax = Math.max(parseInt(e.target.value), filters.departureTimeRange[0] + 1);
+                                        setFilters({ ...filters, departureTimeRange: [filters.departureTimeRange[0], newMax] });
+                                    }}
+                                    className={styles.slider}
+                                    style={{ position: 'absolute', width: '100%', pointerEvents: 'none', zIndex: 11 }}
+                                />
+                                {/* Track background */}
+                                <div style={{
+                                    position: 'absolute',
+                                    top: '50%',
+                                    left: '0',
+                                    right: '0',
+                                    height: '4px',
+                                    background: '#e5e7eb',
+                                    borderRadius: '2px',
+                                    transform: 'translateY(-50%)'
+                                }}>
+                                    <div style={{
+                                        position: 'absolute',
+                                        left: `${(filters.departureTimeRange[0] / 24) * 100}%`,
+                                        right: `${100 - (filters.departureTimeRange[1] / 24) * 100}%`,
+                                        top: 0,
+                                        bottom: 0,
+                                        background: '#0770e3',
+                                        borderRadius: '2px'
+                                    }} />
+                                </div>
+                            </div>
                         </div>
                     </div>
 
