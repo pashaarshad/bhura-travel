@@ -1,0 +1,393 @@
+.container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    gap: 16px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e2e8f0;
+    border-top-color: #0770e3;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Header */
+.header {
+    padding: 24px;
+    background: linear-gradient(135deg, #0770e3 0%, #05203c 100%);
+    color: white;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.price {
+    font-weight: 700;
+}
+
+/* Passenger Cards */
+.passengerCards {
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.passengerCard {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 180px;
+}
+
+.passengerCard:hover {
+    border-color: #94a3b8;
+}
+
+.passengerCard.active {
+    background: #e8f4fd;
+    border-color: #0770e3;
+}
+
+.passengerInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.passengerName {
+    font-size: 14px;
+    font-weight: 600;
+    color: #05203c;
+}
+
+.seatStatus {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.passengerCard.active .seatStatus {
+    color: #0770e3;
+}
+
+/* Legend */
+.legend {
+    padding: 16px 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.legendTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #05203c;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.saleBadge {
+    background: #00a698;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.legendItems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.legendSeat {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    border: 2px solid;
+}
+
+.legendAssigned {
+    background: #0770e3;
+    border-color: #0770e3;
+}
+
+.legendOccupied {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+.legendXL {
+    background: #dcfce7;
+    border-color: #00a698;
+}
+
+.legendAvailable {
+    background: white;
+    border-color: #94a3b8;
+}
+
+/* Seat Map Container */
+.seatMapContainer {
+    padding: 24px;
+    overflow-x: auto;
+}
+
+/* Aircraft Nose */
+.aircraftNose {
+    width: 240px;
+    height: 60px;
+    margin: 0 auto 20px;
+    background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%);
+    border-radius: 120px 120px 0 0;
+    position: relative;
+}
+
+.cockpit {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 40px;
+    background: linear-gradient(180deg, #94a3b8 0%, #cbd5e1 100%);
+    border-radius: 50px 50px 0 0;
+}
+
+/* Column Headers */
+.columnHeaders {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 0 32px;
+}
+
+.columnHeaders span {
+    width: 36px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.columnHeaders .aisle {
+    width: 48px;
+}
+
+/* Seat Map */
+.seatMap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.seatRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+}
+
+.seatSection {
+    display: flex;
+    gap: 4px;
+}
+
+.rowNumber {
+    width: 48px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+/* Seat Button */
+.seat {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px 6px 4px 4px;
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 10px;
+    font-weight: 600;
+    position: relative;
+}
+
+.seatLabel {
+    font-size: 9px;
+    font-weight: 500;
+}
+
+/* Seat States */
+.seat.available {
+    background: white;
+    border-color: #94a3b8;
+    color: #64748b;
+}
+
+.seat.available:hover {
+    border-color: #0770e3;
+    background: #e8f4fd;
+    color: #0770e3;
+    transform: scale(1.05);
+}
+
+.seat.xl {
+    background: #dcfce7;
+    border-color: #00a698;
+    color: #00a698;
+}
+
+.seat.xl:hover {
+    background: #bbf7d0;
+    transform: scale(1.05);
+}
+
+.seat.selected {
+    background: #0770e3;
+    border-color: #0770e3;
+    color: white;
+    box-shadow: 0 2px 8px rgba(7, 112, 227, 0.4);
+}
+
+.seat.selectedOther {
+    background: #a5b4fc;
+    border-color: #818cf8;
+    color: white;
+    cursor: not-allowed;
+}
+
+.seat.occupied {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.seat.occupied::after {
+    content: '×';
+    font-size: 16px;
+    font-weight: 700;
+    color: #94a3b8;
+}
+
+.seat.occupied .seatLabel {
+    display: none;
+}
+
+/* Exit Label */
+.exitLabel {
+    position: absolute;
+    left: -60px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #f97316;
+    background: #fff7ed;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #fed7aa;
+}
+
+.exitLabel.exitRight {
+    left: auto;
+    right: -60px;
+}
+
+/* Aircraft Tail */
+.aircraftTail {
+    width: 240px;
+    height: 40px;
+    margin: 20px auto 0;
+    background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-radius: 0 0 20px 20px;
+    position: relative;
+}
+
+.aircraftTail::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-top: 40px solid #e2e8f0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .seatMapContainer {
+        padding: 16px;
+    }
+
+    .seat {
+        width: 32px;
+        height: 32px;
+    }
+
+    .seatLabel {
+        font-size: 8px;
+    }
+
+    .columnHeaders span {
+        width: 32px;
+        font-size: 10px;
+    }
+
+    .rowNumber {
+        width: 36px;
+        font-size: 10px;
+    }
+
+    .exitLabel {
+        display: none;
+    }
+
+    .passengerCard {
+        min-width: 140px;
+    }
+}

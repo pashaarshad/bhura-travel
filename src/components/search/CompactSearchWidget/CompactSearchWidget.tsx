@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { format, addDays, parseISO } from 'date-fns';
 import styles from './CompactSearchWidget.module.css';
@@ -47,7 +47,7 @@ const AIRPORTS: Location[] = [
     { code: 'CCU', city: 'Kolkata', airport: 'Netaji Subhash Chandra Bose', country: 'India' },
 ];
 
-export default function CompactSearchWidget() {
+function CompactSearchWidgetInner() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const { showToast } = useToast();
@@ -372,5 +372,14 @@ export default function CompactSearchWidget() {
                 </div>
             </div>
         </div>
+    );
+}
+
+// Wrap with Suspense for Next.js static generation
+export default function CompactSearchWidget() {
+    return (
+        <Suspense fallback={<div style={{ padding: '20px', textAlign: 'center' }}>Loading search...</div>}>
+            <CompactSearchWidgetInner />
+        </Suspense>
     );
 }

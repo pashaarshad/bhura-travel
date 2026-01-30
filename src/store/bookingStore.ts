@@ -1,129 +1,479 @@
-// Booking Store - Manages booking flow state
-
 import { create } from 'zustand';
-import { Flight, CabinClass } from '@/types/flight';
-import { Hotel, HotelRoom } from '@/types/hotel';
-import { Car } from '@/types/car';
-import { Passenger, ContactDetails, BookingType } from '@/types/booking';
+import { persist } from 'zustand/middleware';
+import {
+    BookingState,
+    BookingStep,
+    BookedFlight,
+    Passenger,
+    AddOn,
+    ContactDetails,
+    GSTDetails,
+    PricingBreakdown,
+    SeatMap,
+    BookingConfirmation,
+} from '@/types/booking';
 
-type BookingStep = 'selection' | 'details' | 'review' | 'payment' | 'confirmation';
+// Default add-ons available
+const defaultAddOns: AddOn[] = [
+    {
+        id: 'travel-insurance',
+        name: 'Travel Assistance',
+        description: 'Flight delay benefit beyond 2 hours, Emergency Medical expenses coverage',
+        price: 189,
+        isSelected: false,
+        category: 'insurance',
+    },
+    {
+        id: 'priority-boarding',
+        name: 'Priority Boarding',
+        description: 'Be among the first to board and settle in comfortably',
+        price: 499,
+        isSelected: false,
+        category: 'priority',
+    },
+    {
+        id: 'extra-baggage-15',
+        name: 'Extra Baggage (15kg)',
+        description: 'Add 15kg to your check-in baggage allowance',
+        price: 1200,
+        isSelected: false,
+        category: 'baggage',
+    },
+    {
+        id: 'extra-baggage-20',
+        name: 'Extra Baggage (20kg)',
+        description: 'Add 20kg to your check-in baggage allowance',
+        price: 1800,
+        isSelected: false,
+        category: 'baggage',
+    },
+    {
+        id: 'meal-veg',
+        name: 'Vegetarian Meal',
+        description: 'Pre-order a delicious vegetarian meal for your flight',
+        price: 350,
+        isSelected: false,
+        category: 'meal',
+    },
+    {
+        id: 'meal-nonveg',
+        name: 'Non-Vegetarian Meal',
+        description: 'Pre-order a delicious non-vegetarian meal for your flight',
+        price: 450,
+        isSelected: false,
+        category: 'meal',
+    },
+    {
+        id: 'lounge-access',
+        name: 'Lounge Access',
+        description: 'Relax in the airport lounge before your flight',
+        price: 1500,
+        isSelected: false,
+        category: 'lounge',
+    },
+];
 
-interface BookingStore {
-    // Booking type and step
-    bookingType: BookingType | null;
-    currentStep: BookingStep;
-    setBookingType: (type: BookingType) => void;
-    setCurrentStep: (step: BookingStep) => void;
+// Initial state
+const initialState: BookingState = {
+    currentStep: 'review',
+    selectedFlight: null,
+    passengers: [],
+    seatMap: null,
+    selectedSeats: {},
+    addOns: defaultAddOns,
+    contactDetails: {
+        countryCode: '+91',
+        mobileNumber: '',
+        email: '',
+    },
+    gstDetails: null,
+    hasGST: false,
+    pricing: {
+        baseFare: 0,
+        taxes: 0,
+        convenienceFee: 299,
+        addOnsCost: 0,
+        seatsCost: 0,
+        discount: 0,
+        totalFare: 0,
+    },
+    acceptedTerms: false,
+    acceptedWhatsApp: false,
+    promoCode: '',
+    promoDiscount: 0,
+    bookingConfirmation: null,
+    isLoading: false,
+    error: null,
+};
 
-    // Selected items
-    selectedFlight: Flight | null;
-    selectedHotel: Hotel | null;
-    selectedRoom: HotelRoom | null;
-    selectedCar: Car | null;
-    setSelectedFlight: (flight: Flight | null) => void;
-    setSelectedHotel: (hotel: Hotel | null) => void;
-    setSelectedRoom: (room: HotelRoom | null) => void;
-    setSelectedCar: (car: Car | null) => void;
+// Generate random PNR
+const generatePNR = (): string => {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let pnr = '';
+    for (let i = 0; i < 6; i++) {
+        pnr += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return pnr;
+};
 
-    // Passenger details
-    passengers: Passenger[];
-    addPassenger: (passenger: Passenger) => void;
-    updatePassenger: (id: string, updates: Partial<Passenger>) => void;
-    removePassenger: (id: string) => void;
-    setPassengers: (passengers: Passenger[]) => void;
+// Generate passenger ID
+const generatePassengerId = (): string => {
+    return `PAX-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+};
 
-    // Contact details
-    contactDetails: ContactDetails | null;
-    setContactDetails: (details: ContactDetails) => void;
+interface BookingActions {
+    // Step management
+    setStep: (step: BookingStep) => void;
+    nextStep: () => void;
+    prevStep: () => void;
+
+    // Flight selection
+    setSelectedFlight: (flight: BookedFlight) => void;
+
+    // Passenger management
+    initializePassengers: (adults: number, children: number, infants: number) => void;
+    updatePassenger: (passengerId: string, updates: Partial<Passenger>) => void;
+
+    // Seat selection
+    setSeatMap: (seatMap: SeatMap) => void;
+    selectSeat: (passengerId: string, seatId: string, price: number) => void;
+    deselectSeat: (passengerId: string) => void;
 
     // Add-ons
-    addOns: {
-        insurance: boolean;
-        seatSelection: boolean;
-        meals: boolean;
-        extraBaggage: boolean;
-    };
-    setAddOn: (key: keyof BookingStore['addOns'], value: boolean) => void;
+    toggleAddOn: (addOnId: string) => void;
 
-    // Cabin class (for flights)
-    selectedCabinClass: CabinClass;
-    setSelectedCabinClass: (cabinClass: CabinClass) => void;
+    // Contact details
+    setContactDetails: (details: Partial<ContactDetails>) => void;
+    setGSTDetails: (details: GSTDetails | null) => void;
+    toggleGST: (hasGST: boolean) => void;
 
-    // Booking reference (after confirmation)
-    bookingReference: string | null;
-    setBookingReference: (ref: string) => void;
+    // Terms
+    setAcceptedTerms: (accepted: boolean) => void;
+    setAcceptedWhatsApp: (accepted: boolean) => void;
+
+    // Promo code
+    applyPromoCode: (code: string) => Promise<boolean>;
+    removePromoCode: () => void;
+
+    // Pricing
+    calculatePricing: () => void;
+
+    // Booking completion
+    processPayment: () => Promise<BookingConfirmation>;
 
     // Reset
     resetBooking: () => void;
+
+    // Loading and error
+    setLoading: (loading: boolean) => void;
+    setError: (error: string | null) => void;
 }
 
-export const useBookingStore = create<BookingStore>((set) => ({
-    bookingType: null,
-    currentStep: 'selection',
-    setBookingType: (type) => set({ bookingType: type }),
-    setCurrentStep: (step) => set({ currentStep: step }),
+export const useBookingStore = create<BookingState & BookingActions>()(
+    persist(
+        (set, get) => ({
+            ...initialState,
 
-    selectedFlight: null,
-    selectedHotel: null,
-    selectedRoom: null,
-    selectedCar: null,
-    setSelectedFlight: (flight) => set({ selectedFlight: flight }),
-    setSelectedHotel: (hotel) => set({ selectedHotel: hotel }),
-    setSelectedRoom: (room) => set({ selectedRoom: room }),
-    setSelectedCar: (car) => set({ selectedCar: car }),
+            // Step management
+            setStep: (step) => set({ currentStep: step }),
 
-    passengers: [],
-    addPassenger: (passenger) =>
-        set((state) => ({ passengers: [...state.passengers, passenger] })),
-    updatePassenger: (id, updates) =>
-        set((state) => ({
-            passengers: state.passengers.map((p) =>
-                p.id === id ? { ...p, ...updates } : p
-            ),
-        })),
-    removePassenger: (id) =>
-        set((state) => ({
-            passengers: state.passengers.filter((p) => p.id !== id),
-        })),
-    setPassengers: (passengers) => set({ passengers }),
-
-    contactDetails: null,
-    setContactDetails: (details) => set({ contactDetails: details }),
-
-    addOns: {
-        insurance: false,
-        seatSelection: false,
-        meals: false,
-        extraBaggage: false,
-    },
-    setAddOn: (key, value) =>
-        set((state) => ({
-            addOns: { ...state.addOns, [key]: value },
-        })),
-
-    selectedCabinClass: 'economy',
-    setSelectedCabinClass: (cabinClass) => set({ selectedCabinClass: cabinClass }),
-
-    bookingReference: null,
-    setBookingReference: (ref) => set({ bookingReference: ref }),
-
-    resetBooking: () =>
-        set({
-            bookingType: null,
-            currentStep: 'selection',
-            selectedFlight: null,
-            selectedHotel: null,
-            selectedRoom: null,
-            selectedCar: null,
-            passengers: [],
-            contactDetails: null,
-            addOns: {
-                insurance: false,
-                seatSelection: false,
-                meals: false,
-                extraBaggage: false,
+            nextStep: () => {
+                const steps: BookingStep[] = ['review', 'passengers', 'seats', 'payment'];
+                const currentIndex = steps.indexOf(get().currentStep);
+                if (currentIndex < steps.length - 1) {
+                    set({ currentStep: steps[currentIndex + 1] });
+                }
             },
-            selectedCabinClass: 'economy',
-            bookingReference: null,
+
+            prevStep: () => {
+                const steps: BookingStep[] = ['review', 'passengers', 'seats', 'payment'];
+                const currentIndex = steps.indexOf(get().currentStep);
+                if (currentIndex > 0) {
+                    set({ currentStep: steps[currentIndex - 1] });
+                }
+            },
+
+            // Flight selection
+            setSelectedFlight: (flight) => {
+                set({
+                    selectedFlight: flight,
+                    pricing: {
+                        ...get().pricing,
+                        baseFare: flight.baseFare,
+                        taxes: Math.round(flight.baseFare * 0.12), // 12% taxes
+                    }
+                });
+                get().calculatePricing();
+            },
+
+            // Passenger management
+            initializePassengers: (adults, children, infants) => {
+                const passengers: Passenger[] = [];
+
+                // Add adults
+                for (let i = 0; i < adults; i++) {
+                    passengers.push({
+                        id: generatePassengerId(),
+                        type: 'adult',
+                        title: 'Mr',
+                        firstName: '',
+                        lastName: '',
+                        dateOfBirth: '',
+                        gender: 'male',
+                        nationality: 'India',
+                    });
+                }
+
+                // Add children
+                for (let i = 0; i < children; i++) {
+                    passengers.push({
+                        id: generatePassengerId(),
+                        type: 'child',
+                        title: 'Master',
+                        firstName: '',
+                        lastName: '',
+                        dateOfBirth: '',
+                        gender: 'male',
+                        nationality: 'India',
+                    });
+                }
+
+                // Add infants
+                for (let i = 0; i < infants; i++) {
+                    passengers.push({
+                        id: generatePassengerId(),
+                        type: 'infant',
+                        title: 'Master',
+                        firstName: '',
+                        lastName: '',
+                        dateOfBirth: '',
+                        gender: 'male',
+                        nationality: 'India',
+                    });
+                }
+
+                set({ passengers });
+            },
+
+            updatePassenger: (passengerId, updates) => {
+                set({
+                    passengers: get().passengers.map(p =>
+                        p.id === passengerId ? { ...p, ...updates } : p
+                    ),
+                });
+            },
+
+            // Seat selection
+            setSeatMap: (seatMap) => set({ seatMap }),
+
+            selectSeat: (passengerId, seatId, price) => {
+                const currentSeats = { ...get().selectedSeats };
+
+                // Remove passenger from any existing seat
+                Object.keys(currentSeats).forEach(key => {
+                    if (key === passengerId) {
+                        delete currentSeats[key];
+                    }
+                });
+
+                // Assign new seat
+                currentSeats[passengerId] = seatId;
+
+                // Update passenger with seat number
+                const passengers = get().passengers.map(p =>
+                    p.id === passengerId ? { ...p, seatNumber: seatId } : p
+                );
+
+                set({ selectedSeats: currentSeats, passengers });
+                get().calculatePricing();
+            },
+
+            deselectSeat: (passengerId) => {
+                const currentSeats = { ...get().selectedSeats };
+                delete currentSeats[passengerId];
+
+                const passengers = get().passengers.map(p =>
+                    p.id === passengerId ? { ...p, seatNumber: undefined } : p
+                );
+
+                set({ selectedSeats: currentSeats, passengers });
+                get().calculatePricing();
+            },
+
+            // Add-ons
+            toggleAddOn: (addOnId) => {
+                set({
+                    addOns: get().addOns.map(addon =>
+                        addon.id === addOnId
+                            ? { ...addon, isSelected: !addon.isSelected }
+                            : addon
+                    ),
+                });
+                get().calculatePricing();
+            },
+
+            // Contact details
+            setContactDetails: (details) => {
+                set({
+                    contactDetails: { ...get().contactDetails, ...details },
+                });
+            },
+
+            setGSTDetails: (details) => set({ gstDetails: details }),
+
+            toggleGST: (hasGST) => set({ hasGST, gstDetails: hasGST ? get().gstDetails : null }),
+
+            // Terms
+            setAcceptedTerms: (accepted) => set({ acceptedTerms: accepted }),
+            setAcceptedWhatsApp: (accepted) => set({ acceptedWhatsApp: accepted }),
+
+            // Promo code
+            applyPromoCode: async (code) => {
+                set({ isLoading: true });
+
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                // Demo promo codes
+                const promoCodes: Record<string, number> = {
+                    'FIRST100': 100,
+                    'SAVE500': 500,
+                    'BHURA10': 0.1, // 10% discount
+                    'WELCOME': 250,
+                };
+
+                const upperCode = code.toUpperCase();
+                if (promoCodes[upperCode]) {
+                    let discount = promoCodes[upperCode];
+
+                    // If less than 1, treat as percentage
+                    if (discount < 1) {
+                        discount = Math.round(get().pricing.baseFare * discount);
+                    }
+
+                    set({
+                        promoCode: upperCode,
+                        promoDiscount: discount,
+                        isLoading: false,
+                    });
+                    get().calculatePricing();
+                    return true;
+                }
+
+                set({ isLoading: false, error: 'Invalid promo code' });
+                return false;
+            },
+
+            removePromoCode: () => {
+                set({ promoCode: '', promoDiscount: 0 });
+                get().calculatePricing();
+            },
+
+            // Pricing calculation
+            calculatePricing: () => {
+                const state = get();
+                const passengerCount = state.passengers.length || 1;
+
+                // Base fare per passenger
+                const baseFare = (state.selectedFlight?.baseFare || 0) * passengerCount;
+
+                // Taxes (12% of base)
+                const taxes = Math.round(baseFare * 0.12);
+
+                // Add-ons cost
+                const addOnsCost = state.addOns
+                    .filter(a => a.isSelected)
+                    .reduce((sum, a) => sum + (a.price * passengerCount), 0);
+
+                // Seats cost - calculate from seat map
+                let seatsCost = 0;
+                if (state.seatMap) {
+                    Object.values(state.selectedSeats).forEach(seatId => {
+                        const seat = state.seatMap?.rows
+                            .flatMap(r => r.seats)
+                            .find(s => s.id === seatId);
+                        if (seat) {
+                            seatsCost += seat.price;
+                        }
+                    });
+                }
+
+                // Convenience fee
+                const convenienceFee = 299;
+
+                // Discount (promo)
+                const discount = state.promoDiscount;
+
+                // Total
+                const totalFare = baseFare + taxes + addOnsCost + seatsCost + convenienceFee - discount;
+
+                set({
+                    pricing: {
+                        baseFare,
+                        taxes,
+                        convenienceFee,
+                        addOnsCost,
+                        seatsCost,
+                        discount,
+                        totalFare: Math.max(0, totalFare),
+                    },
+                });
+            },
+
+            // Process payment (demo)
+            processPayment: async () => {
+                set({ isLoading: true, error: null });
+
+                // Simulate payment processing
+                await new Promise(resolve => setTimeout(resolve, 2500));
+
+                const state = get();
+
+                // Generate confirmation
+                const confirmation: BookingConfirmation = {
+                    pnr: generatePNR(),
+                    bookingId: `BHT${Date.now()}`,
+                    status: 'confirmed',
+                    bookedAt: new Date().toISOString(),
+                    flight: state.selectedFlight!,
+                    passengers: state.passengers,
+                    contactDetails: state.contactDetails,
+                    pricing: state.pricing,
+                    paymentMethod: 'Demo Card',
+                    paymentStatus: 'paid',
+                };
+
+                set({
+                    bookingConfirmation: confirmation,
+                    isLoading: false,
+                });
+
+                return confirmation;
+            },
+
+            // Reset
+            resetBooking: () => {
+                set({
+                    ...initialState,
+                    addOns: defaultAddOns.map(a => ({ ...a, isSelected: false })),
+                });
+            },
+
+            // Loading and error
+            setLoading: (loading) => set({ isLoading: loading }),
+            setError: (error) => set({ error }),
         }),
-}));
+        {
+            name: 'bhura-booking-storage',
+            partialize: (state) => ({
+                // Only persist essential booking data
+                selectedFlight: state.selectedFlight,
+                passengers: state.passengers,
+                selectedSeats: state.selectedSeats,
+                contactDetails: state.contactDetails,
+                addOns: state.addOns,
+                currentStep: state.currentStep,
+            }),
+        }
+    )
+);

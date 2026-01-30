@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { format, parseISO, addDays } from 'date-fns';
 import { Header } from '@/components/common/Header';
 import { Footer } from '@/components/common/Footer';
@@ -77,6 +77,7 @@ function generateMockFlights(origin: string, destination: string): FlightResult[
 
 function SearchResultsContent() {
     const searchParams = useSearchParams();
+    const router = useRouter();
     const { showToast } = useToast();
 
     // Get search params
@@ -88,6 +89,19 @@ function SearchResultsContent() {
     const returnDate = searchParams.get('returnDate');
     const adults = parseInt(searchParams.get('adults') || '1');
     const cabinClass = searchParams.get('cabinClass') || 'economy';
+
+    // Navigate to booking page
+    const handleSelectFlight = (flight: FlightResult) => {
+        const bookingParams = new URLSearchParams({
+            origin,
+            destination,
+            departureDate,
+            adults: String(adults),
+            cabinClass,
+            fare: String(flight.price),
+        });
+        router.push(`/flights/booking?${bookingParams.toString()}`);
+    };
 
     // State
     const [flights, setFlights] = useState<FlightResult[]>([]);
@@ -450,7 +464,10 @@ function SearchResultsContent() {
                                     <span className={styles.dealCount}>{Math.floor(Math.random() * 15) + 5} deals from</span>
                                     <strong>₹{flight.price.toLocaleString('en-IN')}</strong>
                                 </div>
-                                <button className={styles.selectBtn}>
+                                <button
+                                    className={styles.selectBtn}
+                                    onClick={() => handleSelectFlight(flight)}
+                                >
                                     Select →
                                 </button>
                             </div>
