@@ -448,6 +448,32 @@ export const useBookingStore = create<BookingState & BookingActions>()(
                     isLoading: false,
                 });
 
+                // Send confirmation email asynchronously (don't block the UI)
+                if (state.contactDetails.email) {
+                    try {
+                        const emailResponse = await fetch('/api/booking/send-email', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                email: state.contactDetails.email,
+                                booking: confirmation,
+                            }),
+                        });
+
+                        const emailResult = await emailResponse.json();
+                        if (emailResult.success) {
+                            console.log('Confirmation email sent successfully');
+                        } else {
+                            console.error('Failed to send email:', emailResult.error);
+                        }
+                    } catch (emailError) {
+                        console.error('Email send error:', emailError);
+                        // Don't fail the booking if email fails
+                    }
+                }
+
                 return confirmation;
             },
 
