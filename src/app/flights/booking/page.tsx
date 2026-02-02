@@ -104,7 +104,10 @@ function BookingContent() {
             case 'passengers':
                 // Check if all passengers have names
                 const allNamed = passengers.every(p => p.firstName && p.lastName);
-                return allNamed && acceptedTerms;
+                // Check contact details
+                const { contactDetails } = useBookingStore.getState();
+                const hasContact = Boolean(contactDetails.email && contactDetails.mobileNumber);
+                return Boolean(allNamed && hasContact && acceptedTerms);
             case 'seats':
                 return true; // Seat selection is optional
             case 'payment':

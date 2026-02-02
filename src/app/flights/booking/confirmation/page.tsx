@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useEffect, Suspense } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useBookingStore } from '@/store/bookingStore';
+import { useToast } from '@/components/common/Toast';
 import styles from './page.module.css';
 
 // Icons
@@ -34,6 +35,8 @@ const EmailIcon = () => (
 function ConfirmationContent() {
     const searchParams = useSearchParams();
     const { bookingConfirmation, selectedFlight, passengers, contactDetails, pricing, resetBooking } = useBookingStore();
+    const { showToast } = useToast();
+    const [isEmailSending, setIsEmailSending] = useState(false);
 
     const pnr = searchParams.get('pnr') || bookingConfirmation?.pnr || 'DEMO12';
 
@@ -46,6 +49,35 @@ function ConfirmationContent() {
             month: 'short',
             year: 'numeric',
         });
+    };
+
+    const handleResendEmail = async () => {
+        if (!contactDetails.email || !bookingConfirmation) return;
+
+        setIsEmailSending(true);
+        try {
+            const response = await fetch('/api/booking/send-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: contactDetails.email,
+                    booking: bookingConfirmation,
+                }),
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                showToast('Confirmation email sent successfully!', 'success');
+            } else {
+                showToast(result.error || 'Failed to send email', 'error');
+            }
+        } catch (error) {
+            console.error('Resend error:', error);
+            showToast('Failed to send email', 'error');
+        } finally {
+            setIsEmailSending(false);
+        }
     };
 
     useEffect(() => {
@@ -191,9 +223,14 @@ function ConfirmationContent() {
                     <DownloadIcon />
                     Download E-Ticket
                 </button>
-                <button className={styles.emailBtn}>
+                <button
+                    className={styles.emailBtn}
+                    onClick={handleResendEmail}
+                    disabled={isEmailSending}
+                    style={{ opacity: isEmailSending ? 0.7 : 1, cursor: isEmailSending ? 'wait' : 'pointer' }}
+                >
                     <EmailIcon />
-                    Email Confirmation
+                    {isEmailSending ? 'Sending...' : 'Email Confirmation'}
                 </button>
             </div>
 
