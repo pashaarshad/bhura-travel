@@ -1,123 +1,167 @@
 /* ============================================
-   BHURA TRAVEL - Global CSS Design System
+   BHURAR TRAVEL - OFFICIAL BRAND DESIGN SYSTEM
    ============================================
-   All styling uses CSS variables for easy customization.
-   To change any value, simply update the variable in :root
+   Brand: "Travel with Trust"
+   Identity: Flight-Tech Platform
+   Style: Modern, Trust-focused, International
    ============================================ */
 
 /* ============================================
-   CSS VARIABLES - FULLY CUSTOMIZABLE
+   🎨 OFFICIAL BHURAR COLOR PALETTE
    ============================================ */
 :root {
-  /* Primary Colors */
-  --color-primary: #0770e3;
-  --color-primary-hover: #055bb5;
-  --color-primary-light: #e6f2ff;
-  --color-primary-dark: #05203c;
-  
-  /* Secondary Colors */
-  --color-secondary: #00a698;
-  --color-secondary-hover: #008a7e;
-  
-  /* Background Colors */
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f5f5f5;
-  --color-bg-dark: #05203c;
-  --color-bg-card: #ffffff;
-  
-  /* Text Colors */
-  --color-text-primary: #161616;
-  --color-text-secondary: #68697f;
-  --color-text-muted: #9e9e9e;
-  --color-text-white: #ffffff;
-  --color-text-link: #0770e3;
-  
-  /* Status Colors */
-  --color-success: #00a698;
-  --color-error: #d32f2f;
-  --color-warning: #ff9800;
-  --color-info: #2196f3;
-  
-  /* Border Colors */
-  --color-border: #e0e0e0;
-  --color-border-focus: #0770e3;
-  
-  /* Spacing - Adjust these to change padding/margins globally */
-  --spacing-xxs: 2px;
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-xxl: 48px;
-  --spacing-xxxl: 64px;
-  
-  /* Border Radius */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  /* PRIMARY COLORS (Brand Identity) */
+  --bhurar-dark-blue: #081B3A;
+  /* Main background */
+  --bhurar-navy: #0A2A66;
+  /* Sections / cards */
+  --bhurar-cyan: #19E6FF;
+  /* Primary CTA & highlights */
+  --bhurar-blue: #1FA2FF;
+  /* Buttons / interactive */
+
+  /* SECONDARY / ACCENT COLORS */
+  --bhurar-purple: #6A4CFF;
+  /* Gradients, hover effects */
+  --bhurar-white: #EAF6FF;
+  /* Text on dark bg */
+  --bhurar-muted: #8FAED6;
+  /* Secondary text */
+
+  /* STATUS COLORS */
+  --bhurar-success: #00E676;
+  --bhurar-success-bg: rgba(0, 230, 118, 0.1);
+  --bhurar-error: #FF5252;
+  --bhurar-error-bg: rgba(255, 82, 82, 0.1);
+  --bhurar-warning: #FFAB40;
+  --bhurar-warning-bg: rgba(255, 171, 64, 0.1);
+
+  /* 🌈 SIGNATURE GRADIENT (VERY IMPORTANT) */
+  --bhurar-gradient: linear-gradient(135deg, #19E6FF 0%, #1FA2FF 45%, #6A4CFF 100%);
+  --bhurar-gradient-hover: linear-gradient(135deg, #4DECFF 0%, #4DB8FF 45%, #8B70FF 100%);
+  --bhurar-gradient-subtle: linear-gradient(135deg, rgba(25, 230, 255, 0.15) 0%, rgba(31, 162, 255, 0.1) 45%, rgba(106, 76, 255, 0.05) 100%);
+
+  /* GLOW EFFECTS */
+  --bhurar-glow-cyan: 0 0 30px rgba(25, 230, 255, 0.4);
+  --bhurar-glow-blue: 0 0 30px rgba(31, 162, 255, 0.4);
+  --bhurar-glow-purple: 0 0 30px rgba(106, 76, 255, 0.3);
+  --bhurar-glow-card: 0 0 20px rgba(25, 230, 255, 0.12);
+
+  /* BORDER COLORS */
+  --bhurar-border: rgba(25, 230, 255, 0.2);
+  --bhurar-border-light: rgba(255, 255, 255, 0.1);
+  --bhurar-border-focus: rgba(25, 230, 255, 0.5);
+
+  /* CARD BACKGROUNDS */
+  --bhurar-card: #0A2A66;
+  --bhurar-card-hover: #0C3278;
+  --bhurar-card-glass: rgba(10, 42, 102, 0.8);
+
+  /* ============================================
+     📐 SPACING SYSTEM
+     ============================================ */
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+
+  /* ============================================
+     🔲 BORDER RADIUS (Modern, Rounded)
+     ============================================ */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
   --radius-full: 9999px;
-  
-  /* Font Family */
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-family-mono: 'Fira Code', 'Consolas', monospace;
-  
+
+  /* ============================================
+     ✍️ TYPOGRAPHY (Logo-Matching)
+     ============================================ */
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
   /* Font Sizes */
-  --font-size-xs: 12px;
-  --font-size-sm: 14px;
-  --font-size-md: 16px;
-  --font-size-lg: 18px;
-  --font-size-xl: 20px;
-  --font-size-2xl: 24px;
-  --font-size-3xl: 30px;
-  --font-size-4xl: 36px;
-  --font-size-5xl: 48px;
-  
+  --text-xs: 0.75rem;
+  /* 12px */
+  --text-sm: 0.875rem;
+  /* 14px */
+  --text-md: 1rem;
+  /* 16px */
+  --text-lg: 1.125rem;
+  /* 18px */
+  --text-xl: 1.25rem;
+  /* 20px */
+  --text-2xl: 1.5rem;
+  /* 24px */
+  --text-3xl: 1.875rem;
+  /* 30px */
+  --text-4xl: 2.25rem;
+  /* 36px */
+  --text-5xl: 3rem;
+  /* 48px */
+  --text-6xl: 3.75rem;
+  /* 60px */
+
   /* Font Weights */
-  --font-weight-normal: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  
-  /* Line Heights */
-  --line-height-tight: 1.25;
-  --line-height-normal: 1.5;
-  --line-height-relaxed: 1.75;
-  
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  
-  /* Transitions */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* ============================================
+     📦 SHADOWS
+     ============================================ */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.25);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 0 20px rgba(25, 230, 255, 0.12);
+  --shadow-card-hover: 0 0 30px rgba(25, 230, 255, 0.2);
+
+  /* ============================================
+     ⚡ TRANSITIONS
+     ============================================ */
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;
   --transition-slow: 350ms ease;
-  
-  /* Z-Index */
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ============================================
+     📊 Z-INDEX SCALE
+     ============================================ */
+  --z-base: 0;
   --z-dropdown: 100;
   --z-sticky: 200;
-  --z-modal-backdrop: 300;
+  --z-overlay: 300;
   --z-modal: 400;
-  --z-tooltip: 500;
-  
-  /* Container Widths */
+  --z-popover: 500;
+  --z-tooltip: 600;
+  --z-toast: 700;
+
+  /* ============================================
+     📱 CONTAINER WIDTHS
+     ============================================ */
   --container-sm: 640px;
   --container-md: 768px;
   --container-lg: 1024px;
   --container-xl: 1280px;
   --container-2xl: 1440px;
-  
+
   /* Header */
-  --header-height: 72px;
-  --header-height-mobile: 64px;
+  --header-height: 80px;
+  --header-height-mobile: 72px;
 }
 
 /* ============================================
-   CSS RESET & BASE STYLES
+   🔄 CSS RESET & BASE STYLES
    ============================================ */
 *,
 *::before,
@@ -131,31 +175,51 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-}
-
-body {
-  font-family: var(--font-family);
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-normal);
-  line-height: var(--line-height-normal);
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-primary);
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Remove default link styles */
-a {
-  color: inherit;
-  text-decoration: none;
+/* 🌌 DARK THEME BODY WITH GRID PATTERN */
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: var(--weight-normal);
+  line-height: 1.6;
+  color: var(--bhurar-white);
+  background-color: var(--bhurar-dark-blue);
+  background-image:
+    linear-gradient(rgba(25, 230, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 230, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* Remove list styles */
-ul, ol {
+/* Selection Color */
+::selection {
+  background: var(--bhurar-cyan);
+  color: var(--bhurar-dark-blue);
+}
+
+/* Links */
+a {
+  color: var(--bhurar-cyan);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--bhurar-blue);
+}
+
+/* Lists */
+ul,
+ol {
   list-style: none;
 }
 
-/* Make images responsive */
+/* Media */
 img,
 picture,
 video,
@@ -166,15 +230,22 @@ svg {
   height: auto;
 }
 
-/* Remove built-in form typography styles */
+/* Form Elements */
 input,
 button,
 textarea,
 select {
   font: inherit;
+  color: inherit;
 }
 
-/* Avoid text overflows */
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* Typography Overflow */
 p,
 h1,
 h2,
@@ -185,58 +256,69 @@ h6 {
   overflow-wrap: break-word;
 }
 
-/* Create a root stacking context */
+/* Root Stacking Context */
 #root,
 #__next {
   isolation: isolate;
 }
 
 /* ============================================
-   TYPOGRAPHY
+   ✍️ TYPOGRAPHY - POPPINS HEADINGS
    ============================================ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  color: var(--bhurar-white);
+}
+
 h1 {
-  font-size: var(--font-size-4xl);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  font-size: clamp(var(--text-4xl), 5vw, var(--text-6xl));
+  letter-spacing: -0.02em;
 }
 
 h2 {
-  font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-tight);
+  font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
+  letter-spacing: -0.02em;
 }
 
 h3 {
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-tight);
+  font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
 }
 
 h4 {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--text-xl);
 }
 
 h5 {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
 }
 
 h6 {
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
 }
 
 /* ============================================
-   UTILITY CLASSES
+   🏗️ UTILITY CLASSES
    ============================================ */
 .container {
   width: 100%;
   max-width: var(--container-xl);
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--spacing-md);
-  padding-right: var(--spacing-md);
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+.container-wide {
+  max-width: var(--container-2xl);
 }
 
 .sr-only {
@@ -251,64 +333,131 @@ h6 {
   border-width: 0;
 }
 
-/* ============================================
-   FOCUS STYLES (Accessibility)
-   ============================================ */
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+/* 🎨 TEXT COLORS */
+.text-cyan {
+  color: var(--bhurar-cyan);
+}
+
+.text-blue {
+  color: var(--bhurar-blue);
+}
+
+.text-purple {
+  color: var(--bhurar-purple);
+}
+
+.text-white {
+  color: var(--bhurar-white);
+}
+
+.text-muted {
+  color: var(--bhurar-muted);
+}
+
+/* 🌈 GRADIENT TEXT */
+.text-gradient {
+  background: var(--bhurar-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* ============================================
-   SCROLLBAR STYLING
+   🎯 FOCUS STYLES (Accessibility)
+   ============================================ */
+:focus-visible {
+  outline: 2px solid var(--bhurar-cyan);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   📜 SCROLLBAR - BHURAR THEME
    ============================================ */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-secondary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-text-muted);
+  background: var(--bhurar-dark-blue);
   border-radius: var(--radius-full);
 }
 
+::-webkit-scrollbar-thumb {
+  background: var(--bhurar-gradient);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--bhurar-dark-blue);
+}
+
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-secondary);
+  background: var(--bhurar-cyan);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bhurar-cyan) var(--bhurar-dark-blue);
 }
 
 /* ============================================
-   ANIMATIONS
+   🎬 ANIMATIONS
    ============================================ */
 @keyframes fadeIn {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
 }
 
-@keyframes slideUp {
+@keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
   }
+
   50% {
-    opacity: 0.5;
+    opacity: 0.6;
   }
 }
 
@@ -316,23 +465,341 @@ h6 {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
 }
 
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(25, 230, 255, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(25, 230, 255, 0.6);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Animation Classes */
 .animate-fadeIn {
   animation: fadeIn var(--transition-normal);
 }
 
-.animate-slideUp {
-  animation: slideUp var(--transition-normal);
+.animate-fadeInUp {
+  animation: fadeInUp var(--transition-normal);
+}
+
+.animate-fadeInDown {
+  animation: fadeInDown var(--transition-normal);
+}
+
+.animate-scaleIn {
+  animation: scaleIn var(--transition-spring);
 }
 
 .animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: pulse 2s ease-in-out infinite;
 }
 
 .animate-spin {
   animation: spin 1s linear infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Stagger Delays */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+/* ============================================
+   🔘 BUTTONS - BHURAR STYLE
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-xl);
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+/* Primary Button - GRADIENT */
+.btn-primary {
+  background: var(--bhurar-gradient);
+  background-size: 200% 200%;
+  color: var(--bhurar-dark-blue);
+  box-shadow: var(--bhurar-glow-cyan);
+}
+
+.btn-primary:hover {
+  background: var(--bhurar-gradient-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 0 40px rgba(25, 230, 255, 0.5);
+}
+
+/* Secondary Button - Outline */
+.btn-secondary {
+  background: transparent;
+  color: var(--bhurar-cyan);
+  border: 2px solid var(--bhurar-cyan);
+}
+
+.btn-secondary:hover {
+  background: rgba(25, 230, 255, 0.1);
+  box-shadow: var(--bhurar-glow-cyan);
+}
+
+/* Dark Button */
+.btn-dark {
+  background: var(--bhurar-navy);
+  color: var(--bhurar-white);
+  border: 1px solid var(--bhurar-border);
+}
+
+.btn-dark:hover {
+  background: var(--bhurar-card-hover);
+  border-color: var(--bhurar-cyan);
+}
+
+/* ============================================
+   🃏 CARDS - BHURAR STYLE
+   ============================================ */
+.card {
+  background: var(--bhurar-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--bhurar-border);
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition-normal);
+}
+
+.card:hover {
+  border-color: var(--bhurar-cyan);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+/* Glass Card */
+.card-glass {
+  background: var(--bhurar-card-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--bhurar-border-light);
+}
+
+/* ============================================
+   📝 INPUTS - BHURAR STYLE
+   ============================================ */
+.input {
+  width: 100%;
+  padding: var(--space-md);
+  font-size: var(--text-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--bhurar-border);
+  border-radius: var(--radius-lg);
+  color: var(--bhurar-white);
+  transition: all var(--transition-fast);
+}
+
+.input::placeholder {
+  color: var(--bhurar-muted);
+}
+
+.input:hover {
+  border-color: var(--bhurar-muted);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--bhurar-cyan);
+  box-shadow: 0 0 0 4px rgba(25, 230, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Light Input (for dark on light) */
+.input-light {
+  background: white;
+  color: var(--bhurar-dark-blue);
+  border-color: #e2e8f0;
+}
+
+.input-light:focus {
+  border-color: var(--bhurar-cyan);
+}
+
+/* ============================================
+   🏷️ BADGES
+   ============================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+}
+
+.badge-cyan {
+  background: rgba(25, 230, 255, 0.15);
+  color: var(--bhurar-cyan);
+  border: 1px solid rgba(25, 230, 255, 0.3);
+}
+
+.badge-success {
+  background: var(--bhurar-success-bg);
+  color: var(--bhurar-success);
+}
+
+.badge-warning {
+  background: var(--bhurar-warning-bg);
+  color: var(--bhurar-warning);
+}
+
+.badge-error {
+  background: var(--bhurar-error-bg);
+  color: var(--bhurar-error);
+}
+
+/* ============================================
+   💡 GLOW EFFECTS
+   ============================================ */
+.glow {
+  box-shadow: var(--bhurar-glow-cyan);
+}
+
+.glow-blue {
+  box-shadow: var(--bhurar-glow-blue);
+}
+
+.glow-purple {
+  box-shadow: var(--bhurar-glow-purple);
+}
+
+.glow-animated {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ============================================
+   🌟 SPECIAL ELEMENTS
+   ============================================ */
+
+/* Logo Glow Effect */
+.logo-glow {
+  filter: drop-shadow(0 0 20px rgba(25, 230, 255, 0.4));
+  transition: filter var(--transition-normal);
+}
+
+.logo-glow:hover {
+  filter: drop-shadow(0 0 30px rgba(25, 230, 255, 0.6));
+}
+
+/* Compass Icon Animation */
+.compass-spin {
+  animation: spin 20s linear infinite;
+}
+
+/* Price Highlight */
+.price {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  color: var(--bhurar-cyan);
+}
+
+.price-large {
+  font-size: var(--text-2xl);
+}
+
+/* Flight Time */
+.flight-time {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--bhurar-white);
+}
+
+/* Airline Code */
+.airline-code {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  color: var(--bhurar-cyan);
+}
+
+/* ============================================
+   📱 RESPONSIVE HELPERS
+   ============================================ */
+@media (max-width: 768px) {
+  :root {
+    --space-lg: 20px;
+    --space-xl: 28px;
+    --space-2xl: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 24px;
+  }
 }

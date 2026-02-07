@@ -1,71 +1,107 @@
-/* Header.module.css */
+/* ============================================
+   BHURAR HEADER - Flight-Tech Navigation
+   ============================================ */
+
 .header {
-    background-color: var(--color-bg-dark);
-    /* #05203c */
-    color: var(--color-text-white);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    position: relative;
-    z-index: 50;
-    font-family: var(--font-family);
+    background: var(--bhurar-dark-blue);
+    border-bottom: 1px solid var(--bhurar-border);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    font-family: var(--font-heading);
+}
+
+/* Subtle Grid Pattern */
+.header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(25, 230, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25, 230, 255, 0.02) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
 }
 
 .container {
-    max-width: 1248px;
+    max-width: var(--container-xl);
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 var(--space-md);
+    position: relative;
 }
 
 @media (min-width: 640px) {
     .container {
-        padding: 0 24px;
+        padding: 0 var(--space-lg);
     }
 }
 
 /* Top Row */
 .topRow {
-    height: 65px;
+    height: var(--header-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+    .topRow {
+        height: var(--header-height-mobile);
+    }
 }
 
 /* Logo */
 .logoLink {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding-right: 32px;
+    gap: var(--space-md);
+    padding-right: var(--space-xl);
     text-decoration: none;
-    color: white;
+    color: var(--bhurar-white);
+    transition: all var(--transition-fast);
+}
+
+.logoLink:hover {
+    transform: scale(1.02);
 }
 
 .logoSvg {
-    height: 25px;
+    height: 32px;
     width: auto;
-    fill: white;
+    fill: var(--bhurar-cyan);
 }
 
 .logoImg {
-    height: 40px;
+    height: 52px;
     width: auto;
     object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(25, 230, 255, 0.4));
+    transition: filter var(--transition-normal);
+}
+
+.logoImg:hover {
+    filter: drop-shadow(0 0 30px rgba(25, 230, 255, 0.6));
 }
 
 @media (min-width: 1024px) {
     .logoSvg {
-        height: 32px;
+        height: 40px;
     }
 
     .logoImg {
-        height: 48px;
+        height: 60px;
     }
 }
 
 .logoText {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.02em;
     display: none;
+    background: var(--bhurar-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 @media (min-width: 1024px) {
@@ -78,24 +114,25 @@
 .actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-sm);
 }
 
 .actionBtn {
     display: none;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: background-color 0.2s;
-    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    color: var(--bhurar-muted);
     background: transparent;
     border: none;
     cursor: pointer;
 }
 
 .actionBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background: rgba(25, 230, 255, 0.1);
+    color: var(--bhurar-cyan);
 }
 
 @media (min-width: 640px) {
@@ -107,20 +144,21 @@
 .langBtn {
     display: none;
     align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: background-color 0.2s;
-    font-size: 14px;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.9);
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--bhurar-muted);
     background: transparent;
     border: none;
     cursor: pointer;
 }
 
 .langBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background: rgba(25, 230, 255, 0.1);
+    color: var(--bhurar-cyan);
 }
 
 @media (min-width: 640px) {
@@ -131,11 +169,12 @@
 
 .flag {
     position: relative;
-    border-radius: 2px;
+    border-radius: 3px;
     overflow: hidden;
-    width: 20px;
-    height: 14px;
+    width: 24px;
+    height: 16px;
     background-color: #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .flagWhite {
@@ -174,27 +213,31 @@
 }
 
 .separator {
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--bhurar-border);
+    font-weight: 300;
 }
 
+/* Login Button - GRADIENT */
 .loginBtn {
     display: none;
     align-items: center;
-    gap: 8px;
-    background-color: #1a3a5c;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    margin-left: 8px;
-    transition: background-color 0.2s;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: white;
+    gap: var(--space-sm);
+    background: var(--bhurar-gradient);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    margin-left: var(--space-sm);
+    transition: all var(--transition-fast);
+    border: none;
+    color: var(--bhurar-dark-blue);
     cursor: pointer;
+    box-shadow: 0 0 20px rgba(25, 230, 255, 0.3);
 }
 
 .loginBtn:hover {
-    background-color: #254a6f;
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(25, 230, 255, 0.5);
 }
 
 @media (min-width: 640px) {
@@ -203,12 +246,20 @@
     }
 }
 
+/* Mobile Menu Button */
 .mobileMenuBtn {
-    padding: 8px;
-    color: rgba(255, 255, 255, 0.9);
+    padding: var(--space-sm);
+    color: var(--bhurar-muted);
     background: transparent;
     border: none;
     cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.mobileMenuBtn:hover {
+    background: rgba(25, 230, 255, 0.1);
+    color: var(--bhurar-cyan);
 }
 
 @media (min-width: 640px) {
@@ -217,43 +268,77 @@
     }
 }
 
-/* Tabs Row */
+/* Navigation Tabs */
 .tabsRow {
     display: flex;
-    gap: 4px;
-    padding-bottom: 4px;
-    margin-top: 4px;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-md);
+    margin-top: var(--space-xs);
 }
 
 .tabBtn {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    border-radius: 9999px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: all 0.2s;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    transition: all var(--transition-fast);
     position: relative;
     background: transparent;
-    border: none;
-    color: white;
+    border: 1px solid transparent;
+    color: var(--bhurar-muted);
     cursor: pointer;
 }
 
 .tabBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background: rgba(25, 230, 255, 0.1);
+    border-color: var(--bhurar-border);
+    color: var(--bhurar-cyan);
 }
 
+/* Active Tab - GRADIENT */
 .tabBtn.active {
-    background-color: #00a698;
-    /* Skyscanner teal */
-    color: white;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    background: var(--bhurar-gradient);
+    color: var(--bhurar-dark-blue);
+    border-color: transparent;
+    box-shadow: 0 0 20px rgba(25, 230, 255, 0.3);
 }
 
 .tabIcon {
     width: 20px;
     height: 20px;
     fill: currentColor;
+}
+
+/* Mobile Menu Overlay */
+.mobileMenu {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 27, 58, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: var(--z-modal);
+    padding: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    animation: fadeIn var(--transition-normal);
+}
+
+.mobileMenuItem {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--bhurar-white);
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    border: 1px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.mobileMenuItem:hover {
+    background: rgba(25, 230, 255, 0.1);
+    border-color: var(--bhurar-border);
+    color: var(--bhurar-cyan);
 }
