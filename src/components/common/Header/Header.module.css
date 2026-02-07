@@ -23,10 +23,11 @@
 
 /* Top Row */
 .topRow {
-    height: 65px;
+    min-height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 8px 0;
 }
 
 /* Logo */
@@ -40,24 +41,24 @@
 }
 
 .logoSvg {
-    height: 25px;
+    height: 32px;
     width: auto;
     fill: white;
 }
 
 .logoImg {
-    height: 40px;
+    height: 50px;
     width: auto;
     object-fit: contain;
 }
 
 @media (min-width: 1024px) {
     .logoSvg {
-        height: 32px;
+        height: 40px;
     }
 
     .logoImg {
-        height: 48px;
+        height: 60px;
     }
 }
 
