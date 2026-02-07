@@ -7,7 +7,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 // Email sender configuration
 // Note: Without a verified domain, use 'onboarding@resend.dev'
 // With verified domain, use 'bookings@yourdomain.com'
-const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'Bhura Travel <onboarding@resend.dev>';
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'bhuraro.com <onboarding@resend.dev>';
 
 // Format date for email
 function formatDate(dateStr: string): string {
@@ -57,7 +57,7 @@ function generateBookingEmailHTML(booking: BookingConfirmation): string {
                         <!-- Header -->
                         <tr>
                             <td style="background: linear-gradient(135deg, #0770e3 0%, #05203c 100%); padding: 32px; text-align: center;">
-                                <h1 style="margin: 0; color: #ffffff; font-size: 28px;">✈️ Bhura Travel</h1>
+                                <h1 style="margin: 0; color: #ffffff; font-size: 28px;">✈️ bhuraro.com</h1>
                                 <p style="margin: 8px 0 0; color: rgba(255,255,255,0.8); font-size: 14px;">Your Booking is Confirmed!</p>
                             </td>
                         </tr>
@@ -69,7 +69,7 @@ function generateBookingEmailHTML(booking: BookingConfirmation): string {
                                     <span style="font-size: 40px;">✓</span>
                                 </div>
                                 <h2 style="margin: 16px 0 8px; color: #00a698; font-size: 24px;">Payment Successful!</h2>
-                                <p style="margin: 0; color: #64748b; font-size: 14px;">Thank you for booking with Bhura Travel</p>
+                                <p style="margin: 0; color: #64748b; font-size: 14px;">Thank you for booking with bhuraro.com</p>
                             </td>
                         </tr>
                         
@@ -220,11 +220,11 @@ function generateBookingEmailHTML(booking: BookingConfirmation): string {
                             <td style="background: #f8fafc; padding: 24px 32px; text-align: center; border-top: 1px solid #e2e8f0;">
                                 <p style="margin: 0 0 8px; font-size: 14px; color: #64748b;">Need Help? Contact our support team</p>
                                 <p style="margin: 0 0 16px; font-size: 14px; color: #0770e3;">
-                                    <a href="mailto:support@bhura-travel.com" style="color: #0770e3; text-decoration: none;">support@bhura-travel.com</a> | 
+                                    <a href="mailto:support@bhuraro.com" style="color: #0770e3; text-decoration: none;">support@bhuraro.com</a> | 
                                     <a href="tel:+911234567890" style="color: #0770e3; text-decoration: none;">+91 123 456 7890</a>
                                 </p>
                                 <p style="margin: 0; font-size: 12px; color: #94a3b8;">
-                                    © ${new Date().getFullYear()} Bhura Travel. All rights reserved.<br>
+                                    © ${new Date().getFullYear()} bhuraro.com. All rights reserved.<br>
                                     This is a demo booking confirmation email.
                                 </p>
                             </td>
@@ -246,7 +246,7 @@ function generateBookingEmailText(booking: BookingConfirmation): string {
     const pricing = booking.pricing;
 
     return `
-BOOKING CONFIRMED - BHURA TRAVEL
+BOOKING CONFIRMED - BHURARO.COM
 ================================
 
 Your booking reference (PNR): ${booking.pnr}
@@ -278,9 +278,9 @@ IMPORTANT INFORMATION
 • Carry a valid government-issued photo ID
 • Keep your PNR (${booking.pnr}) handy for check-in
 
-Need help? Contact us at support@bhura-travel.com
+Need help? Contact us at support@bhuraro.com
 
-© ${new Date().getFullYear()} Bhura Travel. All rights reserved.
+© ${new Date().getFullYear()} bhuraro.com. All rights reserved.
 This is a demo booking confirmation email.
     `.trim();
 }
@@ -294,7 +294,7 @@ export async function sendBookingConfirmationEmail(
         const { data, error } = await resend.emails.send({
             from: FROM_EMAIL,
             to: toEmail,
-            subject: `✈️ Booking Confirmed! Your PNR: ${booking.pnr} | Bhura Travel`,
+            subject: `✈️ Booking Confirmed! Your PNR: ${booking.pnr} | bhuraro.com`,
             html: generateBookingEmailHTML(booking),
             text: generateBookingEmailText(booking),
         });
@@ -322,7 +322,7 @@ export async function sendBookingCancellationEmail(
         const { data, error } = await resend.emails.send({
             from: FROM_EMAIL,
             to: toEmail,
-            subject: `Booking Cancelled - PNR: ${pnr} | Bhura Travel`,
+            subject: `Booking Cancelled - PNR: ${pnr} | bhuraro.com`,
             html: `
                 <h1>Booking Cancelled</h1>
                 <p>Your booking with PNR <strong>${pnr}</strong> has been cancelled.</p>

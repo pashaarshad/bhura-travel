@@ -16,20 +16,20 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Bhura Travel - Book Cheap Flights, Hotels & Car Hire',
-  description: 'Find and book cheap flights, compare prices from hundreds of airlines, and save on your next trip with Bhura Travel. Search hotels and car hire deals.',
+  title: 'bhuraro.com - Book Cheap Flights, Hotels & Car Hire',
+  description: 'Find and book cheap flights, compare prices from hundreds of airlines, and save on your next trip with bhuraro.com. Search hotels and car hire deals.',
   keywords: 'cheap flights, flight booking, hotels, car hire, travel deals, airfare comparison',
-  authors: [{ name: 'Bhura Travel' }],
+  authors: [{ name: 'bhuraro.com' }],
   openGraph: {
-    title: 'Bhura Travel - Book Cheap Flights, Hotels & Car Hire',
+    title: 'bhuraro.com - Book Cheap Flights, Hotels & Car Hire',
     description: 'Find and book cheap flights from hundreds of airlines. Compare prices and save on your next trip.',
     type: 'website',
     locale: 'en_IN',
-    siteName: 'Bhura Travel',
+    siteName: 'bhuraro.com',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bhura Travel - Book Cheap Flights, Hotels & Car Hire',
+    title: 'bhuraro.com - Book Cheap Flights, Hotels & Car Hire',
     description: 'Find and book cheap flights from hundreds of airlines.',
   },
 };

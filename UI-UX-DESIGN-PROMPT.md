@@ -1150,7 +1150,7 @@ Background:
   - Accent: Logo colors (subtle)
   - Optional: Abstract shapes derived from logo geometry
 Content:
-  - Headline: "Discover Your Next Adventure" or "Fly Smarter, Book Better"
+  - Headline: "Millions of cheap flights. One simple search."
   - Subheadline: "Compare prices from 900+ airlines worldwide"
   - Search Widget: Prominent, centered
 ```

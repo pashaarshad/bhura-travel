@@ -105,7 +105,7 @@ export default function Footer() {
                     <div className={styles.bottomBar}>
                         <div>
                             <p className={styles.tagline}>Cheap flight booking from anywhere, to everywhere.</p>
-                            <p className={styles.copyright}>© Skyscanner Ltd 2002 – 2026</p>
+                            <p className={styles.copyright}>© bhuraro.com 2024 – 2026 · <a href="mailto:support@bhuraro.com" style={{ color: 'inherit', textDecoration: 'none' }}>support@bhuraro.com</a></p>
                         </div>
 
                         {/* Social */}

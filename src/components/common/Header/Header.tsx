@@ -48,9 +48,9 @@ export default function Header() {
                     <Link href="/" className={styles.logoLink}>
                         <Image
                             src="/images/logo_with_png.png"
-                            alt="Bhura Travel Logo"
-                            width={180}
-                            height={60}
+                            alt="bhuraro.com Logo"
+                            width={240}
+                            height={80}
                             className={styles.logoImg}
                             priority
                         />
