@@ -58,9 +58,9 @@ export default function Header() {
 
                     {/* Right Actions */}
                     <div className={styles.actions}>
-                        <button className={styles.actionBtn}>
+                        <Link href="/help" className={styles.actionBtn}>
                             Help
-                        </button>
+                        </Link>
 
                         <button className={styles.langBtn}>
                             <div className={styles.flag}>
