@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useBookingStore } from '@/store/bookingStore';
+import PayPalCheckout from '../PayPalCheckout/PayPalCheckout';
 import styles from './PaymentForm.module.css';
 
 // Icons
@@ -30,15 +31,22 @@ const WalletIcon = () => (
     </svg>
 );
 
+const PayPalIcon = () => (
+    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+        <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72c.055-.31.326-.54.641-.54h7.188c2.411 0 4.138.554 5.138 1.645.966 1.037 1.228 2.445.799 4.189-.572 2.3-2.056 3.929-4.415 4.847-1.16.45-2.524.678-4.058.678H8.69l-1.614 6.798zm12.17-13.57c-.082.319-.123.622-.13.904.223 2.631-1.573 4.246-4.463 4.246h-.903a.614.614 0 0 0-.607.517L12.326 18h3.278a.61.61 0 0 0 .604-.512l.56-2.762a.614.614 0 0 1 .607-.52h1.027c3.196 0 5.38-1.746 6.095-4.439.317-1.193.162-2.216-.377-3z" />
+    </svg>
+);
+
 const LockIcon = () => (
     <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
         <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
     </svg>
 );
 
-type PaymentMethod = 'card' | 'upi' | 'netbanking' | 'wallet';
+type PaymentMethod = 'card' | 'upi' | 'netbanking' | 'wallet' | 'paypal';
 
 const PAYMENT_METHODS = [
+    { id: 'paypal' as PaymentMethod, name: 'PayPal', icon: PayPalIcon, recommended: true },
     { id: 'card' as PaymentMethod, name: 'Credit/Debit Card', icon: CardIcon },
     { id: 'upi' as PaymentMethod, name: 'UPI', icon: UpiIcon },
     { id: 'netbanking' as PaymentMethod, name: 'Net Banking', icon: BankIcon },
@@ -69,9 +77,10 @@ interface PaymentFormProps {
 export default function PaymentForm({ onPay, isProcessing }: PaymentFormProps) {
     const { pricing, promoCode, applyPromoCode, removePromoCode, isLoading } = useBookingStore();
 
-    const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>('card');
+    const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>('paypal');
     const [promoInput, setPromoInput] = useState('');
     const [promoError, setPromoError] = useState('');
+    const [paypalSuccess, setPaypalSuccess] = useState(false);
 
     // Card form state
     const [cardDetails, setCardDetails] = useState({
@@ -118,6 +127,20 @@ export default function PaymentForm({ onPay, isProcessing }: PaymentFormProps) {
             return v.substring(0, 2) + '/' + v.substring(2, 4);
         }
         return v;
+    };
+
+    const handlePayPalSuccess = (details: { id: string; payer: { email_address: string } }) => {
+        console.log('PayPal payment successful:', details);
+        setPaypalSuccess(true);
+        // Trigger the normal booking flow after PayPal success
+        setTimeout(() => {
+            onPay();
+        }, 500);
+    };
+
+    const handlePayPalError = (error: unknown) => {
+        console.error('PayPal payment error:', error);
+        setPromoError('PayPal payment failed. Please try again.');
     };
 
     return (
@@ -213,14 +236,34 @@ export default function PaymentForm({ onPay, isProcessing }: PaymentFormProps) {
                         <button
                             key={method.id}
                             type="button"
-                            className={`${styles.methodTab} ${selectedMethod === method.id ? styles.active : ''}`}
+                            className={`${styles.methodTab} ${selectedMethod === method.id ? styles.active : ''} ${method.recommended ? styles.recommended : ''}`}
                             onClick={() => setSelectedMethod(method.id)}
                         >
                             <method.icon />
                             <span>{method.name}</span>
+                            {method.recommended && <span className={styles.badge}>Recommended</span>}
                         </button>
                     ))}
                 </div>
+
+                {/* PayPal Checkout */}
+                {selectedMethod === 'paypal' && (
+                    <div className={styles.methodForm}>
+                        {paypalSuccess ? (
+                            <div className={styles.successMessage}>
+                                <span className={styles.checkmark}>✓</span>
+                                <p>PayPal payment successful! Completing your booking...</p>
+                            </div>
+                        ) : (
+                            <PayPalCheckout
+                                amount={pricing.totalFare}
+                                onSuccess={handlePayPalSuccess}
+                                onError={handlePayPalError}
+                                disabled={isProcessing}
+                            />
+                        )}
+                    </div>
+                )}
 
                 {/* Card Form */}
                 {selectedMethod === 'card' && (
@@ -358,36 +401,40 @@ export default function PaymentForm({ onPay, isProcessing }: PaymentFormProps) {
                 )}
             </div>
 
-            {/* Pay Button */}
-            <div className={styles.paySection}>
-                <button
-                    type="button"
-                    className={styles.payBtn}
-                    onClick={onPay}
-                    disabled={isProcessing}
-                >
-                    {isProcessing ? (
-                        <>
-                            <span className={styles.spinner}></span>
-                            Processing...
-                        </>
-                    ) : (
-                        <>
-                            <LockIcon />
-                            Pay ₹{pricing.totalFare.toLocaleString()}
-                        </>
-                    )}
-                </button>
-                <p className={styles.secureText}>
-                    <LockIcon /> Your payment is secured with 256-bit SSL encryption
-                </p>
-            </div>
+            {/* Pay Button - Show for non-PayPal methods */}
+            {selectedMethod !== 'paypal' && (
+                <div className={styles.paySection}>
+                    <button
+                        type="button"
+                        className={styles.payBtn}
+                        onClick={onPay}
+                        disabled={isProcessing}
+                    >
+                        {isProcessing ? (
+                            <>
+                                <span className={styles.spinner}></span>
+                                Processing...
+                            </>
+                        ) : (
+                            <>
+                                <LockIcon />
+                                Pay ₹{pricing.totalFare.toLocaleString()}
+                            </>
+                        )}
+                    </button>
+                    <p className={styles.secureText}>
+                        <LockIcon /> Your payment is secured with 256-bit SSL encryption
+                    </p>
+                </div>
+            )}
 
-            {/* Demo Notice */}
-            <div className={styles.demoNotice}>
-                <strong>🎭 Demo Mode</strong>
-                <p>This is a demo payment. No real transaction will occur. Click "Pay" to simulate a successful booking.</p>
-            </div>
+            {/* Demo Notice - Show for non-PayPal methods */}
+            {selectedMethod !== 'paypal' && (
+                <div className={styles.demoNotice}>
+                    <strong>🎭 Demo Mode</strong>
+                    <p>This is a demo payment. No real transaction will occur. Click &quot;Pay&quot; to simulate a successful booking.</p>
+                </div>
+            )}
         </div>
     );
 }
