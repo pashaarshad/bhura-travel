@@ -33,10 +33,10 @@ export default function Footer() {
                         <div>
                             <h4 className={styles.seoColumnH4}>Our international sites</h4>
                             <div className={styles.seoLinks}>
-                                <a href="#" className={styles.seoLink}>Skyscanner UK</a>
-                                <a href="#" className={styles.seoLink}>Skyscanner USA</a>
-                                <a href="#" className={styles.seoLink}>Skyscanner Australia</a>
-                                <a href="#" className={styles.seoLink}>Skyscanner Germany</a>
+                                <a href="#" className={styles.seoLink}>bhuraro.com UK</a>
+                                <a href="#" className={styles.seoLink}>bhuraro.com USA</a>
+                                <a href="#" className={styles.seoLink}>bhuraro.com Australia</a>
+                                <a href="#" className={styles.seoLink}>bhuraro.com Germany</a>
                             </div>
                         </div>
                     </div>

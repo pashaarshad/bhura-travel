@@ -3,6 +3,14 @@
 import React, { useState } from 'react';
 import { Header } from '@/components/common/Header';
 import { Footer } from '@/components/common/Footer';
+import {
+    SearchingIcon,
+    PricesIcon,
+    BookingsIcon,
+    TravellingIcon,
+    AboutIcon,
+    PrivacyIcon
+} from '@/components/common/HelpIcons';
 import styles from './help.module.css';
 
 // Icons
@@ -38,12 +46,12 @@ const ChevronDownIcon = () => (
 
 // Topic data
 const topics = [
-    { id: 'searching', title: 'Searching', icon: '🔍', description: 'How to search for flights, hotels, and car hire' },
-    { id: 'prices', title: 'Prices', icon: '💰', description: 'Understanding prices, fees, and payment options' },
-    { id: 'bookings', title: 'Bookings', icon: '📋', description: 'Managing your bookings and reservations' },
-    { id: 'travelling', title: 'Travelling', icon: '✈️', description: 'Travel documents, luggage, and airport info' },
-    { id: 'about', title: 'About', icon: '🏢', description: 'About bhuraro.com and our services' },
-    { id: 'privacy', title: 'Privacy, Trust and Online Safety', icon: '🔒', description: 'Your data and online security' },
+    { id: 'searching', title: 'Searching', icon: <SearchingIcon />, description: 'How to search for flights, hotels, and car hire' },
+    { id: 'prices', title: 'Prices', icon: <PricesIcon />, description: 'Understanding prices, fees, and payment options' },
+    { id: 'bookings', title: 'Bookings', icon: <BookingsIcon />, description: 'Managing your bookings and reservations' },
+    { id: 'travelling', title: 'Travelling', icon: <TravellingIcon />, description: 'Travel documents, luggage, and airport info' },
+    { id: 'about', title: 'About', icon: <AboutIcon />, description: 'About bhuraro.com and our services' },
+    { id: 'privacy', title: 'Privacy, Trust and Online Safety', icon: <PrivacyIcon />, description: 'Your data and online security' },
 ];
 
 // FAQ data by category

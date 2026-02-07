@@ -22,14 +22,14 @@ export default function FAQ() {
     const [openItems, setOpenItems] = useState<Set<number>>(new Set());
 
     const leftColumn: FAQItem[] = [
-        { question: "How does Skyscanner work?", answer: "Skyscanner searches millions of flights, hotels, and car hire deals to find you the best prices." },
-        { question: "How can I find the cheapest flight using Skyscanner?", answer: "Use our 'Everywhere' search to find the cheapest destinations." },
-        { question: "Do I book my flight with Skyscanner?", answer: "Skyscanner is a search engine - we redirect you to their site to complete your booking." },
+        { question: "How does bhuraro.com work?", answer: "bhuraro.com searches millions of flights, hotels, and car hire deals to find you the best prices." },
+        { question: "How can I find the cheapest flight using bhuraro.com?", answer: "Use our 'Everywhere' search to find the cheapest destinations." },
+        { question: "Do I book my flight with bhuraro.com?", answer: "bhuraro.com is a search engine - we redirect you to their site to complete your booking." },
         { question: "What happens after I have booked my flight?", answer: "You'll receive a confirmation email from the airline or travel agent." },
     ];
 
     const rightColumn: FAQItem[] = [
-        { question: "Does Skyscanner do hotels too?", answer: "Yes! Skyscanner searches and compares hotel deals from hundreds of travel sites." },
+        { question: "Does bhuraro.com do hotels too?", answer: "Yes! bhuraro.com searches and compares hotel deals from hundreds of travel sites." },
         { question: "What about car hire?", answer: "We compare car hire prices from all the major brands and local suppliers." },
         { question: "Can I book a flexible flight ticket?", answer: "Many airlines offer flexible tickets. Look for the 'flexible' tag." },
         { question: "Can I book flights that emit less CO₂?", answer: "Look for our 'Greener choice' labels on flights that emit less CO₂." },
