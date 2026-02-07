@@ -208,7 +208,7 @@ export default function Hero() {
                 </div>
 
                 <h1 className={styles.headline}>
-                    {activeService === 'flights' && "Millions of cheap flights. One simple search."}
+                    {activeService === 'flights' && "Discover Your Next Adventure"}
                     {activeService === 'hotels' && "Find the best places to stay."}
                     {activeService === 'cars' && "Car hire for any kind of trip."}
                 </h1>
