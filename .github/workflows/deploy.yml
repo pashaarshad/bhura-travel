@@ -18,25 +18,42 @@ jobs:
           debug: true
           sync: true
           script: |
-            # Navigate to your project directory
-            # IMPORTANT: Re-check this path in your Hostinger File Manager
-            cd domains/bhuraro.com/public_html || mkdir -p domains/bhuraro.com/public_html && cd domains/bhuraro.com/public_html
+            echo "--- Current Directory ---"
+            pwd
             
-            # Use Git to get latest code
-            if [ -d ".git" ]; then
-              git pull origin main
+            # Auto-detect Hostinger path
+            if [ -d "domains/bhuraro.com/public_html" ]; then
+              TARGET_DIR="domains/bhuraro.com/public_html"
+            elif [ -d "public_html" ]; then
+              TARGET_DIR="public_html"
             else
-              git clone git@github.com:${{ github.repository }}.git .
+              TARGET_DIR="."
             fi
-
-            # Create .env file from GitHub Secret
+            
+            echo "Moving to: $TARGET_DIR"
+            cd $TARGET_DIR
+            
+            # Setup Git if missing
+            if [ ! -d ".git" ]; then
+              echo "Initializing git repository..."
+              git init
+              git remote add origin https://github.com/${{ github.repository }}.git
+            fi
+            
+            # Create .env file
             echo "${{ secrets.ENV_FILE }}" > .env
             
-            # Install dependencies and Build
+            # Sync code
+            echo "Updating code from master..."
+            git fetch origin master
+            git reset --hard origin/master
+            
+            # Install and Build
+            echo "Installing dependencies..."
             npm install --production=false
+            
+            echo "Building project..."
             npm run build
             
-            # Note: Hostinger Node.js apps usually look for server.js in the root.
-            # Next.js standalone mode generates server.js in .next/standalone.
-            # You might need to move or symlink it based on Hostinger UI settings.
-            echo "Deployment complete!"
+            echo "Deployment finished successfully!"
+            ls -la
