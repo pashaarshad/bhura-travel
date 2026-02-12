@@ -49,6 +49,18 @@ export const API_CONFIG = {
         },
     },
 
+    // Travelpayouts (Aviasales/Jetradar) Configuration
+    travelpayouts: {
+        baseUrl: 'https://api.travelpayouts.com/v1',
+        apiKey: process.env.TRAVELPAYOUTS_ACCESS_TOKEN || '',
+        endpoints: {
+            pricesCheap: '/prices/cheap',
+            pricesDirect: '/prices/direct',
+            dataAirlines: '/data/en/airlines.json',
+            dataAirports: '/data/en/airports.json',
+        },
+    },
+
     // Mock API for development/testing
     mock: {
         baseUrl: '/api',
@@ -112,6 +124,14 @@ export function getActiveAPIConfig() {
         return {
             provider: 'amadeus' as const,
             config: API_CONFIG.amadeus,
+        };
+    }
+
+    // Check if Travelpayouts API is configured
+    if (API_CONFIG.travelpayouts.apiKey) {
+        return {
+            provider: 'travelpayouts' as const,
+            config: API_CONFIG.travelpayouts,
         };
     }
 

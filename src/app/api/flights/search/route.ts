@@ -131,14 +131,38 @@ export async function GET(request: NextRequest) {
                 },
             });
         }
+
+        if (apiConfig.provider === 'travelpayouts') {
+            const { searchFlightsTravelpayouts } = await import('@/lib/travelpayouts');
+            const flights = await searchFlightsTravelpayouts({
+                origin,
+                destination,
+                departureDate,
+                returnDate: returnDate || undefined,
+            });
+
+            return NextResponse.json({
+                success: true,
+                data: {
+                    flights,
+                    meta: {
+                        origin,
+                        destination,
+                        departureDate,
+                        returnDate,
+                        adults,
+                        totalResults: flights.length,
+                        currency: flights[0]?.currency || 'INR',
+                        provider: 'travelpayouts',
+                    },
+                },
+            });
+        }
     } catch (error) {
-        console.error('Failed to fetch from Duffel:', error);
-        // Fallback to mock data if Duffel fails or is not configured
+        console.error('API Search Error:', error);
     }
 
-    // Simulate API delay for mock data
-    await new Promise((resolve) => setTimeout(resolve, 500));
-
+    // Fallback to mock data
     const flights = generateMockFlights(origin, destination, departureDate, returnDate, adults);
 
     return NextResponse.json({
@@ -153,7 +177,7 @@ export async function GET(request: NextRequest) {
                 adults,
                 totalResults: flights.length,
                 currency: 'INR',
-                market: 'IN',
+                provider: 'mock',
             },
         },
     });

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import Providers from './providers';
+import Script from 'next/script';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -45,6 +46,22 @@ export default function RootLayout({
         <Providers>
           {children}
         </Providers>
+        <Script
+          id="custom-loader-script"
+          strategy="afterInteractive"
+          data-noptimize="1"
+          data-cfasync="false"
+          data-wpfc-render="false"
+        >
+          {`
+            (function () {
+                var script = document.createElement("script");
+                script.async = 1;
+                script.src = 'https://emrld.cc/NDk3ODA4.js?t=497808';
+                document.head.appendChild(script);
+            })();
+          `}
+        </Script>
       </body>
     </html>
   );
