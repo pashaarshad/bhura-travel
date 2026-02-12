@@ -103,9 +103,15 @@ export default function Footer() {
 
                     {/* Bottom */}
                     <div className={styles.bottomBar}>
-                        <div>
-                            <p className={styles.tagline}>Cheap flight booking from anywhere, to everywhere.</p>
-                            <p className={styles.copyright}>© bhuraro.com 2024 – 2026 · <a href="mailto:support@bhuraro.com" style={{ color: 'inherit', textDecoration: 'none' }}>support@bhuraro.com</a></p>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                            <div>
+                                <p className={styles.tagline}>Cheap flight booking from anywhere, to everywhere.</p>
+                                <p className={styles.copyright}>
+                                    © bhuraro.com 2024 – 2026 · <a href="mailto:support@bhuraro.com" style={{ color: 'inherit', textDecoration: 'none' }}>support@bhuraro.com</a>
+                                    <span style={{ margin: '0 8px', opacity: 0.5 }}>|</span>
+                                    <span className={styles.apiStatus}>Live API</span>
+                                </p>
+                            </div>
                         </div>
 
                         {/* Social */}
