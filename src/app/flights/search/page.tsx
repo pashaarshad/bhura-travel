@@ -104,10 +104,15 @@ function SearchResultsContent() {
     };
 
     // State
+    const [isMounted, setIsMounted] = useState(false);
     const [flights, setFlights] = useState<FlightResult[]>([]);
     const [loading, setLoading] = useState(true);
     const [progress, setProgress] = useState(0);
     const [selectedDateIndex, setSelectedDateIndex] = useState(3);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
     const [filters, setFilters] = useState({
         stops: { direct: true, oneStop: true, twoPlus: true },
         airlines: Object.keys(AIRLINES).reduce((acc, key) => ({ ...acc, [key]: true }), {} as Record<string, boolean>),
@@ -118,18 +123,18 @@ function SearchResultsContent() {
 
     // Generate date options
     const dateOptions = Array.from({ length: 7 }, (_, i) => {
-        const date = addDays(parseISO(departureDate), i - 3);
+        // Use a stable base date if departureDate is not yet available to avoid SSR mismatch
+        const baseDate = departureDate ? parseISO(departureDate) : new Date(2025, 0, 1);
+        const date = addDays(baseDate, i - 3);
         const dateStr = format(date, 'yyyy-MM-dd');
 
-        // Create a deterministic "random" price based on the date string
-        // This prevents hydration errors by ensuring server and client generate the same price
         const seed = dateStr.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
         const deterministicRandom = (Math.sin(seed) + 1) / 2;
 
         return {
             date: dateStr,
-            display: format(date, 'd MMM'),
-            dayName: format(date, 'EEE'),
+            display: isMounted ? format(date, 'd MMM') : '...',
+            dayName: isMounted ? format(date, 'EEE') : '...',
             price: 5000 + Math.floor(deterministicRandom * 5000),
         };
     });
@@ -261,7 +266,7 @@ function SearchResultsContent() {
                 {/* Filters Sidebar */}
                 <aside className={styles.filters}>
                     <div className={styles.filterSection}>
-                        <button className={styles.priceAlertBtn}>
+                        <button className={styles.priceAlertBtn} suppressHydrationWarning>
                             🔔 Get Price Alerts
                         </button>
                     </div>
@@ -452,15 +457,14 @@ function SearchResultsContent() {
                             <div className={styles.flightInfo}>
                                 {/* Outbound */}
                                 <div className={styles.flightLeg}>
-                                    <div className={styles.airlineBadge} style={{
-                                        backgroundColor: AIRLINES[flight.outbound.airline]?.color || '#666',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '8px'
-                                    }}>
+                                    <div className={styles.airlineBadge}>
                                         {flight.outbound.airlineLogo ? (
-                                            <img src={flight.outbound.airlineLogo} alt={flight.outbound.airline} style={{ height: '16px' }} />
-                                        ) : flight.outbound.airline}
+                                            <img src={flight.outbound.airlineLogo} alt={flight.outbound.airline} style={{ height: '32px', maxWidth: '100%', objectFit: 'contain' }} />
+                                        ) : (
+                                            <span style={{ color: AIRLINES[flight.outbound.airline]?.color || '#0770e3', fontWeight: 'bold' }}>
+                                                {flight.outbound.airline}
+                                            </span>
+                                        )}
                                     </div>
                                     <div className={styles.legDetails}>
                                         <div className={styles.legTime}>
@@ -484,15 +488,14 @@ function SearchResultsContent() {
                                 {/* Return (if round trip) */}
                                 {flight.inbound && (
                                     <div className={styles.flightLeg}>
-                                        <div className={styles.airlineBadge} style={{
-                                            backgroundColor: AIRLINES[flight.inbound.airline]?.color || '#666',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '8px'
-                                        }}>
+                                        <div className={styles.airlineBadge}>
                                             {flight.inbound.airlineLogo ? (
-                                                <img src={flight.inbound.airlineLogo} alt={flight.inbound.airline} style={{ height: '16px' }} />
-                                            ) : flight.inbound.airline}
+                                                <img src={flight.inbound.airlineLogo} alt={flight.inbound.airline} style={{ height: '32px', maxWidth: '100%', objectFit: 'contain' }} />
+                                            ) : (
+                                                <span style={{ color: AIRLINES[flight.inbound.airline]?.color || '#0770e3', fontWeight: 'bold' }}>
+                                                    {flight.inbound.airline}
+                                                </span>
+                                            )}
                                         </div>
                                         <div className={styles.legDetails}>
                                             <div className={styles.legTime}>
@@ -514,11 +517,10 @@ function SearchResultsContent() {
                                     </div>
                                 )}
                             </div>
-
                             <div className={styles.flightPrice}>
                                 <button className={styles.favoriteBtn}>♡</button>
                                 <div className={styles.priceAmount}>
-                                    <span className={styles.dealCount}>{Math.floor(Math.random() * 15) + 5} deals from</span>
+                                    <span className={styles.dealCount}>{(flight.price?.toString().length || 5) + 3} deals from</span>
                                     <strong>
                                         {flight.currency === 'INR' ? '₹' : flight.currency + ' '}
                                         {flight.price.toLocaleString(flight.currency === 'INR' ? 'en-IN' : 'en-US')}
@@ -527,6 +529,7 @@ function SearchResultsContent() {
                                 <button
                                     className={styles.selectBtn}
                                     onClick={() => handleSelectFlight(flight)}
+                                    suppressHydrationWarning
                                 >
                                     Select →
                                 </button>
@@ -557,7 +560,7 @@ function SearchResultsContent() {
                         <div className={styles.trackContent}>
                             <h3>Like these flights?</h3>
                             <p>We&apos;ll let you know when prices go up or down.</p>
-                            <button className={styles.trackBtn}>Track prices</button>
+                            <button className={styles.trackBtn} suppressHydrationWarning>Track prices</button>
                         </div>
                         <div className={styles.trackImage}>📱</div>
                     </div>
@@ -573,13 +576,13 @@ function SearchResultsContent() {
                         </div>
                         <h3>Found flights? Now find a hotel</h3>
                         <p>Get results from all the top hotel sites right here on Bhura Travel.</p>
-                        <button className={styles.promoBtn}>Explore hotels</button>
+                        <button className={styles.promoBtn} suppressHydrationWarning>Explore hotels</button>
                     </div>
                 </aside>
-            </div>
+            </div >
 
             <Footer />
-        </div>
+        </div >
     );
 }
 
