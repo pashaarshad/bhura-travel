@@ -11,8 +11,15 @@ export interface APIConfig {
 // NEXT_PUBLIC_SKYSCANNER_API_KEY=your_key_here
 // NEXT_PUBLIC_AMADEUS_API_KEY=your_key_here
 // NEXT_PUBLIC_AMADEUS_API_SECRET=your_secret_here
+// NEXT_PUBLIC_DUFFEL_ACCESS_TOKEN=your_token_here
 
 export const API_CONFIG = {
+    // Duffel API Configuration (Preferred)
+    duffel: {
+        baseUrl: 'https://api.duffel.com',
+        apiKey: process.env.NEXT_PUBLIC_DUFFEL_ACCESS_TOKEN || '',
+    },
+
     // Skyscanner RapidAPI Configuration
     skyscanner: {
         baseUrl: 'https://skyscanner-api.p.rapidapi.com/v3',
@@ -84,6 +91,14 @@ export const DATE_CONFIG = {
 
 // Helper function to get active API config
 export function getActiveAPIConfig() {
+    // Check if Duffel API is configured
+    if (API_CONFIG.duffel.apiKey) {
+        return {
+            provider: 'duffel' as const,
+            config: API_CONFIG.duffel,
+        };
+    }
+
     // Check if Skyscanner API is configured
     if (API_CONFIG.skyscanner.apiKey) {
         return {

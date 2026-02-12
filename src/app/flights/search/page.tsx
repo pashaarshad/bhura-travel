@@ -135,32 +135,63 @@ function SearchResultsContent() {
     });
 
     useEffect(() => {
-        // Simulate API call with Progress Bar
+        let isMounted = true;
         setLoading(true);
         setProgress(0);
 
-        let currentProgress = 0;
-        // Increment progress every 50ms to simulate scanning providers
+        // Simulate progress bar while waiting for real API
         const interval = setInterval(() => {
-            currentProgress += Math.floor(Math.random() * 3) + 1;
-            if (currentProgress > 45) currentProgress = 45;
-            setProgress(currentProgress);
-        }, 50);
+            setProgress((prev) => {
+                if (prev >= 90) return prev;
+                return prev + Math.floor(Math.random() * 5) + 1;
+            });
+        }, 200);
 
-        const startTime = Date.now();
-        setTimeout(() => {
+        const fetchFlights = async () => {
+            try {
+                const params = new URLSearchParams({
+                    origin,
+                    destination,
+                    departureDate,
+                    adults: String(adults),
+                    cabinClass,
+                });
+                if (returnDate) params.append('returnDate', returnDate);
+
+                const response = await fetch(`/api/flights/search?${params.toString()}`);
+                const result = await response.json();
+
+                if (!isMounted) return;
+
+                if (result.success && result.data.flights) {
+                    setFlights(result.data.flights);
+                    showToast(`Found ${result.data.flights.length} flights`, 'success');
+                } else {
+                    throw new Error(result.error || 'Failed to fetch flights');
+                }
+            } catch (error) {
+                console.error('Search error:', error);
+                if (isMounted) {
+                    showToast('Error searching for flights. Showing demo results.', 'error');
+                    // Fallback to local mock only on hard failure
+                    setFlights(generateMockFlights(origin, destination));
+                }
+            } finally {
+                if (isMounted) {
+                    setProgress(100);
+                    setLoading(false);
+                    clearInterval(interval);
+                }
+            }
+        };
+
+        fetchFlights();
+
+        return () => {
+            isMounted = false;
             clearInterval(interval);
-            setProgress(45);
-
-            const results = generateMockFlights(origin, destination);
-            setFlights(results);
-            setLoading(false);
-            const duration = Date.now() - startTime;
-            showToast(`Found ${results.length} flights in ${duration}ms`, 'success');
-        }, 2000);
-
-        return () => clearInterval(interval);
-    }, [origin, destination, departureDate, showToast]);
+        };
+    }, [origin, destination, departureDate, returnDate, adults, cabinClass, showToast]);
 
     const filteredFlights = flights.filter((flight) => {
         // Filter by stops

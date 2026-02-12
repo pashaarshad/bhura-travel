@@ -87,13 +87,56 @@ function generateMockFlights(
 export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
 
-    const origin = searchParams.get('origin') || 'DEL';
-    const destination = searchParams.get('destination') || 'BOM';
+    const extractIata = (str: string) => {
+        const match = str.match(/\(([A-Z]{3})\)/);
+        return match ? match[1] : str.substring(0, 3).toUpperCase();
+    };
+
+    const origin = extractIata(searchParams.get('origin') || 'DEL');
+    const destination = extractIata(searchParams.get('destination') || 'BOM');
     const departureDate = searchParams.get('departureDate') || new Date().toISOString().split('T')[0];
     const returnDate = searchParams.get('returnDate');
     const adults = parseInt(searchParams.get('adults') || '1');
+    const cabinClass = (searchParams.get('cabinClass') as any) || 'economy';
 
-    // Simulate API delay
+    try {
+        const { getActiveAPIConfig } = await import('@/config/api');
+        const apiConfig = getActiveAPIConfig();
+
+        if (apiConfig.provider === 'duffel') {
+            const { searchFlightsDuffel } = await import('@/lib/duffel');
+            const flights = await searchFlightsDuffel({
+                origin,
+                destination,
+                departureDate,
+                returnDate: returnDate || undefined,
+                adults,
+                cabinClass,
+            });
+
+            return NextResponse.json({
+                success: true,
+                data: {
+                    flights,
+                    meta: {
+                        origin,
+                        destination,
+                        departureDate,
+                        returnDate,
+                        adults,
+                        totalResults: flights.length,
+                        currency: flights[0]?.currency || 'INR',
+                        provider: 'duffel',
+                    },
+                },
+            });
+        }
+    } catch (error) {
+        console.error('Failed to fetch from Duffel:', error);
+        // Fallback to mock data if Duffel fails or is not configured
+    }
+
+    // Simulate API delay for mock data
     await new Promise((resolve) => setTimeout(resolve, 500));
 
     const flights = generateMockFlights(origin, destination, departureDate, returnDate, adults);

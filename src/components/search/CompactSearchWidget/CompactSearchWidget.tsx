@@ -117,8 +117,8 @@ function CompactSearchWidgetInner() {
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
         const params = new URLSearchParams();
-        params.set('from', originQuery);
-        params.set('to', destQuery);
+        params.set('origin', originQuery);
+        params.set('destination', destQuery);
         params.set('date', departureDate || format(addDays(new Date(), 1), 'yyyy-MM-dd'));
         if (returnDate) params.set('return', returnDate);
         params.set('adults', passengers.adults.toString());

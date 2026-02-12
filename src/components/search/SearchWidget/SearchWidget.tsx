@@ -186,7 +186,7 @@ export default function SearchWidget() {
             directOnly: flightSearch.directOnly.toString(),
         });
 
-        router.push(`/flights?${params.toString()}`);
+        router.push(`/flights/search?${params.toString()}`);
     };
 
     return (
