@@ -26,6 +26,9 @@ jobs:
             else
               git clone git@github.com:${{ github.repository }}.git .
             fi
+
+            # Create .env file from GitHub Secret
+            echo "${{ secrets.ENV_FILE }}" > .env
             
             # Install dependencies and Build
             npm install --production=false
