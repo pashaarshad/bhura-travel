@@ -16,44 +16,39 @@ jobs:
           key: ${{ secrets.HOSTINGER_KEY }}
           port: 65002
           debug: true
-          sync: true
           script: |
-            echo "--- Current Directory ---"
+            # 1. Navigate to the correct folder
+            echo "Locating public_html..."
+            if [ -d "domains/bhuraro.com/public_html" ]; then
+              cd domains/bhuraro.com/public_html
+            elif [ -d "public_html" ]; then
+              cd public_html
+            else
+              echo "Error: Could not find public_html folder"
+              exit 1
+            fi
+            
             pwd
             
-            # Auto-detect Hostinger path
-            if [ -d "domains/bhuraro.com/public_html" ]; then
-              TARGET_DIR="domains/bhuraro.com/public_html"
-            elif [ -d "public_html" ]; then
-              TARGET_DIR="public_html"
-            else
-              TARGET_DIR="."
-            fi
+            # 2. Clean up old files for a fresh start
+            echo "Cleaning existing files..."
+            rm -rf .git src public app components lib styles next.config.ts package.json package-lock.json tsconfig.json .next
             
-            echo "Moving to: $TARGET_DIR"
-            cd $TARGET_DIR
+            # 3. Clone the private repository using the SSH key already on the server
+            # Note: Make sure your Public Key is added to GitHub -> Repository -> Settings -> Deploy Keys
+            echo "Cloning repository via SSH..."
+            git clone git@github.com:${{ github.repository }}.git .
             
-            # Setup Git if missing
-            if [ ! -d ".git" ]; then
-              echo "Initializing git repository..."
-              git init
-              git remote add origin https://github.com/${{ github.repository }}.git
-            fi
-            
-            # Create .env file
+            # 4. Inject the environment variables
+            echo "Setting up .env file..."
             echo "${{ secrets.ENV_FILE }}" > .env
             
-            # Sync code
-            echo "Updating code from master..."
-            git fetch origin master
-            git reset --hard origin/master
-            
-            # Install and Build
+            # 5. Build the project
             echo "Installing dependencies..."
             npm install --production=false
             
-            echo "Building project..."
+            echo "Building Next.js app..."
             npm run build
             
-            echo "Deployment finished successfully!"
+            echo "Deployment successful!"
             ls -la
