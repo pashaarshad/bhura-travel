@@ -165,6 +165,17 @@ function SearchResultsContent() {
 
                 if (result.success && result.data.flights) {
                     setFlights(result.data.flights);
+
+                    // Update airlines filter to include any new airlines found in results
+                    const foundAirlines = Array.from(new Set(result.data.flights.map((f: any) => f.outbound.airline)));
+                    setFilters(prev => ({
+                        ...prev,
+                        airlines: foundAirlines.reduce((acc: Record<string, boolean>, code) => ({
+                            ...acc,
+                            [code as string]: true
+                        }), { ...prev.airlines } as Record<string, boolean>)
+                    }));
+
                     showToast(`Found ${result.data.flights.length} flights`, 'success');
                 } else {
                     throw new Error(result.error || 'Failed to fetch flights');
@@ -356,17 +367,18 @@ function SearchResultsContent() {
 
                     <div className={styles.filterSection}>
                         <h3 className={styles.filterTitle}>Airlines</h3>
-                        {Object.entries(AIRLINES).map(([code, { name }]) => (
+                        {/* Show all airlines found in results, not just the hardcoded ones */}
+                        {Array.from(new Set(flights.map(f => f.outbound.airline))).map((code) => (
                             <label key={code} className={styles.filterOption}>
                                 <input
                                     type="checkbox"
-                                    checked={filters.airlines[code]}
+                                    checked={filters.airlines[code] !== false}
                                     onChange={(e) => setFilters({
                                         ...filters,
                                         airlines: { ...filters.airlines, [code]: e.target.checked }
                                     })}
                                 />
-                                <span>{name}</span>
+                                <span>{AIRLINES[code]?.name || code}</span>
                                 <span className={styles.airlineOnly}>Only</span>
                             </label>
                         ))}
@@ -440,8 +452,15 @@ function SearchResultsContent() {
                             <div className={styles.flightInfo}>
                                 {/* Outbound */}
                                 <div className={styles.flightLeg}>
-                                    <div className={styles.airlineBadge} style={{ backgroundColor: AIRLINES[flight.outbound.airline]?.color }}>
-                                        {flight.outbound.airline}
+                                    <div className={styles.airlineBadge} style={{
+                                        backgroundColor: AIRLINES[flight.outbound.airline]?.color || '#666',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '8px'
+                                    }}>
+                                        {flight.outbound.airlineLogo ? (
+                                            <img src={flight.outbound.airlineLogo} alt={flight.outbound.airline} style={{ height: '16px' }} />
+                                        ) : flight.outbound.airline}
                                     </div>
                                     <div className={styles.legDetails}>
                                         <div className={styles.legTime}>
@@ -465,8 +484,15 @@ function SearchResultsContent() {
                                 {/* Return (if round trip) */}
                                 {flight.inbound && (
                                     <div className={styles.flightLeg}>
-                                        <div className={styles.airlineBadge} style={{ backgroundColor: AIRLINES[flight.inbound.airline]?.color }}>
-                                            {flight.inbound.airline}
+                                        <div className={styles.airlineBadge} style={{
+                                            backgroundColor: AIRLINES[flight.inbound.airline]?.color || '#666',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '8px'
+                                        }}>
+                                            {flight.inbound.airlineLogo ? (
+                                                <img src={flight.inbound.airlineLogo} alt={flight.inbound.airline} style={{ height: '16px' }} />
+                                            ) : flight.inbound.airline}
                                         </div>
                                         <div className={styles.legDetails}>
                                             <div className={styles.legTime}>
@@ -493,7 +519,10 @@ function SearchResultsContent() {
                                 <button className={styles.favoriteBtn}>♡</button>
                                 <div className={styles.priceAmount}>
                                     <span className={styles.dealCount}>{Math.floor(Math.random() * 15) + 5} deals from</span>
-                                    <strong>₹{flight.price.toLocaleString('en-IN')}</strong>
+                                    <strong>
+                                        {flight.currency === 'INR' ? '₹' : flight.currency + ' '}
+                                        {flight.price.toLocaleString(flight.currency === 'INR' ? 'en-IN' : 'en-US')}
+                                    </strong>
                                 </div>
                                 <button
                                     className={styles.selectBtn}
@@ -511,7 +540,10 @@ function SearchResultsContent() {
                             <p>No flights found matching your criteria.</p>
                             <button onClick={() => setFilters({
                                 stops: { direct: true, oneStop: true, twoPlus: true },
-                                airlines: Object.keys(AIRLINES).reduce((acc, key) => ({ ...acc, [key]: true }), {} as Record<string, boolean>),
+                                airlines: Array.from(new Set(flights.map(f => f.outbound.airline))).reduce((acc, code) => ({
+                                    ...acc,
+                                    [code]: true
+                                }), {} as Record<string, boolean>),
                                 departureTimeRange: [0, 24],
                                 priceRange: [0, 20000],
                             })}>
