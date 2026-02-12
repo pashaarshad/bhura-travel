@@ -15,6 +15,8 @@ jobs:
           username: ${{ secrets.HOSTINGER_USER }}
           key: ${{ secrets.HOSTINGER_KEY }}
           port: 65002
+          debug: true
+          sync: true
           script: |
             # Navigate to your project directory
             # IMPORTANT: Re-check this path in your Hostinger File Manager
