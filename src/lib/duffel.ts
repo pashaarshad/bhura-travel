@@ -1,4 +1,5 @@
 import { Duffel } from '@duffel/api';
+import { format } from 'date-fns';
 
 const duffelToken = process.env.NEXT_PUBLIC_DUFFEL_ACCESS_TOKEN || '';
 
@@ -50,6 +51,11 @@ export async function searchFlightsDuffel(params: DuffelSearchParams) {
             offer_request_id: offerRequest.data.id,
         });
 
+        // PROFIT MARKUP CONFIGURATION
+        // You can change this to a flat fee or a different percentage
+        const COMMISSION_PERCENTAGE = 0.03; // 3% profit markup
+        const FIXED_SERVICE_FEE = 10;       // Optional: Add a flat $10 fee
+
         return offers.data.map((offer) => {
             const outboundSlice = offer.slices[0];
             const inboundSlice = offer.slices[1];
@@ -63,29 +69,38 @@ export async function searchFlightsDuffel(params: DuffelSearchParams) {
                 return `${hours}${minutes}`.trim();
             };
 
-            const mapSlice = (slice: any) => {
-                const firstSegment = slice.segments[0];
-                const lastSegment = slice.segments[slice.segments.length - 1];
+            // Calculate the total price with your profit
+            const basePrice = parseFloat(offer.total_amount);
+            const totalWithMarkup = (basePrice * (1 + COMMISSION_PERCENTAGE)) + FIXED_SERVICE_FEE;
 
-                return {
-                    airline: firstSegment.operating_carrier.iata_code,
-                    airlineLogo: firstSegment.operating_carrier.logo_symbol_url || `/images/airlines/${firstSegment.operating_carrier.iata_code.toLowerCase()}.png`,
-                    departureTime: firstSegment.departing_at.split('T')[1].substring(0, 5),
-                    arrivalTime: lastSegment.arriving_at.split('T')[1].substring(0, 5),
-                    departureAirport: firstSegment.origin.iata_code,
-                    arrivalAirport: lastSegment.destination.iata_code,
-                    duration: formatDuration(slice.duration),
-                    stops: slice.segments.length - 1,
-                };
-            };
+            const out = outboundSlice as any;
+            const ins = inboundSlice as any;
 
             return {
                 id: offer.id,
-                outbound: mapSlice(outboundSlice),
-                inbound: inboundSlice ? mapSlice(inboundSlice) : undefined,
-                price: parseFloat(offer.total_amount),
+                outbound: {
+                    airline: out.segments[0].marketing_carrier.iata_code,
+                    airlineLogo: out.segments[0].marketing_carrier.logo_symbol_url || '',
+                    departureTime: format(new Date(out.segments[0].departing_at), 'HH:mm'),
+                    arrivalTime: format(new Date(out.segments[out.segments.length - 1].arriving_at), 'HH:mm'),
+                    departureAirport: out.origin.iata_code,
+                    arrivalAirport: out.destination.iata_code,
+                    duration: formatDuration(out.duration),
+                    stops: out.segments.length - 1,
+                },
+                inbound: ins ? {
+                    airline: ins.segments[0].marketing_carrier.iata_code,
+                    airlineLogo: ins.segments[0].marketing_carrier.logo_symbol_url || '',
+                    departureTime: format(new Date(ins.segments[0].departing_at), 'HH:mm'),
+                    arrivalTime: format(new Date(ins.segments[ins.segments.length - 1].arriving_at), 'HH:mm'),
+                    departureAirport: ins.origin.iata_code,
+                    arrivalAirport: ins.destination.iata_code,
+                    duration: formatDuration(ins.duration),
+                    stops: ins.segments.length - 1,
+                } : undefined,
+                price: parseFloat(totalWithMarkup.toFixed(2)), // Rounded to 2 decimals
                 currency: offer.total_currency,
-                deepLink: `/flights/booking?offerId=${offer.id}`, // Internal booking flow
+                deepLink: `/flights/booking?offerId=${offer.id}`,
             };
         });
     } catch (error) {
