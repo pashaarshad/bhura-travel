@@ -1,227 +1,176 @@
 /* FlightDeals.module.css */
 .section {
     padding: 64px 0;
-    font-family: var(--font-family);
-    background: linear-gradient(to bottom, #f9fafb, #f3f4f6);
-    /* gray-50 to gray-100 */
+    background-color: var(--color-white);
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 0 16px;
 }
 
-@media (min-width: 640px) {
-    .container {
-        padding: 0 24px;
-    }
-}
-
 .header {
     display: flex;
-    flex-direction: column;
-    gap: 16px;
+    justify-content: space-between;
+    align-items: flex-end;
     margin-bottom: 32px;
 }
 
-@media (min-width: 640px) {
-    .header {
-        flex-direction: row;
-        align-items: flex-end;
-        justify-content: space-between;
-    }
-}
-
 .title {
-    color: #05203c;
-    font-size: 24px;
-    font-weight: 700;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-primary);
     margin-bottom: 8px;
 }
 
-@media (min-width: 640px) {
-    .title {
-        font-size: 30px;
-    }
-}
-
 .subtitle {
-    color: #4b5563;
-    /* gray-600 */
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-@media (min-width: 640px) {
-    .subtitle {
-        font-size: 16px;
-    }
+    color: var(--color-text-light);
+    font-size: 1.125rem;
 }
 
 .viewAllBtn {
-    color: #0770e3;
-    font-weight: 600;
-    font-size: 14px;
-    white-space: nowrap;
-    background: none;
-    border: none;
+    background: transparent;
+    color: var(--color-accent);
+    font-weight: 700;
+    border: 1px solid var(--color-accent);
+    padding: 8px 16px;
+    border-radius: 9999px;
     cursor: pointer;
-    transition: color 0.2s;
+    transition: all 0.2s;
+}
+
+.viewAllBtn:hover {
+    background: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+/* Card Styling */
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.imageWrapper {
+    height: 180px;
+    /* Specific height for images */
+    overflow: hidden;
+    position: relative;
+    background-color: #f3f4f6;
+}
+
+.cardImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.card:hover .cardImage {
+    transform: scale(1.05);
+}
+
+.dealBadge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #ef4444;
+    /* Red for discount */
+    color: white;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     gap: 4px;
 }
 
-.viewAllBtn:hover {
-    color: #0660c3;
+.content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
+.dealTitle {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 4px;
 }
 
-@media (min-width: 640px) {
+.dealSub {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin-bottom: 12px;
+}
+
+.footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.priceCol {
+    display: flex;
+    flex-direction: column;
+}
+
+.oldPrice {
+    text-decoration: line-through;
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.actionBtn {
+    background-color: var(--color-accent);
+    /* Gold CTA */
+    color: var(--color-primary);
+    border: none;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.actionBtn:hover {
+    background-color: var(--color-accent-hover);
+}
+
+@media (max-width: 1024px) {
     .grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (min-width: 1024px) {
+@media (max-width: 640px) {
     .grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr;
     }
-}
-
-.card {
-    background-color: white;
-    border-radius: 16px;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    overflow: hidden;
-    cursor: pointer;
-    border: 1px solid #f3f4f6;
-    /* gray-100 */
-    transition: all 0.3s ease;
-}
-
-.card:hover {
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    transform: translateY(-2px);
-}
-
-.imageWrapper {
-    height: 176px;
-    /* h-44 */
-    width: 100%;
-    position: relative;
-    overflow: hidden;
-}
-
-.cardImage {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    transition: transform 0.5s ease;
-}
-
-.card:hover .cardImage {
-    transform: scale(1.1);
-}
-
-.gradientOverlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.3) 0%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.card:hover .gradientOverlay {
-    opacity: 1;
-}
-
-.directBadge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background-color: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(4px);
-    color: #05203c;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 9999px;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-}
-
-.cardContent {
-    padding: 20px;
-}
-
-.cardHeader {
-    margin-bottom: 12px;
-}
-
-.cityName {
-    font-size: 20px;
-    font-weight: 700;
-    color: #05203c;
-    margin-bottom: 2px;
-}
-
-.countryName {
-    font-size: 14px;
-    color: #6b7280;
-    /* gray-500 */
-}
-
-.flightInfo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-    color: #4b5563;
-    /* gray-600 */
-    margin-bottom: 16px;
-}
-
-.airlineLogo {
-    width: 28px;
-    height: 28px;
-    background-color: #f3f4f6;
-    /* gray-100 */
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 700;
-    color: #6b7280;
-    text-transform: uppercase;
-}
-
-.date {
-    font-weight: 500;
-}
-
-.cardFooter {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 16px;
-    border-top: 1px solid #f3f4f6;
-}
-
-.tripLabel {
-    font-size: 14px;
-    color: #6b7280;
-}
-
-.price {
-    font-size: 20px;
-    font-weight: 700;
-    color: #0770e3;
 }

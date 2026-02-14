@@ -2,93 +2,79 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useSearchStore, ServiceType } from '@/store/searchStore';
 import styles from './Header.module.css';
 
-const PlaneIcon = () => (
-    <svg className={styles.tabIcon} viewBox="0 0 24 24" fill="currentColor">
-        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
-    </svg>
-);
-
-const HotelIcon = () => (
-    <svg className={styles.tabIcon} viewBox="0 0 24 24" fill="currentColor">
-        <path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z" />
-    </svg>
-);
-
-const CarIcon = () => (
-    <svg className={styles.tabIcon} viewBox="0 0 24 24" fill="currentColor">
-        <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
-    </svg>
-);
-
-interface ServiceTab {
-    key: ServiceType;
-    label: string;
-    icon: React.ComponentType;
-}
-
-const services: ServiceTab[] = [
-    { key: 'flights', label: 'Flights', icon: PlaneIcon },
-    { key: 'hotels', label: 'Hotels', icon: HotelIcon },
-    { key: 'cars', label: 'Car hire', icon: CarIcon },
-];
+// Using simple SVG icons for services if you want them here, but designs usually keep header text-only/clean
+// I will keep the header clean as per typical "Premium" travel sites (text links with logo).
 
 export default function Header() {
     const { activeService, setActiveService } = useSearchStore();
 
     return (
         <header className={styles.header}>
+            {/* Left: Bhura Travel Logo */}
+            <Link href="/" className={styles.logoLink}>
+                BHURARO
+            </Link>
 
+            {/* Center: Navigation Links */}
+            <nav className={styles.nav}>
+                <button
+                    className={`${styles.navLink} ${activeService === 'flights' ? styles.active : ''}`}
+                    onClick={() => setActiveService('flights')}
+                >
+                    Flights
+                </button>
+                <button
+                    className={`${styles.navLink} ${activeService === 'hotels' ? styles.active : ''}`}
+                    onClick={() => setActiveService('hotels')}
+                >
+                    Hotels
+                </button>
+                <button
+                    className={`${styles.navLink} ${activeService === 'cars' ? styles.active : ''}`}
+                    onClick={() => setActiveService('cars')}
+                >
+                    Cars
+                </button>
+                {/* Placeholder links for now as they might no have separate routes yet */}
+                <button className={styles.navLink}>
+                    Tours
+                </button>
+                <button className={styles.navLink}>
+                    Packages
+                </button>
+                <button className={styles.navLink}>
+                    Insurance
+                </button>
+            </nav>
 
-            <div className={styles.container}>
-                {/* Top Row: Logo & Actions */}
-                <div className={styles.topRow}>
-                    {/* Logo Area */}
-                    <Link href="/" className={styles.logoLink}>
-                        <Image
-                            src="/images/logo_with_png.png"
-                            alt="bhuraro.com Logo"
-                            width={240}
-                            height={80}
-                            className={styles.logoImg}
-                            priority
-                        />
-                    </Link>
-
-                    {/* Right Actions */}
-                    <div className={styles.actions}>
-                        <Link href="/help" className={styles.actionBtn}>
-                            Help
-                        </Link>
-
-                        <button className={styles.langBtn}>
-                            <div className={styles.flag}>
-                                <div className={styles.flagWhite}></div>
-                                <div style={{ backgroundColor: '#00247d' }}></div>
-                                <div style={{ backgroundColor: '#cc142b' }}></div>
-                                <div className={styles.flagWheel}></div>
-                            </div>
-                            <span>English (NZ)</span>
-                            <span className={styles.separator}>|</span>
-                            <span>NZD</span>
-                        </button>
-
-                        <Link href="/auth/login" className={styles.loginBtn}>
-                            <span>Log in</span>
-                        </Link>
-
-                        {/* Mobile Menu */}
-                        <button className={styles.mobileMenuBtn}>
-                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                        </button>
+            {/* Right: Actions */}
+            <div className={styles.actions}>
+                <button className={styles.langBtn}>
+                    <div className={styles.flag}>
+                        {/* New Zealand Flag simplified (Blue BG + Red/White Stars) */}
+                        <div style={{ backgroundColor: '#00247d', width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
+                            {/* Union Jack hint (top left) */}
+                            <div style={{ position: 'absolute', top: 0, left: 0, width: '50%', height: '50%', background: 'linear-gradient(135deg, white 10%, red 10%, red 20%, transparent 20%)' }}></div>
+                            {/* Star (simplified) */}
+                            <div style={{ position: 'absolute', right: '20%', bottom: '20%', width: '6px', height: '6px', borderRadius: '50%', background: '#cc142b', boxShadow: '0 0 0 1px white' }}></div>
+                            <div style={{ position: 'absolute', right: '35%', top: '30%', width: '6px', height: '6px', borderRadius: '50%', background: '#cc142b', boxShadow: '0 0 0 1px white' }}></div>
+                        </div>
                     </div>
-                </div>
+                    <span>NZD</span>
+                </button>
 
+                <Link href="/auth/login" className={styles.loginBtn}>
+                    Log in
+                </Link>
+
+                <button className={styles.mobileMenuBtn}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
             </div>
         </header>
     );

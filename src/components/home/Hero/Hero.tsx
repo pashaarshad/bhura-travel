@@ -1,400 +1,159 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { format, parseISO } from 'date-fns';
-import { useSearchStore } from '@/store/searchStore';
-import { Airport, CabinClass, TripType } from '@/types/flight';
-import { DatePicker } from '@/components/common/DatePicker';
-import airportsData from '@/data/airports.json';
+import { useSearchStore, ServiceType } from '@/store/searchStore';
 import styles from './Hero.module.css';
-import CompactSearchWidget from '@/components/search/CompactSearchWidget/CompactSearchWidget';
 
-// Icons
-const SwapIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-        <path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z" />
-    </svg>
-);
+// Simple Icons
+const PlaneIcon = () => <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>;
+const HotelIcon = () => <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>;
+const CarIcon = () => <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>;
+const TourIcon = () => <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>; // Globe
+const PackageIcon = () => <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>;
 
-const PlaneIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
-    </svg>
-);
-
-const HotelIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-        <path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z" />
-    </svg>
-);
-
-const CarIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-        <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
-    </svg>
-);
-
-const CheckIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={styles.checkIcon}>
-        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-    </svg>
-);
-
-const ChevronDownIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={styles.chevronIcon}>
-        <path d="M7 10l5 5 5-5z" />
-    </svg>
-);
-
-const cabinClassLabels: Record<CabinClass, string> = {
-    economy: 'Economy',
-    premium_economy: 'Premium Economy',
-    business: 'Business',
-    first: 'First Class',
-};
-
-const tripTypeLabels: Record<TripType, string> = {
-    one_way: 'One way',
-    round_trip: 'Round trip',
-    multi_city: 'Multi-city',
-};
+const services = [
+    { id: 'flights', label: 'Flights', icon: PlaneIcon },
+    { id: 'hotels', label: 'Hotels', icon: HotelIcon },
+    { id: 'cars', label: 'Cars', icon: CarIcon },
+    { id: 'tours', label: 'Tours', icon: TourIcon },
+    { id: 'packages', label: 'Packages', icon: PackageIcon },
+];
 
 export default function Hero() {
     const router = useRouter();
-    const {
-        activeService, setActiveService,
-        flightSearch, setFlightSearch, swapFlightLocations,
-        hotelSearch, setHotelSearch,
-        carSearch, setCarSearch
-    } = useSearchStore();
+    const { activeService, setActiveService } = useSearchStore();
 
-    // UI State
-    const [showOriginDropdown, setShowOriginDropdown] = useState(false);
-    const [showDestDropdown, setShowDestDropdown] = useState(false);
-    const [showPassengersModal, setShowPassengersModal] = useState(false);
-    const [showTripTypeDropdown, setShowTripTypeDropdown] = useState(false);
-    const [showHotelGuestsModal, setShowHotelGuestsModal] = useState(false);
-    const [showDatePicker, setShowDatePicker] = useState(false);
-
-    // Inputs State
-    const [originQuery, setOriginQuery] = useState(flightSearch?.originName || '');
-    const [destQuery, setDestQuery] = useState(flightSearch?.destinationName || '');
-    const [hotelDestQuery, setHotelDestQuery] = useState(hotelSearch?.destinationName || '');
-    const [carPickupQuery, setCarPickupQuery] = useState(carSearch?.pickupLocationName || '');
-    const [carDropoffQuery, setCarDropoffQuery] = useState(carSearch?.dropoffLocationName || '');
-
-    const [filteredLocations, setFilteredLocations] = useState<Airport[]>([]);
-    const [carDropoffSameLocation, setCarDropoffSameLocation] = useState(true);
-
-    // Refs
-    const originRef = useRef<HTMLDivElement>(null);
-    const destRef = useRef<HTMLDivElement>(null);
-    const passengersRef = useRef<HTMLDivElement>(null);
-    const tripTypeRef = useRef<HTMLDivElement>(null);
-    const hotelDestRef = useRef<HTMLDivElement>(null);
-    const hotelGuestsRef = useRef<HTMLDivElement>(null);
-    const carPickupRef = useRef<HTMLDivElement>(null);
-    const carDropoffRef = useRef<HTMLDivElement>(null);
-
-    // Filter Logic
-    const filterLocations = useCallback((query: string) => {
-        if (!query.trim()) {
-            setFilteredLocations([]);
-            return;
-        }
-        const q = query.toLowerCase();
-        // @ts-ignore
-        const airports = airportsData.airports as Airport[];
-        const filtered = airports.filter(
-            (item) =>
-                item.code.toLowerCase().includes(q) ||
-                item.name.toLowerCase().includes(q) ||
-                item.city.toLowerCase().includes(q)
-        ).slice(0, 8);
-        setFilteredLocations(filtered);
-    }, []);
-
-    // Selection Handlers
-    const selectFlightOrigin = (item: Airport) => {
-        setFlightSearch({ origin: item.code, originName: `${item.city} (${item.code})` });
-        setOriginQuery(`${item.city} (${item.code})`);
-        setShowOriginDropdown(false);
-    };
-
-    const selectFlightDest = (item: Airport) => {
-        setFlightSearch({ destination: item.code, destinationName: `${item.city} (${item.code})` });
-        setDestQuery(`${item.city} (${item.code})`);
-        setShowDestDropdown(false);
-    };
-
-    const selectHotelDest = (item: Airport) => {
-        setHotelSearch({ destination: item.code, destinationName: item.city }); // Use city as proxy
-        setHotelDestQuery(item.city);
-        setShowDestDropdown(false);
-    };
-
-    const selectCarPickup = (item: Airport) => {
-        setCarSearch({ pickupLocation: item.code, pickupLocationName: `${item.city} (${item.code})` });
-        setCarPickupQuery(`${item.city} (${item.code})`);
-        setShowOriginDropdown(false);
-    };
-
-    const selectCarDropoff = (item: Airport) => {
-        setCarSearch({ dropoffLocation: item.code, dropoffLocationName: `${item.city} (${item.code})` });
-        setCarDropoffQuery(`${item.city} (${item.code})`);
-        setShowDestDropdown(false);
-    };
-
-    // Passenger Logic
-    const updateFlightPassengers = (type: 'adults' | 'children' | 'infants', delta: number) => {
-        const current = flightSearch.passengers[type];
-        const newValue = Math.max(0, current + delta);
-        if (type === 'adults' && newValue < 1) return;
-        setFlightSearch({ passengers: { ...flightSearch.passengers, [type]: newValue } });
-    };
-
-    const updateHotelGuests = (type: 'adults' | 'children' | 'rooms', delta: number) => {
-        const current = hotelSearch[type];
-        const newValue = Math.max(0, current + delta);
-        if ((type === 'adults' || type === 'rooms') && newValue < 1) return;
-        setHotelSearch({ [type]: newValue });
-    };
+    // Flight Form State
+    const [from, setFrom] = useState('');
+    const [to, setTo] = useState('');
+    const [depart, setDepart] = useState('');
+    const [ret, setRet] = useState('');
+    const [passengers, setPassengers] = useState('1 Adult');
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
+        // Just navigate to search page with params if valid
+        if (!from || !to) return; // Simple validation
 
-        if (activeService === 'flights') {
-            // This path is technically unused now as CompactSearchWidget handles it independently
-            const params = new URLSearchParams({
-                // ... params logic
-            });
-            router.push(`/flights/search?${params.toString()}`);
-        } else if (activeService === 'hotels') {
-            console.log('Hotels search:', hotelSearch);
-            alert('Hotels search coming soon!');
-        } else {
-            console.log('Cars search:', carSearch);
-            alert('Car hire search coming soon!');
-        }
-    };
+        const params = new URLSearchParams({
+            origin: from, // Ideally needs IATA lookup, user types city name for now
+            destination: to,
+            departureDate: depart,
+            returnDate: ret,
+            adults: passengers.split(' ')[0] || '1',
+        });
 
-    // Background Image
-    const bgStyle = {
-        backgroundImage: activeService === 'hotels'
-            ? "linear-gradient(to bottom, rgba(5,32,60,0.3), rgba(5,32,60,0.5)), url('/images/hotels/hotel-hero.png')"
-            : activeService === 'cars'
-                ? "linear-gradient(to bottom, rgba(5,32,60,0.3), rgba(5,32,60,0.5)), url('/images/tours/tour-hero.png')"
-                : "linear-gradient(to bottom, rgba(5,32,60,0.3), rgba(5,32,60,0.5)), url('/images/hero-flight.png')",
-        backgroundColor: '#05203c',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
+        router.push(`/flights/search?${params.toString()}`);
     };
 
     return (
-        <section className={styles.hero} style={bgStyle}>
-            <div className={styles.container}>
-                <div className={styles.tabsRow}>
-                    <button className={`${styles.tabBtn} ${activeService === 'flights' ? styles.tabBtnActive : ''}`} onClick={() => setActiveService('flights')}>
-                        <PlaneIcon /> <span>Flights</span>
-                    </button>
-                    <button className={`${styles.tabBtn} ${activeService === 'hotels' ? styles.tabBtnActive : ''}`} onClick={() => setActiveService('hotels')}>
-                        <HotelIcon /> <span>Hotels</span>
-                    </button>
-                    <button className={`${styles.tabBtn} ${activeService === 'cars' ? styles.tabBtnActive : ''}`} onClick={() => setActiveService('cars')}>
-                        <CarIcon /> <span>Car hire</span>
-                    </button>
-                </div>
+        <section className={styles.heroSection}>
+            <div className={styles.overlay}></div>
 
+            <div className={styles.content}>
                 <h1 className={styles.headline}>
                     {activeService === 'flights' && "One Search. All Travel."}
-                    {activeService === 'hotels' && "Compare 2M+ hotels worldwide."}
-                    {activeService === 'cars' && "Car hire for any kind of trip."}
+                    {activeService === 'hotels' && "Find Your Perfect Stay."}
+                    {activeService === 'cars' && "Drive Your Adventure."}
+                    {activeService === 'tours' && "Explore the World."}
+                    {activeService === 'packages' && "Bundle & Save."}
                 </h1>
-                <p className={styles.subheadline} style={{ color: 'rgba(255,255,255,0.8)', fontSize: '18px', marginTop: '-8px', marginBottom: '16px', textAlign: 'center' }}>
-                    {activeService === 'flights' && "Compare 500+ airlines. Transparent pricing. Smart AI filtering."}
-                    {activeService === 'hotels' && "Find the best prices from hundreds of booking sites."}
-                    {activeService === 'cars' && "Compare all major brands and local suppliers."}
+
+                <p className={styles.subheadline}>
+                    Compare 500+ airlines, 2M+ hotels, and car rentals worldwide. No hidden fees.
                 </p>
 
-                <div className={styles.flightFormContainer}>
+                {/* Search Widget */}
+                <div className={styles.searchWidget}>
+                    {/* Tabs */}
+                    <div className={styles.tabs}>
+                        {services.map((s) => (
+                            <button
+                                key={s.id}
+                                onClick={() => setActiveService(s.id as ServiceType)}
+                                className={`${styles.tabBtn} ${activeService === s.id ? styles.active : ''}`}
+                            >
+                                <span style={{ marginRight: '8px' }}>
+                                    <s.icon />
+                                </span>
+                                {s.label}
+                            </button>
+                        ))}
+                    </div>
 
-                    {activeService === 'flights' ? (
-                        /* Use the Compact Search Widget for Flights */
-                        <div style={{ paddingBottom: '20px' }}>
-                            <CompactSearchWidget />
+                    {/* Form Content - Only Flight Form for Demo atm */}
+                    <form onSubmit={handleSearch} className={styles.formContainer}>
+
+                        {/* FROM */}
+                        <div className={`${styles.formGroup} ${styles.fgOrigin}`}>
+                            <label className={styles.label}>From</label>
+                            <input
+                                type="text"
+                                placeholder="City or Airport"
+                                className={styles.input}
+                                value={from}
+                                onChange={(e) => setFrom(e.target.value)}
+                            />
                         </div>
-                    ) : (
-                        /* Use legacy form for Hotels and Cars */
-                        <form className={styles.searchForm} onSubmit={handleSearch}>
 
-                            {/* --- HOTELS FORM --- */}
-                            {activeService === 'hotels' && (
-                                <>
-                                    <div className={styles.field} style={{ flex: 1.5 }} ref={hotelDestRef}>
-                                        <label className={styles.label}>Where to stay?</label>
-                                        <input
-                                            type="text" className={styles.textInput}
-                                            value={hotelDestQuery}
-                                            onChange={(e) => { setHotelDestQuery(e.target.value); filterLocations(e.target.value); }}
-                                            onFocus={() => { setShowDestDropdown(true); filterLocations(hotelDestQuery); }}
-                                            placeholder="City, hotel or area"
-                                        />
-                                        {showDestDropdown && activeService === 'hotels' && filteredLocations.length > 0 && (
-                                            <div className={styles.autocomplete}>
-                                                {filteredLocations.map(item => (
-                                                    <div key={item.code} className={styles.autocompleteItem} onClick={() => selectHotelDest(item)}>
-                                                        <PlaneIcon />
-                                                        <div className={styles.airportDetails}>
-                                                            <span className={styles.airportName}>{item.city}</span>
-                                                            <span className={styles.airportCity}>{item.country}</span>
-                                                        </div>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
-                                    <div className={styles.datesGroup}>
-                                        <div className={`${styles.field} ${styles.dateField}`}>
-                                            <label className={styles.label}>Check-in</label>
-                                            <input type="date" className={styles.datepickerInput} value={hotelSearch.checkInDate} onChange={(e) => setHotelSearch({ checkInDate: e.target.value })} min={format(new Date(), 'yyyy-MM-dd')} />
-                                        </div>
-                                        <div className={`${styles.field} ${styles.dateField}`}>
-                                            <label className={styles.label}>Check-out</label>
-                                            <input type="date" className={styles.datepickerInput} value={hotelSearch.checkOutDate} onChange={(e) => setHotelSearch({ checkOutDate: e.target.value })} min={hotelSearch.checkInDate || format(new Date(), 'yyyy-MM-dd')} />
-                                        </div>
-                                    </div>
-                                    <div className={`${styles.field} ${styles.travellersField}`} ref={hotelGuestsRef}>
-                                        <label className={styles.label}>Guests and rooms</label>
-                                        <button type="button" className={styles.textInput} style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => setShowHotelGuestsModal(!showHotelGuestsModal)}>
-                                            {hotelSearch.adults + hotelSearch.children} Guests, {hotelSearch.rooms} Room
-                                        </button>
-                                        {showHotelGuestsModal && (
-                                            <div className={styles.passengersModal}>
-                                                <div className={styles.passengerRow}>
-                                                    <span className={styles.passengerType}>Adults</span>
-                                                    <div className={styles.passengerCounter}>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('adults', -1)} disabled={hotelSearch.adults <= 1}>-</button>
-                                                        <span className={styles.counterValue}>{hotelSearch.adults}</span>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('adults', 1)}>+</button>
-                                                    </div>
-                                                </div>
-                                                <div className={styles.passengerRow}>
-                                                    <span className={styles.passengerType}>Children</span>
-                                                    <div className={styles.passengerCounter}>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('children', -1)} disabled={hotelSearch.children <= 0}>-</button>
-                                                        <span className={styles.counterValue}>{hotelSearch.children}</span>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('children', 1)}>+</button>
-                                                    </div>
-                                                </div>
-                                                <div className={styles.passengerRow}>
-                                                    <span className={styles.passengerType}>Rooms</span>
-                                                    <div className={styles.passengerCounter}>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('rooms', -1)} disabled={hotelSearch.rooms <= 1}>-</button>
-                                                        <span className={styles.counterValue}>{hotelSearch.rooms}</span>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('rooms', 1)}>+</button>
-                                                    </div>
-                                                </div>
-                                                <button type="button" className={styles.doneBtn} onClick={() => setShowHotelGuestsModal(false)}>Done</button>
-                                            </div>
-                                        )}
-                                    </div>
-                                </>
-                            )}
+                        {/* TO */}
+                        <div className={`${styles.formGroup} ${styles.fgDest}`}>
+                            <label className={styles.label}>To</label>
+                            <input
+                                type="text"
+                                placeholder="City or Airport"
+                                className={styles.input}
+                                value={to}
+                                onChange={(e) => setTo(e.target.value)}
+                            />
+                        </div>
 
-                            {/* --- CARS FORM --- */}
-                            {activeService === 'cars' && (
-                                <>
-                                    <div className={`${styles.field} ${styles.fromField}`} ref={carPickupRef}>
-                                        <label className={styles.label}>Pick-up location</label>
-                                        <input
-                                            type="text" className={styles.textInput}
-                                            value={carPickupQuery}
-                                            onChange={(e) => { setCarPickupQuery(e.target.value); filterLocations(e.target.value); }}
-                                            onFocus={() => { setShowOriginDropdown(true); filterLocations(carPickupQuery); }}
-                                            placeholder="Pick-up location"
-                                        />
-                                        {showOriginDropdown && activeService === 'cars' && filteredLocations.length > 0 && (
-                                            <div className={styles.autocomplete}>
-                                                {filteredLocations.map(item => (
-                                                    <div key={item.code} className={styles.autocompleteItem} onClick={() => selectCarPickup(item)}>
-                                                        <PlaneIcon />
-                                                        <div className={styles.airportDetails}>
-                                                            <span className={styles.airportName}>{item.city} ({item.code})</span>
-                                                            <span className={styles.airportCity}>{item.name}</span>
-                                                        </div>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
-                                    {!carDropoffSameLocation && (
-                                        <div className={`${styles.field} ${styles.toField}`} ref={carDropoffRef}>
-                                            <label className={styles.label}>Drop-off location</label>
-                                            <input
-                                                type="text" className={styles.textInput}
-                                                value={carDropoffQuery}
-                                                onChange={(e) => { setCarDropoffQuery(e.target.value); filterLocations(e.target.value); }}
-                                                onFocus={() => { setShowDestDropdown(true); filterLocations(carDropoffQuery); }}
-                                                placeholder="Drop-off location"
-                                            />
-                                            {showDestDropdown && activeService === 'cars' && filteredLocations.length > 0 && (
-                                                <div className={styles.autocomplete}>
-                                                    {filteredLocations.map(item => (
-                                                        <div key={item.code} className={styles.autocompleteItem} onClick={() => selectCarDropoff(item)}>
-                                                            <PlaneIcon />
-                                                            <div className={styles.airportDetails}>
-                                                                <span className={styles.airportName}>{item.city} ({item.code})</span>
-                                                                <span className={styles.airportCity}>{item.name}</span>
-                                                            </div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            )}
-                                        </div>
-                                    )}
-                                    <div className={styles.datesGroup}>
-                                        <div className={`${styles.field} ${styles.dateField}`}>
-                                            <label className={styles.label}>Pick-up</label>
-                                            <input type="date" className={styles.datepickerInput} value={carSearch.pickupDate} onChange={(e) => setCarSearch({ pickupDate: e.target.value })} min={format(new Date(), 'yyyy-MM-dd')} />
-                                        </div>
-                                        <div className={`${styles.field} ${styles.dateField}`} style={{ maxWidth: '100px' }}>
-                                            <label className={styles.label}>Time</label>
-                                            <input type="time" className={styles.datepickerInput} value={carSearch.pickupTime} onChange={(e) => setCarSearch({ pickupTime: e.target.value })} />
-                                        </div>
-                                    </div>
-                                    <div className={styles.datesGroup}>
-                                        <div className={`${styles.field} ${styles.dateField}`}>
-                                            <label className={styles.label}>Drop-off</label>
-                                            <input type="date" className={styles.datepickerInput} value={carSearch.dropoffDate} onChange={(e) => setCarSearch({ dropoffDate: e.target.value })} min={carSearch.pickupDate || format(new Date(), 'yyyy-MM-dd')} />
-                                        </div>
-                                        <div className={`${styles.field} ${styles.dateField}`} style={{ maxWidth: '100px' }}>
-                                            <label className={styles.label}>Time</label>
-                                            <input type="time" className={styles.datepickerInput} value={carSearch.dropoffTime} onChange={(e) => setCarSearch({ dropoffTime: e.target.value })} />
-                                        </div>
-                                    </div>
-                                </>
-                            )}
-
-                            <div className={styles.searchBtnWrapper}>
-                                <button type="submit" className={styles.searchBtn}>Search</button>
+                        {/* DATES */}
+                        <div className={`${styles.formGroup} ${styles.fgDates}`} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                            <div>
+                                <label className={styles.label}>Depart</label>
+                                <input
+                                    type="date"
+                                    className={styles.input}
+                                    value={depart}
+                                    onChange={(e) => setDepart(e.target.value)}
+                                />
                             </div>
-                        </form>
-                    )}
-
-                    {/* Footer Options (Rendered conditionally for Legacy forms, CompactSearchWidget has its own) */}
-                    {/* Actually, for consistency, let's keep the Hotels/Cars footer options IF activeService != flights */}
-                    {activeService === 'cars' && (
-                        <div className={styles.checkboxRow}>
-                            <label className={styles.checkboxLabel} onClick={() => setCarDropoffSameLocation(!carDropoffSameLocation)}>
-                                <div className={`${styles.checkboxBox} ${carDropoffSameLocation ? styles.checked : ''}`}>{carDropoffSameLocation && <CheckIcon />}</div> Return to same location
-                            </label>
-                            <label className={`${styles.checkboxLabel} ${styles.mlAuto}`}>
-                                Driver age: <input type="number" style={{ width: '50px', marginLeft: '8px', color: 'black', padding: '2px', borderRadius: '4px' }} value={carSearch.driverAge} onChange={(e) => setCarSearch({ driverAge: parseInt(e.target.value) || 25 })} />
-                            </label>
+                            <div>
+                                <label className={styles.label}>Return</label>
+                                <input
+                                    type="date"
+                                    className={styles.input}
+                                    value={ret}
+                                    onChange={(e) => setRet(e.target.value)}
+                                />
+                            </div>
                         </div>
-                    )}
+
+                        {/* PASSENGERS */}
+                        <div className={`${styles.formGroup} ${styles.fgPassengers}`}>
+                            <label className={styles.label}>Travelers</label>
+                            <select
+                                className={styles.input}
+                                value={passengers}
+                                onChange={(e) => setPassengers(e.target.value)}
+                            >
+                                <option>1 Adult</option>
+                                <option>2 Adults</option>
+                                <option>2 Adults, 1 Child</option>
+                                <option>Family (2A + 2C)</option>
+                            </select>
+                        </div>
+
+                        {/* SEARCH BUTTON */}
+                        <div className={styles.fgSearch}>
+                            <button type="submit" className={styles.searchBtn}>
+                                Search Bhuraro
+                            </button>
+                        </div>
+
+                    </form>
                 </div>
             </div>
         </section>

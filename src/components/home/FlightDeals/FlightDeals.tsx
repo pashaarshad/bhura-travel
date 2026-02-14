@@ -3,62 +3,59 @@
 import React from 'react';
 import styles from './FlightDeals.module.css';
 
-// NZ-focused flight deals
-const deals = [
+// Generic Deal Type
+interface Deal {
+    id: string;
+    title: string;
+    subtitle: string;
+    price: string;
+    oldPrice?: string;
+    image: string;
+    badge?: string; // e.g. "Save 30%"
+    link: string;
+}
+
+const deals: Deal[] = [
     {
-        city: "Nadi",
-        country: "Fiji",
-        date: "Mon, 3 Mar",
-        price: "$ 399",
-        image: "/images/flights/deal-india.png",
-        airline: "Fiji Airways",
-        direct: true
+        id: '1',
+        title: "Cheapest Flight Today",
+        subtitle: "Auckland to Sydney return",
+        price: "$299",
+        oldPrice: "$450",
+        image: "/images/destinations/dubai.png", // Placeholder
+        badge: "Hot Deal",
+        link: "/flights/search?origin=AKL&destination=SYD"
     },
     {
-        city: "Bali",
-        country: "Indonesia",
-        date: "Wed, 12 Mar",
-        price: "$ 649",
-        image: "/images/flights/deal-bangkok.png",
-        airline: "Air NZ",
-        direct: false
+        id: '2',
+        title: "Top Hotel Deal",
+        subtitle: "Luxury 5-Star in Bali",
+        price: "$189/night",
+        oldPrice: "$350",
+        image: "/images/destinations/singapore.png", // Placeholder
+        badge: "Save 45%",
+        link: "/hotels"
     },
     {
-        city: "Sydney",
-        country: "Australia",
-        date: "Fri, 7 Mar",
-        price: "$ 299",
-        image: "/images/flights/deal-kl.jpg",
-        airline: "Jetstar",
-        direct: true
+        id: '3',
+        title: "Fiji Holiday Special",
+        subtitle: "Flights + 5 Nights Resort",
+        price: "$1,299",
+        oldPrice: "$1,899",
+        image: "/images/destinations/goa.png", // Placeholder (Island vibe)
+        badge: "Best Seller",
+        link: "/packages"
     },
     {
-        city: "Singapore",
-        country: "Singapore",
-        date: "Tue, 18 Mar",
-        price: "$ 699",
-        image: "/images/flights/deal-singapore.png",
-        airline: "SIA",
-        direct: true
+        id: '4',
+        title: "Last-Minute Escape",
+        subtitle: "Weekend in Queenstown",
+        price: "$349",
+        oldPrice: "$499",
+        image: "/images/destinations/bangkok.png", // Placeholder
+        badge: "Limited Time",
+        link: "/flights/search?origin=AKL&destination=ZQN"
     },
-    {
-        city: "Bangkok",
-        country: "Thailand",
-        date: "Mon, 10 Mar",
-        price: "$ 799",
-        image: "/images/flights/deal-dubai.png",
-        airline: "Thai Airways",
-        direct: false
-    },
-    {
-        city: "Melbourne",
-        country: "Australia",
-        date: "Thu, 20 Mar",
-        price: "$ 329",
-        image: "/images/flights/deal-colombo.jpg",
-        airline: "Qantas",
-        direct: true
-    }
 ];
 
 export default function FlightDeals() {
@@ -67,51 +64,37 @@ export default function FlightDeals() {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <div>
-                        <h2 className={styles.title}>Flight deals from New Zealand</h2>
-                        <p className={styles.subtitle}>Here are the flight deals with the lowest prices. Act fast – they all depart within the next three months.</p>
+                        <h2 className={styles.title}>Exclusive Travel Deals</h2>
+                        <p className={styles.subtitle}>Hand-picked offers just for you. Save big on your next adventure.</p>
                     </div>
-                    <button className={styles.viewAllBtn}>
-                        View all deals →
-                    </button>
                 </div>
 
                 <div className={styles.grid}>
-                    {deals.map((deal, index) => (
-                        <div key={index} className={styles.card}>
-                            {/* Image Section */}
+                    {deals.map((deal) => (
+                        <div key={deal.id} className={styles.card}>
+                            {/* Image */}
                             <div className={styles.imageWrapper}>
-                                <div
-                                    className={styles.cardImage}
-                                    style={{ backgroundImage: `url('${deal.image}')` }}
-                                />
-                                <div className={styles.gradientOverlay} />
-
-                                {/* Direct Badge */}
-                                {deal.direct && (
-                                    <div className={styles.directBadge}>
-                                        Direct
+                                <img src={deal.image} alt={deal.title} className={styles.cardImage} />
+                                {deal.badge && (
+                                    <div className={styles.dealBadge}>
+                                        {deal.badge}
                                     </div>
                                 )}
                             </div>
 
-                            {/* Content Section */}
-                            <div className={styles.cardContent}>
-                                <div className={styles.cardHeader}>
-                                    <h3 className={styles.cityName}>{deal.city}</h3>
-                                    <p className={styles.countryName}>{deal.country}</p>
-                                </div>
+                            {/* Content */}
+                            <div className={styles.content}>
+                                <div className={styles.dealTitle}>{deal.title}</div>
+                                <div className={styles.dealSub}>{deal.subtitle}</div>
 
-                                <div className={styles.flightInfo}>
-                                    {/* Airline Badge */}
-                                    <div className={styles.airlineLogo}>
-                                        {deal.airline.substring(0, 2)}
+                                <div className={styles.footer}>
+                                    <div className={styles.priceCol}>
+                                        {deal.oldPrice && <span className={styles.oldPrice}>{deal.oldPrice}</span>}
+                                        <span className={styles.price}>{deal.price}</span>
                                     </div>
-                                    <span className={styles.date}>{deal.date}</span>
-                                </div>
-
-                                <div className={styles.cardFooter}>
-                                    <span className={styles.tripLabel}>One way from</span>
-                                    <span className={styles.price}>{deal.price} NZD</span>
+                                    <a href={deal.link} className={styles.actionBtn}>
+                                        View Deal
+                                    </a>
                                 </div>
                             </div>
                         </div>

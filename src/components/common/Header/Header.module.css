@@ -1,260 +1,137 @@
 /* Header.module.css */
 .header {
-    background-color: var(--color-bg-dark);
-    /* #05203c */
-    color: var(--color-text-white);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    position: relative;
-    z-index: 50;
-    font-family: var(--font-family);
-}
-
-.container {
-    max-width: 1248px;
-    margin: 0 auto;
-    padding: 0 16px;
-}
-
-@media (min-width: 640px) {
-    .container {
-        padding: 0 24px;
-    }
-}
-
-/* Top Row */
-.topRow {
-    min-height: 100px;
+    background-color: var(--color-white);
+    padding: 16px 32px;
+    height: 80px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 8px 0;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
 }
 
-/* Logo */
 .logoLink {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding-right: 32px;
+    gap: 8px;
     text-decoration: none;
-    color: white;
+    color: var(--color-primary);
+    font-weight: 800;
+    font-size: 24px;
 }
 
-.logoSvg {
-    height: 40px;
-    width: auto;
-    fill: white;
+.logoLink span {
+    color: var(--color-accent);
+    /* Optional: Use Gold for part of the logo */
 }
 
-.logoImg {
-    height: 60px;
-    width: auto;
-    object-fit: contain;
-}
-
-@media (min-width: 1024px) {
-    .logoSvg {
-        height: 50px;
-    }
-
-    .logoImg {
-        height: 80px;
-    }
-}
-
-.logoText {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    display: none;
-}
-
-@media (min-width: 1024px) {
-    .logoText {
-        display: block;
-    }
-}
-
-/* Actions (Right side) */
-.actions {
+/* Centered Navigation */
+.nav {
     display: flex;
+    gap: 32px;
     align-items: center;
-    gap: 8px;
 }
 
-.actionBtn {
-    display: none;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: background-color 0.2s;
-    color: rgba(255, 255, 255, 0.9);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-}
-
-.actionBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-@media (min-width: 640px) {
-    .actionBtn {
-        display: block;
-    }
-}
-
-.langBtn {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: background-color 0.2s;
-    font-size: 14px;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.9);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-}
-
-.langBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-@media (min-width: 640px) {
-    .langBtn {
-        display: flex;
-    }
-}
-
-.flag {
+.navLink {
+    text-decoration: none;
+    color: var(--color-text-main);
+    font-weight: 600;
+    font-size: 16px;
     position: relative;
-    border-radius: 2px;
-    overflow: hidden;
-    width: 20px;
-    height: 14px;
-    background-color: #e5e7eb;
+    padding: 4px 0;
+    transition: color 0.2s;
 }
 
-.flagWhite {
-    position: absolute;
-    inset: 0;
-    background: white;
+.navLink:hover,
+.navLink.active {
+    color: var(--color-accent);
 }
 
-.flagOrange {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 33.33%;
-    background: #FF9933;
-}
-
-.flagGreen {
+.navLink.active::after {
+    content: '';
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 100%;
-    height: 33.33%;
-    background: #138808;
+    right: 0;
+    height: 2px;
+    background-color: var(--color-accent);
 }
 
-.flagWheel {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 6px;
-    height: 6px;
-    background: #000080;
+/* Right Actions */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.langBtn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-main);
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.langBtn:hover {
+    background-color: var(--color-bg-subtle);
+}
+
+.flag {
+    width: 24px;
+    height: 24px;
+    position: relative;
     border-radius: 50%;
-}
-
-.separator {
-    color: rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .loginBtn {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    background-color: #1a3a5c;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 14px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 10px 20px;
+    border-radius: 9999px;
+    /* Pill shape */
     font-weight: 700;
-    margin-left: 8px;
-    transition: background-color 0.2s;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: white;
-    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+    font-size: 15px;
 }
 
 .loginBtn:hover {
-    background-color: #254a6f;
+    background-color: var(--color-secondary);
 }
 
-@media (min-width: 640px) {
-    .loginBtn {
-        display: flex;
-    }
-}
-
+/* Mobile */
 .mobileMenuBtn {
-    padding: 8px;
-    color: rgba(255, 255, 255, 0.9);
-    background: transparent;
+    display: none;
+    background: none;
     border: none;
+    color: var(--color-primary);
     cursor: pointer;
 }
 
-@media (min-width: 640px) {
-    .mobileMenuBtn {
+@media (max-width: 1024px) {
+    .nav {
         display: none;
+        /* Hide primary nav on tablet */
     }
-}
 
-/* Tabs Row */
-.tabsRow {
-    display: flex;
-    gap: 4px;
-    padding-bottom: 4px;
-    margin-top: 4px;
-}
+    .mobileMenuBtn {
+        display: block;
+    }
 
-.tabBtn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    border-radius: 9999px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: all 0.2s;
-    position: relative;
-    background: transparent;
-    border: none;
-    color: white;
-    cursor: pointer;
-}
-
-.tabBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-.tabBtn.active {
-    background-color: #00a698;
-    /* Brand teal */
-    color: white;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-.tabIcon {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
+    .header {
+        padding: 12px 20px;
+        height: 70px;
+    }
 }
