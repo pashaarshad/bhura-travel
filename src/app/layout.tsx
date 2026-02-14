@@ -17,21 +17,21 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'bhuraro.com - Book Cheap Flights, Hotels & Car Hire',
-  description: 'Find and book cheap flights, compare prices from hundreds of airlines, and save on your next trip with bhuraro.com. Search hotels and car hire deals.',
-  keywords: 'cheap flights, flight booking, hotels, car hire, travel deals, airfare comparison',
-  authors: [{ name: 'bhuraro.com' }],
+  title: 'Bhuraro – One Search. All Travel. | Flights, Hotels, Car Hire & Tours',
+  description: 'Bhuraro is a next-generation global travel aggregator. Compare flights from 500+ airlines, 2M+ hotels, car rentals, tours & travel insurance — all in one search. Travel with Trust.',
+  keywords: 'cheap flights NZ, flight comparison, hotels, car hire, travel deals, New Zealand flights, Auckland flights, Fiji packages, Bali deals, travel aggregator, travel insurance, tours',
+  authors: [{ name: 'Bhuraro' }],
   openGraph: {
-    title: 'bhuraro.com - Book Cheap Flights, Hotels & Car Hire',
-    description: 'Find and book cheap flights from hundreds of airlines. Compare prices and save on your next trip.',
+    title: 'Bhuraro – One Search. All Travel.',
+    description: 'Compare flights, hotels, car rentals, tours & insurance across global providers. One search is all you need. Travel with Trust.',
     type: 'website',
-    locale: 'en_IN',
-    siteName: 'bhuraro.com',
+    locale: 'en_NZ',
+    siteName: 'Bhuraro',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'bhuraro.com - Book Cheap Flights, Hotels & Car Hire',
-    description: 'Find and book cheap flights from hundreds of airlines.',
+    title: 'Bhuraro – One Search. All Travel.',
+    description: 'Compare 500+ airlines, 2M+ hotels, car hire & tours. Travel with Trust.',
   },
 };
 

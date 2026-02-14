@@ -17,6 +17,18 @@ const CarIcon = () => (
     </svg>
 );
 
+const ToursIcon = () => (
+    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+        <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z" />
+    </svg>
+);
+
+const InsuranceIcon = () => (
+    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+    </svg>
+);
+
 const GlobeIcon = () => (
     <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
@@ -37,6 +49,14 @@ export default function QuickLinks() {
                     <button className={styles.btn} onClick={() => setActiveService('cars')}>
                         <CarIcon />
                         <span className={styles.text}>Car hire</span>
+                    </button>
+                    <button className={styles.btn}>
+                        <ToursIcon />
+                        <span className={styles.text}>Tours & Activities</span>
+                    </button>
+                    <button className={styles.btn}>
+                        <InsuranceIcon />
+                        <span className={styles.text}>Travel Insurance</span>
                     </button>
                     <button className={styles.btn}>
                         <GlobeIcon />

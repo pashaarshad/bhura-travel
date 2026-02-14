@@ -15,28 +15,28 @@ export default function Footer() {
                         <div>
                             <h4 className={styles.seoColumnH4}>Top flight routes</h4>
                             <div className={styles.seoLinks}>
-                                <a href="#" className={styles.seoLink}>Delhi to Mumbai</a>
-                                <a href="#" className={styles.seoLink}>Mumbai to Dubai</a>
-                                <a href="#" className={styles.seoLink}>Delhi to Bangkok</a>
-                                <a href="#" className={styles.seoLink}>Bengaluru to Singapore</a>
+                                <a href="#" className={styles.seoLink}>Auckland to Fiji</a>
+                                <a href="#" className={styles.seoLink}>Auckland to Bali</a>
+                                <a href="#" className={styles.seoLink}>Auckland to Sydney</a>
+                                <a href="#" className={styles.seoLink}>Auckland to Bangkok</a>
                             </div>
                         </div>
                         <div>
                             <h4 className={styles.seoColumnH4}>Popular destinations</h4>
                             <div className={styles.seoLinks}>
-                                <a href="#" className={styles.seoLink}>Flights to Dubai</a>
-                                <a href="#" className={styles.seoLink}>Flights to Bangkok</a>
+                                <a href="#" className={styles.seoLink}>Flights to Fiji</a>
+                                <a href="#" className={styles.seoLink}>Flights to Bali</a>
                                 <a href="#" className={styles.seoLink}>Flights to Singapore</a>
-                                <a href="#" className={styles.seoLink}>Flights to London</a>
+                                <a href="#" className={styles.seoLink}>Flights to Melbourne</a>
                             </div>
                         </div>
                         <div>
-                            <h4 className={styles.seoColumnH4}>Our international sites</h4>
+                            <h4 className={styles.seoColumnH4}>Our regional sites</h4>
                             <div className={styles.seoLinks}>
-                                <a href="#" className={styles.seoLink}>bhuraro.com UK</a>
-                                <a href="#" className={styles.seoLink}>bhuraro.com USA</a>
-                                <a href="#" className={styles.seoLink}>bhuraro.com Australia</a>
-                                <a href="#" className={styles.seoLink}>bhuraro.com Germany</a>
+                                <a href="#" className={styles.seoLink}>Bhuraro New Zealand</a>
+                                <a href="#" className={styles.seoLink}>Bhuraro Australia</a>
+                                <a href="#" className={styles.seoLink}>Bhuraro Asia</a>
+                                <a href="#" className={styles.seoLink}>Bhuraro Global</a>
                             </div>
                         </div>
                     </div>
@@ -50,14 +50,14 @@ export default function Footer() {
                         {/* Country Button */}
                         <div className={styles.countryCol}>
                             <button className={styles.countryBtn}>
-                                <div className={styles.countryName}>India</div>
-                                <div className={styles.countryLang}>English (UK) · ₹ INR</div>
+                                <div className={styles.countryName}>New Zealand</div>
+                                <div className={styles.countryLang}>English (NZ) · $ NZD</div>
                             </button>
                         </div>
 
                         {/* Links Column 1 */}
                         <div className={styles.linkList}>
-                            <a href="#" className={styles.footerLink}>Help</a>
+                            <a href="/help" className={styles.footerLink}>Help</a>
                             <a href="#" className={styles.footerLink}>Privacy Settings</a>
                             <a href="#" className={styles.footerLink}>Log in</a>
                         </div>
@@ -77,6 +77,8 @@ export default function Footer() {
                                 <a href="#" className={styles.footerLink}>Flights</a>
                                 <a href="#" className={styles.footerLink}>Hotels</a>
                                 <a href="#" className={styles.footerLink}>Car hire</a>
+                                <a href="#" className={styles.footerLink}>Tours & Activities</a>
+                                <a href="#" className={styles.footerLink}>Travel Insurance</a>
                             </div>
                         </div>
 
@@ -105,9 +107,9 @@ export default function Footer() {
                     <div className={styles.bottomBar}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                             <div>
-                                <p className={styles.tagline}>Cheap flight booking from anywhere, to everywhere.</p>
+                                <p className={styles.tagline}>One Search. All Travel. Travel with Trust.</p>
                                 <p className={styles.copyright}>
-                                    © bhuraro.com 2024 – 2026 · <a href="mailto:support@bhuraro.com" style={{ color: 'inherit', textDecoration: 'none' }}>support@bhuraro.com</a>
+                                    © Bhuraro 2024 – 2026 · <a href="mailto:support@bhuraro.com" style={{ color: 'inherit', textDecoration: 'none' }}>support@bhuraro.com</a>
                                     <span style={{ margin: '0 8px', opacity: 0.5 }}>|</span>
                                     <span className={styles.apiStatus}>Live API</span>
                                 </p>

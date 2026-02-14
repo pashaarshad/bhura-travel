@@ -208,10 +208,15 @@ export default function Hero() {
                 </div>
 
                 <h1 className={styles.headline}>
-                    {activeService === 'flights' && "Discover Your Next Adventure"}
-                    {activeService === 'hotels' && "Find the best places to stay."}
+                    {activeService === 'flights' && "One Search. All Travel."}
+                    {activeService === 'hotels' && "Compare 2M+ hotels worldwide."}
                     {activeService === 'cars' && "Car hire for any kind of trip."}
                 </h1>
+                <p className={styles.subheadline} style={{ color: 'rgba(255,255,255,0.8)', fontSize: '18px', marginTop: '-8px', marginBottom: '16px', textAlign: 'center' }}>
+                    {activeService === 'flights' && "Compare 500+ airlines. Transparent pricing. Smart AI filtering."}
+                    {activeService === 'hotels' && "Find the best prices from hundreds of booking sites."}
+                    {activeService === 'cars' && "Compare all major brands and local suppliers."}
+                </p>
 
                 <div className={styles.flightFormContainer}>
 

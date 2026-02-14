@@ -21,8 +21,8 @@ export default function HotelPromo() {
                         background: 'linear-gradient(to right, rgba(0,0,0,0.5), transparent)'
                     }} />
                     <div style={{ position: 'relative', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 48px', color: 'white', maxWidth: '500px' }}>
-                        <h2 style={{ fontSize: '40px', fontWeight: 'bold', marginBottom: '16px', lineHeight: '1.1' }}>Save on your next stay</h2>
-                        <p style={{ fontSize: '18px', marginBottom: '24px', opacity: 0.9 }}>Get together with the best hotel-picked deals from around the world.</p>
+                        <h2 style={{ fontSize: '40px', fontWeight: 'bold', marginBottom: '16px', lineHeight: '1.1' }}>Compare 2M+ properties</h2>
+                        <p style={{ fontSize: '18px', marginBottom: '24px', opacity: 0.9 }}>From luxury resorts to budget stays — compare hotel deals from hundreds of booking sites worldwide.</p>
                         <button style={{
                             backgroundColor: 'white',
                             color: '#05203c',

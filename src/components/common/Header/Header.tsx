@@ -67,13 +67,13 @@ export default function Header() {
                         <button className={styles.langBtn}>
                             <div className={styles.flag}>
                                 <div className={styles.flagWhite}></div>
-                                <div className={styles.flagOrange}></div>
-                                <div className={styles.flagGreen}></div>
+                                <div style={{ backgroundColor: '#00247d' }}></div>
+                                <div style={{ backgroundColor: '#cc142b' }}></div>
                                 <div className={styles.flagWheel}></div>
                             </div>
-                            <span>English (IN)</span>
+                            <span>English (NZ)</span>
                             <span className={styles.separator}>|</span>
-                            <span>INR</span>
+                            <span>NZD</span>
                         </button>
 
                         <Link href="/auth/login" className={styles.loginBtn}>

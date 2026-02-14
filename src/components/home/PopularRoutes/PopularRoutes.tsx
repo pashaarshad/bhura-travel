@@ -10,6 +10,7 @@ interface PopularRoute {
     from: { code: string; city: string; country: string };
     to: { code: string; city: string; country: string };
     price: number;
+    currency: string;
     airline: string;
     image: string;
 }
@@ -17,50 +18,56 @@ interface PopularRoute {
 const popularRoutes: PopularRoute[] = [
     {
         id: '1',
-        from: { code: 'DEL', city: 'New Delhi', country: 'India' },
-        to: { code: 'BOM', city: 'Mumbai', country: 'India' },
-        price: 4299,
-        airline: 'IndiGo',
+        from: { code: 'AKL', city: 'Auckland', country: 'New Zealand' },
+        to: { code: 'NAN', city: 'Nadi', country: 'Fiji' },
+        price: 399,
+        currency: 'NZD',
+        airline: 'Fiji Airways',
         image: '/images/destinations/mumbai.png',
     },
     {
         id: '2',
-        from: { code: 'DEL', city: 'New Delhi', country: 'India' },
-        to: { code: 'BLR', city: 'Bangalore', country: 'India' },
-        price: 4899,
-        airline: 'Vistara',
+        from: { code: 'AKL', city: 'Auckland', country: 'New Zealand' },
+        to: { code: 'DPS', city: 'Bali', country: 'Indonesia' },
+        price: 649,
+        currency: 'NZD',
+        airline: 'Air New Zealand',
         image: '/images/destinations/bangalore.png',
     },
     {
         id: '3',
-        from: { code: 'BOM', city: 'Mumbai', country: 'India' },
-        to: { code: 'GOI', city: 'Goa', country: 'India' },
-        price: 3499,
-        airline: 'SpiceJet',
+        from: { code: 'AKL', city: 'Auckland', country: 'New Zealand' },
+        to: { code: 'SYD', city: 'Sydney', country: 'Australia' },
+        price: 299,
+        currency: 'NZD',
+        airline: 'Jetstar',
         image: '/images/destinations/goa.png',
     },
     {
         id: '4',
-        from: { code: 'DEL', city: 'New Delhi', country: 'India' },
-        to: { code: 'DXB', city: 'Dubai', country: 'UAE' },
-        price: 12999,
-        airline: 'Emirates',
+        from: { code: 'AKL', city: 'Auckland', country: 'New Zealand' },
+        to: { code: 'BKK', city: 'Bangkok', country: 'Thailand' },
+        price: 799,
+        currency: 'NZD',
+        airline: 'Thai Airways',
         image: '/images/destinations/dubai.png',
     },
     {
         id: '5',
-        from: { code: 'BOM', city: 'Mumbai', country: 'India' },
+        from: { code: 'AKL', city: 'Auckland', country: 'New Zealand' },
         to: { code: 'SIN', city: 'Singapore', country: 'Singapore' },
-        price: 15499,
+        price: 699,
+        currency: 'NZD',
         airline: 'Singapore Airlines',
         image: '/images/destinations/singapore.png',
     },
     {
         id: '6',
-        from: { code: 'DEL', city: 'New Delhi', country: 'India' },
-        to: { code: 'BKK', city: 'Bangkok', country: 'Thailand' },
-        price: 11999,
-        airline: 'Thai Airways',
+        from: { code: 'WLG', city: 'Wellington', country: 'New Zealand' },
+        to: { code: 'MEL', city: 'Melbourne', country: 'Australia' },
+        price: 329,
+        currency: 'NZD',
+        airline: 'Qantas',
         image: '/images/destinations/bangkok.png',
     },
 ];
@@ -89,8 +96,8 @@ export default function PopularRoutes() {
         <section className={styles.section}>
             <div className={styles.container}>
                 <div className={styles.header}>
-                    <h2 className={styles.title}>Popular Routes</h2>
-                    <p className={styles.subtitle}>Discover trending destinations with the best prices</p>
+                    <h2 className={styles.title}>Popular Routes from New Zealand</h2>
+                    <p className={styles.subtitle}>Discover trending destinations with the best prices from NZ</p>
                 </div>
 
                 <div className={styles.grid}>
@@ -106,7 +113,7 @@ export default function PopularRoutes() {
                             >
                                 <div className={styles.priceTag}>
                                     <span className={styles.fromText}>from</span>
-                                    <span className={styles.price}>₹{route.price.toLocaleString('en-IN')}</span>
+                                    <span className={styles.price}>${route.price} {route.currency}</span>
                                 </div>
                             </div>
                             <div className={styles.cardContent}>

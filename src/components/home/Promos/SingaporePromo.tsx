@@ -21,8 +21,12 @@ export default function SingaporePromo() {
                         background: 'linear-gradient(to right, rgba(0,0,0,0.6), transparent)'
                     }} />
                     <div style={{ position: 'relative', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 48px', color: 'white', maxWidth: '500px' }}>
-                        <div style={{ fontSize: '12px', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '16px', textTransform: 'uppercase' }}>In partnership with Singapore Tourism Board</div>
-                        <h2 style={{ fontSize: '40px', fontWeight: 'bold', marginBottom: '24px', lineHeight: '1.1' }}>Discover the secrets of Singapore</h2>
+                        <div style={{ fontSize: '12px', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '16px', textTransform: 'uppercase' }}>Launching from New Zealand</div>
+                        <h2 style={{ fontSize: '40px', fontWeight: 'bold', marginBottom: '16px', lineHeight: '1.1' }}>Explore the Pacific & Beyond</h2>
+                        <p style={{ fontSize: '16px', marginBottom: '24px', opacity: 0.85, lineHeight: '1.5' }}>
+                            From Auckland to Fiji, Bali to Bangkok — compare flights, hotels & tours
+                            across the Pacific region. One search is all you need.
+                        </p>
                         <button style={{
                             backgroundColor: 'white',
                             color: '#05203c',
@@ -33,7 +37,7 @@ export default function SingaporePromo() {
                             width: 'fit-content',
                             cursor: 'pointer'
                         }}>
-                            Discover more
+                            Discover destinations
                         </button>
                     </div>
                 </div>

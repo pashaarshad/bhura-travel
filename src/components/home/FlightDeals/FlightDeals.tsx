@@ -3,60 +3,60 @@
 import React from 'react';
 import styles from './FlightDeals.module.css';
 
-// Mock Data from old-ui-ux
+// NZ-focused flight deals
 const deals = [
     {
-        city: "Salem",
-        country: "India",
-        date: "Mon, 26 Jan",
-        price: "₹ 1,878",
+        city: "Nadi",
+        country: "Fiji",
+        date: "Mon, 3 Mar",
+        price: "$ 399",
         image: "/images/flights/deal-india.png",
-        airline: "IndiGo",
+        airline: "Fiji Airways",
         direct: true
     },
     {
-        city: "Bangkok",
-        country: "Thailand",
-        date: "Mon, 2 Mar",
-        price: "₹ 12,600",
+        city: "Bali",
+        country: "Indonesia",
+        date: "Wed, 12 Mar",
+        price: "$ 649",
         image: "/images/flights/deal-bangkok.png",
-        airline: "Thai AirAsia",
-        direct: true
+        airline: "Air NZ",
+        direct: false
     },
     {
-        city: "Kuala Lumpur",
-        country: "Malaysia",
-        date: "Wed, 18 Mar",
-        price: "₹ 10,683",
+        city: "Sydney",
+        country: "Australia",
+        date: "Fri, 7 Mar",
+        price: "$ 299",
         image: "/images/flights/deal-kl.jpg",
-        airline: "AirAsia",
+        airline: "Jetstar",
         direct: true
     },
     {
         city: "Singapore",
         country: "Singapore",
-        date: "Tue, 3 Feb",
-        price: "₹ 16,678",
+        date: "Tue, 18 Mar",
+        price: "$ 699",
         image: "/images/flights/deal-singapore.png",
-        airline: "Singapore Airlines",
+        airline: "SIA",
         direct: true
     },
     {
-        city: "Dubai",
-        country: "UAE",
-        date: "Mon, 2 Feb",
-        price: "₹ 11,482",
+        city: "Bangkok",
+        country: "Thailand",
+        date: "Mon, 10 Mar",
+        price: "$ 799",
         image: "/images/flights/deal-dubai.png",
-        airline: "Emirates",
-        direct: true
+        airline: "Thai Airways",
+        direct: false
     },
     {
-        city: "Colombo",
-        country: "Sri Lanka",
-        date: "Thu, 29 Jan",
-        price: "₹ 10,244",
+        city: "Melbourne",
+        country: "Australia",
+        date: "Thu, 20 Mar",
+        price: "$ 329",
         image: "/images/flights/deal-colombo.jpg",
-        airline: "SriLankan",
+        airline: "Qantas",
         direct: true
     }
 ];
@@ -67,7 +67,7 @@ export default function FlightDeals() {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <div>
-                        <h2 className={styles.title}>Flight deals from India</h2>
+                        <h2 className={styles.title}>Flight deals from New Zealand</h2>
                         <p className={styles.subtitle}>Here are the flight deals with the lowest prices. Act fast – they all depart within the next three months.</p>
                     </div>
                     <button className={styles.viewAllBtn}>
@@ -110,8 +110,8 @@ export default function FlightDeals() {
                                 </div>
 
                                 <div className={styles.cardFooter}>
-                                    <span className={styles.tripLabel}>Round trip from</span>
-                                    <span className={styles.price}>{deal.price}</span>
+                                    <span className={styles.tripLabel}>One way from</span>
+                                    <span className={styles.price}>{deal.price} NZD</span>
                                 </div>
                             </div>
                         </div>

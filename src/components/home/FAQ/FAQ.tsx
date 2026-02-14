@@ -22,17 +22,17 @@ export default function FAQ() {
     const [openItems, setOpenItems] = useState<Set<number>>(new Set());
 
     const leftColumn: FAQItem[] = [
-        { question: "How does bhuraro.com work?", answer: "bhuraro.com searches millions of flights, hotels, and car hire deals to find you the best prices." },
-        { question: "How can I find the cheapest flight using bhuraro.com?", answer: "Use our 'Everywhere' search to find the cheapest destinations." },
-        { question: "Do I book my flight with bhuraro.com?", answer: "bhuraro.com is a search engine - we redirect you to their site to complete your booking." },
-        { question: "What happens after I have booked my flight?", answer: "You'll receive a confirmation email from the airline or travel agent." },
+        { question: "How does Bhuraro work?", answer: "Bhuraro is a next-generation travel aggregator that searches across 500+ airlines, 2M+ hotel properties, car rental companies, and tour operators to find you the best prices — all in one search." },
+        { question: "How can I find the cheapest flight?", answer: "Use our smart comparison engine to search across multiple airlines and travel providers simultaneously. Our AI-powered filtering helps you find the best deals based on price, duration, and your preferences." },
+        { question: "Do I book directly with Bhuraro?", answer: "Bhuraro is a comparison platform — we show you prices from global providers and redirect you to their site to complete your booking. This means you always get the best deal with transparent pricing." },
+        { question: "What destinations does Bhuraro cover?", answer: "We cover destinations worldwide. Our initial launch focuses on New Zealand outbound travel, with popular routes to Fiji, Bali, Bangkok, Singapore, Australia, and beyond." },
     ];
 
     const rightColumn: FAQItem[] = [
-        { question: "Does bhuraro.com do hotels too?", answer: "Yes! bhuraro.com searches and compares hotel deals from hundreds of travel sites." },
-        { question: "What about car hire?", answer: "We compare car hire prices from all the major brands and local suppliers." },
-        { question: "Can I book a flexible flight ticket?", answer: "Many airlines offer flexible tickets. Look for the 'flexible' tag." },
-        { question: "Can I book flights that emit less CO₂?", answer: "Look for our 'Greener choice' labels on flights that emit less CO₂." },
+        { question: "Does Bhuraro compare hotels too?", answer: "Yes! Bhuraro searches and compares over 2 million hotel properties from hundreds of booking sites to find you the best accommodation deals worldwide." },
+        { question: "What about car hire and tours?", answer: "We compare car hire prices from all major brands and local suppliers, plus curated tours and activities through partners like Viator." },
+        { question: "Is there travel insurance available?", answer: "Yes, we help you compare travel insurance options to protect your trip. Insurance is available as an add-on during your search." },
+        { question: "Will there be a mobile app?", answer: "A Bhuraro mobile app is planned for Phase 2, along with our AI trip planner and dynamic package builder features." },
     ];
 
     const toggleItem = (index: number) => {
@@ -64,7 +64,7 @@ export default function FAQ() {
         <section className={styles.section}>
             <div className={styles.container}>
                 <h2 className={styles.title}>
-                    Booking flights with Bhura Travel
+                    Travel with Trust — Bhuraro FAQ
                 </h2>
 
                 <div className={styles.grid}>
