@@ -17,8 +17,7 @@ export default function AboutPage() {
             </div>
 
             {/* Hero Section */}
-            {/* User to upload: public/images/about/hero.jpg */}
-            <section className={styles.heroSection} style={{ backgroundImage: "url('/images/about/hero.jpg')" }}>
+            <section className={styles.heroSection} style={{ backgroundImage: "url('/images/about/about-img.png')" }}>
                 <div className={styles.heroContent}>
                     <h1 className={styles.heroTitle}>
                         See Mother Earth
