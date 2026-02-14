@@ -17,8 +17,8 @@ export default function AboutPage() {
             </div>
 
             {/* Hero Section */}
-            <section className={styles.heroSection} style={{ backgroundImage: "url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2070&auto=format&fit=crop')" }}>
-                {/* Using a high-quality Unsplash placeholder for now since generation failed */}
+            {/* User to upload: public/images/about/hero.jpg */}
+            <section className={styles.heroSection} style={{ backgroundImage: "url('/images/about/hero.jpg')" }}>
                 <div className={styles.heroContent}>
                     <h1 className={styles.heroTitle}>
                         See Mother Earth
@@ -60,10 +60,10 @@ export default function AboutPage() {
             <section className={styles.mapSection}>
                 <h2 className={styles.mapTitle}>From dreams to destinations — travel with trust, travel with Bhuraro.</h2>
 
-                {/* Placeholder for the world map graphic */}
+                {/* User to upload: public/images/about/map.png */}
                 <div className={styles.mapImageContainer}>
                     <Image
-                        src="/images/placeholders/world_map_blueprint.png" /* This would trigger a 404 but serves as placeholder in code structure */
+                        src="/images/about/map.png"
                         alt="Bhuraro World Map"
                         width={800}
                         height={400}
