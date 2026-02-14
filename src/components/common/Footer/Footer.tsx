@@ -86,7 +86,7 @@ export default function Footer() {
                         <div>
                             <h4 className={styles.columnHeader}>Company</h4>
                             <div className={styles.linkList}>
-                                <a href="#" className={styles.footerLink}>About us</a>
+                                <a href="/about" className={styles.footerLink}>About us</a>
                                 <a href="#" className={styles.footerLink}>Careers</a>
                                 <a href="#" className={styles.footerLink}>News</a>
                             </div>

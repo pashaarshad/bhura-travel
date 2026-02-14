@@ -60,6 +60,9 @@ export default function Header() {
 
                     {/* Right Actions */}
                     <div className={styles.actions}>
+                        <Link href="/about" className={styles.actionBtn}>
+                            About
+                        </Link>
                         <Link href="/help" className={styles.actionBtn}>
                             Help
                         </Link>
