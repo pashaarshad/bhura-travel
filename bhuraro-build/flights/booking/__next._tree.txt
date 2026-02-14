@@ -1,5 +1,0 @@
-:HL["/_next/static/chunks/78f692af5f5f616a.css","style"]
-:HL["/_next/static/chunks/1c0ba7810bb8db63.css","style"]
-:HL["/_next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/dc86b97973b6cd31.css","style"]
-0:{"buildId":"t2WutTQqHT77lSQRYxeES","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"flights","paramType":null,"paramKey":"flights","hasRuntimePrefetch":false,"slots":{"children":{"name":"booking","paramType":null,"paramKey":"booking","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
