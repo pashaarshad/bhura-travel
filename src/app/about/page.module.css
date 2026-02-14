@@ -1,299 +1,169 @@
+/* Hero Section */
 .heroSection {
     position: relative;
-    min-height: 55vh;
+    height: 85vh;
+    /* Taller hero */
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    background: linear-gradient(135deg, #05203c 0%, #0a3d6b 40%, #1a5276 70%, #05203c 100%);
-    overflow: hidden;
-    padding: 80px 24px 60px;
-}
-
-.heroSection::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 30% 50%, rgba(0, 180, 216, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
-    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3)), url('/images/placeholders/hero_placeholder.jpg');
+    /* Placeholder */
+    background-size: cover;
+    background-position: center bottom;
+    color: white;
+    padding: 0 20px;
 }
 
 .heroContent {
-    position: relative;
-    z-index: 1;
-    max-width: 800px;
-}
-
-.heroTagline {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
-    margin-bottom: 20px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
 }
 
 .heroTitle {
-    font-size: 52px;
+    font-size: 64px;
     font-weight: 800;
-    color: white;
-    line-height: 1.1;
-    margin-bottom: 20px;
-    background: linear-gradient(135deg, #ffffff 0%, #a8d8ea 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    margin-bottom: 8px;
+    letter-spacing: -1px;
 }
 
-.heroSubtitle {
-    font-size: 18px;
-    color: rgba(255, 255, 255, 0.75);
-    line-height: 1.6;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-/* Stats Bar */
-.statsBar {
-    background: #f8f9fa;
-    padding: 48px 24px;
-    border-bottom: 1px solid #eee;
-}
-
-.statsContainer {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px;
-    text-align: center;
-}
-
-.statItem {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-}
-
-.statNumber {
-    font-size: 36px;
-    font-weight: 800;
-    color: #05203c;
-    line-height: 1;
-}
-
-.statLabel {
-    font-size: 14px;
-    color: #666;
-    font-weight: 500;
-}
-
-/* Story Section */
-.storySection {
-    padding: 80px 24px;
-    background: white;
-}
-
-.storyContainer {
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.storyHeader {
-    text-align: center;
-    margin-bottom: 48px;
-}
-
-.sectionTag {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #0a7bbf;
-    margin-bottom: 12px;
-}
-
-.sectionTitle {
-    font-size: 36px;
-    font-weight: 800;
-    color: #05203c;
-    margin-bottom: 16px;
-}
-
-.storyContent {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.storyParagraph {
-    font-size: 17px;
-    color: #444;
-    line-height: 1.8;
-    text-align: center;
-}
-
-.storyParagraph strong {
-    color: #05203c;
-    font-weight: 600;
-}
-
-.storyHighlight {
-    background: linear-gradient(135deg, #f0f9ff, #e6f4ff);
-    border-left: 4px solid #0a7bbf;
-    padding: 28px 32px;
-    border-radius: 0 12px 12px 0;
-    font-size: 18px;
-    font-style: italic;
-    color: #1a5276;
-    line-height: 1.7;
-    text-align: left;
-    margin: 16px 0;
-}
-
-/* Values Section */
-.valuesSection {
-    padding: 80px 24px;
-    background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
-}
-
-.valuesContainer {
-    max-width: 1100px;
-    margin: 0 auto;
-}
-
-.valuesHeader {
-    text-align: center;
-    margin-bottom: 48px;
-}
-
-.valuesGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-}
-
-.valueCard {
-    background: white;
-    border-radius: 16px;
-    padding: 36px 28px;
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    text-align: center;
-    border: 1px solid rgba(0, 0, 0, 0.04);
-}
-
-.valueCard:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
-}
-
-.valueIcon {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 20px;
-    font-size: 28px;
-}
-
-.valueTitle {
-    font-size: 18px;
-    font-weight: 700;
-    color: #05203c;
-    margin-bottom: 10px;
-}
-
-.valueDescription {
-    font-size: 14px;
-    color: #666;
-    line-height: 1.6;
-}
-
-/* Mission Section */
-.missionSection {
-    padding: 80px 24px;
-    background: #05203c;
-    text-align: center;
-}
-
-.missionContainer {
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-.missionQuote {
-    font-size: 28px;
-    font-weight: 700;
-    color: white;
-    line-height: 1.4;
-    margin-bottom: 20px;
-}
-
-.missionSub {
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.65);
-    line-height: 1.6;
-}
-
-.missionCta {
-    margin-top: 32px;
+.globeIcon {
     display: inline-block;
-    background: white;
-    color: #05203c;
-    padding: 14px 36px;
+    vertical-align: middle;
+    margin-left: 12px;
+    font-size: 56px;
+    /* Adjust as needed */
+}
+
+.heroButtons {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.btnPrimary {
+    background: linear-gradient(180deg, #ff8c42 0%, #ff6b35 100%);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 14px 40px;
     border-radius: 8px;
-    font-weight: 700;
-    font-size: 16px;
+    /* Slightly rounded */
     border: none;
     cursor: pointer;
-    text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
 }
 
-.missionCta:hover {
+.btnSecondary {
+    background: white;
+    color: #05203c;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 14px 40px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.btnPrimary:hover,
+.btnSecondary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Content Section */
+.contentSection {
+    padding: 100px 24px;
+    background: white;
+    position: relative;
+}
+
+/* White fade overlay at top of content to blend */
+.contentSection::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(to top, white, transparent);
+    pointer-events: none;
+}
+
+.contentContainer {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    color: #444;
+}
+
+.paragraph {
+    font-size: 20px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-family: var(--font-inter), sans-serif;
+    /* Ensure clean font */
+}
+
+.highlight {
+    color: #05203c;
+    /* Dark blue specific to Bhuraro */
+    font-weight: 700;
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.1), transparent);
+    margin: 40px auto;
+    width: 60%;
+}
+
+/* Map Section */
+.mapSection {
+    text-align: center;
+    padding: 60px 24px 100px;
+    background: #fdfdfd;
+    /* Very subtle off-white */
+}
+
+.mapTitle {
+    font-size: 28px;
+    font-weight: 700;
+    color: #05203c;
+    margin-bottom: 48px;
+}
+
+.mapImageContainer {
+    max-width: 900px;
+    margin: 0 auto;
+    opacity: 0.8;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
     .heroTitle {
-        font-size: 34px;
+        font-size: 42px;
     }
 
-    .heroSubtitle {
-        font-size: 16px;
+    .heroButtons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+        gap: 16px;
     }
 
-    .statsContainer {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
+    .btnPrimary,
+    .btnSecondary {
+        width: 100%;
     }
 
-    .statNumber {
-        font-size: 28px;
-    }
-
-    .valuesGrid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .sectionTitle {
-        font-size: 28px;
-    }
-
-    .missionQuote {
-        font-size: 22px;
-    }
-
-    .storyHighlight {
-        padding: 20px 24px;
-        font-size: 16px;
+    .paragraph {
+        font-size: 17px;
     }
 }
