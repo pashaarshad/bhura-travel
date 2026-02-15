@@ -1,0 +1,12 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/about/page": "app/about/page.js",
+  "/api/flights/calendar/route": "app/api/flights/calendar/route.js",
+  "/api/flights/search/route": "app/api/flights/search/route.js",
+  "/cars/page": "app/cars/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/flights/search/page": "app/flights/search/page.js",
+  "/help/page": "app/help/page.js",
+  "/page": "app/page.js"
+}
