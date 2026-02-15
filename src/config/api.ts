@@ -62,10 +62,29 @@ export function generateBookingOptions(
         });
     }
 
-    // 3. Trip.com (via Travelpayouts - add when connected)
-    // options.push({ platform: 'Trip.com', logo: '🔵', color: '#287DFA', link: '...' });
+    // 3. Compensair (flight compensation - affiliate)
+    const compensairLink = process.env.NEXT_PUBLIC_COMPENSAIR_LINK;
+    if (compensairLink) {
+        options.push({
+            platform: 'Compensair',
+            logo: '🛡️',
+            color: '#1E88E5',
+            link: compensairLink,
+        });
+    }
 
-    // 4. Fallback: Google Flights (non-affiliate, for completeness)
+    // 4. AirHelp (flight compensation - affiliate)
+    const airhelpLink = process.env.NEXT_PUBLIC_AIRHELP_LINK;
+    if (airhelpLink) {
+        options.push({
+            platform: 'AirHelp',
+            logo: '✅',
+            color: '#00C853',
+            link: airhelpLink,
+        });
+    }
+
+    // 5. Fallback: Google Flights (non-affiliate, for completeness)
     options.push({
         platform: 'Google Flights',
         logo: '🔍',
