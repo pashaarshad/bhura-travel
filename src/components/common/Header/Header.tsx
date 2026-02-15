@@ -79,10 +79,6 @@ export default function Header() {
                             <span>NZD</span>
                         </button>
 
-                        <Link href="/auth/login" className={styles.loginBtn}>
-                            <span>Log in</span>
-                        </Link>
-
                         {/* Mobile Menu */}
                         <button className={styles.mobileMenuBtn}>
                             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
