@@ -45,7 +45,7 @@ export default function APIStatus({ position = 'bottom-left' }: APIStatusProps) 
                                 <div className={styles.subItems}>
                                     <div className={styles.subItem}>
                                         <span className={`${styles.subDot} ${styles.connected}`}></span>
-                                        <span>Aviasales</span>
+                                        <span>Klook</span>
                                         <span className={styles.subLabel}>Flights</span>
                                     </div>
                                     <div className={styles.subItem}>
@@ -92,7 +92,7 @@ export default function APIStatus({ position = 'bottom-left' }: APIStatusProps) 
                     {/* Monetization Info */}
                     {hasTravelpayoutsMarker && (
                         <div className={styles.demoNote}>
-                            <p>💰 Affiliate links active — earning commission on bookings via Aviasales.</p>
+                            <p>💰 Affiliate links active — earning commission on bookings via Klook.</p>
                             <p className={styles.hint}>Partner ID: {process.env.NEXT_PUBLIC_TRAVELPAYOUTS_MARKER}</p>
                         </div>
                     )}

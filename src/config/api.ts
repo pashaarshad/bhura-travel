@@ -10,6 +10,74 @@ export interface APIConfig {
 // Travelpayouts Partner Marker (for affiliate links)
 export const TRAVELPAYOUTS_MARKER = process.env.NEXT_PUBLIC_TRAVELPAYOUTS_MARKER || '703191';
 
+// ── Affiliate Platforms ──
+// Each platform has a name, logo, and link generator
+export interface BookingOption {
+    platform: string;
+    logo: string;
+    color: string;
+    link: string;
+}
+
+/**
+ * Generate all available booking options for a flight.
+ * Each option is a different affiliate platform the user can book through.
+ */
+export function generateBookingOptions(
+    origin: string,
+    destination: string,
+    departureDate: string,
+    returnDate?: string,
+    adults: number = 1
+): BookingOption[] {
+    const options: BookingOption[] = [];
+
+    // 1. Aviasales (via Travelpayouts API - always available when marker is set)
+    if (TRAVELPAYOUTS_MARKER) {
+        const depParts = departureDate.split('-');
+        const depFormatted = `${depParts[2]}${depParts[1]}`; // DDMM
+        let searchPath = `${origin}${depFormatted}${destination}`;
+        if (returnDate) {
+            const retParts = returnDate.split('-');
+            searchPath += `${retParts[2]}${retParts[1]}`;
+        }
+        searchPath += String(adults);
+
+        options.push({
+            platform: 'Aviasales',
+            logo: '✈️',
+            color: '#FF6C00',
+            link: `https://www.aviasales.com/search/${searchPath}?marker=${TRAVELPAYOUTS_MARKER}`,
+        });
+    }
+
+    // 2. Klook (direct affiliate link)
+    const klookLink = process.env.NEXT_PUBLIC_FLIGHTS_KLOOK_LINK;
+    if (klookLink) {
+        options.push({
+            platform: 'Klook',
+            logo: '🟠',
+            color: '#FF5722',
+            link: klookLink,
+        });
+    }
+
+    // 3. Trip.com (via Travelpayouts - add when connected)
+    // options.push({ platform: 'Trip.com', logo: '🔵', color: '#287DFA', link: '...' });
+
+    // 4. Fallback: Google Flights (non-affiliate, for completeness)
+    options.push({
+        platform: 'Google Flights',
+        logo: '🔍',
+        color: '#4285F4',
+        link: `https://www.google.com/travel/flights?q=flights+from+${origin}+to+${destination}+on+${departureDate}`,
+    });
+
+    return options;
+}
+
+// ── API Configurations ──
+
 export const API_CONFIG = {
     // Skyscanner RapidAPI Configuration
     skyscanner: {
@@ -80,7 +148,7 @@ export const LOCALE_CONFIG = {
 export const SEARCH_DEFAULTS = {
     maxStops: 2,
     maxResults: 50,
-    sortBy: 'price', // price, duration, departure
+    sortBy: 'price',
     cabinClass: 'economy',
     adults: 1,
     children: 0,
@@ -89,76 +157,23 @@ export const SEARCH_DEFAULTS = {
 
 // Date Format Settings
 export const DATE_CONFIG = {
-    displayFormat: 'EEE, d MMM', // Mon, 2 Feb
-    apiFormat: 'yyyy-MM-dd',     // 2026-02-02
-    calendarFormat: 'd',         // 2
+    displayFormat: 'EEE, d MMM',
+    apiFormat: 'yyyy-MM-dd',
+    calendarFormat: 'd',
 };
-
-/**
- * Generate an Aviasales affiliate deep link for a flight search.
- * Format: https://www.aviasales.com/search/DEL1502BOM1?marker=703191
- * 
- * @param origin - IATA code (e.g., "DEL")
- * @param destination - IATA code (e.g., "BOM")  
- * @param departureDate - Date in YYYY-MM-DD format
- * @param returnDate - Optional return date in YYYY-MM-DD format
- * @param adults - Number of passengers (default 1)
- */
-export function generateAviasalesDeepLink(
-    origin: string,
-    destination: string,
-    departureDate: string,
-    returnDate?: string,
-    adults: number = 1
-): string {
-    // Convert YYYY-MM-DD to DDMM format for Aviasales URL
-    const depParts = departureDate.split('-');
-    const depFormatted = `${depParts[2]}${depParts[1]}`; // DD + MM
-
-    let searchPath = `${origin}${depFormatted}${destination}`;
-
-    if (returnDate) {
-        const retParts = returnDate.split('-');
-        const retFormatted = `${retParts[2]}${retParts[1]}`;
-        searchPath += retFormatted;
-    }
-
-    searchPath += String(adults);
-
-    return `https://www.aviasales.com/search/${searchPath}?marker=${TRAVELPAYOUTS_MARKER}`;
-}
 
 // Helper function to get active API config
 export function getActiveAPIConfig() {
-    // Check if Skyscanner API is configured
     if (API_CONFIG.skyscanner.apiKey) {
-        return {
-            provider: 'skyscanner' as const,
-            config: API_CONFIG.skyscanner,
-        };
+        return { provider: 'skyscanner' as const, config: API_CONFIG.skyscanner };
     }
-
-    // Check if Amadeus API is configured
     if (API_CONFIG.amadeus.apiKey) {
-        return {
-            provider: 'amadeus' as const,
-            config: API_CONFIG.amadeus,
-        };
+        return { provider: 'amadeus' as const, config: API_CONFIG.amadeus };
     }
-
-    // Check if Travelpayouts API is configured
     if (API_CONFIG.travelpayouts.apiKey) {
-        return {
-            provider: 'travelpayouts' as const,
-            config: API_CONFIG.travelpayouts,
-        };
+        return { provider: 'travelpayouts' as const, config: API_CONFIG.travelpayouts };
     }
-
-    // Fall back to mock API
-    return {
-        provider: 'mock' as const,
-        config: API_CONFIG.mock,
-    };
+    return { provider: 'mock' as const, config: API_CONFIG.mock };
 }
 
 export default API_CONFIG;

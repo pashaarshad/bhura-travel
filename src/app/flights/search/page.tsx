@@ -29,6 +29,7 @@ interface FlightResult {
     price: number;
     currency: string;
     deepLink: string;
+    provider?: string;
 }
 
 // Airlines data
@@ -69,6 +70,7 @@ function generateMockFlights(origin: string, destination: string): FlightResult[
             price: 3500 + Math.floor(Math.random() * 12000),
             currency: 'INR',
             deepLink: '#',
+            provider: 'mock',
         });
     }
 
@@ -525,6 +527,19 @@ function SearchResultsContent() {
                                 )}
                             </div>
                             <div className={styles.flightPrice}>
+                                <div style={{
+                                    fontSize: '10px',
+                                    color: '#059669',
+                                    marginBottom: '4px',
+                                    textAlign: 'right',
+                                    background: '#ecfdf5',
+                                    padding: '2px 6px',
+                                    borderRadius: '4px',
+                                    display: 'inline-block',
+                                    alignSelf: 'flex-end'
+                                }}>
+                                    Link Source: {flight.provider === 'travelpayouts' ? 'Klook (Live)' : 'Klook (Test)'}
+                                </div>
                                 <button className={styles.favoriteBtn}>♡</button>
                                 <div className={styles.priceAmount}>
                                     <span className={styles.dealCount}>{(flight.price?.toString().length || 5) + 3} deals from</span>

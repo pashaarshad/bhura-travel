@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { generateAviasalesDeepLink } from '@/config/api';
+import { generateBookingOptions } from '@/config/api';
 
 // Mock flight data generator with real airline data
 const AIRLINES = [
@@ -18,6 +18,7 @@ function generateMockFlights(
     adults: number
 ) {
     const flights = [];
+    const bookingOptions = generateBookingOptions(origin, destination, departureDate, returnDate || undefined, adults);
 
     for (let i = 0; i < 20; i++) {
         const airline = AIRLINES[Math.floor(Math.random() * AIRLINES.length)];
@@ -80,8 +81,8 @@ function generateMockFlights(
                 checked: stops === 0 ? '15 kg' : '23 kg',
             },
             refundable: Math.random() > 0.5,
-            // All flights redirect to Aviasales with affiliate marker
-            deepLink: generateAviasalesDeepLink(origin, destination, departureDate, returnDate || undefined, adults),
+            deepLink: bookingOptions[0]?.link || '#',
+            bookingOptions,
             provider: 'mock',
         });
     }
@@ -136,13 +137,12 @@ export async function GET(request: NextRequest) {
                     },
                 });
             }
-            // If Travelpayouts returns empty, fall through to mock
         }
     } catch (error) {
         console.error('API Search Error:', error);
     }
 
-    // Fallback to mock data (still uses Aviasales affiliate links)
+    // Fallback to mock data (still uses all connected affiliate links)
     const flights = generateMockFlights(origin, destination, departureDate, returnDate, adults);
 
     return NextResponse.json({

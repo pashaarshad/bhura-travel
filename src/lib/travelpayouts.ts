@@ -1,4 +1,4 @@
-import { API_CONFIG, generateAviasalesDeepLink, TRAVELPAYOUTS_MARKER } from '@/config/api';
+import { API_CONFIG, generateAffiliateLink, TRAVELPAYOUTS_MARKER } from '@/config/api';
 
 export interface TravelpayoutsSearchParams {
     origin: string;
@@ -92,7 +92,7 @@ export async function searchFlightsTravelpayouts(params: TravelpayoutsSearchPara
                     checked: '15 kg',
                 },
                 refundable: false,
-                deepLink: generateAviasalesDeepLink(origin, destination, departureDate, returnDate, adults),
+                deepLink: generateAffiliateLink('flights'),
                 provider: 'travelpayouts',
             };
         });
