@@ -22,6 +22,13 @@ interface FlightLeg {
     stops: number;
 }
 
+interface BookingOption {
+    platform: string;
+    logo: string;
+    color: string;
+    link: string;
+}
+
 interface FlightResult {
     id: string;
     outbound: FlightLeg;
@@ -29,6 +36,7 @@ interface FlightResult {
     price: number;
     currency: string;
     deepLink: string;
+    bookingOptions?: BookingOption[];
     provider?: string;
 }
 
@@ -92,23 +100,24 @@ function SearchResultsContent() {
     const cabinClass = searchParams.get('cabinClass') || 'economy';
 
     // Redirect to external booking platform (affiliate routing)
+    const handleBookVia = (link: string, platform: string) => {
+        if (link && link !== '#') {
+            window.open(link, '_blank', 'noopener,noreferrer');
+            showToast(`Redirecting to ${platform}...`, 'success');
+        } else {
+            showToast('Booking link not available', 'error');
+        }
+    };
+
     const handleSelectFlight = (flight: FlightResult) => {
-        if (flight.deepLink && flight.deepLink !== '#') {
-            // Open the external booking platform in a new tab
+        if (flight.bookingOptions && flight.bookingOptions.length > 0) {
+            handleBookVia(flight.bookingOptions[0].link, flight.bookingOptions[0].platform);
+        } else if (flight.deepLink && flight.deepLink !== '#') {
             window.open(flight.deepLink, '_blank', 'noopener,noreferrer');
         } else {
-            // Fallback: construct a search URL for the airline's website
-            const airlineUrls: Record<string, string> = {
-                '6E': `https://www.goindigo.in/flight-search.html?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
-                'AI': `https://www.airindia.com/in/en/book.html?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
-                'UK': `https://www.airvistara.com/in/en/book?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
-                'SG': `https://www.spicejet.com/search?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
-                'QP': `https://www.akasaair.com/booking?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
-                'I5': `https://www.airasia.co.in/booking?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
-            };
-            const fallbackUrl = airlineUrls[flight.outbound.airline] || `https://www.google.com/travel/flights?q=flights+from+${origin}+to+${destination}`;
+            const fallbackUrl = `https://www.google.com/travel/flights?q=flights+from+${origin}+to+${destination}`;
             window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-            showToast('Redirecting to booking platform...', 'success');
+            showToast('Redirecting to Google Flights...', 'success');
         }
     };
 
@@ -527,34 +536,57 @@ function SearchResultsContent() {
                                 )}
                             </div>
                             <div className={styles.flightPrice}>
-                                <div style={{
-                                    fontSize: '10px',
-                                    color: '#059669',
-                                    marginBottom: '4px',
-                                    textAlign: 'right',
-                                    background: '#ecfdf5',
-                                    padding: '2px 6px',
-                                    borderRadius: '4px',
-                                    display: 'inline-block',
-                                    alignSelf: 'flex-end'
-                                }}>
-                                    Link Source: {flight.provider === 'travelpayouts' ? 'Klook (Live)' : 'Klook (Test)'}
-                                </div>
                                 <button className={styles.favoriteBtn}>♡</button>
                                 <div className={styles.priceAmount}>
-                                    <span className={styles.dealCount}>{(flight.price?.toString().length || 5) + 3} deals from</span>
+                                    <span className={styles.dealCount}>
+                                        {flight.bookingOptions ? flight.bookingOptions.length : 1} deal{(flight.bookingOptions?.length || 1) > 1 ? 's' : ''} from
+                                    </span>
                                     <strong>
                                         {flight.currency === 'INR' ? '₹' : flight.currency + ' '}
                                         {flight.price.toLocaleString(flight.currency === 'INR' ? 'en-IN' : 'en-US')}
                                     </strong>
                                 </div>
-                                <button
-                                    className={styles.selectBtn}
-                                    onClick={() => handleSelectFlight(flight)}
-                                    suppressHydrationWarning
-                                >
-                                    Book Now →
-                                </button>
+
+                                {/* Booking Options — each connected affiliate platform */}
+                                {flight.bookingOptions && flight.bookingOptions.length > 0 ? (
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', width: '100%' }}>
+                                        {flight.bookingOptions.map((option, idx) => (
+                                            <button
+                                                key={idx}
+                                                className={styles.selectBtn}
+                                                style={{
+                                                    background: idx === 0 ? undefined : 'white',
+                                                    color: idx === 0 ? undefined : option.color,
+                                                    border: idx === 0 ? undefined : `1.5px solid ${option.color}`,
+                                                    fontSize: idx === 0 ? undefined : '13px',
+                                                    padding: idx === 0 ? undefined : '8px 16px',
+                                                }}
+                                                onClick={() => handleBookVia(option.link, option.platform)}
+                                                suppressHydrationWarning
+                                            >
+                                                <span style={{ marginRight: '6px' }}>{option.logo}</span>
+                                                Book via {option.platform}
+                                            </button>
+                                        ))}
+                                        {/* Testing label — remove in production */}
+                                        <div style={{
+                                            fontSize: '9px',
+                                            color: '#9ca3af',
+                                            textAlign: 'center',
+                                            marginTop: '2px',
+                                        }}>
+                                            Source: {flight.provider === 'travelpayouts' ? 'Travelpayouts API (Live)' : 'Mock Data (Test)'}
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <button
+                                        className={styles.selectBtn}
+                                        onClick={() => handleSelectFlight(flight)}
+                                        suppressHydrationWarning
+                                    >
+                                        Book Now →
+                                    </button>
+                                )}
                             </div>
                         </div>
                     ))}

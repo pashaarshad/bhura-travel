@@ -12,6 +12,7 @@ export default function APIStatus({ position = 'bottom-left' }: APIStatusProps) 
 
     const hasAmadeusKey = !!process.env.NEXT_PUBLIC_AMADEUS_API_KEY;
     const hasTravelpayoutsMarker = !!process.env.NEXT_PUBLIC_TRAVELPAYOUTS_MARKER;
+    const hasKlookLink = !!process.env.NEXT_PUBLIC_FLIGHTS_KLOOK_LINK;
     const isLive = hasAmadeusKey || hasTravelpayoutsMarker;
 
     return (
@@ -45,8 +46,13 @@ export default function APIStatus({ position = 'bottom-left' }: APIStatusProps) 
                                 <div className={styles.subItems}>
                                     <div className={styles.subItem}>
                                         <span className={`${styles.subDot} ${styles.connected}`}></span>
+                                        <span>Aviasales</span>
+                                        <span className={styles.subLabel}>Flights · API + Affiliate</span>
+                                    </div>
+                                    <div className={styles.subItem}>
+                                        <span className={`${styles.subDot} ${hasKlookLink ? styles.connected : styles.disconnected}`}></span>
                                         <span>Klook</span>
-                                        <span className={styles.subLabel}>Flights</span>
+                                        <span className={styles.subLabel}>Flights · {hasKlookLink ? 'Affiliate Link' : 'Not connected'}</span>
                                     </div>
                                     <div className={styles.subItem}>
                                         <span className={`${styles.subDot} ${styles.upcoming}`}></span>
@@ -92,7 +98,7 @@ export default function APIStatus({ position = 'bottom-left' }: APIStatusProps) 
                     {/* Monetization Info */}
                     {hasTravelpayoutsMarker && (
                         <div className={styles.demoNote}>
-                            <p>💰 Affiliate links active — earning commission on bookings via Klook.</p>
+                            <p>💰 Affiliate links active — earning commission via connected platforms.</p>
                             <p className={styles.hint}>Partner ID: {process.env.NEXT_PUBLIC_TRAVELPAYOUTS_MARKER}</p>
                         </div>
                     )}

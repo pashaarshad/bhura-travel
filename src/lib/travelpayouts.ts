@@ -1,4 +1,4 @@
-import { API_CONFIG, generateAffiliateLink, TRAVELPAYOUTS_MARKER } from '@/config/api';
+import { API_CONFIG, generateBookingOptions, TRAVELPAYOUTS_MARKER } from '@/config/api';
 
 export interface TravelpayoutsSearchParams {
     origin: string;
@@ -40,15 +40,16 @@ export async function searchFlightsTravelpayouts(params: TravelpayoutsSearchPara
             return [];
         }
 
+        // Generate all booking options for this search
+        const bookingOptions = generateBookingOptions(origin, destination, departureDate, returnDate, adults);
+
         // Travelpayouts returns data: { BOM: { "0": { price, airline, ... } } }
         const resultData = data.data[destination] || {};
         const flights = Object.values(resultData).map((flight: any, index: number) => {
-            // Parse departure time
             const depTime = flight.departure_at
                 ? flight.departure_at.split('T')[1]?.substring(0, 5) || '--:--'
                 : '--:--';
 
-            // Estimate arrival time based on flight_number patterns
             const arrTime = flight.return_at
                 ? flight.return_at.split('T')[1]?.substring(0, 5) || '--:--'
                 : '--:--';
@@ -92,7 +93,8 @@ export async function searchFlightsTravelpayouts(params: TravelpayoutsSearchPara
                     checked: '15 kg',
                 },
                 refundable: false,
-                deepLink: generateAffiliateLink('flights'),
+                deepLink: bookingOptions[0]?.link || '#',
+                bookingOptions,
                 provider: 'travelpayouts',
             };
         });
@@ -107,21 +109,11 @@ export async function searchFlightsTravelpayouts(params: TravelpayoutsSearchPara
 // Airline name lookup
 function getAirlineName(code: string): string {
     const airlines: Record<string, string> = {
-        '6E': 'IndiGo',
-        'AI': 'Air India',
-        'UK': 'Vistara',
-        'SG': 'SpiceJet',
-        'QP': 'Akasa Air',
-        'I5': 'AirAsia India',
-        'G8': 'Go First',
-        'IX': 'Air India Express',
-        'EK': 'Emirates',
-        'QR': 'Qatar Airways',
-        'SQ': 'Singapore Airlines',
-        'TG': 'Thai Airways',
-        'BA': 'British Airways',
-        'LH': 'Lufthansa',
-        'EY': 'Etihad Airways',
+        '6E': 'IndiGo', 'AI': 'Air India', 'UK': 'Vistara', 'SG': 'SpiceJet',
+        'QP': 'Akasa Air', 'I5': 'AirAsia India', 'G8': 'Go First',
+        'IX': 'Air India Express', 'EK': 'Emirates', 'QR': 'Qatar Airways',
+        'SQ': 'Singapore Airlines', 'TG': 'Thai Airways', 'BA': 'British Airways',
+        'LH': 'Lufthansa', 'EY': 'Etihad Airways',
     };
     return airlines[code] || code;
 }
@@ -129,21 +121,10 @@ function getAirlineName(code: string): string {
 // Airline brand color lookup
 function getAirlineColor(code: string): string {
     const colors: Record<string, string> = {
-        '6E': '#0C2D83',
-        'AI': '#DA2128',
-        'UK': '#50286B',
-        'SG': '#FF0000',
-        'QP': '#FF6B35',
-        'I5': '#FF0000',
-        'G8': '#00A651',
-        'IX': '#E8351E',
-        'EK': '#D71921',
-        'QR': '#5C0632',
-        'SQ': '#F8D24E',
-        'TG': '#6B2C91',
-        'BA': '#075AAA',
-        'LH': '#05164D',
-        'EY': '#BD8B13',
+        '6E': '#0C2D83', 'AI': '#DA2128', 'UK': '#50286B', 'SG': '#FF0000',
+        'QP': '#FF6B35', 'I5': '#FF0000', 'G8': '#00A651', 'IX': '#E8351E',
+        'EK': '#D71921', 'QR': '#5C0632', 'SQ': '#F8D24E', 'TG': '#6B2C91',
+        'BA': '#075AAA', 'LH': '#05164D', 'EY': '#BD8B13',
     };
     return colors[code] || '#0770e3';
 }
