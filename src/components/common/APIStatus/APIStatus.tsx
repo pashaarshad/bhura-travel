@@ -10,10 +10,9 @@ interface APIStatusProps {
 export default function APIStatus({ position = 'bottom-left' }: APIStatusProps) {
     const [isExpanded, setIsExpanded] = useState(false);
 
-    const hasAmadeusKey = !!process.env.NEXT_PUBLIC_AMADEUS_API_KEY;
     const hasTravelpayoutsMarker = !!process.env.NEXT_PUBLIC_TRAVELPAYOUTS_MARKER;
     const hasKlookLink = !!process.env.NEXT_PUBLIC_FLIGHTS_KLOOK_LINK;
-    const isLive = hasAmadeusKey || hasTravelpayoutsMarker;
+    const isLive = hasTravelpayoutsMarker;
 
     return (
         <div className={`${styles.container} ${styles[position]}`}>
@@ -67,32 +66,6 @@ export default function APIStatus({ position = 'bottom-left' }: APIStatusProps) 
                                 </div>
                             )}
                         </div>
-
-                        {/* ── Amadeus API Section ── */}
-                        <div className={styles.statusGroup}>
-                            <div className={styles.statusItem}>
-                                <span className={`${styles.statusDot} ${hasAmadeusKey ? styles.connected : styles.disconnected}`}></span>
-                                <strong>Amadeus API</strong>
-                                <span className={styles.statusLabel}>
-                                    {hasAmadeusKey ? 'Connected ✓' : 'Not configured'}
-                                </span>
-                            </div>
-
-                            {hasAmadeusKey && (
-                                <div className={styles.subItems}>
-                                    <div className={styles.subItem}>
-                                        <span className={`${styles.subDot} ${styles.connected}`}></span>
-                                        <span>Flight Offers</span>
-                                        <span className={styles.subLabel}>Search & pricing</span>
-                                    </div>
-                                    <div className={styles.subItem}>
-                                        <span className={`${styles.subDot} ${styles.connected}`}></span>
-                                        <span>Airport Data</span>
-                                        <span className={styles.subLabel}>Autocomplete</span>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
                     </div>
 
                     {/* Monetization Info */}
@@ -114,7 +87,7 @@ export default function APIStatus({ position = 'bottom-left' }: APIStatusProps) 
                         <h5>Performance</h5>
                         <div className={styles.metric}>
                             <span>Avg Response Time</span>
-                            <span className={styles.metricValue}>~{hasAmadeusKey ? '800' : '50'}ms</span>
+                            <span className={styles.metricValue}>~50ms</span>
                         </div>
                         <div className={styles.metric}>
                             <span>Cache Status</span>

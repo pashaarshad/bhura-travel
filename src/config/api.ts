@@ -95,19 +95,6 @@ export const API_CONFIG = {
         },
     },
 
-    // Amadeus API Configuration
-    amadeus: {
-        baseUrl: 'https://api.amadeus.com/v2',
-        authUrl: 'https://api.amadeus.com/v1/security/oauth2/token',
-        apiKey: process.env.NEXT_PUBLIC_AMADEUS_API_KEY || '',
-        apiSecret: process.env.NEXT_PUBLIC_AMADEUS_API_SECRET || '',
-        endpoints: {
-            flightOffers: '/shopping/flight-offers',
-            flightPrice: '/shopping/flight-offers/pricing',
-            airportSearch: '/reference-data/locations',
-        },
-    },
-
     // Travelpayouts (Aviasales) API Configuration
     travelpayouts: {
         baseUrl: 'https://api.travelpayouts.com/v1',
@@ -166,9 +153,6 @@ export const DATE_CONFIG = {
 export function getActiveAPIConfig() {
     if (API_CONFIG.skyscanner.apiKey) {
         return { provider: 'skyscanner' as const, config: API_CONFIG.skyscanner };
-    }
-    if (API_CONFIG.amadeus.apiKey) {
-        return { provider: 'amadeus' as const, config: API_CONFIG.amadeus };
     }
     if (API_CONFIG.travelpayouts.apiKey) {
         return { provider: 'travelpayouts' as const, config: API_CONFIG.travelpayouts };
