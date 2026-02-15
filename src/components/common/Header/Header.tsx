@@ -51,8 +51,8 @@ export default function Header() {
                         <Image
                             src="/images/logo_with_png.png"
                             alt="bhuraro.com Logo"
-                            width={240}
-                            height={80}
+                            width={300}
+                            height={100}
                             className={styles.logoImg}
                             priority
                         />
@@ -86,6 +86,20 @@ export default function Header() {
                             </svg>
                         </button>
                     </div>
+                </div>
+
+                {/* Navigation Tabs */}
+                <div className={styles.tabsRow}>
+                    {services.map((service) => (
+                        <button
+                            key={service.key}
+                            className={`${styles.tabBtn} ${activeService === service.key ? styles.active : ''}`}
+                            onClick={() => setActiveService(service.key)}
+                        >
+                            <service.icon />
+                            <span>{service.label}</span>
+                        </button>
+                    ))}
                 </div>
 
             </div>

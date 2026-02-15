@@ -23,7 +23,7 @@
 
 /* Top Row */
 .topRow {
-    min-height: 100px;
+    min-height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -47,7 +47,7 @@
 }
 
 .logoImg {
-    height: 60px;
+    height: 70px;
     width: auto;
     object-fit: contain;
 }
@@ -58,7 +58,7 @@
     }
 
     .logoImg {
-        height: 80px;
+        height: 100px;
     }
 }
 

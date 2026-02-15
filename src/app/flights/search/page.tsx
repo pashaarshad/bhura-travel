@@ -482,7 +482,7 @@ function SearchResultsContent() {
                                         <img
                                             src={AIRLINES[flight.outbound.airline]?.logo || `https://images.kiwi.com/airlines/64/${flight.outbound.airline}.png`}
                                             alt={AIRLINES[flight.outbound.airline]?.name || flight.outbound.airline}
-                                            style={{ height: '28px', maxWidth: '60px', objectFit: 'contain' }}
+                                            style={{ height: '36px', maxWidth: '80px', objectFit: 'contain' }}
                                             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                                         />
                                         <span style={{
