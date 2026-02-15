@@ -51,8 +51,8 @@ export default function Header() {
                         <Image
                             src="/images/logo_with_png.png"
                             alt="bhuraro.com Logo"
-                            width={300}
-                            height={100}
+                            width={870}
+                            height={200}
                             className={styles.logoImg}
                             priority
                         />

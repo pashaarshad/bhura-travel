@@ -7,41 +7,44 @@
     position: relative;
     z-index: 50;
     font-family: var(--font-family);
+    padding: 0;
+    margin: 0;
 }
 
 .container {
     max-width: 1248px;
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 12px;
 }
 
 @media (min-width: 640px) {
     .container {
-        padding: 0 24px;
+        padding: 0 16px;
     }
 }
 
 /* Top Row */
 .topRow {
-    min-height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 0;
+    padding: 0;
+    /* Remove padding */
+    margin: 0;
 }
 
 /* Logo */
 .logoLink {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding-right: 32px;
+    padding: 0;
+    margin: 0;
     text-decoration: none;
     color: white;
 }
 
 .logoSvg {
-    height: 40px;
+    height: 30px;
     width: auto;
     fill: white;
 }
@@ -50,15 +53,18 @@
     height: 70px;
     width: auto;
     object-fit: contain;
+    display: block;
+    padding: 0;
+    margin: 0;
 }
 
 @media (min-width: 1024px) {
     .logoSvg {
-        height: 50px;
+        height: 36px;
     }
 
     .logoImg {
-        height: 100px;
+        height: 90px;
     }
 }
 
@@ -222,15 +228,15 @@
 .tabsRow {
     display: flex;
     gap: 4px;
-    padding-bottom: 4px;
-    margin-top: 4px;
+    padding: 0;
+    margin: 0;
 }
 
 .tabBtn {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
+    gap: 6px;
+    padding: 6px 12px;
     border-radius: 9999px;
     font-size: 14px;
     font-weight: 700;
