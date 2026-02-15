@@ -40,14 +40,17 @@ interface FlightResult {
     provider?: string;
 }
 
-// Airlines data
-const AIRLINES: Record<string, { name: string; color: string }> = {
-    '6E': { name: 'IndiGo', color: '#0C2D83' },
-    'AI': { name: 'Air India', color: '#DA2128' },
-    'UK': { name: 'Vistara', color: '#50286B' },
-    'SG': { name: 'SpiceJet', color: '#FF0000' },
-    'QP': { name: 'Akasa Air', color: '#FF6B35' },
-    'I5': { name: 'AirAsia India', color: '#FF0000' },
+// Airlines data with online logo URLs
+const AIRLINES: Record<string, { name: string; color: string; logo: string }> = {
+    '6E': { name: 'IndiGo', color: '#0C2D83', logo: 'https://images.kiwi.com/airlines/64/6E.png' },
+    'AI': { name: 'Air India', color: '#DA2128', logo: 'https://images.kiwi.com/airlines/64/AI.png' },
+    'UK': { name: 'Vistara', color: '#50286B', logo: 'https://images.kiwi.com/airlines/64/UK.png' },
+    'SG': { name: 'SpiceJet', color: '#FF0000', logo: 'https://images.kiwi.com/airlines/64/SG.png' },
+    'QP': { name: 'Akasa Air', color: '#FF6B35', logo: 'https://images.kiwi.com/airlines/64/QP.png' },
+    'I5': { name: 'AirAsia India', color: '#FF0000', logo: 'https://images.kiwi.com/airlines/64/I5.png' },
+    'IX': { name: 'Air India Express', color: '#E8351E', logo: 'https://images.kiwi.com/airlines/64/IX.png' },
+    'EK': { name: 'Emirates', color: '#D71921', logo: 'https://images.kiwi.com/airlines/64/EK.png' },
+    'QR': { name: 'Qatar Airways', color: '#5C0632', logo: 'https://images.kiwi.com/airlines/64/QR.png' },
 };
 
 // Generate mock flights
@@ -67,7 +70,7 @@ function generateMockFlights(origin: string, destination: string): FlightResult[
             id: `flight-${i}`,
             outbound: {
                 airline: airlineCode,
-                airlineLogo: `/images/airlines/${airlineCode.toLowerCase()}.png`,
+                airlineLogo: AIRLINES[airlineCode]?.logo || `https://images.kiwi.com/airlines/64/${airlineCode}.png`,
                 departureTime: `${String(depHour).padStart(2, '0')}:${Math.random() > 0.5 ? '00' : '30'}`,
                 arrivalTime: `${String(arrHour).padStart(2, '0')}:${Math.random() > 0.5 ? '15' : '45'}`,
                 departureAirport: origin,
@@ -476,13 +479,21 @@ function SearchResultsContent() {
                                 {/* Outbound */}
                                 <div className={styles.flightLeg}>
                                     <div className={styles.airlineBadge}>
-                                        {flight.outbound.airlineLogo ? (
-                                            <img src={flight.outbound.airlineLogo} alt={flight.outbound.airline} style={{ height: '32px', maxWidth: '100%', objectFit: 'contain' }} />
-                                        ) : (
-                                            <span style={{ color: AIRLINES[flight.outbound.airline]?.color || '#0770e3', fontWeight: 'bold' }}>
-                                                {flight.outbound.airline}
-                                            </span>
-                                        )}
+                                        <img
+                                            src={AIRLINES[flight.outbound.airline]?.logo || `https://images.kiwi.com/airlines/64/${flight.outbound.airline}.png`}
+                                            alt={AIRLINES[flight.outbound.airline]?.name || flight.outbound.airline}
+                                            style={{ height: '28px', maxWidth: '60px', objectFit: 'contain' }}
+                                            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                                        />
+                                        <span style={{
+                                            fontSize: '11px',
+                                            fontWeight: 600,
+                                            color: AIRLINES[flight.outbound.airline]?.color || '#333',
+                                            marginLeft: '8px',
+                                            whiteSpace: 'nowrap'
+                                        }}>
+                                            {AIRLINES[flight.outbound.airline]?.name || flight.outbound.airline}
+                                        </span>
                                     </div>
                                     <div className={styles.legDetails}>
                                         <div className={styles.legTime}>
@@ -507,13 +518,21 @@ function SearchResultsContent() {
                                 {flight.inbound && (
                                     <div className={styles.flightLeg}>
                                         <div className={styles.airlineBadge}>
-                                            {flight.inbound.airlineLogo ? (
-                                                <img src={flight.inbound.airlineLogo} alt={flight.inbound.airline} style={{ height: '32px', maxWidth: '100%', objectFit: 'contain' }} />
-                                            ) : (
-                                                <span style={{ color: AIRLINES[flight.inbound.airline]?.color || '#0770e3', fontWeight: 'bold' }}>
-                                                    {flight.inbound.airline}
-                                                </span>
-                                            )}
+                                            <img
+                                                src={AIRLINES[flight.inbound.airline]?.logo || `https://images.kiwi.com/airlines/64/${flight.inbound.airline}.png`}
+                                                alt={AIRLINES[flight.inbound.airline]?.name || flight.inbound.airline}
+                                                style={{ height: '28px', maxWidth: '60px', objectFit: 'contain' }}
+                                                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                                            />
+                                            <span style={{
+                                                fontSize: '11px',
+                                                fontWeight: 600,
+                                                color: AIRLINES[flight.inbound.airline]?.color || '#333',
+                                                marginLeft: '8px',
+                                                whiteSpace: 'nowrap'
+                                            }}>
+                                                {AIRLINES[flight.inbound.airline]?.name || flight.inbound.airline}
+                                            </span>
                                         </div>
                                         <div className={styles.legDetails}>
                                             <div className={styles.legTime}>
@@ -547,46 +566,44 @@ function SearchResultsContent() {
                                     </strong>
                                 </div>
 
-                                {/* Booking Options — each connected affiliate platform */}
-                                {flight.bookingOptions && flight.bookingOptions.length > 0 ? (
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', width: '100%' }}>
-                                        {flight.bookingOptions.map((option, idx) => (
+                                {/* Single booking button with platform name */}
+                                {(() => {
+                                    const options = flight.bookingOptions || [];
+                                    // Pick one platform per flight (rotate based on flight index)
+                                    const flightIndex = sortedFlights.indexOf(flight);
+                                    const primaryOption = options.length > 0
+                                        ? options[flightIndex % options.length]
+                                        : null;
+                                    return primaryOption ? (
+                                        <div style={{ width: '100%' }}>
                                             <button
-                                                key={idx}
                                                 className={styles.selectBtn}
-                                                style={{
-                                                    background: idx === 0 ? undefined : 'white',
-                                                    color: idx === 0 ? undefined : option.color,
-                                                    border: idx === 0 ? undefined : `1.5px solid ${option.color}`,
-                                                    fontSize: idx === 0 ? undefined : '13px',
-                                                    padding: idx === 0 ? undefined : '8px 16px',
-                                                }}
-                                                onClick={() => handleBookVia(option.link, option.platform)}
+                                                onClick={() => handleBookVia(primaryOption.link, primaryOption.platform)}
                                                 suppressHydrationWarning
                                             >
-                                                <span style={{ marginRight: '6px' }}>{option.logo}</span>
-                                                Book via {option.platform}
+                                                Book Now →
                                             </button>
-                                        ))}
-                                        {/* Testing label — remove in production */}
-                                        <div style={{
-                                            fontSize: '9px',
-                                            color: '#9ca3af',
-                                            textAlign: 'center',
-                                            marginTop: '2px',
-                                        }}>
-                                            Source: {flight.provider === 'travelpayouts' ? 'Travelpayouts API (Live)' : 'Mock Data (Test)'}
+                                            {/* Platform source label (testing) */}
+                                            <div style={{
+                                                fontSize: '10px',
+                                                color: primaryOption.color,
+                                                textAlign: 'center',
+                                                marginTop: '4px',
+                                                fontWeight: 500,
+                                            }}>
+                                                {primaryOption.logo} via {primaryOption.platform}
+                                            </div>
                                         </div>
-                                    </div>
-                                ) : (
-                                    <button
-                                        className={styles.selectBtn}
-                                        onClick={() => handleSelectFlight(flight)}
-                                        suppressHydrationWarning
-                                    >
-                                        Book Now →
-                                    </button>
-                                )}
+                                    ) : (
+                                        <button
+                                            className={styles.selectBtn}
+                                            onClick={() => handleSelectFlight(flight)}
+                                            suppressHydrationWarning
+                                        >
+                                            Book Now →
+                                        </button>
+                                    );
+                                })()}
                             </div>
                         </div>
                     ))}
