@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { format, parseISO } from 'date-fns';
 import { useSearchStore } from '@/store/searchStore';
@@ -210,12 +211,12 @@ export default function Hero() {
                 <h1 className={styles.headline}>
                     {activeService === 'flights' && "One Search. All Travel."}
                     {activeService === 'hotels' && "Compare 2M+ hotels worldwide."}
-                    {activeService === 'cars' && "Car hire for any kind of trip."}
+                    {activeService === 'cars' && "Airport Transfers & Car Hire"}
                 </h1>
                 <p className={styles.subheadline} style={{ color: 'rgba(255,255,255,0.8)', fontSize: '18px', marginTop: '-8px', marginBottom: '16px', textAlign: 'center' }}>
                     {activeService === 'flights' && "Compare 500+ airlines. Transparent pricing. Smart AI filtering."}
                     {activeService === 'hotels' && "Find the best prices from hundreds of booking sites."}
-                    {activeService === 'cars' && "Compare all major brands and local suppliers."}
+                    {activeService === 'cars' && "Reliable transfers and car rentals from top providers."}
                 </p>
 
                 <div className={styles.flightFormContainer}>
@@ -225,8 +226,58 @@ export default function Hero() {
                         <div style={{ paddingBottom: '20px' }}>
                             <CompactSearchWidget />
                         </div>
+                    ) : activeService === 'cars' ? (
+                        <div className={styles.heroCardsGrid}>
+                            {[
+                                {
+                                    name: 'Kiwitaxi',
+                                    desc: 'Private transfers worldwide. Reliable drivers.',
+                                    url: 'https://kiwitaxi.tpm.li/3fq7J6vI',
+                                    badge: 'Recommended',
+                                    icon: '🚕'
+                                },
+                                {
+                                    name: 'GetTransfer.com',
+                                    desc: 'Best prices. Compare offers from verified drivers.',
+                                    url: 'https://gettransfer.tpm.li/Q2InlBCU',
+                                    badge: 'Best Value',
+                                    icon: '🚙'
+                                },
+                                {
+                                    name: 'Intui.travel',
+                                    desc: 'Airport transfers & shuttles. Economy to luxury.',
+                                    url: 'https://intui.tpm.li/F1BanGCF',
+                                    badge: 'Popular',
+                                    icon: '🚐'
+                                },
+                                {
+                                    name: 'Klook',
+                                    desc: 'Car Rentals, Trains & Buses. Explore with ease.',
+                                    url: 'https://klook.tpm.li/87gS6fKW',
+                                    badge: 'All-in-One',
+                                    icon: '🚆'
+                                }
+                            ].map((link) => (
+                                <a
+                                    key={link.name}
+                                    href={link.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={styles.heroCard}
+                                >
+                                    <div className={styles.heroCardContent}>
+                                        <span className={styles.heroCardBadge}>{link.badge}</span>
+                                        <div className={styles.heroCardTitle}>
+                                            <span>{link.icon}</span> {link.name}
+                                        </div>
+                                        <p className={styles.heroCardDesc}>{link.desc}</p>
+                                    </div>
+                                    <div className={styles.heroButton}>View Deals</div>
+                                </a>
+                            ))}
+                        </div>
                     ) : (
-                        /* Use legacy form for Hotels and Cars */
+                        /* Use legacy form for Hotels */
                         <form className={styles.searchForm} onSubmit={handleSearch}>
 
                             {/* --- HOTELS FORM --- */}
@@ -303,79 +354,7 @@ export default function Hero() {
                                 </>
                             )}
 
-                            {/* --- CARS FORM --- */}
-                            {activeService === 'cars' && (
-                                <>
-                                    <div className={`${styles.field} ${styles.fromField}`} ref={carPickupRef}>
-                                        <label className={styles.label}>Pick-up location</label>
-                                        <input
-                                            type="text" className={styles.textInput}
-                                            value={carPickupQuery}
-                                            onChange={(e) => { setCarPickupQuery(e.target.value); filterLocations(e.target.value); }}
-                                            onFocus={() => { setShowOriginDropdown(true); filterLocations(carPickupQuery); }}
-                                            placeholder="Pick-up location"
-                                        />
-                                        {showOriginDropdown && activeService === 'cars' && filteredLocations.length > 0 && (
-                                            <div className={styles.autocomplete}>
-                                                {filteredLocations.map(item => (
-                                                    <div key={item.code} className={styles.autocompleteItem} onClick={() => selectCarPickup(item)}>
-                                                        <PlaneIcon />
-                                                        <div className={styles.airportDetails}>
-                                                            <span className={styles.airportName}>{item.city} ({item.code})</span>
-                                                            <span className={styles.airportCity}>{item.name}</span>
-                                                        </div>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
-                                    {!carDropoffSameLocation && (
-                                        <div className={`${styles.field} ${styles.toField}`} ref={carDropoffRef}>
-                                            <label className={styles.label}>Drop-off location</label>
-                                            <input
-                                                type="text" className={styles.textInput}
-                                                value={carDropoffQuery}
-                                                onChange={(e) => { setCarDropoffQuery(e.target.value); filterLocations(e.target.value); }}
-                                                onFocus={() => { setShowDestDropdown(true); filterLocations(carDropoffQuery); }}
-                                                placeholder="Drop-off location"
-                                            />
-                                            {showDestDropdown && activeService === 'cars' && filteredLocations.length > 0 && (
-                                                <div className={styles.autocomplete}>
-                                                    {filteredLocations.map(item => (
-                                                        <div key={item.code} className={styles.autocompleteItem} onClick={() => selectCarDropoff(item)}>
-                                                            <PlaneIcon />
-                                                            <div className={styles.airportDetails}>
-                                                                <span className={styles.airportName}>{item.city} ({item.code})</span>
-                                                                <span className={styles.airportCity}>{item.name}</span>
-                                                            </div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            )}
-                                        </div>
-                                    )}
-                                    <div className={styles.datesGroup}>
-                                        <div className={`${styles.field} ${styles.dateField}`}>
-                                            <label className={styles.label}>Pick-up</label>
-                                            <input type="date" className={styles.datepickerInput} value={carSearch.pickupDate} onChange={(e) => setCarSearch({ pickupDate: e.target.value })} min={format(new Date(), 'yyyy-MM-dd')} />
-                                        </div>
-                                        <div className={`${styles.field} ${styles.dateField}`} style={{ maxWidth: '100px' }}>
-                                            <label className={styles.label}>Time</label>
-                                            <input type="time" className={styles.datepickerInput} value={carSearch.pickupTime} onChange={(e) => setCarSearch({ pickupTime: e.target.value })} />
-                                        </div>
-                                    </div>
-                                    <div className={styles.datesGroup}>
-                                        <div className={`${styles.field} ${styles.dateField}`}>
-                                            <label className={styles.label}>Drop-off</label>
-                                            <input type="date" className={styles.datepickerInput} value={carSearch.dropoffDate} onChange={(e) => setCarSearch({ dropoffDate: e.target.value })} min={carSearch.pickupDate || format(new Date(), 'yyyy-MM-dd')} />
-                                        </div>
-                                        <div className={`${styles.field} ${styles.dateField}`} style={{ maxWidth: '100px' }}>
-                                            <label className={styles.label}>Time</label>
-                                            <input type="time" className={styles.datepickerInput} value={carSearch.dropoffTime} onChange={(e) => setCarSearch({ dropoffTime: e.target.value })} />
-                                        </div>
-                                    </div>
-                                </>
-                            )}
+
 
                             <div className={styles.searchBtnWrapper}>
                                 <button type="submit" className={styles.searchBtn}>Search</button>

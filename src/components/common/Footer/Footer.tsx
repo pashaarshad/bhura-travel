@@ -74,9 +74,9 @@ export default function Footer() {
                         <div>
                             <h4 className={styles.columnHeader}>Explore</h4>
                             <div className={styles.linkList}>
-                                <a href="#" className={styles.footerLink}>Flights</a>
-                                <a href="#" className={styles.footerLink}>Hotels</a>
-                                <a href="#" className={styles.footerLink}>Car hire</a>
+                                <a href="/" className={styles.footerLink}>Flights</a>
+                                <a href="/hotels" className={styles.footerLink}>Hotels</a>
+                                <a href="/cars" className={styles.footerLink}>Car hire</a>
                                 <a href="#" className={styles.footerLink}>Tours & Activities</a>
                                 <a href="#" className={styles.footerLink}>Travel Insurance</a>
                             </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { useSearchStore } from '@/store/searchStore';
 import styles from './QuickLinks.module.css';
 
@@ -42,14 +43,14 @@ export default function QuickLinks() {
         <section className={styles.section}>
             <div className={styles.container}>
                 <div className={styles.grid}>
-                    <button className={styles.btn} onClick={() => setActiveService('hotels')}>
+                    <Link href="/hotels" className={styles.btn}>
                         <HotelIcon />
                         <span className={styles.text}>Hotels</span>
-                    </button>
-                    <button className={styles.btn} onClick={() => setActiveService('cars')}>
+                    </Link>
+                    <Link href="/cars" className={styles.btn}>
                         <CarIcon />
                         <span className={styles.text}>Car hire</span>
-                    </button>
+                    </Link>
                     <button className={styles.btn}>
                         <ToursIcon />
                         <span className={styles.text}>Tours & Activities</span>
