@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { generateAviasalesDeepLink } from '@/config/api';
 
-// Mock flight data generator
+// Mock flight data generator with real airline data
 const AIRLINES = [
     { code: '6E', name: 'IndiGo', color: '#0C2D83' },
     { code: 'AI', name: 'Air India', color: '#DA2128' },
@@ -9,17 +10,6 @@ const AIRLINES = [
     { code: 'QP', name: 'Akasa Air', color: '#FF6B35' },
 ];
 
-// Generate real airline booking URLs for affiliate routing
-function getAirlineBookingUrl(airlineCode: string, origin: string, destination: string, departureDate: string): string {
-    const urls: Record<string, string> = {
-        '6E': `https://www.goindigo.in/flight-search.html?origin=${origin}&destination=${destination}&date=${departureDate}`,
-        'AI': `https://www.airindia.com/in/en/book.html?origin=${origin}&destination=${destination}&date=${departureDate}`,
-        'UK': `https://www.airvistara.com/in/en/book?origin=${origin}&destination=${destination}&date=${departureDate}`,
-        'SG': `https://www.spicejet.com/search?origin=${origin}&destination=${destination}&date=${departureDate}`,
-        'QP': `https://www.akasaair.com/booking?origin=${origin}&destination=${destination}&date=${departureDate}`,
-    };
-    return urls[airlineCode] || `https://www.google.com/travel/flights?q=flights+from+${origin}+to+${destination}+on+${departureDate}`;
-}
 function generateMockFlights(
     origin: string,
     destination: string,
@@ -42,6 +32,7 @@ function generateMockFlights(
             airline: airline.code,
             airlineName: airline.name,
             airlineColor: airline.color,
+            airlineLogo: `https://pics.avs.io/al_base/120/60/${airline.code}.png`,
             flightNumber: `${airline.code}${100 + Math.floor(Math.random() * 900)}`,
             departureTime: `${String(depHour).padStart(2, '0')}:${Math.random() > 0.5 ? '00' : '30'}`,
             arrivalTime: `${String(arrHour).padStart(2, '0')}:${Math.random() > 0.5 ? '15' : '45'}`,
@@ -64,6 +55,7 @@ function generateMockFlights(
                 airline: returnAirline.code,
                 airlineName: returnAirline.name,
                 airlineColor: returnAirline.color,
+                airlineLogo: `https://pics.avs.io/al_base/120/60/${returnAirline.code}.png`,
                 flightNumber: `${returnAirline.code}${100 + Math.floor(Math.random() * 900)}`,
                 departureTime: `${String(returnDepHour).padStart(2, '0')}:${Math.random() > 0.5 ? '00' : '30'}`,
                 arrivalTime: `${String(returnArrHour).padStart(2, '0')}:${Math.random() > 0.5 ? '15' : '45'}`,
@@ -88,7 +80,9 @@ function generateMockFlights(
                 checked: stops === 0 ? '15 kg' : '23 kg',
             },
             refundable: Math.random() > 0.5,
-            deepLink: getAirlineBookingUrl(airline.code, origin, destination, departureDate),
+            // All flights redirect to Aviasales with affiliate marker
+            deepLink: generateAviasalesDeepLink(origin, destination, departureDate, returnDate || undefined, adults),
+            provider: 'mock',
         });
     }
 
@@ -108,41 +102,12 @@ export async function GET(request: NextRequest) {
     const departureDate = searchParams.get('departureDate') || new Date().toISOString().split('T')[0];
     const returnDate = searchParams.get('returnDate');
     const adults = parseInt(searchParams.get('adults') || '1');
-    const cabinClass = (searchParams.get('cabinClass') as any) || 'economy';
 
     try {
         const { getActiveAPIConfig } = await import('@/config/api');
         const apiConfig = getActiveAPIConfig();
 
-        if (apiConfig.provider === 'duffel') {
-            const { searchFlightsDuffel } = await import('@/lib/duffel');
-            const flights = await searchFlightsDuffel({
-                origin,
-                destination,
-                departureDate,
-                returnDate: returnDate || undefined,
-                adults,
-                cabinClass,
-            });
-
-            return NextResponse.json({
-                success: true,
-                data: {
-                    flights,
-                    meta: {
-                        origin,
-                        destination,
-                        departureDate,
-                        returnDate,
-                        adults,
-                        totalResults: flights.length,
-                        currency: flights[0]?.currency || 'INR',
-                        provider: 'duffel',
-                    },
-                },
-            });
-        }
-
+        // Try Travelpayouts API if configured
         if (apiConfig.provider === 'travelpayouts') {
             const { searchFlightsTravelpayouts } = await import('@/lib/travelpayouts');
             const flights = await searchFlightsTravelpayouts({
@@ -150,30 +115,34 @@ export async function GET(request: NextRequest) {
                 destination,
                 departureDate,
                 returnDate: returnDate || undefined,
+                adults,
             });
 
-            return NextResponse.json({
-                success: true,
-                data: {
-                    flights,
-                    meta: {
-                        origin,
-                        destination,
-                        departureDate,
-                        returnDate,
-                        adults,
-                        totalResults: flights.length,
-                        currency: flights[0]?.currency || 'INR',
-                        provider: 'travelpayouts',
+            if (flights.length > 0) {
+                return NextResponse.json({
+                    success: true,
+                    data: {
+                        flights,
+                        meta: {
+                            origin,
+                            destination,
+                            departureDate,
+                            returnDate,
+                            adults,
+                            totalResults: flights.length,
+                            currency: flights[0]?.currency || 'INR',
+                            provider: 'travelpayouts',
+                        },
                     },
-                },
-            });
+                });
+            }
+            // If Travelpayouts returns empty, fall through to mock
         }
     } catch (error) {
         console.error('API Search Error:', error);
     }
 
-    // Fallback to mock data
+    // Fallback to mock data (still uses Aviasales affiliate links)
     const flights = generateMockFlights(origin, destination, departureDate, returnDate, adults);
 
     return NextResponse.json({

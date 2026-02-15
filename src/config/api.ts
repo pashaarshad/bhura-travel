@@ -7,19 +7,10 @@ export interface APIConfig {
     apiSecret?: string;
 }
 
-// Environment variables for API keys (should be in .env.local)
-// NEXT_PUBLIC_SKYSCANNER_API_KEY=your_key_here
-// NEXT_PUBLIC_AMADEUS_API_KEY=your_key_here
-// NEXT_PUBLIC_AMADEUS_API_SECRET=your_secret_here
-// NEXT_PUBLIC_DUFFEL_ACCESS_TOKEN=your_token_here
+// Travelpayouts Partner Marker (for affiliate links)
+export const TRAVELPAYOUTS_MARKER = process.env.NEXT_PUBLIC_TRAVELPAYOUTS_MARKER || '703191';
 
 export const API_CONFIG = {
-    // Duffel API Configuration (Preferred)
-    duffel: {
-        baseUrl: 'https://api.duffel.com',
-        apiKey: process.env.NEXT_PUBLIC_DUFFEL_ACCESS_TOKEN || '',
-    },
-
     // Skyscanner RapidAPI Configuration
     skyscanner: {
         baseUrl: 'https://skyscanner-api.p.rapidapi.com/v3',
@@ -36,7 +27,7 @@ export const API_CONFIG = {
         },
     },
 
-    // Amadeus API Configuration (Alternative)
+    // Amadeus API Configuration
     amadeus: {
         baseUrl: 'https://api.amadeus.com/v2',
         authUrl: 'https://api.amadeus.com/v1/security/oauth2/token',
@@ -49,13 +40,15 @@ export const API_CONFIG = {
         },
     },
 
-    // Travelpayouts (Aviasales/Jetradar) Configuration
+    // Travelpayouts (Aviasales) API Configuration
     travelpayouts: {
         baseUrl: 'https://api.travelpayouts.com/v1',
         apiKey: process.env.TRAVELPAYOUTS_ACCESS_TOKEN || '',
+        marker: TRAVELPAYOUTS_MARKER,
         endpoints: {
             pricesCheap: '/prices/cheap',
             pricesDirect: '/prices/direct',
+            pricesMonthly: '/prices/monthly',
             dataAirlines: '/data/en/airlines.json',
             dataAirports: '/data/en/airports.json',
         },
@@ -101,16 +94,42 @@ export const DATE_CONFIG = {
     calendarFormat: 'd',         // 2
 };
 
-// Helper function to get active API config
-export function getActiveAPIConfig() {
-    // Check if Duffel API is configured
-    if (API_CONFIG.duffel.apiKey) {
-        return {
-            provider: 'duffel' as const,
-            config: API_CONFIG.duffel,
-        };
+/**
+ * Generate an Aviasales affiliate deep link for a flight search.
+ * Format: https://www.aviasales.com/search/DEL1502BOM1?marker=703191
+ * 
+ * @param origin - IATA code (e.g., "DEL")
+ * @param destination - IATA code (e.g., "BOM")  
+ * @param departureDate - Date in YYYY-MM-DD format
+ * @param returnDate - Optional return date in YYYY-MM-DD format
+ * @param adults - Number of passengers (default 1)
+ */
+export function generateAviasalesDeepLink(
+    origin: string,
+    destination: string,
+    departureDate: string,
+    returnDate?: string,
+    adults: number = 1
+): string {
+    // Convert YYYY-MM-DD to DDMM format for Aviasales URL
+    const depParts = departureDate.split('-');
+    const depFormatted = `${depParts[2]}${depParts[1]}`; // DD + MM
+
+    let searchPath = `${origin}${depFormatted}${destination}`;
+
+    if (returnDate) {
+        const retParts = returnDate.split('-');
+        const retFormatted = `${retParts[2]}${retParts[1]}`;
+        searchPath += retFormatted;
     }
 
+    searchPath += String(adults);
+
+    return `https://www.aviasales.com/search/${searchPath}?marker=${TRAVELPAYOUTS_MARKER}`;
+}
+
+// Helper function to get active API config
+export function getActiveAPIConfig() {
     // Check if Skyscanner API is configured
     if (API_CONFIG.skyscanner.apiKey) {
         return {
