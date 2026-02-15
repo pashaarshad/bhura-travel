@@ -30,6 +30,15 @@ export default function Header() {
                         <Link href="/help" className={styles.actionBtn}>
                             Help
                         </Link>
+                        <button className={styles.langBtn}>
+                            <div className={styles.flag}>
+                                <div className={styles.flagOrange}></div>
+                                <div className={styles.flagWhite}></div>
+                                <div className={styles.flagGreen}></div>
+                                <div className={styles.flagWheel}></div>
+                            </div>
+                            <span>English (IN) | INR</span>
+                        </button>
                     </div>
                 </div>
             </div>

@@ -50,7 +50,7 @@
 }
 
 .logoImg {
-    height: 90px;
+    height: 80px;
     width: auto;
     object-fit: contain;
     display: block;
@@ -64,7 +64,7 @@
     }
 
     .logoImg {
-        height: 130px;
+        height: 120px;
     }
 }
 
