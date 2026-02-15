@@ -100,7 +100,7 @@ export async function searchFlightsDuffel(params: DuffelSearchParams) {
                 } : undefined,
                 price: parseFloat(totalWithMarkup.toFixed(2)), // Rounded to 2 decimals
                 currency: offer.total_currency,
-                deepLink: `/flights/booking?offerId=${offer.id}`,
+                deepLink: `https://book.duffel.com/offers/${offer.id}`,
             };
         });
     } catch (error) {

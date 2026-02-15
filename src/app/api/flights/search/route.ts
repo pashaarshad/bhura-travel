@@ -9,6 +9,17 @@ const AIRLINES = [
     { code: 'QP', name: 'Akasa Air', color: '#FF6B35' },
 ];
 
+// Generate real airline booking URLs for affiliate routing
+function getAirlineBookingUrl(airlineCode: string, origin: string, destination: string, departureDate: string): string {
+    const urls: Record<string, string> = {
+        '6E': `https://www.goindigo.in/flight-search.html?origin=${origin}&destination=${destination}&date=${departureDate}`,
+        'AI': `https://www.airindia.com/in/en/book.html?origin=${origin}&destination=${destination}&date=${departureDate}`,
+        'UK': `https://www.airvistara.com/in/en/book?origin=${origin}&destination=${destination}&date=${departureDate}`,
+        'SG': `https://www.spicejet.com/search?origin=${origin}&destination=${destination}&date=${departureDate}`,
+        'QP': `https://www.akasaair.com/booking?origin=${origin}&destination=${destination}&date=${departureDate}`,
+    };
+    return urls[airlineCode] || `https://www.google.com/travel/flights?q=flights+from+${origin}+to+${destination}+on+${departureDate}`;
+}
 function generateMockFlights(
     origin: string,
     destination: string,
@@ -77,7 +88,7 @@ function generateMockFlights(
                 checked: stops === 0 ? '15 kg' : '23 kg',
             },
             refundable: Math.random() > 0.5,
-            deepLink: `https://example.com/book/${airline.code}${100 + i}`,
+            deepLink: getAirlineBookingUrl(airline.code, origin, destination, departureDate),
         });
     }
 

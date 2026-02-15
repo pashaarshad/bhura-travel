@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { format, parseISO, addDays } from 'date-fns';
 import { Header } from '@/components/common/Header';
 import { Footer } from '@/components/common/Footer';
@@ -77,7 +77,6 @@ function generateMockFlights(origin: string, destination: string): FlightResult[
 
 function SearchResultsContent() {
     const searchParams = useSearchParams();
-    const router = useRouter();
     const { showToast } = useToast();
 
     // Get search params
@@ -90,17 +89,25 @@ function SearchResultsContent() {
     const adults = parseInt(searchParams.get('adults') || '1');
     const cabinClass = searchParams.get('cabinClass') || 'economy';
 
-    // Navigate to booking page
+    // Redirect to external booking platform (affiliate routing)
     const handleSelectFlight = (flight: FlightResult) => {
-        const bookingParams = new URLSearchParams({
-            origin,
-            destination,
-            departureDate,
-            adults: String(adults),
-            cabinClass,
-            fare: String(flight.price),
-        });
-        router.push(`/flights/booking?${bookingParams.toString()}`);
+        if (flight.deepLink && flight.deepLink !== '#') {
+            // Open the external booking platform in a new tab
+            window.open(flight.deepLink, '_blank', 'noopener,noreferrer');
+        } else {
+            // Fallback: construct a search URL for the airline's website
+            const airlineUrls: Record<string, string> = {
+                '6E': `https://www.goindigo.in/flight-search.html?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
+                'AI': `https://www.airindia.com/in/en/book.html?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
+                'UK': `https://www.airvistara.com/in/en/book?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
+                'SG': `https://www.spicejet.com/search?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
+                'QP': `https://www.akasaair.com/booking?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
+                'I5': `https://www.airasia.co.in/booking?origin=${origin}&destination=${destination}&date=${departureDate}&adults=${adults}`,
+            };
+            const fallbackUrl = airlineUrls[flight.outbound.airline] || `https://www.google.com/travel/flights?q=flights+from+${origin}+to+${destination}`;
+            window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+            showToast('Redirecting to booking platform...', 'success');
+        }
     };
 
     // State
@@ -531,7 +538,7 @@ function SearchResultsContent() {
                                     onClick={() => handleSelectFlight(flight)}
                                     suppressHydrationWarning
                                 >
-                                    Select →
+                                    Book Now →
                                 </button>
                             </div>
                         </div>
