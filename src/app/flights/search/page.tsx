@@ -184,7 +184,7 @@ function SearchResultsContent() {
                 });
                 if (returnDate) params.append('returnDate', returnDate);
 
-                const response = await fetch(`/api/flights/search?${params.toString()}`);
+                const response = await fetch(`/api/flight_search.php?${params.toString()}`);
                 const result = await response.json();
 
                 if (!isMounted) return;
