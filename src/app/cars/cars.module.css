@@ -1,158 +1,105 @@
+/* cars.module.css */
 .container {
-    max-width: 1248px;
+    background-color: var(--color-bg-soft);
+    min-height: 100vh;
+}
+
+.contentSection {
+    max-width: var(--container-max);
     margin: 0 auto;
-    padding: 24px 16px;
-    font-family: var(--font-family);
-    min-height: 80vh;
+    padding: 60px 24px;
 }
 
-.heroSection {
-    background: linear-gradient(135deg, #05203c 0%, #006096 100%);
-    border-radius: 12px;
-    padding: 60px 40px;
-    color: white;
-    text-align: center;
-    margin-bottom: 40px;
-    position: relative;
-    overflow: hidden;
-}
-
-.heroTitle {
-    font-size: 3rem;
-    font-weight: 800;
-    margin-bottom: 16px;
-    letter-spacing: -0.02em;
-}
-
-.heroSubtitle {
-    font-size: 1.25rem;
-    opacity: 0.9;
-    max-width: 600px;
-    margin: 0 auto 32px;
+.sectionTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin: 48px 0 24px;
+    border-left: 4px solid var(--color-primary);
+    padding-left: 16px;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: 1fr;
     gap: 24px;
-    margin-bottom: 60px;
+    margin-bottom: 48px;
+}
+
+@media (min-width: 640px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .card {
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
+    background: var(--color-bg-main);
+    border-radius: var(--radius-card);
     padding: 32px;
+    box-shadow: var(--shadow-card);
     transition: all 0.3s ease;
+    text-decoration: none;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     position: relative;
-    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-    border-color: #00a698;
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border-color: var(--color-primary);
 }
 
 .cardBadge {
     position: absolute;
     top: 16px;
     right: 16px;
-    background: #e0f2f1;
-    color: #00695c;
+    background-color: var(--color-accent);
+    color: var(--color-text-main);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
     padding: 4px 8px;
     border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .cardTitle {
-    font-size: 1.5rem;
+    font-size: 20px;
     font-weight: 700;
+    color: var(--color-text-main);
     margin-bottom: 12px;
-    color: #05203c;
+    display: flex;
+    align-items: center;
 }
 
 .cardDesc {
-    color: #4b5563;
+    font-size: 14px;
+    color: var(--color-text-sub);
+    line-height: 1.6;
     margin-bottom: 24px;
-    font-size: 0.95rem;
-    line-height: 1.5;
     flex-grow: 1;
 }
 
 .cardBtn {
-    background: #00a698;
-    color: white;
-    padding: 12px 24px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: background 0.2s;
-    width: 100%;
     text-align: center;
-    display: inline-block;
-}
-
-.cardBtn:hover {
-    background: #008c80;
-}
-
-.sectionTitle {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 32px;
-    color: #05203c;
-    border-bottom: 2px solid #f3f4f6;
-    padding-bottom: 16px;
-}
-
-.featuresGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 40px;
-}
-
-.feature {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-}
-
-.featureIcon {
-    width: 40px;
-    height: 40px;
-    background: #f0fdf9;
-    color: #00a698;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.featureTitle {
+    padding: 12px;
+    background-color: var(--color-bg-soft);
+    color: var(--color-primary);
+    border-radius: var(--radius-btn);
     font-weight: 600;
-    margin-bottom: 4px;
-    color: #05203c;
+    font-size: 14px;
+    transition: all 0.2s;
 }
 
-.featureText {
-    font-size: 0.875rem;
-    color: #6b7280;
-}
-
-@media (max-width: 768px) {
-    .heroTitle {
-        font-size: 2rem;
-    }
-
-    .featuresGrid {
-        grid-template-columns: 1fr;
-    }
+.card:hover .cardBtn {
+    background-color: var(--color-primary);
+    color: white;
 }

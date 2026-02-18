@@ -1,10 +1,9 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
 import { Header } from '@/components/common/Header';
 import { Footer } from '@/components/common/Footer';
+import { PageHero } from '@/components/common/PageHero';
 import styles from './cars.module.css';
 
 const transferLinks = [
@@ -73,74 +72,75 @@ export default function CarsPage() {
             </div>
 
             <main className={styles.container}>
-                <section className={styles.heroSection}>
-                    <h1 className={styles.heroTitle}>Car Hire & Airport Transfers</h1>
-                    <p className={styles.heroSubtitle}>
-                        Compare the best deals for airport transfers, car rentals, and city transportation worldwide.
-                    </p>
-                </section>
+                <PageHero
+                    title="Car Hire & Airport Transfers"
+                    subtitle="Compare the best deals for airport transfers, car rentals, and city transportation worldwide."
+                    image="/images/hero-flight.png" // Using flight hero as placeholder for consistent majestic look
+                />
 
-                <h2 className={styles.sectionTitle}>Airport Transfers & Taxis</h2>
-                <div className={styles.grid}>
-                    {transferLinks.map((link) => (
-                        <a
-                            key={link.name}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.card}
-                        >
-                            <span className={styles.cardBadge}>{link.badge}</span>
-                            <div className={styles.cardTitle}>
-                                <span style={{ marginRight: '8px' }}>{link.icon}</span>
-                                {link.name}
-                            </div>
-                            <p className={styles.cardDesc}>{link.desc}</p>
-                            <span className={styles.cardBtn}>View Deals</span>
-                        </a>
-                    ))}
-                </div>
+                <div className={styles.contentSection}>
+                    <h2 className={styles.sectionTitle}>Airport Transfers & Taxis</h2>
+                    <div className={styles.grid}>
+                        {transferLinks.map((link) => (
+                            <a
+                                key={link.name}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.card}
+                            >
+                                <span className={styles.cardBadge}>{link.badge}</span>
+                                <div className={styles.cardTitle}>
+                                    <span style={{ marginRight: '8px' }}>{link.icon}</span>
+                                    {link.name}
+                                </div>
+                                <p className={styles.cardDesc}>{link.desc}</p>
+                                <span className={styles.cardBtn}>View Deals</span>
+                            </a>
+                        ))}
+                    </div>
 
-                <h2 className={styles.sectionTitle}>Car Rentals, Trains & Buses</h2>
-                <div className={styles.grid}>
-                    {transportLinks.map((link) => (
-                        <a
-                            key={link.name}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.card}
-                        >
-                            <span className={styles.cardBadge}>{link.badge}</span>
-                            <div className={styles.cardTitle}>
-                                <span style={{ marginRight: '8px' }}>{link.icon}</span>
-                                {link.name}
-                            </div>
-                            <p className={styles.cardDesc}>{link.desc}</p>
-                            <span className={styles.cardBtn}>Explore Options</span>
-                        </a>
-                    ))}
-                </div>
+                    <h2 className={styles.sectionTitle}>Car Rentals, Trains & Buses</h2>
+                    <div className={styles.grid}>
+                        {transportLinks.map((link) => (
+                            <a
+                                key={link.name}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.card}
+                            >
+                                <span className={styles.cardBadge}>{link.badge}</span>
+                                <div className={styles.cardTitle}>
+                                    <span style={{ marginRight: '8px' }}>{link.icon}</span>
+                                    {link.name}
+                                </div>
+                                <p className={styles.cardDesc}>{link.desc}</p>
+                                <span className={styles.cardBtn}>Explore Options</span>
+                            </a>
+                        ))}
+                    </div>
 
-                <h2 className={styles.sectionTitle}>Travel Disruptions?</h2>
-                <div className={styles.grid}>
-                    {helpLinks.map((link) => (
-                        <a
-                            key={link.name}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.card}
-                        >
-                            <span className={styles.cardBadge}>{link.badge}</span>
-                            <div className={styles.cardTitle}>
-                                <span style={{ marginRight: '8px' }}>{link.icon}</span>
-                                {link.name}
-                            </div>
-                            <p className={styles.cardDesc}>{link.desc}</p>
-                            <span className={styles.cardBtn}>Check Eligibility</span>
-                        </a>
-                    ))}
+                    <h2 className={styles.sectionTitle}>Travel Disruptions?</h2>
+                    <div className={styles.grid}>
+                        {helpLinks.map((link) => (
+                            <a
+                                key={link.name}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.card}
+                            >
+                                <span className={styles.cardBadge}>{link.badge}</span>
+                                <div className={styles.cardTitle}>
+                                    <span style={{ marginRight: '8px' }}>{link.icon}</span>
+                                    {link.name}
+                                </div>
+                                <p className={styles.cardDesc}>{link.desc}</p>
+                                <span className={styles.cardBtn}>Check Eligibility</span>
+                            </a>
+                        ))}
+                    </div>
                 </div>
             </main>
 
