@@ -38,6 +38,24 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    height: 100%;
+    /* Ensure wrapper takes full height */
+}
+
+.logoImage {
+    margin-top: 2%;
+    height: 300px;
+    /* Large default height */
+    width: auto;
+    max-width: 280px;
+    /* Constrain width */
+    object-fit: contain;
+    transition: height 0.3s ease;
+}
+
+.headerScrolled .logoImage {
+    height: 300px;
+    /* Smaller on scroll */
 }
 
 /* UTILITIES (Right) */

@@ -28,15 +28,15 @@ export default function Header() {
     return (
         <header className={`${styles.header} ${scrolled ? styles.headerScrolled : styles.headerTransparent}`}>
             <div className={styles.container}>
-                {/* Logo Section - Enhanced Size */}
                 <Link href="/" className={styles.logoWrapper}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
                         <Image
                             src="/images/logo_with_png.png"
                             alt="Bhuraro Logo"
-                            width={180}
-                            height={52}
-                            style={{ objectFit: 'contain' }}
+                            width={280} // Increased width for larger logo
+                            height={80} // Intrinsic height
+                            className={styles.logoImage} // Use CSS for responsive scaling
+                            style={{ objectFit: 'contain' }} // Ensure it fits container height
                             priority
                         />
                     </div>

@@ -9,16 +9,16 @@ export default function SingaporePromo() {
             <div className={styles.container}>
                 <div
                     className={styles.promoCard}
-                    style={{ backgroundImage: "url('/images/destinations/singapore_promo.png')", height: '550px' }}
+                    style={{ backgroundImage: "url('/images/flights/secation2.png')", height: '550px' }}
                     role="img"
-                    aria-label="Singapore Promotion"
+                    aria-label="Premium Travel Promotion"
                 >
                     <div className={styles.overlay} />
                     <div className={styles.content}>
-                        <div className={styles.badge}>Discover Asia & Pacific</div>
+                        <div className={styles.badge}>Discover Luxury</div>
                         <h2 className={styles.title}>Unlock Premium Experiences</h2>
                         <p className={styles.desc}>
-                            From the beaches of Fiji to the skyline of Singapore.
+                            From pristine beaches to iconic skylines.
                             Book flights, luxury stays, and exclusive tours all in one place.
                         </p>
                         <button className={styles.ctaBtn}>

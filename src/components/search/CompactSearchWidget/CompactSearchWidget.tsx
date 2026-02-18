@@ -54,8 +54,8 @@ function CompactSearchWidgetInner() {
 
     // State
     const [tripType, setTripType] = useState<TripType>('return');
-    const [originQuery, setOriginQuery] = useState('Mumbai (BOM)');
-    const [destQuery, setDestQuery] = useState('New Delhi (DEL)');
+    const [originQuery, setOriginQuery] = useState('');
+    const [destQuery, setDestQuery] = useState('');
 
     // Initialize dates as empty to avoid server/client mismatch
     const [departureDate, setDepartureDate] = useState('');
@@ -84,12 +84,10 @@ function CompactSearchWidgetInner() {
     const dateRef = useRef<HTMLDivElement>(null);
     const passengersRef = useRef<HTMLDivElement>(null);
 
-    // Initialize Default Date on Client Side Only
+    // Initialize Default Date on Client Side Only - REMOVED DEFAULT DATE SETTING
     useEffect(() => {
-        if (!searchParams.get('date') && !departureDate) {
-            setDepartureDate(format(addDays(new Date(), 1), 'yyyy-MM-dd'));
-        }
-    }, [searchParams, departureDate]);
+        // Leaving empty to prevent default date selection
+    }, []);
 
     // Initialize from URL overrides
     useEffect(() => {

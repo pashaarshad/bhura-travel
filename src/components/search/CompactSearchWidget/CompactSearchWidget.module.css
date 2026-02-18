@@ -85,15 +85,14 @@
     }
 }
 
-/* The White Input Bar */
+/* The Input Bar Container - Now Transparent */
 .searchBar {
     flex: 1;
-    background: white;
-    border-radius: 8px;
+    background: transparent;
+    box-shadow: none;
     display: flex;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    position: relative;
-    /* For swap button positioning context? No, fieldFrom context */
+    gap: 8px;
+    /* Separate boxes */
 }
 
 @media (max-width: 768px) {
@@ -102,34 +101,42 @@
     }
 }
 
-/* Fields */
+/* Fields - Individual Boxes */
 .field {
     flex: 1;
     padding: 10px 16px;
-    border-right: 1px solid #ddd;
+    background: white;
+    /* Visible white box */
+    border-radius: 8px;
+    /* Rounded corners for all */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.05);
     position: relative;
     min-height: 60px;
-    /* Reduced height closer to screenshot */
     display: flex;
     flex-direction: column;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: all 0.2s;
 }
 
 .field:first-child {
-    border-top-left-radius: 8px;
-    border-bottom-left-radius: 8px;
+    border-radius: 8px;
+    /* Reset specialized radius */
 }
 
 .field:last-child {
-    border-right: none;
-    border-top-right-radius: 8px;
-    border-bottom-right-radius: 8px;
+    border-radius: 8px;
+    /* Reset specialized radius */
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    /* Restore border if needed or keep uniform */
 }
 
 .field:hover {
-    background-color: #f1f5f9;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 5;
+    /* Bring to front on hover */
 }
 
 /* Specific Field Widths adjustments */
