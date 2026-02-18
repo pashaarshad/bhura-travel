@@ -18,9 +18,9 @@ const IconPackage = () => <svg width="20" height="20" fill="none" viewBox="0 0 2
 const HERO_IMAGES: Record<string, string> = {
     flights: '/images/hero-flight.png',
     hotels: '/images/hotels/hotel-hero.png',
-    cars: '/images/hero-flight.png', // Fallback until car image available
+    cars: '/images/destinations/dubai.png', // Placeholder: City Driving
     tours: '/images/tours/tour-hero.png',
-    packages: '/images/destinations/singapore_promo.png', // Fallback to destination
+    packages: '/images/destinations/singapore_promo.png',
 };
 
 export default function Hero() {

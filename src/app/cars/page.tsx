@@ -75,7 +75,7 @@ export default function CarsPage() {
                 <PageHero
                     title="Car Hire & Airport Transfers"
                     subtitle="Compare the best deals for airport transfers, car rentals, and city transportation worldwide."
-                    image="/images/hero-flight.png" // Using flight hero as placeholder for consistent majestic look
+                    image="/images/destinations/dubai.png" // Using city image as placeholder for driving
                 />
 
                 <div className={styles.contentSection}>
