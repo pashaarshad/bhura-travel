@@ -3,7 +3,7 @@
 import { create } from 'zustand';
 import { CabinClass, TripType } from '@/types/flight';
 
-export type ServiceType = 'flights' | 'hotels' | 'cars';
+export type ServiceType = 'flights' | 'hotels' | 'cars' | 'tours' | 'packages';
 
 interface FlightSearchState {
     origin: string;

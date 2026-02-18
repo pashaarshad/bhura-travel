@@ -1,379 +1,122 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { format, parseISO } from 'date-fns';
+import { useRouter } from 'next/navigation'; // Correct import for App Router
 import { useSearchStore } from '@/store/searchStore';
-import { Airport, CabinClass, TripType } from '@/types/flight';
-import { DatePicker } from '@/components/common/DatePicker';
-import airportsData from '@/data/airports.json';
-import styles from './Hero.module.css';
 import CompactSearchWidget from '@/components/search/CompactSearchWidget/CompactSearchWidget';
+import styles from './Hero.module.css';
+import { format } from 'date-fns';
 
-// Icons
-const SwapIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-        <path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z" />
-    </svg>
-);
-
-const PlaneIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
-    </svg>
-);
-
-const HotelIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-        <path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z" />
-    </svg>
-);
-
-const CarIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-        <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
-    </svg>
-);
-
-const CheckIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={styles.checkIcon}>
-        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-    </svg>
-);
-
-const ChevronDownIcon = () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={styles.chevronIcon}>
-        <path d="M7 10l5 5 5-5z" />
-    </svg>
-);
-
-const cabinClassLabels: Record<CabinClass, string> = {
-    economy: 'Economy',
-    premium_economy: 'Premium Economy',
-    business: 'Business',
-    first: 'First Class',
-};
-
-const tripTypeLabels: Record<TripType, string> = {
-    one_way: 'One way',
-    round_trip: 'Round trip',
-    multi_city: 'Multi-city',
-};
+// Icons - Inline SVGs for Renowned Crispness
+const IconPlane = () => <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>;
+const IconBed = () => <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M23 13V22H1V13M23 13V9C23 7.89543 22.1046 7 21 7H19C17.8954 7 17 7.89543 17 9V13M23 13H17M1 13V9C1 7.89543 1.89543 7 3 7H5C6.10457 7 7 7.89543 7 9V13M1 13H7M7 13V5H17V13" /></svg>;
+const IconCar = () => <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /><path d="M5 17h8" /></svg>;
+const IconMap = () => <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" /><line x1="9" y1="3" x2="9" y2="18" /><line x1="15" y1="6" x2="15" y2="21" /></svg>;
+const IconPackage = () => <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" /></svg>;
 
 export default function Hero() {
     const router = useRouter();
-    const {
-        activeService, setActiveService,
-        flightSearch, setFlightSearch, swapFlightLocations,
-        hotelSearch, setHotelSearch,
-        carSearch, setCarSearch
-    } = useSearchStore();
+    const { activeService, setActiveService } = useSearchStore();
 
-    // UI State
-    const [showOriginDropdown, setShowOriginDropdown] = useState(false);
-    const [showDestDropdown, setShowDestDropdown] = useState(false);
-    const [showPassengersModal, setShowPassengersModal] = useState(false);
-    const [showTripTypeDropdown, setShowTripTypeDropdown] = useState(false);
-    const [showHotelGuestsModal, setShowHotelGuestsModal] = useState(false);
-    const [showDatePicker, setShowDatePicker] = useState(false);
-
-    // Inputs State
-    const [originQuery, setOriginQuery] = useState(flightSearch?.originName || '');
-    const [destQuery, setDestQuery] = useState(flightSearch?.destinationName || '');
-    const [hotelDestQuery, setHotelDestQuery] = useState(hotelSearch?.destinationName || '');
-    const [carPickupQuery, setCarPickupQuery] = useState(carSearch?.pickupLocationName || '');
-    const [carDropoffQuery, setCarDropoffQuery] = useState(carSearch?.dropoffLocationName || '');
-
-    const [filteredLocations, setFilteredLocations] = useState<Airport[]>([]);
-    const [carDropoffSameLocation, setCarDropoffSameLocation] = useState(true);
-
-    // Refs
-    const originRef = useRef<HTMLDivElement>(null);
-    const destRef = useRef<HTMLDivElement>(null);
-    const passengersRef = useRef<HTMLDivElement>(null);
-    const tripTypeRef = useRef<HTMLDivElement>(null);
-    const hotelDestRef = useRef<HTMLDivElement>(null);
-    const hotelGuestsRef = useRef<HTMLDivElement>(null);
-    const carPickupRef = useRef<HTMLDivElement>(null);
-    const carDropoffRef = useRef<HTMLDivElement>(null);
-
-    // Filter Logic
-    const filterLocations = useCallback((query: string) => {
-        if (!query.trim()) {
-            setFilteredLocations([]);
-            return;
-        }
-        const q = query.toLowerCase();
-        // @ts-ignore
-        const airports = airportsData.airports as Airport[];
-        const filtered = airports.filter(
-            (item) =>
-                item.code.toLowerCase().includes(q) ||
-                item.name.toLowerCase().includes(q) ||
-                item.city.toLowerCase().includes(q)
-        ).slice(0, 8);
-        setFilteredLocations(filtered);
-    }, []);
-
-    // Selection Handlers
-    const selectFlightOrigin = (item: Airport) => {
-        setFlightSearch({ origin: item.code, originName: `${item.city} (${item.code})` });
-        setOriginQuery(`${item.city} (${item.code})`);
-        setShowOriginDropdown(false);
-    };
-
-    const selectFlightDest = (item: Airport) => {
-        setFlightSearch({ destination: item.code, destinationName: `${item.city} (${item.code})` });
-        setDestQuery(`${item.city} (${item.code})`);
-        setShowDestDropdown(false);
-    };
-
-    const selectHotelDest = (item: Airport) => {
-        setHotelSearch({ destination: item.code, destinationName: item.city }); // Use city as proxy
-        setHotelDestQuery(item.city);
-        setShowDestDropdown(false);
-    };
-
-    const selectCarPickup = (item: Airport) => {
-        setCarSearch({ pickupLocation: item.code, pickupLocationName: `${item.city} (${item.code})` });
-        setCarPickupQuery(`${item.city} (${item.code})`);
-        setShowOriginDropdown(false);
-    };
-
-    const selectCarDropoff = (item: Airport) => {
-        setCarSearch({ dropoffLocation: item.code, dropoffLocationName: `${item.city} (${item.code})` });
-        setCarDropoffQuery(`${item.city} (${item.code})`);
-        setShowDestDropdown(false);
-    };
-
-    // Passenger Logic
-    const updateFlightPassengers = (type: 'adults' | 'children' | 'infants', delta: number) => {
-        const current = flightSearch.passengers[type];
-        const newValue = Math.max(0, current + delta);
-        if (type === 'adults' && newValue < 1) return;
-        setFlightSearch({ passengers: { ...flightSearch.passengers, [type]: newValue } });
-    };
-
-    const updateHotelGuests = (type: 'adults' | 'children' | 'rooms', delta: number) => {
-        const current = hotelSearch[type];
-        const newValue = Math.max(0, current + delta);
-        if ((type === 'adults' || type === 'rooms') && newValue < 1) return;
-        setHotelSearch({ [type]: newValue });
-    };
-
-    const handleSearch = (e: React.FormEvent) => {
+    // Placeholder Logic for non-implemented services
+    const handlePlaceholderSearch = (e: React.FormEvent) => {
         e.preventDefault();
-
-        if (activeService === 'flights') {
-            // This path is technically unused now as CompactSearchWidget handles it independently
-            const params = new URLSearchParams({
-                // ... params logic
-            });
-            router.push(`/flights/search?${params.toString()}`);
-        } else if (activeService === 'hotels') {
-            console.log('Hotels search:', hotelSearch);
-            alert('Hotels search coming soon!');
-        } else {
-            console.log('Cars search:', carSearch);
-            alert('Car hire search coming soon!');
-        }
-    };
-
-    // Background Image
-    const bgStyle = {
-        backgroundImage: activeService === 'hotels'
-            ? "linear-gradient(to bottom, rgba(5,32,60,0.3), rgba(5,32,60,0.5)), url('/images/hotels/hotel-hero.png')"
-            : activeService === 'cars'
-                ? "linear-gradient(to bottom, rgba(5,32,60,0.3), rgba(5,32,60,0.5)), url('/images/tours/tour-hero.png')"
-                : "linear-gradient(to bottom, rgba(5,32,60,0.3), rgba(5,32,60,0.5)), url('/images/hero-flight.png')",
-        backgroundColor: '#05203c',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
+        alert('This renowned feature is coming soon to Bhuraro!');
     };
 
     return (
-        <section className={styles.hero} style={bgStyle}>
+        <section className={styles.hero} data-service={activeService}>
             <div className={styles.container}>
+
+                {/* 1. PILL TABS */}
                 <div className={styles.tabsRow}>
-                    <button className={`${styles.tabBtn} ${activeService === 'flights' ? styles.tabBtnActive : ''}`} onClick={() => setActiveService('flights')}>
-                        <PlaneIcon /> <span>Flights</span>
+                    <button
+                        className={`${styles.tabBtn} ${activeService === 'flights' ? styles.tabBtnActive : ''}`}
+                        onClick={() => setActiveService('flights')}
+                    >
+                        <IconPlane /> <span>Flights</span>
                     </button>
-                    <button className={`${styles.tabBtn} ${activeService === 'hotels' ? styles.tabBtnActive : ''}`} onClick={() => setActiveService('hotels')}>
-                        <HotelIcon /> <span>Hotels</span>
+                    <button
+                        className={`${styles.tabBtn} ${activeService === 'hotels' ? styles.tabBtnActive : ''}`}
+                        onClick={() => setActiveService('hotels')}
+                    >
+                        <IconBed /> <span>Hotels</span>
                     </button>
-                    <button className={`${styles.tabBtn} ${activeService === 'cars' ? styles.tabBtnActive : ''}`} onClick={() => setActiveService('cars')}>
-                        <CarIcon /> <span>Car hire</span>
+                    <button
+                        className={`${styles.tabBtn} ${activeService === 'cars' ? styles.tabBtnActive : ''}`}
+                        onClick={() => setActiveService('cars')}
+                    >
+                        <IconCar /> <span>Car Hire</span>
+                    </button>
+                    <button
+                        className={`${styles.tabBtn} ${activeService === 'tours' ? styles.tabBtnActive : ''}`}
+                        onClick={() => setActiveService('tours')}
+                    >
+                        <IconMap /> <span>Tours</span>
+                    </button>
+                    <button
+                        className={`${styles.tabBtn} ${activeService === 'packages' ? styles.tabBtnActive : ''}`}
+                        onClick={() => setActiveService('packages')}
+                    >
+                        <IconPackage /> <span>Packages</span>
                     </button>
                 </div>
 
-                <h1 className={styles.headline}>
-                    {activeService === 'flights' && "One Search. All Travel."}
-                    {activeService === 'hotels' && "Compare 2M+ hotels worldwide."}
-                    {activeService === 'cars' && "Airport Transfers & Car Hire"}
-                </h1>
-                <p className={styles.subheadline} style={{ color: 'rgba(255,255,255,0.8)', fontSize: '18px', marginTop: '-8px', marginBottom: '16px', textAlign: 'center' }}>
-                    {activeService === 'flights' && "Compare 500+ airlines. Transparent pricing. Smart AI filtering."}
-                    {activeService === 'hotels' && "Find the best prices from hundreds of booking sites."}
-                    {activeService === 'cars' && "Reliable transfers and car rentals from top providers."}
-                </p>
+                {/* 2. DYNAMIC HEADLINE */}
+                <div>
+                    <h1 className={styles.headline}>
+                        {activeService === 'flights' && "One Search. All Travel."}
+                        {activeService === 'hotels' && "Stay somewhere wonderful."}
+                        {activeService === 'cars' && "Drive your own journey."}
+                        {activeService === 'tours' && "Experience the unforgettable."}
+                        {activeService === 'packages' && "Bundle & Save anywhere."}
+                    </h1>
+                    <p className={styles.subheadline}>
+                        {activeService === 'flights' ? "Compare 500+ airlines. Transparent pricing. Trustworthy deals."
+                            : "Best prices guaranteed on 2M+ properties worldwide."}
+                    </p>
+                </div>
 
+
+                {/* 3. SEARCH ENGINE WIDGET */}
                 <div className={styles.flightFormContainer}>
-
                     {activeService === 'flights' ? (
-                        /* Use the Compact Search Widget for Flights */
-                        <div style={{ paddingBottom: '20px' }}>
-                            <CompactSearchWidget />
-                        </div>
-                    ) : activeService === 'cars' ? (
-                        <div className={styles.heroCardsGrid}>
-                            {[
-                                {
-                                    name: 'Kiwitaxi',
-                                    desc: 'Private transfers worldwide. Reliable drivers.',
-                                    url: 'https://kiwitaxi.tpm.li/3fq7J6vI',
-                                    badge: 'Recommended',
-                                    icon: '🚕'
-                                },
-                                {
-                                    name: 'GetTransfer.com',
-                                    desc: 'Best prices. Compare offers from verified drivers.',
-                                    url: 'https://gettransfer.tpm.li/Q2InlBCU',
-                                    badge: 'Best Value',
-                                    icon: '🚙'
-                                },
-                                {
-                                    name: 'Intui.travel',
-                                    desc: 'Airport transfers & shuttles. Economy to luxury.',
-                                    url: 'https://intui.tpm.li/F1BanGCF',
-                                    badge: 'Popular',
-                                    icon: '🚐'
-                                },
-                                {
-                                    name: 'Klook',
-                                    desc: 'Car Rentals, Trains & Buses. Explore with ease.',
-                                    url: 'https://klook.tpm.li/87gS6fKW',
-                                    badge: 'All-in-One',
-                                    icon: '🚆'
-                                }
-                            ].map((link) => (
-                                <a
-                                    key={link.name}
-                                    href={link.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={styles.heroCard}
-                                >
-                                    <div className={styles.heroCardContent}>
-                                        <span className={styles.heroCardBadge}>{link.badge}</span>
-                                        <div className={styles.heroCardTitle}>
-                                            <span>{link.icon}</span> {link.name}
-                                        </div>
-                                        <p className={styles.heroCardDesc}>{link.desc}</p>
-                                    </div>
-                                    <div className={styles.heroButton}>View Deals</div>
-                                </a>
-                            ))}
-                        </div>
+                        <CompactSearchWidget />
                     ) : (
-                        /* Use legacy form for Hotels */
-                        <form className={styles.searchForm} onSubmit={handleSearch}>
+                        // Placeholder Generic Search Form for other services (Hotels/Cars etc)
+                        // In a real build, we'd have dedicated components for each
+                        <form className={styles.searchForm} onSubmit={handlePlaceholderSearch}>
+                            <div className={styles.field}>
+                                <label className={styles.label}>Destination</label>
+                                <input type="text" placeholder="Where are you going?" className={styles.textInput} />
+                            </div>
 
-                            {/* --- HOTELS FORM --- */}
-                            {activeService === 'hotels' && (
-                                <>
-                                    <div className={styles.field} style={{ flex: 1.5 }} ref={hotelDestRef}>
-                                        <label className={styles.label}>Where to stay?</label>
-                                        <input
-                                            type="text" className={styles.textInput}
-                                            value={hotelDestQuery}
-                                            onChange={(e) => { setHotelDestQuery(e.target.value); filterLocations(e.target.value); }}
-                                            onFocus={() => { setShowDestDropdown(true); filterLocations(hotelDestQuery); }}
-                                            placeholder="City, hotel or area"
-                                        />
-                                        {showDestDropdown && activeService === 'hotels' && filteredLocations.length > 0 && (
-                                            <div className={styles.autocomplete}>
-                                                {filteredLocations.map(item => (
-                                                    <div key={item.code} className={styles.autocompleteItem} onClick={() => selectHotelDest(item)}>
-                                                        <PlaneIcon />
-                                                        <div className={styles.airportDetails}>
-                                                            <span className={styles.airportName}>{item.city}</span>
-                                                            <span className={styles.airportCity}>{item.country}</span>
-                                                        </div>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
-                                    <div className={styles.datesGroup}>
-                                        <div className={`${styles.field} ${styles.dateField}`}>
-                                            <label className={styles.label}>Check-in</label>
-                                            <input type="date" className={styles.datepickerInput} value={hotelSearch.checkInDate} onChange={(e) => setHotelSearch({ checkInDate: e.target.value })} min={format(new Date(), 'yyyy-MM-dd')} />
-                                        </div>
-                                        <div className={`${styles.field} ${styles.dateField}`}>
-                                            <label className={styles.label}>Check-out</label>
-                                            <input type="date" className={styles.datepickerInput} value={hotelSearch.checkOutDate} onChange={(e) => setHotelSearch({ checkOutDate: e.target.value })} min={hotelSearch.checkInDate || format(new Date(), 'yyyy-MM-dd')} />
-                                        </div>
-                                    </div>
-                                    <div className={`${styles.field} ${styles.travellersField}`} ref={hotelGuestsRef}>
-                                        <label className={styles.label}>Guests and rooms</label>
-                                        <button type="button" className={styles.textInput} style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => setShowHotelGuestsModal(!showHotelGuestsModal)}>
-                                            {hotelSearch.adults + hotelSearch.children} Guests, {hotelSearch.rooms} Room
-                                        </button>
-                                        {showHotelGuestsModal && (
-                                            <div className={styles.passengersModal}>
-                                                <div className={styles.passengerRow}>
-                                                    <span className={styles.passengerType}>Adults</span>
-                                                    <div className={styles.passengerCounter}>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('adults', -1)} disabled={hotelSearch.adults <= 1}>-</button>
-                                                        <span className={styles.counterValue}>{hotelSearch.adults}</span>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('adults', 1)}>+</button>
-                                                    </div>
-                                                </div>
-                                                <div className={styles.passengerRow}>
-                                                    <span className={styles.passengerType}>Children</span>
-                                                    <div className={styles.passengerCounter}>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('children', -1)} disabled={hotelSearch.children <= 0}>-</button>
-                                                        <span className={styles.counterValue}>{hotelSearch.children}</span>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('children', 1)}>+</button>
-                                                    </div>
-                                                </div>
-                                                <div className={styles.passengerRow}>
-                                                    <span className={styles.passengerType}>Rooms</span>
-                                                    <div className={styles.passengerCounter}>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('rooms', -1)} disabled={hotelSearch.rooms <= 1}>-</button>
-                                                        <span className={styles.counterValue}>{hotelSearch.rooms}</span>
-                                                        <button type="button" className={styles.counterBtn} onClick={() => updateHotelGuests('rooms', 1)}>+</button>
-                                                    </div>
-                                                </div>
-                                                <button type="button" className={styles.doneBtn} onClick={() => setShowHotelGuestsModal(false)}>Done</button>
-                                            </div>
-                                        )}
-                                    </div>
-                                </>
-                            )}
+                            <div className={styles.field}>
+                                <label className={styles.label}>Dates</label>
+                                <input type="text" placeholder="Select dates" className={styles.textInput} onFocus={(e) => e.target.type = 'date'} />
+                            </div>
 
-
+                            <div className={styles.field}>
+                                <label className={styles.label}>Guests</label>
+                                <input type="text" placeholder="2 Adults, 1 Room" className={styles.textInput} />
+                            </div>
 
                             <div className={styles.searchBtnWrapper}>
-                                <button type="submit" className={styles.searchBtn}>Search</button>
+                                <button type="submit" className={styles.searchBtn}>
+                                    Search
+                                </button>
                             </div>
                         </form>
                     )}
+                </div>
 
-                    {/* Footer Options (Rendered conditionally for Legacy forms, CompactSearchWidget has its own) */}
-                    {/* Actually, for consistency, let's keep the Hotels/Cars footer options IF activeService != flights */}
-                    {activeService === 'cars' && (
-                        <div className={styles.checkboxRow}>
-                            <label className={styles.checkboxLabel} onClick={() => setCarDropoffSameLocation(!carDropoffSameLocation)}>
-                                <div className={`${styles.checkboxBox} ${carDropoffSameLocation ? styles.checked : ''}`}>{carDropoffSameLocation && <CheckIcon />}</div> Return to same location
-                            </label>
-                            <label className={`${styles.checkboxLabel} ${styles.mlAuto}`}>
-                                Driver age: <input type="number" style={{ width: '50px', marginLeft: '8px', color: 'black', padding: '2px', borderRadius: '4px' }} value={carSearch.driverAge} onChange={(e) => setCarSearch({ driverAge: parseInt(e.target.value) || 25 })} />
-                            </label>
-                        </div>
-                    )}
+                {/* 4. TRUST BADGES (Optional, if space permits) */}
+                <div className={styles.checkboxRow}>
+                    {/* Only show on desktop if relevant */}
+                    <span>✓ No Hidden Fees</span>
+                    <span>✓ 24/7 Support</span>
+                    <span>✓ Global Scale</span>
                 </div>
             </div>
         </section>

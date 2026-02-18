@@ -1,162 +1,203 @@
-/* Hero.module.css */
+/* Hero.module.css - Renowned Theme System */
+
 .hero {
     position: relative;
-    min-height: 480px;
-    padding-top: 32px;
-    padding-bottom: 80px;
+    min-height: 85vh;
+    /* Full impactful height */
     display: flex;
     flex-direction: column;
-    font-family: var(--font-family);
+    justify-content: center;
+    padding-top: var(--header-height);
+    /* Clear key fixed header */
+    padding-bottom: 60px;
     background-color: var(--color-bg-dark);
-    /* Fallback */
-    transition: background-image 0.5s ease;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: all 0.5s ease;
 }
 
-@media (min-width: 1024px) {
-    .hero {
-        padding-top: 48px;
-    }
+/* Dark Overlay */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.8));
+    z-index: 1;
 }
 
 .container {
     position: relative;
     z-index: 10;
+    /* Above overlay */
     width: 100%;
-    max-width: 1248px;
+    max-width: var(--container-max);
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
 }
 
-@media (min-width: 640px) {
-    .container {
-        padding: 0 24px;
-    }
-}
-
+/* HEADLINES */
 .headline {
-    color: white;
-    font-size: 32px;
-    font-weight: 700;
-    margin-bottom: 32px;
+    color: var(--color-text-inverse);
+    font-size: 40px;
+    font-weight: 800;
     line-height: 1.1;
-    letter-spacing: -0.025em;
-    padding-top: 8px;
-    padding-bottom: 8px;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    max-width: 800px;
 }
 
-@media (min-width: 640px) {
+.subheadline {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 20px;
+    font-weight: 500;
+    max-width: 600px;
+    margin-top: -16px;
+}
+
+@media (min-width: 1024px) {
     .headline {
-        font-size: 44px;
+        font-size: 56px;
+    }
+
+    .subheadline {
+        font-size: 24px;
     }
 }
 
-/* Flight Form Container */
+/* TABS (Pill Design) */
+.tabsRow {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    /* Scrollbar space */
+}
+
+.tabBtn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    /* Pill */
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+}
+
+.tabBtn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.tabBtnActive {
+    background-color: var(--color-text-inverse);
+    color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-color: white;
+}
+
+.tabBtnActive svg {
+    color: var(--color-accent);
+}
+
+/* SEARCH WIDGET CONTAINER */
 .flightFormContainer {
-    background-color: #05203c;
-    padding: 16px;
-    border-radius: 8px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: var(--color-bg-main);
+    padding: 24px;
+    border-radius: var(--radius-card);
+    /* Theme specific radius */
+    box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.2), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media (min-width: 1024px) {
     .flightFormContainer {
-        padding: 24px;
+        padding: 32px;
     }
 }
 
-/* Options / Trip Type */
-.tripOptions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 16px;
-}
-
-.optionBtn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: white;
-    font-size: 16px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 4px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.optionBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-.chevronIcon {
-    width: 16px;
-    height: 16px;
-}
-
-/* Search Row */
+/* FORM FIELDS (Universal) */
 .searchForm {
-    /* Replaces searchRow */
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 12px;
 }
 
 @media (min-width: 1024px) {
     .searchForm {
         flex-direction: row;
+        align-items: center;
+        background: var(--color-bg-soft);
+        padding: 8px;
+        border-radius: var(--radius-card);
     }
 }
 
-/* Input Wrappers */
 .field {
-    background-color: white;
-    border-radius: 4px;
-    padding: 8px 12px;
-    height: 66px;
+    background-color: var(--color-bg-main);
+    border-radius: var(--radius-btn);
+    padding: 12px 16px;
+    height: 72px;
+    /* Taller touch target */
     display: flex;
     flex-direction: column;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: all 0.2s;
     position: relative;
     border: 2px solid transparent;
-    /* Focus ring */
-}
-
-.field:focus-within {
-    border-color: #00a698;
-    background-color: white;
+    flex: 1;
 }
 
 .field:hover {
-    background-color: #f3f4f6;
+    background-color: var(--color-bg-soft);
+}
+
+.field:focus-within {
+    border-color: var(--color-primary);
+    background-color: var(--color-bg-main);
+    box-shadow: 0 0 0 4px rgba(var(--color-primary), 0.1);
 }
 
 .label {
-    font-size: 12px;
-    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-sub);
     font-weight: 700;
-    margin-bottom: 2px;
-}
-
-.value {
-    color: #05203c;
-    font-weight: 700;
-    font-size: 18px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    margin-bottom: 4px;
 }
 
 .textInput {
     width: 100%;
     font-size: 18px;
     font-weight: 700;
-    color: #05203c;
+    color: var(--color-text-main);
     border: none;
     background: transparent;
     outline: none;
@@ -165,581 +206,63 @@
 
 .textInput::placeholder {
     color: #9ca3af;
-}
-
-/* From Field (Flex 2) */
-.fromField {
-    flex: 2;
-    min-width: 200px;
-    position: relative;
-    border-radius: 4px 4px 0 0;
-}
-
-@media (min-width: 1024px) {
-    .fromField {
-        border-radius: 4px 0 0 4px;
-    }
-}
-
-/* To Field (Flex 2) */
-.toField {
-    flex: 2;
-    min-width: 200px;
-    border-radius: 0 0 4px 4px;
-}
-
-@media (min-width: 1024px) {
-    .toField {
-        border-radius: 0 4px 4px 0;
-    }
-}
-
-/* Swap Button */
-.swapWrapper {
-    position: absolute;
-    top: 50%;
-    right: 16px;
-    transform: translateY(-50%);
-    z-index: 20;
-    display: block;
-    /* Always visible for functionality */
-}
-
-@media (min-width: 1024px) {
-    .swapWrapper {
-        display: block;
-        right: -18px;
-    }
-}
-
-.swapBtn {
-    background-color: white;
-    color: #00a698;
-    padding: 6px;
-    border-radius: 9999px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    border: 1px solid #f3f4f6;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.3s;
-}
-
-.swapBtn:hover {
-    transform: rotate(180deg);
-}
-
-/* Dates Group (Flex 2) */
-.datesGroup {
-    flex: 2;
-    min-width: 240px;
-    display: flex;
-    gap: 4px;
-}
-
-.dateField {
-    flex: 1;
-}
-
-.dateBtn {
-    width: 100%;
-    padding: 12px 16px;
-    background: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 16px;
     font-weight: 500;
-    color: #111827;
-    text-align: left;
-    cursor: pointer;
-    transition: all 0.2s;
 }
 
-.dateBtn:hover {
-    background: #f3f4f6;
-}
-
-.dateBtn:disabled {
-    cursor: not-allowed;
-    color: #9ca3af;
-}
-
-/* Travellers Field (Flex 1.5) */
-.travellersField {
-    flex: 1.5;
-    min-width: 180px;
-}
-
-/* Search Button Wrapper (Min 120px) */
+/* SEARCH BUTTON */
 .searchBtnWrapper {
-    min-width: 120px;
+    min-width: 160px;
 }
 
 .searchBtn {
     width: 100%;
-    height: 66px;
-    background-color: #00a698;
-    color: white;
-    font-weight: 700;
-    font-size: 24px;
-    padding: 0 24px;
-    border-radius: 4px;
+    height: 72px;
+    /* Match field height */
+    background-color: var(--color-accent);
+    /* GOLD */
+    color: var(--color-text-main);
+    /* Accessible contrast on gold */
+    font-weight: 800;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 0 32px;
+    border-radius: var(--radius-btn);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     border: none;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 .searchBtn:hover {
-    background-color: #008f82;
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
 }
 
-/* Checkboxes */
+/* OTHER STYLES (Specifics) */
 .checkboxRow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 24px;
-    row-gap: 12px;
-    margin-top: 20px;
     color: white;
-    font-weight: 700;
-    font-size: 14px;
-}
-
-.checkboxLabel {
+    font-weight: 600;
+    margin-top: 16px;
     display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    user-select: none;
+    gap: 24px;
 }
 
-.checkboxBox {
-    width: 20px;
-    height: 20px;
-    border: 2px solid white;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s, border-color 0.2s;
-}
-
-.checkboxBox.checked {
-    background-color: #00a698;
-    border-color: #00a698;
-}
-
-.checkIcon {
-    width: 14px;
-    height: 14px;
-    color: white;
-}
-
-.mlAuto {
-    margin-left: auto;
-}
-
-/* Hotel/Car Search Form */
-.otherFormContainer {
-    background-color: rgba(5, 32, 60, 0.9);
-    padding: 16px;
-    border-radius: 8px;
-}
-
-@media (min-width: 1024px) {
-    .otherFormContainer {
-        background-color: #05203c;
-        padding: 4px;
-    }
-}
-
-/* Quick Links */
-.quickLinks {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 32px;
-}
-
-@media (min-width: 640px) {
-    .quickLinks {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-.quickLinkBtn {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background-color: #1a3a5c;
-    color: white;
-    padding: 16px 20px;
-    border-radius: 8px;
-    transition: background-color 0.2s;
-    border: none;
-    cursor: pointer;
-    text-align: left;
-}
-
-.quickLinkBtn:hover {
-    background-color: #254a6f;
-}
-
-.quickLinkText {
-    font-weight: 700;
-    font-size: 18px;
-    transition: transform 0.2s;
-}
-
-.quickLinkBtn:hover .quickLinkText {
-    transform: translateX(4px);
-}
-
-/* --- New Functional Styles --- */
-
-/* Autocomplete Dropdown */
-.autocomplete {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: white;
-    border-radius: 4px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    z-index: 100;
-    max-height: 300px;
-    overflow-y: auto;
-    margin-top: 4px;
-    color: #05203c;
-}
-
-.autocompleteItem {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    cursor: pointer;
-    transition: background-color 0.2s;
+/* Autocomplete & Modals - Using shadows and radius from vars */
+.autocomplete,
+.passengersModal {
+    background: var(--color-bg-main);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-bg-soft);
+    color: var(--color-text-main);
 }
 
 .autocompleteItem:hover {
-    background-color: #f3f4f6;
-}
-
-.airportCode {
-    font-weight: 700;
-    color: #05203c;
-    min-width: 40px;
-}
-
-.airportDetails {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.airportName {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.airportCity {
-    font-size: 12px;
-    color: #64748b;
-}
-
-/* Passengers Modal */
-.passengersModal {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: auto;
-    min-width: 300px;
-    background-color: white;
-    border-radius: 4px;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    z-index: 100;
-    padding: 16px;
-    margin-top: 4px;
-    color: #05203c;
-}
-
-@media (min-width: 1024px) {
-    .passengersModal {
-        right: 0;
-        left: auto;
-    }
-}
-
-.passengerRow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-.passengerRow:last-child {
-    border-bottom: none;
-}
-
-.passengerInfo {
-    display: flex;
-    flex-direction: column;
-}
-
-.passengerType {
-    font-weight: 700;
-    font-size: 16px;
-}
-
-.passengerAge {
-    font-size: 12px;
-    color: #64748b;
-}
-
-.passengerCounter {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.counterBtn {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid #d1d5db;
-    background-color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 18px;
-    color: #00a698;
-    transition: all 0.2s;
-}
-
-.counterBtn:hover:not(:disabled) {
-    border-color: #00a698;
-    background-color: #f0fdfa;
-}
-
-.counterBtn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    color: #9ca3af;
-}
-
-.counterValue {
-    font-weight: 700;
-    font-size: 16px;
-    min-width: 20px;
-    text-align: center;
-}
-
-.cabinClassSelect {
-    width: 100%;
-    padding: 8px 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 4px;
-    font-size: 14px;
-    margin-top: 16px;
-    font-weight: 600;
-    color: #05203c;
-}
-
-.doneBtn {
-    width: 100%;
-    padding: 10px;
-    background-color: #00a698;
-    border: none;
-    border-radius: 4px;
-    color: white;
-    font-weight: 700;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 12px;
-    transition: background-color 0.2s;
-}
-
-.doneBtn:hover {
-    background-color: #008f82;
-}
-
-.datepickerInput {
-    border: none;
-    outline: none;
-    font-weight: 700;
-    color: #05203c;
-    font-size: 16px;
-    width: 100%;
-    background: transparent;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-/* Service Tabs */
-.tabsRow {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 24px;
-}
-
-.tabBtn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    border-radius: 999px;
-    background-color: transparent;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 16px;
-    transition: all 0.2s;
-}
-
-.tabBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-.tabBtnActive {
-    background-color: #0770e3;
-    color: white;
-}
-
-/* Affiliate Cards in Hero */
-.heroCardsGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-    margin-top: 24px;
-}
-
-.heroCard {
-    background-color: white;
-    border-radius: 12px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    position: relative;
-    overflow: hidden;
-    height: 100%;
-}
-
-.heroCard:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-    border-color: rgba(0, 166, 152, 0.4);
-}
-
-.heroCardHeader {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-}
-
-.heroCardLogo {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-    border-radius: 8px;
-    background-color: #f8fafc;
-    padding: 4px;
-}
-
-.heroCardContent {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-}
-
-.heroCardTitle {
-    color: #05203c;
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 1.2;
-}
-
-.heroCardDesc {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 16px;
-    flex-grow: 1;
-}
-
-.heroCardBadge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background-color: #e0f2f1;
-    color: #00695c;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.heroButton {
-    background-color: #00a698;
-    color: white;
-    text-align: center;
-    padding: 10px;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 14px;
-    margin-top: auto;
-    transition: background 0.2s;
-}
-
-.heroButton:hover {
-    background-color: #008c80;
-}
-
-/* New Search Input specific to Cars */
-.carSearchContainer {
-    max-width: 600px;
-    margin: 0 auto 24px;
-    position: relative;
-}
-
-.carSearchInput {
-    width: 100%;
-    padding: 16px 20px;
-    padding-left: 48px;
-    font-size: 16px;
-    border: none;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    font-weight: 600;
-    color: #05203c;
-    outline: none;
-}
-
-.carSearchInput::placeholder {
-    color: #94a3b8;
-    font-weight: 500;
-}
-
-.searchIconOverlay {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #64748b;
-    pointer-events: none;
+    background-color: var(--color-bg-soft);
 }

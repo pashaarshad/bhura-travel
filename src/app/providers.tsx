@@ -4,6 +4,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ToastProvider } from '@/components/common/Toast';
 import { APIStatus } from '@/components/common/APIStatus';
+import { ThemeProvider } from '@/context/ThemeContext';
+import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher';
 
 export default function Providers({ children }: { children: React.ReactNode }) {
     const [queryClient] = useState(
@@ -21,7 +23,10 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     return (
         <QueryClientProvider client={queryClient}>
             <ToastProvider>
-                {children}
+                <ThemeProvider>
+                    {children}
+                    <ThemeSwitcher />
+                </ThemeProvider>
                 <APIStatus />
             </ToastProvider>
         </QueryClientProvider>

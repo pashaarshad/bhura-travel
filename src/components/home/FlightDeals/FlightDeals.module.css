@@ -1,86 +1,73 @@
-/* FlightDeals.module.css */
+/* FlightDeals.module.css - Renowned Theme */
+
 .section {
-    padding: 64px 0;
+    padding: 80px 0;
     font-family: var(--font-family);
-    background: linear-gradient(to bottom, #f9fafb, #f3f4f6);
-    /* gray-50 to gray-100 */
+    background-color: var(--color-bg-soft);
 }
 
 .container {
-    max-width: 1200px;
+    max-width: var(--container-max);
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 24px;
 }
 
-@media (min-width: 640px) {
-    .container {
-        padding: 0 24px;
-    }
-}
-
+/* HEADER */
 .header {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 48px;
     gap: 16px;
-    margin-bottom: 32px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
     .header {
         flex-direction: row;
         align-items: flex-end;
-        justify-content: space-between;
     }
 }
 
 .title {
-    color: #05203c;
-    font-size: 24px;
-    font-weight: 700;
+    color: var(--color-text-main);
+    font-size: 32px;
+    font-weight: 800;
     margin-bottom: 8px;
-}
-
-@media (min-width: 640px) {
-    .title {
-        font-size: 30px;
-    }
+    letter-spacing: -0.02em;
 }
 
 .subtitle {
-    color: #4b5563;
-    /* gray-600 */
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-@media (min-width: 640px) {
-    .subtitle {
-        font-size: 16px;
-    }
+    color: var(--color-text-sub);
+    font-size: 16px;
+    max-width: 600px;
+    line-height: 1.6;
 }
 
 .viewAllBtn {
-    color: #0770e3;
-    font-weight: 600;
-    font-size: 14px;
-    white-space: nowrap;
-    background: none;
-    border: none;
-    cursor: pointer;
-    transition: color 0.2s;
+    background: transparent;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 16px;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: var(--radius-btn);
+    border: 2px solid transparent;
+    transition: all 0.2s;
 }
 
 .viewAllBtn:hover {
-    color: #0660c3;
+    background-color: rgba(var(--color-primary), 0.05);
+    transform: translateX(4px);
 }
 
+/* GRID */
 .grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 32px;
 }
 
 @media (min-width: 640px) {
@@ -95,133 +82,130 @@
     }
 }
 
+/* CARD */
 .card {
-    background-color: white;
-    border-radius: 16px;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    background-color: var(--color-bg-main);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
     overflow: hidden;
     cursor: pointer;
-    border: 1px solid #f3f4f6;
-    /* gray-100 */
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 .card:hover {
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    transform: translateY(-2px);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1);
 }
 
+/* IMAGE */
 .imageWrapper {
-    height: 176px;
-    /* h-44 */
+    height: 240px;
+    /* Taller image for premium feel */
     width: 100%;
     position: relative;
     overflow: hidden;
 }
 
 .cardImage {
-    position: absolute;
-    inset: 0;
+    width: 100%;
+    height: 100%;
     background-size: cover;
     background-position: center;
-    transition: transform 0.5s ease;
+    transition: transform 0.6s ease;
 }
 
 .card:hover .cardImage {
-    transform: scale(1.1);
+    transform: scale(1.05);
 }
 
-.gradientOverlay {
+.badge {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.3) 0%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.card:hover .gradientOverlay {
-    opacity: 1;
-}
-
-.directBadge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background-color: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(4px);
-    color: #05203c;
+    top: 16px;
+    left: 16px;
+    background-color: var(--color-accent);
+    color: var(--color-text-main);
     font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 9999px;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
+/* CONTENT */
 .cardContent {
-    padding: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 16px;
 }
 
-.cardHeader {
-    margin-bottom: 12px;
+.destInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
 }
 
 .cityName {
-    font-size: 20px;
-    font-weight: 700;
-    color: #05203c;
-    margin-bottom: 2px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--color-text-main);
+    line-height: 1.1;
+    margin-bottom: 4px;
 }
 
 .countryName {
     font-size: 14px;
-    color: #6b7280;
-    /* gray-500 */
-}
-
-.flightInfo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-    color: #4b5563;
-    /* gray-600 */
-    margin-bottom: 16px;
-}
-
-.airlineLogo {
-    width: 28px;
-    height: 28px;
-    background-color: #f3f4f6;
-    /* gray-100 */
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 700;
-    color: #6b7280;
-    text-transform: uppercase;
-}
-
-.date {
+    color: var(--color-text-sub);
     font-weight: 500;
 }
 
-.cardFooter {
+/* PRICE BLOCK */
+.priceBlock {
+    margin-top: auto;
+    /* Push to bottom */
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 16px;
-    border-top: 1px solid #f3f4f6;
 }
 
-.tripLabel {
-    font-size: 14px;
-    color: #6b7280;
+.priceLabel {
+    font-size: 13px;
+    color: var(--color-text-sub);
 }
 
 .price {
-    font-size: 20px;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--color-primary);
+    /* Brand blue for trust, or accent for wow */
+}
+
+/* Use theme attribute logic for price color if needed */
+:global([data-theme='modern']) .price {
+    color: var(--color-accent);
+}
+
+.bookBtn {
+    padding: 8px 16px;
+    border-radius: var(--radius-btn);
+    background-color: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
     font-weight: 700;
-    color: #0770e3;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.card:hover .bookBtn {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
 }

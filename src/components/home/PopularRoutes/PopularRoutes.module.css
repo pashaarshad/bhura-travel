@@ -1,115 +1,134 @@
+/* Renowned Theme Upgrade */
 .section {
-    padding: 60px 0;
-    background: #f9fafb;
+    padding: 80px 0;
+    background-color: var(--color-bg-soft);
 }
 
 .container {
-    max-width: 1200px;
+    max-width: var(--container-max);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
 }
 
 .header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 48px;
 }
 
 .title {
     font-size: 32px;
-    font-weight: 700;
-    color: #05203c;
+    font-weight: 800;
+    color: var(--color-text-main);
     margin-bottom: 8px;
+    letter-spacing: -0.02em;
 }
 
 .subtitle {
     font-size: 16px;
-    color: #68778d;
+    color: var(--color-text-sub);
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(1, 1fr);
     gap: 24px;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 640px) {
     .grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (max-width: 600px) {
+@media (min-width: 1024px) {
     .grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
 .card {
-    background: white;
-    border-radius: 16px;
+    background-color: var(--color-bg-main);
+    border-radius: var(--radius-card);
     overflow: hidden;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-card);
     cursor: pointer;
     transition: all 0.3s ease;
-    border: none;
+    border: 1px solid rgba(0, 0, 0, 0.05);
     text-align: left;
     width: 100%;
 }
 
 .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
 .cardImage {
-    height: 160px;
+    height: 180px;
     background-size: cover;
     background-position: center;
     position: relative;
     display: flex;
-    align-items: flex-end;
-    padding: 16px;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+}
+
+.cardImage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
 }
 
 .priceTag {
+    position: relative;
     display: flex;
     flex-direction: column;
     color: white;
+    z-index: 1;
 }
 
 .fromText {
     font-size: 12px;
-    opacity: 0.8;
+    opacity: 0.9;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .price {
-    font-size: 24px;
-    font-weight: 700;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--color-accent);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .cardContent {
-    padding: 16px;
+    padding: 20px;
 }
 
 .route {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     margin-bottom: 8px;
+    font-family: var(--font-family);
 }
 
 .city {
-    font-size: 16px;
-    font-weight: 600;
-    color: #05203c;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text-main);
 }
 
 .arrow {
-    color: #0770e3;
-    font-weight: 600;
+    color: var(--color-text-sub);
+    font-weight: 400;
 }
 
 .airline {
     font-size: 14px;
-    color: #68778d;
+    color: var(--color-text-sub);
+    font-weight: 500;
 }

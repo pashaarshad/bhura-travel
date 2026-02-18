@@ -1,266 +1,178 @@
-/* Header.module.css */
+/* Header.module.css - Renowned Theme System */
+
 .header {
-    background-color: var(--color-bg-dark);
-    /* #05203c */
-    color: var(--color-text-white);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    position: relative;
-    z-index: 50;
-    font-family: var(--font-family);
-    padding: 0;
-    margin: 0;
-}
-
-.container {
-    max-width: 1248px;
-    margin: 0 auto;
-    padding: 0 12px;
-}
-
-@media (min-width: 640px) {
-    .container {
-        padding: 0 16px;
-    }
-}
-
-/* Top Row */
-.topRow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0;
-    /* Remove padding */
-    margin: 0;
-}
-
-/* Logo */
-.logoLink {
-    display: flex;
-    align-items: center;
-    padding: 0;
-    margin: 0;
-    text-decoration: none;
-    color: white;
-}
-
-.logoSvg {
-    height: 30px;
-    width: auto;
-    fill: white;
-}
-
-.logoImg {
-    height: 80px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-    padding: 0;
-    margin: 0;
-}
-
-@media (min-width: 1024px) {
-    .logoSvg {
-        height: 36px;
-    }
-
-    .logoImg {
-        height: 120px;
-    }
-}
-
-.logoText {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    display: none;
-}
-
-@media (min-width: 1024px) {
-    .logoText {
-        display: block;
-    }
-}
-
-/* Actions (Right side) */
-.actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.actionBtn {
-    display: none;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: background-color 0.2s;
-    color: rgba(255, 255, 255, 0.9);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-}
-
-.actionBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-@media (min-width: 640px) {
-    .actionBtn {
-        display: block;
-    }
-}
-
-.langBtn {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: background-color 0.2s;
-    font-size: 14px;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.9);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-}
-
-.langBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-@media (min-width: 640px) {
-    .langBtn {
-        display: flex;
-    }
-}
-
-.flag {
-    position: relative;
-    border-radius: 2px;
-    overflow: hidden;
-    width: 20px;
-    height: 14px;
-    background-color: #e5e7eb;
-}
-
-.flagWhite {
-    position: absolute;
-    inset: 0;
-    background: white;
-}
-
-.flagOrange {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 33.33%;
-    background: #FF9933;
+    height: var(--header-height);
+    z-index: 1000;
+    transition: all 0.3s ease;
 }
 
-.flagGreen {
+/* Scrolled State */
+.headerScrolled {
+    background-color: var(--color-bg-main);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    /* Subtler shadow */
+    height: 70px;
+    /* Slightly tighter on scroll */
+}
+
+/* Transparent State (Default) */
+.headerTransparent {
+    background: transparent;
+    /* Changed from linear-gradient to pure transparent for premium feel */
+}
+
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+.logoWrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logoText {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--color-text-main);
+}
+
+.headerTransparent .logoText {
+    color: var(--color-text-inverse);
+}
+
+/* NAVIGATION (Center) */
+.nav {
+    display: flex;
+    gap: 32px;
+}
+
+.navLink {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-main);
+    text-decoration: none;
+    position: relative;
+    padding: 8px 0;
+    transition: color 0.2s;
+}
+
+.headerTransparent .navLink {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.navLink:hover {
+    color: var(--color-primary);
+}
+
+.headerTransparent .navLink:hover {
+    color: var(--color-text-inverse);
+    opacity: 1;
+}
+
+/* Active Indicator */
+.navLink::after {
+    content: '';
     position: absolute;
     bottom: 0;
     left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: var(--color-accent);
+    transition: width 0.3s ease;
+}
+
+.navLink:hover::after {
     width: 100%;
-    height: 33.33%;
-    background: #138808;
 }
 
-.flagWheel {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 6px;
-    height: 6px;
-    background: #000080;
-    border-radius: 50%;
-}
-
-.separator {
-    color: rgba(255, 255, 255, 0.4);
-}
-
-.loginBtn {
-    display: none;
+/* UTILITIES (Right) */
+.utils {
+    display: flex;
     align-items: center;
-    gap: 8px;
-    background-color: #1a3a5c;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    margin-left: 8px;
-    transition: background-color 0.2s;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: white;
-    cursor: pointer;
+    gap: 16px;
 }
 
-.loginBtn:hover {
-    background-color: #254a6f;
-}
-
-@media (min-width: 640px) {
-    .loginBtn {
-        display: flex;
-    }
-}
-
-.mobileMenuBtn {
-    padding: 8px;
-    color: rgba(255, 255, 255, 0.9);
+.currencyBtn,
+.langBtn {
     background: transparent;
     border: none;
+    color: var(--color-text-sub);
+    font-weight: 600;
+    font-size: 14px;
     cursor: pointer;
-}
-
-@media (min-width: 640px) {
-    .mobileMenuBtn {
-        display: none;
-    }
-}
-
-/* Tabs Row */
-.tabsRow {
-    display: flex;
-    gap: 4px;
-    padding: 0;
-    margin: 0;
-}
-
-.tabBtn {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
-    border-radius: 9999px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: all 0.2s;
-    position: relative;
+}
+
+.headerTransparent .currencyBtn,
+.headerTransparent .langBtn {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.loginBtn {
+    padding: 10px 24px;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
     background: transparent;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.headerTransparent .loginBtn {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.loginBtn:hover {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+.headerTransparent .loginBtn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+}
+
+/* MOBILE */
+.mobileToggle {
+    display: none;
+    background: none;
     border: none;
+    color: var(--color-text-main);
+}
+
+.headerTransparent .mobileToggle {
     color: white;
-    cursor: pointer;
 }
 
-.tabBtn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
+@media (max-width: 1024px) {
+    .nav {
+        display: none;
+        /* Hide nav on mobile/tablet for now, would use drawer */
+    }
 
-.tabBtn.active {
-    background-color: #00a698;
-    /* Brand teal */
-    color: white;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
+    .mobileToggle {
+        display: block;
+    }
 
-.tabIcon {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
+    .utils {
+        display: none;
+    }
 }
