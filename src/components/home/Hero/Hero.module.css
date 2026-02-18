@@ -10,9 +10,8 @@
     padding-top: var(--header-height);
     /* Clear key fixed header */
     padding-bottom: 60px;
+    /* background-image handled inline via React */
     background-color: var(--color-bg-dark);
-    background-image: url('/images/hero-flight.png');
-    /* Placeholder for Mountains */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
