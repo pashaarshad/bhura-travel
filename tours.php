@@ -28,10 +28,10 @@ $tours = array_merge($links['destinations'], $links['styles']);
         <h2 class="section-title" style="margin-bottom: 32px;">Special Offers</h2>
         <div class="tours-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
             <?php foreach ($links['deals'] as $deal): ?>
+            <?php $keyword = urlencode(strtolower(str_replace(' ', ',', $deal['name']))); ?>
             <div class="tour-card" style="background: white; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border-light); transition: var(--transition); display: flex; flex-direction: column;">
-                <div class="tour-img" style="height: 200px; background: linear-gradient(135deg, var(--color-accent), var(--color-primary)); display: flex; align-items: center; justify-content: center; color: white;">
-                     <!-- Placeholder for image -->
-                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 64px; height: 64px; opacity: 0.5;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <div class="tour-img-wrap" style="height: 200px; overflow: hidden;">
+                    <img src="https://loremflickr.com/800/600/travel,<?php echo $keyword; ?>/all" alt="<?php echo htmlspecialchars($deal['name']); ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
                 </div>
                 <div class="tour-content" style="padding: 24px; flex: 1; display: flex; flex-direction: column;">
                     <h3 style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;"><?php echo htmlspecialchars($deal['name']); ?></h3>
@@ -48,9 +48,10 @@ $tours = array_merge($links['destinations'], $links['styles']);
         <h2 class="section-title" style="margin-bottom: 32px;">Popular Destinations</h2>
         <div class="tours-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
             <?php foreach ($links['destinations'] as $dest): ?>
+            <?php $keyword = urlencode(strtolower($dest['name'])); ?>
             <div class="tour-card" style="background: white; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border-light); transition: var(--transition); display: flex; flex-direction: column;">
-                <div class="tour-img" style="height: 200px; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); display: flex; align-items: center; justify-content: center; color: white;">
-                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 64px; height: 64px; opacity: 0.5;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="tour-img-wrap" style="height: 200px; overflow: hidden;">
+                    <img src="https://loremflickr.com/800/600/<?php echo $keyword; ?>/all" alt="<?php echo htmlspecialchars($dest['name']); ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
                 </div>
                 <div class="tour-content" style="padding: 24px; flex: 1; display: flex; flex-direction: column;">
                     <h3 style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;"><?php echo htmlspecialchars($dest['name']); ?></h3>
@@ -67,9 +68,10 @@ $tours = array_merge($links['destinations'], $links['styles']);
         <h2 class="section-title" style="margin-bottom: 32px;">Adventure Styles</h2>
         <div class="tours-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
             <?php foreach ($links['styles'] as $style): ?>
+            <?php $keyword = urlencode(strtolower(str_replace(' ', ',', $style['name']))); ?>
             <div class="tour-card" style="background: white; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border-light); transition: var(--transition); display: flex; flex-direction: column;">
-                <div class="tour-img" style="height: 200px; background: linear-gradient(135deg, var(--color-primary-light), var(--color-accent)); display: flex; align-items: center; justify-content: center; color: white;">
-                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 64px; height: 64px; opacity: 0.5;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <div class="tour-img-wrap" style="height: 200px; overflow: hidden;">
+                     <img src="https://loremflickr.com/800/600/<?php echo $keyword; ?>/all" alt="<?php echo htmlspecialchars($style['name']); ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
                 </div>
                 <div class="tour-content" style="padding: 24px; flex: 1; display: flex; flex-direction: column;">
                     <h3 style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;"><?php echo htmlspecialchars($style['name']); ?></h3>
