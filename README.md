@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bhuraro – One Search. All Travel.
 
-## Getting Started
+Bhuraro is a premium travel search engine that helps you find the best deals on flights, hotels, and car rentals.
 
-First, run the development server:
+## 🚀 Features
+- **Global Flight Search**: Compare 500+ airlines for the best routes and prices.
+- **Hotel Comparison**: Browse over 2 million properties worldwide.
+- **Car Hire & Transfers**: Reliable transportation options at your fingertips.
+- **Modern UI/UX**: A high-end, responsive design with smooth animations.
+- **Fast & Scalable**: Now running on a lightweight PHP backend.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 📁 Project Structure
+- `index.php`: Homepage with hero search and featured deals.
+- `flights_search.php`: Dynamic flight search results.
+- `hotels.php`: Hotel comparison landing page.
+- `cars.php`: Car hire and airport transfer options.
+- `about.php`: Our mission and vision ("See Mother Earth").
+- `help.php`: Help Center and FAQs.
+- `api/`: Backend search logic.
+- `assets/`: 
+  - `css/`: Unified styling and design tokens.
+  - `js/`: Autocomplete and search logic.
+  - `images/`: Visual assets and icons.
+- `includes/`: Shared header and footer components.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Deployment
+1. Upload all files to your PHP-enabled server (e.g., public_html).
+2. Ensure PHP 7.4 or higher is installed.
+3. No build steps required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+© Bhuraro 2024 – 2026

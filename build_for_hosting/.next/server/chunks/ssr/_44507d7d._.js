@@ -1,3 +1,0 @@
-module.exports=[9270,(a,b,c)=>{"use strict";b.exports=a.r(42602).vendored.contexts.AppRouterContext},38783,(a,b,c)=>{"use strict";b.exports=a.r(42602).vendored["react-ssr"].ReactServerDOMTurbopackClient},74471,75094,32979,2889,a=>{"use strict";var b=a.i(97490);a.s([],74471),a.s(["Header",()=>b.default],75094);var c=a.i(25985);a.s([],32979),a.s(["Footer",()=>c.default],2889)}];
-
-//# sourceMappingURL=_44507d7d._.js.map
