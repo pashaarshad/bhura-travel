@@ -1,100 +1,94 @@
 <?php
-$pageTitle = "Tours & Activities — Discover Experiences";
-include 'includes/header.php';
+$pageTitle = "Tours";
+require_once 'includes/header.php';
 
-$tourProviders = [
-    [
-        'name' => 'Viator',
-        'desc' => 'The world\'s largest selection of tours and activities. From walking tours to multi-day adventures in 2,500+ destinations.',
-        'url' => '#',
-        'badge' => 'Top Rated',
-        'icon' => '🗺️'
-    ],
-    [
-        'name' => 'TourRadar',
-        'desc' => 'Multi-day organised tours from 2,500+ operators. Adventure, cultural, and luxury tours across every continent.',
-        'url' => '#',
-        'badge' => 'Multi-Day',
-        'icon' => '🏔️'
-    ],
-    [
-        'name' => 'Klook',
-        'desc' => 'Activities, attractions & experiences at your destination. Skip-the-line passes, theme parks, and local gems.',
-        'url' => 'https://klook.tpm.li/87gS6fKW',
-        'badge' => 'Best in Asia',
-        'icon' => '🎫'
-    ],
-    [
-        'name' => 'GetYourGuide',
-        'desc' => 'Book unforgettable experiences — culinary tours, boat trips, city passes and much more worldwide.',
-        'url' => '#',
-        'badge' => 'Experiences',
-        'icon' => '🌍'
-    ]
-];
+// Read affiliate data
+$jsonData = file_get_contents('data/affiliate_links.json');
+$links = json_decode($jsonData, true);
 
-$popularTours = [
-    ['name' => 'Bali Rice Terraces', 'location' => 'Bali, Indonesia', 'price' => 45, 'img' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=400&fit=crop', 'type' => 'Day Trip'],
-    ['name' => 'Sydney Harbour Cruise', 'location' => 'Sydney, Australia', 'price' => 89, 'img' => 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=400&fit=crop', 'type' => 'Cruise'],
-    ['name' => 'Bangkok Temple Tour', 'location' => 'Bangkok, Thailand', 'price' => 35, 'img' => 'https://images.unsplash.com/photo-1504214208698-ea1919a2f9df?q=80&w=400&fit=crop', 'type' => 'Cultural'],
-    ['name' => 'Fiji Island Hopping', 'location' => 'Nadi, Fiji', 'price' => 120, 'img' => 'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=400&fit=crop', 'type' => 'Adventure']
-];
+// Combine destinations and styles for the tours page
+$tours = array_merge($links['destinations'], $links['styles']);
+// Add Deals as well? User asked for "tools" [tours], usually deals are good here too.
+// Let's keep them separate sections to be organized.
 ?>
 
 <!-- Page Hero -->
 <section class="page-hero">
     <div class="container">
-        <h1>Tours & Activities</h1>
-        <p>Discover unforgettable experiences — from day trips to multi-day adventures worldwide.</p>
+        <h1>Discover Amazing Tours</h1>
+        <p>Explore the world with our curated selection of top-rated tours and adventures.</p>
     </div>
 </section>
 
-<!-- Tour Providers -->
-<section style="background: var(--color-bg-light);">
+<!-- Tours Grid -->
+<section class="tours-section" style="padding: 64px 0; background: var(--color-bg-light);">
     <div class="container">
-        <div class="providers-grid">
-            <?php foreach ($tourProviders as $link): ?>
-            <a href="<?php echo $link['url']; ?>" target="_blank" rel="noopener" class="provider-card">
-                <span class="provider-icon"><?php echo $link['icon']; ?></span>
-                <span class="provider-badge"><?php echo $link['badge']; ?></span>
-                <h3 class="provider-name"><?php echo $link['name']; ?></h3>
-                <p class="provider-desc"><?php echo $link['desc']; ?></p>
-                <span class="provider-link">Browse Tours →</span>
-            </a>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-
-<!-- Popular Tours -->
-<section class="deals-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Popular Tours & Experiences</h2>
-            <p class="section-subtitle">Top-rated activities from destinations Kiwis love.</p>
-        </div>
-        <div class="deals-grid">
-            <?php foreach ($popularTours as $tour): ?>
-            <div class="deal-card">
-                <div class="deal-img-wrap">
-                    <img src="<?php echo $tour['img']; ?>" alt="<?php echo $tour['name']; ?>">
-                    <span class="deal-badge deal-badge-special"><?php echo $tour['type']; ?></span>
+        
+        <!-- Weekly Deals & Offers -->
+        <h2 class="section-title" style="margin-bottom: 32px;">Special Offers</h2>
+        <div class="tours-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
+            <?php foreach ($links['deals'] as $deal): ?>
+            <div class="tour-card" style="background: white; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border-light); transition: var(--transition); display: flex; flex-direction: column;">
+                <div class="tour-img" style="height: 200px; background: linear-gradient(135deg, var(--color-accent), var(--color-primary)); display: flex; align-items: center; justify-content: center; color: white;">
+                     <!-- Placeholder for image -->
+                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 64px; height: 64px; opacity: 0.5;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </div>
-                <div class="deal-body">
-                    <h3 class="deal-title"><?php echo $tour['name']; ?></h3>
-                    <p class="deal-desc"><?php echo $tour['location']; ?></p>
-                    <div class="deal-footer">
-                        <div>
-                            <span class="deal-price-label">From</span>
-                            <span class="deal-price">$<?php echo $tour['price']; ?> NZD</span>
-                        </div>
-                        <button class="deal-cta">View Tour →</button>
-                    </div>
+                <div class="tour-content" style="padding: 24px; flex: 1; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;"><?php echo htmlspecialchars($deal['name']); ?></h3>
+                    <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 24px; flex: 1;">Exclusive weekly deals and limited time offers.</p>
+                    <a href="<?php echo $deal['url']; ?>" target="_blank" class="book-btn">View Details</a>
                 </div>
             </div>
             <?php endforeach; ?>
         </div>
+
+        <div style="height: 64px;"></div>
+
+        <!-- Popular Destinations -->
+        <h2 class="section-title" style="margin-bottom: 32px;">Popular Destinations</h2>
+        <div class="tours-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
+            <?php foreach ($links['destinations'] as $dest): ?>
+            <div class="tour-card" style="background: white; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border-light); transition: var(--transition); display: flex; flex-direction: column;">
+                <div class="tour-img" style="height: 200px; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); display: flex; align-items: center; justify-content: center; color: white;">
+                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 64px; height: 64px; opacity: 0.5;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="tour-content" style="padding: 24px; flex: 1; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;"><?php echo htmlspecialchars($dest['name']); ?></h3>
+                    <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 24px; flex: 1;">Explore the best tours in <?php echo htmlspecialchars($dest['name']); ?>.</p>
+                    <a href="<?php echo $dest['url']; ?>" target="_blank" class="book-btn">View Details</a>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        
+        <div style="height: 64px;"></div>
+
+        <!-- Adventure Styles -->
+        <h2 class="section-title" style="margin-bottom: 32px;">Adventure Styles</h2>
+        <div class="tours-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
+            <?php foreach ($links['styles'] as $style): ?>
+            <div class="tour-card" style="background: white; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border-light); transition: var(--transition); display: flex; flex-direction: column;">
+                <div class="tour-img" style="height: 200px; background: linear-gradient(135deg, var(--color-primary-light), var(--color-accent)); display: flex; align-items: center; justify-content: center; color: white;">
+                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 64px; height: 64px; opacity: 0.5;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <div class="tour-content" style="padding: 24px; flex: 1; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;"><?php echo htmlspecialchars($style['name']); ?></h3>
+                    <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 24px; flex: 1;">Experience unique adventures like <?php echo htmlspecialchars($style['name']); ?>.</p>
+                    <a href="<?php echo $style['url']; ?>" target="_blank" class="book-btn">View Details</a>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+
     </div>
 </section>
 
-<?php include 'includes/footer.php'; ?>
+<style>
+.tour-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    border-color: var(--color-accent);
+}
+</style>
+
+<?php require_once 'includes/footer.php'; ?>
