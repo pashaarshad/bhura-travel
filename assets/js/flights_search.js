@@ -6,7 +6,7 @@
     const noResults = document.getElementById('no-results');
 
     function formatCurrency(amount) {
-        return '₹' + amount.toLocaleString('en-IN');
+        return '$' + amount.toLocaleString('en-NZ') + ' NZD';
     }
 
     function renderFlight(flight) {
@@ -38,8 +38,8 @@
                 </div>
                 <div class="flight-action">
                     <div class="price-box">
-                        <span class="price">${formatCurrency(flight.price)}</span>
-                        <span class="provider">via ${flight.bookingOptions[0].platform}</span>
+                        <span class="price-amount">${formatCurrency(flight.price)}</span>
+                        <span class="price-provider">via ${flight.bookingOptions[0].platform}</span>
                     </div>
                     <a href="${flight.deepLink}" target="_blank" class="book-btn">Select →</a>
                 </div>

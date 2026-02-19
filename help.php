@@ -11,10 +11,12 @@ include 'includes/header.php';
                 <input type="text" placeholder="Search for help articles...">
                 <button>🔍</button>
             </div>
-            <div class="help-service-tabs">
-                <button class="active">✈️ Flights</button>
-                <button>🏨 Hotels</button>
-                <button>🚗 Car Hire</button>
+            <div class="help-tabs">
+                <button class="help-tab-btn active">✈️ Flights</button>
+                <button class="help-tab-btn">🏨 Hotels</button>
+                <button class="help-tab-btn">🚗 Car Hire</button>
+                <button class="help-tab-btn">🗼 Tours</button>
+                <button class="help-tab-btn">🛡️ Insurance</button>
             </div>
         </div>
     </section>

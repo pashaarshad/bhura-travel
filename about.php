@@ -5,13 +5,14 @@ include 'includes/header.php';
 
 <div class="about-page">
     <!-- Hero Section -->
-    <section class="about-hero" style="background-image: url('assets/images/about/about-img.png')">
+    <section class="about-hero">
         <div class="container">
             <div class="about-heroContent">
-                <h1 class="about-heroTitle">See Mother Earth <span class="globe-emoji">🌍</span></h1>
+                <h1 class="about-heroTitle">See Mother Earth 🌍</h1>
+                <p class="about-heroDesc">Travel allows us to see the world, celebrate life, embrace humanity, and build trust.</p>
                 <div class="about-heroButtons">
-                    <button class="btn-primary">Plan Your Trip</button>
-                    <button class="btn-secondary">Learn More</button>
+                    <button class="btn-primary" onclick="window.location.href='index.php'">Plan Your Trip →</button>
+                    <button class="btn-secondary" onclick="window.location.href='help.php'">Learn More</button>
                 </div>
             </div>
         </div>
