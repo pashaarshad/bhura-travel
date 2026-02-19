@@ -24,14 +24,31 @@ $tours = array_merge($links['destinations'], $links['styles']);
 <section class="tours-section" style="padding: 64px 0; background: var(--color-bg-light);">
     <div class="container">
         
+<?php
+// Helper function to get local image based on keyword
+function getTourImage($name) {
+    $name = strtolower($name);
+    if (strpos($name, 'europe') !== false || strpos($name, 'england') !== false) {
+        return 'assets/images/generated/europe_landmark.jpg';
+    } elseif (strpos($name, 'asia') !== false || strpos($name, 'korea') !== false) {
+        return 'assets/images/generated/asia_temple.jpg';
+    } elseif (strpos($name, 'hiking') !== false || strpos($name, 'adventure') !== false || strpos($name, 'africa') !== false || strpos($name, 'safari') !== false) {
+        return 'assets/images/generated/hiking.jpg';
+    } elseif (strpos($name, 'deals') !== false || strpos($name, 'minute') !== false || strpos($name, 'festival') !== false) {
+        return 'assets/images/generated/travel_deals.jpg';
+    } else {
+        return 'assets/images/generated/travel_deals.jpg'; // Default fallback
+    }
+}
+?>
+
         <!-- Weekly Deals & Offers -->
         <h2 class="section-title" style="margin-bottom: 32px;">Special Offers</h2>
         <div class="tours-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
             <?php foreach ($links['deals'] as $deal): ?>
-            <?php $keyword = urlencode(strtolower(str_replace(' ', ',', $deal['name']))); ?>
             <div class="tour-card" style="background: white; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border-light); transition: var(--transition); display: flex; flex-direction: column;">
                 <div class="tour-img-wrap" style="height: 200px; overflow: hidden;">
-                    <img src="https://loremflickr.com/800/600/travel,<?php echo $keyword; ?>/all" alt="<?php echo htmlspecialchars($deal['name']); ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                    <img src="<?php echo getTourImage($deal['name']); ?>" alt="<?php echo htmlspecialchars($deal['name']); ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
                 </div>
                 <div class="tour-content" style="padding: 24px; flex: 1; display: flex; flex-direction: column;">
                     <h3 style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;"><?php echo htmlspecialchars($deal['name']); ?></h3>
@@ -48,10 +65,9 @@ $tours = array_merge($links['destinations'], $links['styles']);
         <h2 class="section-title" style="margin-bottom: 32px;">Popular Destinations</h2>
         <div class="tours-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
             <?php foreach ($links['destinations'] as $dest): ?>
-            <?php $keyword = urlencode(strtolower($dest['name'])); ?>
             <div class="tour-card" style="background: white; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border-light); transition: var(--transition); display: flex; flex-direction: column;">
                 <div class="tour-img-wrap" style="height: 200px; overflow: hidden;">
-                    <img src="https://loremflickr.com/800/600/<?php echo $keyword; ?>/all" alt="<?php echo htmlspecialchars($dest['name']); ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                    <img src="<?php echo getTourImage($dest['name']); ?>" alt="<?php echo htmlspecialchars($dest['name']); ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
                 </div>
                 <div class="tour-content" style="padding: 24px; flex: 1; display: flex; flex-direction: column;">
                     <h3 style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;"><?php echo htmlspecialchars($dest['name']); ?></h3>
@@ -68,10 +84,9 @@ $tours = array_merge($links['destinations'], $links['styles']);
         <h2 class="section-title" style="margin-bottom: 32px;">Adventure Styles</h2>
         <div class="tours-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
             <?php foreach ($links['styles'] as $style): ?>
-            <?php $keyword = urlencode(strtolower(str_replace(' ', ',', $style['name']))); ?>
             <div class="tour-card" style="background: white; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border-light); transition: var(--transition); display: flex; flex-direction: column;">
                 <div class="tour-img-wrap" style="height: 200px; overflow: hidden;">
-                     <img src="https://loremflickr.com/800/600/<?php echo $keyword; ?>/all" alt="<?php echo htmlspecialchars($style['name']); ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                     <img src="<?php echo getTourImage($style['name']); ?>" alt="<?php echo htmlspecialchars($style['name']); ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
                 </div>
                 <div class="tour-content" style="padding: 24px; flex: 1; display: flex; flex-direction: column;">
                     <h3 style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;"><?php echo htmlspecialchars($style['name']); ?></h3>

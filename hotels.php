@@ -74,15 +74,15 @@ require_once 'includes/header.php';
             <div class="collage-grid">
                 <!-- Large Main Image -->
                 <div class="collage-item large">
-                    <img src="https://loremflickr.com/600/600/luxury,hotel/all" alt="Luxury Hotel">
+                    <img src="assets/images/generated/luxury_hotel.jpg" alt="Luxury Hotel">
                 </div>
                 <!-- Small Top Image -->
                 <div class="collage-item small-top">
-                    <img src="https://loremflickr.com/300/300/resort,pool/all" alt="Resort Pool">
+                    <img src="assets/images/generated/resort_pool.jpg" alt="Resort Pool">
                 </div>
                 <!-- Small Bottom Image -->
                 <div class="collage-item small-bottom">
-                    <img src="https://loremflickr.com/300/300/hotel,room/all" alt="Hotel Room">
+                    <img src="assets/images/generated/hotel_room.jpg" alt="Hotel Room">
                 </div>
             </div>
         </div>
