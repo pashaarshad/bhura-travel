@@ -84,10 +84,7 @@ function CompactSearchWidgetInner() {
     const dateRef = useRef<HTMLDivElement>(null);
     const passengersRef = useRef<HTMLDivElement>(null);
 
-    // Initialize Default Date on Client Side Only - REMOVED DEFAULT DATE SETTING
-    useEffect(() => {
-        // Leaving empty to prevent default date selection
-    }, []);
+
 
     // Initialize from URL overrides
     useEffect(() => {
