@@ -1,0 +1,82 @@
+{
+  "homepage": [
+    {
+      "name": "Homepage",
+      "url": "https://www.tourradar.com/?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=general"
+    }
+  ],
+  "deals": [
+    {
+      "name": "Weekly Deals",
+      "url": "https://www.tourradar.com/sales/weekly-deals?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=general"
+    },
+    {
+      "name": "Last Minute",
+      "url": "https://www.tourradar.com/deals/last-minute?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=general"
+    },
+    {
+      "name": "Festivals & Events",
+      "url": "https://www.tourradar.com/f/festivals-and-events?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=general"
+    }
+  ],
+  "destinations": [
+    {
+      "name": "Europe",
+      "url": "https://www.tourradar.com/d/europe?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=destination"
+    },
+    {
+      "name": "Latin America",
+      "url": "https://www.tourradar.com/d/latin-america?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=destination"
+    },
+    {
+      "name": "Asia",
+      "url": "https://www.tourradar.com/d/asia?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=destination"
+    },
+    {
+      "name": "Australia/New Zealand",
+      "url": "https://www.tourradar.com/d/australia-oceania?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=destination"
+    },
+    {
+      "name": "North America",
+      "url": "https://www.tourradar.com/d/north-america?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=destination"
+    },
+    {
+      "name": "Africa",
+      "url": "https://www.tourradar.com/d/africa?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=destination"
+    },
+    {
+      "name": "USA",
+      "url": "https://www.tourradar.com/d/usa?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=destination"
+    },
+    {
+      "name": "South Korea",
+      "url": "https://www.tourradar.com/d/south-korea?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=destination"
+    },
+    {
+      "name": "England",
+      "url": "https://www.tourradar.com/d/england?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=destination"
+    }
+  ],
+  "styles": [
+    {
+      "name": "In-depth Cultural",
+      "url": "https://www.tourradar.com/f/in-depth-cultural?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=general"
+    },
+    {
+      "name": "Safari",
+      "url": "https://www.tourradar.com/f/safari?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=general"
+    },
+    {
+      "name": "Hiking & Trekking",
+      "url": "https://www.tourradar.com/f/hiking-trekking?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=general"
+    },
+    {
+      "name": "River Cruise",
+      "url": "https://www.tourradar.com/f/river-cruise?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=general"
+    },
+    {
+      "name": "Bicycle",
+      "url": "https://www.tourradar.com/f/bicycle?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=general"
+    }
+  ]
+}

@@ -27,7 +27,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
                 <span class="header-logo-text">BHURARO<span class="header-logo-dot">.</span></span>
             </a>
 
-            <!-- Center Navigation -->
+            <!-- Center Navigation
             <nav class="header-nav">
                 <a href="index.php" class="header-nav-link <?php echo $currentPage === 'index' ? 'active' : ''; ?>">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
@@ -53,7 +53,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     Insurance
                 </a>
-            </nav>
+            </nav> -->
 
             <!-- Right Actions -->
             <div class="header-actions">
@@ -65,6 +65,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
                     EN
                 </button>
+                <a href="affiliates.php" class="header-nav-link" style="margin-right: 8px;">Partner</a>
                 <a href="admin/" class="header-login-btn">Login</a>
                 <a href="admin/" class="header-signup-btn">Sign Up</a>
             </div>
@@ -110,6 +111,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
     <div class="mobile-nav-divider"></div>
     <div class="mobile-nav-links">
         <a href="about.php" class="mobile-nav-link">About</a>
+        <a href="affiliates.php" class="mobile-nav-link">Partner Program</a>
         <a href="help.php" class="mobile-nav-link">Help & Support</a>
     </div>
     <div class="mobile-nav-auth">
