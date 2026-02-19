@@ -5,9 +5,25 @@ import Link from 'next/link';
 import Image from 'next/image';
 import styles from './Header.module.css';
 
+const MenuIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <line x1="3" y1="12" x2="21" y2="12" />
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <line x1="3" y1="18" x2="21" y2="18" />
+  </svg>
+);
+
+const CloseIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
 export default function Header() {
     const [selectedCurrency, setSelectedCurrency] = useState('NZD');
     const [selectedLanguage, setSelectedLanguage] = useState('English');
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     return (
         <header className={styles.header}>
@@ -81,9 +97,54 @@ export default function Header() {
                         <Link href="/login" className={styles.loginBtn}>
                             Login / Sign Up
                         </Link>
+                        
+                        {/* Mobile Menu Button */}
+                        <button 
+                            className={styles.mobileMenuBtn}
+                            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                            aria-label="Toggle menu"
+                        >
+                            {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
+                        </button>
                     </div>
                 </div>
             </div>
+            
+            {/* Mobile Menu */}
+            {mobileMenuOpen && (
+                <div className={styles.mobileMenu}>
+                    <nav className={styles.mobileNav}>
+                        <Link href="/flights" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                            Flights
+                        </Link>
+                        <Link href="/hotels" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                            Hotels
+                        </Link>
+                        <Link href="/cars" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                            Cars
+                        </Link>
+                        <Link href="/tours" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                            Tours
+                        </Link>
+                        <Link href="/packages" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                            Packages
+                        </Link>
+                        <Link href="/insurance" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                            Insurance
+                        </Link>
+                        <div className={styles.mobileDivider} />
+                        <Link href="/about" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                            About
+                        </Link>
+                        <Link href="/help" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                            Help
+                        </Link>
+                        <Link href="/login" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                            Login / Sign Up
+                        </Link>
+                    </nav>
+                </div>
+            )}
         </header>
     );
 }
