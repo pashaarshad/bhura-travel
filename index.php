@@ -175,8 +175,8 @@ include 'includes/header.php';
             $deals = [
                 ['city' => 'Dubai', 'country' => 'UAE', 'price' => 15999, 'was' => 22999, 'img' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=400&fit=crop', 'badge' => 'hot', 'save' => '30%', 'desc' => 'Direct flights from Chennai'],
                 ['city' => 'Bali', 'country' => 'Indonesia', 'price' => 24999, 'was' => 35999, 'img' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=400&fit=crop', 'badge' => 'save', 'save' => '31%', 'desc' => 'Via Singapore or Kuala Lumpur'],
-                ['city' => 'Singapore', 'country' => 'Singapore', 'price' => 12999, 'was' => 18999, 'img' => 'https://images.unsplash.com/photo-1565967511849-76a60a516170?q=80&w=400&fit=crop', 'badge' => 'hot', 'save' => '32%', 'desc' => 'Multiple daily departures'],
-                ['city' => 'Bangkok', 'country' => 'Thailand', 'price' => 11999, 'was' => 16999, 'img' => 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?q=80&w=400&fit=crop', 'badge' => 'special', 'save' => '29%', 'desc' => 'Thai Airways & IndiGo']
+                ['city' => 'Singapore', 'country' => 'Singapore', 'price' => 12999, 'was' => 18999, 'img' => 'assets/images/affiliate/singapore.png', 'badge' => 'hot', 'save' => '32%', 'desc' => 'Multiple daily departures'],
+                ['city' => 'Bangkok', 'country' => 'Thailand', 'price' => 11999, 'was' => 16999, 'img' => 'assets/images/affiliate/thailand.jfif', 'badge' => 'special', 'save' => '29%', 'desc' => 'Thai Airways & IndiGo']
             ];
             foreach ($deals as $d):
             ?>
@@ -220,9 +220,9 @@ include 'includes/header.php';
             <?php
             $destinations = [
                 ['name' => 'Dubai', 'price' => 15999, 'img' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=400&fit=crop'],
-                ['name' => 'Singapore', 'price' => 12999, 'img' => 'https://images.unsplash.com/photo-1525625239513-3932cf8e8431?q=80&w=400&fit=crop'],
+                ['name' => 'Singapore', 'price' => 12999, 'img' => 'assets/images/affiliate/singapore.png'],
                 ['name' => 'Bali', 'price' => 24999, 'img' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=400&fit=crop'],
-                ['name' => 'Thailand', 'price' => 11999, 'img' => 'https://images.unsplash.com/photo-1504214208698-ea1919a2f9df?q=80&w=400&fit=crop'],
+                ['name' => 'Thailand', 'price' => 11999, 'img' => 'assets/images/affiliate/thailand.jfif'],
                 ['name' => 'Maldives', 'price' => 29999, 'img' => 'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=400&fit=crop']
             ];
             foreach ($destinations as $dest):

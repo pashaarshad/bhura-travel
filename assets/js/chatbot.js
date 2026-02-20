@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (chatMessages.children.length === 0) {
                 addMessage('bot', 'Hello! How can I help you with your holiday plans today? ✈️');
             }
+            scrollChat();
         }
     });
 
@@ -69,7 +70,19 @@ document.addEventListener('DOMContentLoaded', () => {
     function addMessage(type, text) {
         const msgDiv = document.createElement('div');
         msgDiv.className = `message message-${type}`;
-        msgDiv.textContent = text;
+
+        if (type === 'bot') {
+            // Escape HTML and then linkify URLs for the bot
+            const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const linkified = escaped.replace(/(https?:\/\/[^\s]+|[\w-]+\.php[^\s]*)/g, (url) => {
+                const label = url.includes('.php') ? url.split('?')[0] : url;
+                return `<a href="${url}" ${url.startsWith('http') ? 'target="_blank"' : ''}>${label}</a>`;
+            });
+            msgDiv.innerHTML = linkified;
+        } else {
+            msgDiv.textContent = text;
+        }
+
         chatMessages.appendChild(msgDiv);
         scrollChat();
     }
