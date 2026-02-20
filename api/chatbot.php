@@ -68,7 +68,7 @@ curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Often needed for local XAMPP
 curl_setopt($ch, CURLOPT_HTTPHEADER, [
     'Authorization: Bearer ' . $apiKey,
     'Content-Type: application/json',
-    'HTTP-Referer: http://bhuraro.com', // Static referer for better compatibility
+    'HTTP-Referer: https://bhuraro.com', // Static referer for live site
     'X-Title: Bhuraro'
 ]);
 

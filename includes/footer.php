@@ -102,8 +102,8 @@
     </div>
 </div>
 
-<script src="assets/js/main.js"></script>
-<script src="assets/js/chatbot.js"></script>
+<script src="assets/js/main.js?v=<?php echo time(); ?>"></script>
+<script src="assets/js/chatbot.js?v=<?php echo time(); ?>"></script>
 <?php if(isset($extraJS)) echo $extraJS; ?>
 </body>
 </html>

@@ -35,25 +35,19 @@
     };
 
     function detectLocale() {
-        fetch('http://ip-api.com/json/?fields=status,country,countryCode')
+        // Use https-compatible service for live hosting
+        fetch('https://ipapi.co/json/')
             .then(res => res.json())
             .then(data => {
-                if (data.status === 'success') {
-                    const cc = data.countryCode;
-                    const flag = countryCodeToFlag(cc);
-                    const currency = currencyMap[cc] || 'USD';
-                    const country = data.country;
-
-                    const flagEl = document.getElementById('locale-flag');
-                    const textEl = document.getElementById('locale-text');
-
-                    if (flagEl) flagEl.textContent = flag;
-                    if (textEl) textEl.textContent = `English (${cc}) | ${currency}`;
-                }
+                const cc = data.country_code || 'IN';
+                const flag = countryCodeToFlag(cc);
+                const currency = data.currency || 'INR';
+                const flagEl = document.getElementById('locale-flag');
+                const textEl = document.getElementById('locale-text');
+                if (flagEl) flagEl.textContent = flag;
+                if (textEl) textEl.textContent = `English (${cc}) | ${currency}`;
             })
-            .catch(() => {
-                // Keep default India fallback
-            });
+            .catch(err => console.log('Locale detection skipped:', err));
     }
 
     detectLocale();
@@ -222,8 +216,13 @@
 
             const depart = departInput ? departInput.value : '';
             const ret = returnInput ? returnInput.value : '';
-            const pax = document.getElementById('total-travelers')?.textContent.split(' ')[0] || '1';
-            const cabin = document.getElementById('cabin-class')?.textContent || 'Economy';
+            // Correctly calculate passengers from UI IDs
+            const adultsVal = document.getElementById('f-adults')?.textContent || '1';
+            const childrenVal = document.getElementById('f-children')?.textContent || '0';
+            const pax = parseInt(adultsVal) + parseInt(childrenVal);
+
+            const cabinSelect = document.getElementById('f-class');
+            const cabin = cabinSelect ? cabinSelect.value : 'Economy';
 
             if (!origins || !dests) {
                 alert('Please select origin and destination.');
@@ -240,8 +239,8 @@
                 class: cabin
             });
 
-            // Redirect to results page
-            window.location.href = `flights_search.php?${params.toString()}`;
+            // Redirect to results page (explicitly using relative path)
+            window.location.href = 'flights_search.php?' + params.toString();
         });
     }
 

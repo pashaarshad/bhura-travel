@@ -107,6 +107,6 @@ $adults = isset($_GET['passengers']) ? htmlspecialchars($_GET['passengers']) : '
         adults: '<?php echo addslashes($adults); ?>'
     };
 </script>
-<script src="assets/js/flights_search.js"></script>
+<script src="assets/js/flights_search.js?v=<?php echo time(); ?>"></script>
 
 <?php include 'includes/footer.php'; ?>
