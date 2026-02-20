@@ -75,7 +75,7 @@
 <!-- AI Chatbot UI -->
 <div class="chatbot-container">
     <button class="chatbot-toggle" id="chat-toggle" title="Chat with Bhuraro AI">
-        <img src="assets/images/logo_with_png.png" alt="Bhuraro AI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
     </button>
     <div class="chatbot-window" id="chat-window">
         <div class="chatbot-header">
