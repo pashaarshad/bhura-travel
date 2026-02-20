@@ -87,7 +87,38 @@
     </div>
 </div>
 
+<!-- AI Chatbot UI -->
+<div class="chatbot-container">
+    <button class="chatbot-toggle" id="chat-toggle" title="Chat with Bhuraro AI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </button>
+    <div class="chatbot-window" id="chat-window">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <div class="chatbot-avatar">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M17 12a5 5 0 1 1-5-5"/></svg>
+                </div>
+                <div>
+                    <h3 class="chatbot-title">Bhuraro AI Assistant</h3>
+                    <span class="chatbot-status">Online • Smart Travel Expert</span>
+                </div>
+            </div>
+            <button class="chatbot-close" id="chat-close">&times;</button>
+        </div>
+        <div class="chatbot-messages" id="chat-messages">
+            <!-- Messages will be injected here -->
+        </div>
+        <form class="chatbot-input-area" id="chat-form">
+            <input type="text" class="chatbot-input" id="chat-input" placeholder="Ask about flights, hotels, or prices..." autocomplete="off">
+            <button type="submit" class="chatbot-send">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+        </form>
+    </div>
+</div>
+
 <script src="assets/js/main.js"></script>
+<script src="assets/js/chatbot.js"></script>
 <?php if(isset($extraJS)) echo $extraJS; ?>
 </body>
 </html>

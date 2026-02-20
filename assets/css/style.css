@@ -3223,17 +3223,19 @@ button {
 /* Search Bar */
 .kayak-search-bar {
     display: flex;
-    align-items: center;
+    align-items: stretch;
+    /* Fix button height alignment */
     background: white;
     padding: 0;
     border-radius: 8px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    height: 64px;
+    min-height: 64px;
+    height: auto;
     border: 1px solid #d1d5db;
-    overflow: visible;
+    overflow: hidden;
+    /* Clamp children to border radius */
     position: relative;
-    max-width: 780px;
-    /* Reduced further to avoid overlap */
+    max-width: 900px;
     width: 100%;
     margin-right: auto;
     z-index: 10;
@@ -3242,18 +3244,26 @@ button {
 .k-input-group {
     display: flex;
     align-items: center;
-    padding: 0 12px;
-    height: 100%;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    min-height: 64px;
+    height: auto;
     position: relative;
+    box-sizing: border-box;
 }
 
 .k-input-group:hover {
     background: #f9fafb;
 }
 
+.k-input-group:focus-within {
+    box-shadow: inset 0 0 0 2px #00BCD4;
+    background: white;
+}
+
 .location-group {
     flex: 2;
-    min-width: 200px;
+    min-width: 260px;
 }
 
 .k-from-group {
@@ -3269,7 +3279,8 @@ button {
     overflow-x: auto;
     scrollbar-width: none;
     align-items: center;
-    width: 100%;
+    width: auto;
+    flex-shrink: 1;
 }
 
 .k-pill-container::-webkit-scrollbar {
@@ -3398,21 +3409,7 @@ button {
     flex-shrink: 0;
 }
 
-.k-input {
-    border: none;
-    outline: none;
-    flex: 1;
-    min-width: 60px;
-    font-size: 15px;
-    font-weight: 500;
-    color: #1a1a1a;
-    background: transparent;
-    padding: 8px 0;
-}
 
-.k-input:focus {
-    min-width: 120px;
-}
 
 .date-display,
 .guests-display {
@@ -3430,25 +3427,43 @@ button {
 }
 
 .k-search-btn {
-    background: #FF5722;
+    background: linear-gradient(135deg, #FF6E40, #FF5722);
     color: white;
     border: none;
-    padding: 0 24px;
-    height: 100%;
-    border-radius: 0 8px 8px 0;
+    padding: 0 32px;
+    height: auto;
+    /* Stretch takes care of this */
+    border-radius: 0;
+    /* Let overflow: hidden on parent handle it */
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: all 0.2s ease;
     white-space: nowrap;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 10px;
+    box-shadow: inset -4px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.k-search-btn svg {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
 
 .k-search-btn:hover {
-    background: #E64A19;
+    background: linear-gradient(135deg, #FF8A65, #FF7043);
+    box-shadow: inset 0 0 100px rgba(255, 255, 255, 0.1);
 }
+
+.k-search-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+
 
 /* Compare Row */
 .k-compare-row {
@@ -4057,5 +4072,26 @@ button {
 }
 
 .k-input-group .k-input {
+    border: none !important;
+    background: transparent !important;
+    height: 100%;
+    flex: 1;
+    min-width: 80px;
+    /* Slightly more room for clicking */
+    padding: 0 12px;
+    font-size: 14px;
+    outline: none;
+    color: #1a1a1a;
+    position: relative;
+    z-index: 1;
+}
+
+.k-from-group .k-input {
     padding-right: 40px;
+    /* Space for the swap button */
+}
+
+.k-input-group .k-input::placeholder {
+    color: #888;
+    opacity: 1;
 }

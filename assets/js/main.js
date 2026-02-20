@@ -87,11 +87,41 @@
         'destination-pills': ['SXV']
     };
 
+    window.refreshPillsUI = function () {
+        document.querySelectorAll('.k-pill-container').forEach(cont => {
+            const pId = cont.id;
+            if (!window.searchState[pId]) return;
+
+            const inputId = pId.replace('-pills', '-input');
+            const input = document.getElementById(inputId);
+            const codes = window.searchState[pId];
+
+            cont.innerHTML = codes.map(c => {
+                const air = airports.find(a => a.code === c);
+                return air ? `
+                    <div class="k-pill">
+                        <span>${air.city} (${c})</span>
+                        <span class="k-pill-remove" onclick="removePill('${pId}', '${c}')">×</span>
+                    </div>
+                ` : '';
+            }).join('');
+
+            if (input) {
+                input.placeholder = codes.length > 0 ? '' : (pId.includes('origin') ? 'From?' : 'To?');
+            }
+        });
+    };
+
+    window.removePill = function (pId, code) {
+        window.searchState[pId] = (window.searchState[pId] || []).filter(c => c !== code);
+        window.refreshPillsUI();
+    };
+
     fetch('data/airports.json')
         .then(res => res.json())
         .then(data => {
             airports = data.airports || data;
-            if (window.refreshPillsUI) window.refreshPillsUI();
+            window.refreshPillsUI();
         })
         .catch(() => { airports = []; });
 
@@ -101,52 +131,8 @@
         const pillsContainer = document.getElementById(pillsId);
         if (!input || !dropdown || !pillsContainer) return;
 
-        function renderPills() {
-            const selectedCodes = window.searchState[pillsId] || [];
-            pillsContainer.innerHTML = selectedCodes.map(code => {
-                const airport = airports.find(a => a.code === code);
-                if (!airport) return '';
-                return `
-                    <div class="k-pill" data-code="${code}">
-                        <span>${airport.city} (${code})</span>
-                        <span class="k-pill-remove" onclick="removePill('${pillsId}', '${code}')">×</span>
-                    </div>
-                `;
-            }).join('');
-
-            input.placeholder = selectedCodes.length > 0 ? '' : (inputId.includes('origin') ? 'From?' : 'To?');
-        }
-
-        window.refreshPillsUI = function () {
-            document.querySelectorAll('.k-pill-container').forEach(cont => {
-                const pId = cont.id;
-                const inputId = pId.replace('-pills', '-input');
-                const input = document.getElementById(inputId);
-                const codes = window.searchState[pId] || [];
-
-                cont.innerHTML = codes.map(c => {
-                    const air = airports.find(a => a.code === c);
-                    return air ? `
-                        <div class="k-pill">
-                            <span>${air.city} (${c})</span>
-                            <span class="k-pill-remove" onclick="removePill('${pId}', '${c}')">×</span>
-                        </div>
-                    ` : '';
-                }).join('');
-
-                if (input) {
-                    input.placeholder = codes.length > 0 ? '' : (pId.includes('origin') ? 'From?' : 'To?');
-                }
-            });
-        };
-
-        window.removePill = function (pId, code) {
-            window.searchState[pId] = (window.searchState[pId] || []).filter(c => c !== code);
-            window.refreshPillsUI();
-        };
-
-        input.addEventListener('input', (e) => {
-            const val = e.target.value.toLowerCase().trim();
+        function showResults(val) {
+            val = val.toLowerCase().trim();
             if (val.length < 1) {
                 dropdown.style.display = 'none';
                 return;
@@ -176,7 +162,10 @@
             } else {
                 dropdown.style.display = 'none';
             }
-        });
+        }
+
+        input.addEventListener('input', (e) => showResults(e.target.value));
+        input.addEventListener('focus', (e) => showResults(e.target.value));
 
         dropdown.addEventListener('click', (e) => {
             const item = e.target.closest('.autocomplete-item');
@@ -199,16 +188,20 @@
                 dropdown.style.display = 'none';
             }
         });
-
-        // Initialize with default if any (example: Salem for destination as in screenshot)
-        if (inputId === 'destination-input' && selectedCodes.length === 0) {
-            // selectedCodes.push('SXV'); // Mock default
-            // renderPills();
-        }
     }
 
     setupAutocomplete('origin-input', 'origin-results', 'origin-pills');
     setupAutocomplete('destination-input', 'destination-results', 'destination-pills');
+
+    // Focus input when clicking anywhere in the group
+    document.querySelectorAll('.k-input-group').forEach(group => {
+        group.addEventListener('click', (e) => {
+            const input = group.querySelector('.k-input');
+            if (input && e.target !== input && !e.target.closest('.k-pill-remove') && !e.target.closest('.k-swap-btn')) {
+                input.focus();
+            }
+        });
+    });
 
     // ==================== FLIGHT SEARCH ====================
     const searchBtn = document.getElementById('search-flights-btn');
@@ -222,10 +215,13 @@
 
             // Show modal and loading state
             modal.classList.add('show');
+            const origins = window.searchState['origin-pills'].join(', ') || originInput.value || 'current location';
+            const dests = window.searchState['destination-pills'].join(', ') || destInput.value || 'selected destination';
+
             resultsBody.innerHTML = `
                 <div class="k-loading">
                     <div class="k-spinner"></div>
-                    <p class="k-loading-text">Searching for best international deals from ${originInput.value}...</p>
+                    <p class="k-loading-text">Searching for best international deals from <strong>${origins}</strong> to <strong>${dests}</strong>...</p>
                 </div>
             `;
 
