@@ -103,6 +103,9 @@ include 'includes/header.php';
                                 <option>First</option>
                             </select>
                         </div>
+                        <div class="k-dd-done">
+                            <button class="k-btn-done" onclick="toggleDropdown('flight-guests-dd')">Done</button>
+                        </div>
                     </div>
                 </div>
 

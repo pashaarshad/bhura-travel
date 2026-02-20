@@ -3232,7 +3232,8 @@ button {
     border: 1px solid #d1d5db;
     overflow: visible;
     position: relative;
-    max-width: 950px;
+    max-width: 780px;
+    /* Reduced further to avoid overlap */
     width: 100%;
     margin-right: auto;
     z-index: 10;
@@ -3649,8 +3650,8 @@ button {
     color: #1a1a1a;
     cursor: pointer;
     outline: none;
-    width: 100px;
-    padding: 4px 0;
+    width: 90px;
+    padding: 2px 0;
     font-family: inherit;
 }
 
@@ -3714,6 +3715,29 @@ button {
 
 .k-dropdown.show {
     display: block;
+}
+
+.k-dd-done {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+    text-align: right;
+}
+
+.k-btn-done {
+    background: #FF690F;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.k-btn-done:hover {
+    background: #e65a00;
 }
 
 .k-dd-row {

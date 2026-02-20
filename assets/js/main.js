@@ -84,12 +84,15 @@
     let airports = [];
     window.searchState = {
         'origin-pills': [],
-        'destination-pills': []
+        'destination-pills': ['SXV']
     };
 
     fetch('data/airports.json')
         .then(res => res.json())
-        .then(data => { airports = data.airports || data; })
+        .then(data => {
+            airports = data.airports || data;
+            if (window.refreshPillsUI) window.refreshPillsUI();
+        })
         .catch(() => { airports = []; });
 
     function setupAutocomplete(inputId, dropdownId, pillsId) {
@@ -114,14 +117,14 @@
             input.placeholder = selectedCodes.length > 0 ? '' : (inputId.includes('origin') ? 'From?' : 'To?');
         }
 
-        window.removePill = function (pId, code) {
-            window.searchState[pId] = (window.searchState[pId] || []).filter(c => c !== code);
-            const container = document.getElementById(pId);
-            const inpId = pId.replace('-pills', '-input');
-            const inp = document.getElementById(inpId);
+        window.refreshPillsUI = function () {
+            document.querySelectorAll('.k-pill-container').forEach(cont => {
+                const pId = cont.id;
+                const inputId = pId.replace('-pills', '-input');
+                const input = document.getElementById(inputId);
+                const codes = window.searchState[pId] || [];
 
-            if (container) {
-                container.innerHTML = window.searchState[pId].map(c => {
+                cont.innerHTML = codes.map(c => {
                     const air = airports.find(a => a.code === c);
                     return air ? `
                         <div class="k-pill">
@@ -130,10 +133,16 @@
                         </div>
                     ` : '';
                 }).join('');
-            }
-            if (inp) {
-                inp.placeholder = window.searchState[pId].length > 0 ? '' : (pId.includes('origin') ? 'From?' : 'To?');
-            }
+
+                if (input) {
+                    input.placeholder = codes.length > 0 ? '' : (pId.includes('origin') ? 'From?' : 'To?');
+                }
+            });
+        };
+
+        window.removePill = function (pId, code) {
+            window.searchState[pId] = (window.searchState[pId] || []).filter(c => c !== code);
+            window.refreshPillsUI();
         };
 
         input.addEventListener('input', (e) => {
@@ -178,7 +187,7 @@
                 } else {
                     window.searchState[pillsId] = window.searchState[pillsId].filter(c => c !== code);
                 }
-                renderPills();
+                window.refreshPillsUI();
                 input.value = '';
                 dropdown.style.display = 'none';
                 input.focus();
@@ -380,7 +389,14 @@ function updateFlightText() {
     let c = children ? parseInt(children.textContent) : 0;
     let className = cls ? cls.value : 'Economy';
     let total = a + c;
-    let label = total === 1 ? '1 adult' : total + ' travelers';
+
+    let label = '';
+    if (a > 0 && c === 0) {
+        label = a === 1 ? '1 adult' : a + ' adults';
+    } else {
+        label = total + (total === 1 ? ' traveler' : ' travelers');
+    }
+
     text.textContent = label + ', ' + className;
 }
 
@@ -399,15 +415,13 @@ function updateHotelText() {
 }
 
 // Swap From/To locations
+// Swap From/To locations (Pill-based)
 function swapLocations() {
-    const from = document.getElementById('origin-input');
-    const to = document.getElementById('destination-input');
-    if (!from || !to) return;
-    const temp = from.value;
-    from.value = to.value;
-    to.value = temp;
-    // Also swap data codes if present
-    const tempCode = from.dataset.code;
-    from.dataset.code = to.dataset.code || '';
-    to.dataset.code = tempCode || '';
+    const temp = window.searchState['origin-pills'];
+    window.searchState['origin-pills'] = window.searchState['destination-pills'];
+    window.searchState['destination-pills'] = temp;
+
+    if (window.refreshPillsUI) {
+        window.refreshPillsUI();
+    }
 }
