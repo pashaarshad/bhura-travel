@@ -30,7 +30,7 @@
                     <h4 class="footer-column-title">Travel</h4>
                     <ul class="footer-links">
                         <li><a href="index.php">Flights</a></li>
-                        <li><a href="hotels.php">Hotels</a></li>
+                        <!-- <li><a href="hotels.php">Hotels</a></li> -->
                         <li><a href="cars.php">Car Hire</a></li>
                         <li><a href="tours.php">Tours</a></li>
                         <li><a href="packages.php">Packages</a></li>

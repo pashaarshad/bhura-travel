@@ -35,10 +35,10 @@ $pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel.
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                     Flights
                 </a>
-                <a href="hotels.php" class="header-nav-link <?php echo $currentPage === 'hotels' ? 'active' : ''; ?>">
+                <!-- <a href="hotels.php" class="header-nav-link <?php echo $currentPage === 'hotels' ? 'active' : ''; ?>">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z"/></svg>
                     Hotels
-                </a>
+                </a> -->
                 <a href="cars.php" class="header-nav-link <?php echo $currentPage === 'cars' ? 'active' : ''; ?>">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                     Cars
@@ -80,10 +80,10 @@ $pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel.
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             Flights
         </a>
-        <a href="hotels.php" class="mobile-nav-link">
+        <!-- <a href="hotels.php" class="mobile-nav-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z"/></svg>
             Hotels
-        </a>
+        </a> -->
         <a href="cars.php" class="mobile-nav-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
             Cars

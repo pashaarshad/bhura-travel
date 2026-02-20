@@ -142,8 +142,9 @@
             const filtered = airports.filter(a =>
                 a.code.toLowerCase().includes(val) ||
                 a.city.toLowerCase().includes(val) ||
-                a.name.toLowerCase().includes(val)
-            ).slice(0, 8);
+                a.name.toLowerCase().includes(val) ||
+                a.country.toLowerCase().includes(val)
+            ).slice(0, 10); // Show up to 10 results
 
             if (filtered.length > 0) {
                 dropdown.innerHTML = filtered.map(item => `

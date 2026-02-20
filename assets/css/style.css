@@ -3232,8 +3232,8 @@ button {
     min-height: 64px;
     height: auto;
     border: 1px solid #d1d5db;
-    overflow: hidden;
-    /* Clamp children to border radius */
+    overflow: visible;
+    /* Show dropdowns */
     position: relative;
     max-width: 900px;
     width: 100%;
@@ -3249,7 +3249,10 @@ button {
     min-height: 64px;
     height: auto;
     position: relative;
-    box-sizing: border-box;
+}
+
+.k-input-group:first-child {
+    border-radius: 8px 0 0 8px;
 }
 
 .k-input-group:hover {
@@ -3430,11 +3433,10 @@ button {
     background: linear-gradient(135deg, #FF6E40, #FF5722);
     color: white;
     border: none;
-    padding: 0 32px;
+    padding: 0 24px;
     height: auto;
-    /* Stretch takes care of this */
-    border-radius: 0;
-    /* Let overflow: hidden on parent handle it */
+    /* Explicit rounded corners since parent overflow is visible */
+    border-radius: 0 8px 8px 0;
     font-size: 18px;
     font-weight: 800;
     text-transform: uppercase;

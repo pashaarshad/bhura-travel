@@ -83,11 +83,11 @@ $adults = isset($_GET['passengers']) ? htmlspecialchars($_GET['passengers']) : '
 
             <!-- Sidebar Promo -->
             <aside class="results-promo">
-                <div class="sidebar-promo-card">
+                <!-- <div class="sidebar-promo-card">
                     <h3>Need a hotel?</h3>
                     <p>Compare prices from hundreds of booking sites.</p>
                     <a href="hotels.php" class="promo-btn">Search Hotels</a>
-                </div>
+                </div> -->
                 <div class="sidebar-promo-card" style="margin-top: 16px; background: linear-gradient(135deg, #0B3C5D, #134E6F);">
                     <h3>Airport Transfer</h3>
                     <p>Pre-book a driver for your arrival.</p>

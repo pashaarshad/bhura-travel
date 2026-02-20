@@ -43,10 +43,10 @@ $transferLinks = [
                     <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2"/></svg>
                     Flights
                 </a>
-                <a href="hotels.php" class="kayak-tab">
+                <!-- <a href="hotels.php" class="kayak-tab">
                     <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z" stroke="currentColor" stroke-width="2"/></svg>
                     Stays
-                </a>
+                </a> -->
                 <a href="cars.php" class="kayak-tab active">
                     <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><rect x="1" y="3" width="15" height="13" stroke="currentColor" stroke-width="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" stroke="currentColor" stroke-width="2"/><circle cx="5.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
                     Cars
@@ -57,68 +57,8 @@ $transferLinks = [
                 </a>
             </div>
 
-            <!-- Car Options -->
-            <div class="k-trip-type">
-                <select class="k-select-mini" id="car-dropoff-type">
-                    <option>Same drop-off</option>
-                    <option>Different drop-off</option>
-                </select>
-                <select class="k-select-mini" id="car-driver-age">
-                    <option>Driver's age: 25-65</option>
-                    <option>Driver's age: 18-24</option>
-                    <option>Driver's age: 65+</option>
-                </select>
-            </div>
-
-            <!-- Search Form -->
-            <div class="kayak-search-bar">
-                <div class="k-input-group location-group" style="flex: 2;">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <input type="text" placeholder="Pick-up location" value="Salem, Tamil Nadu, India" class="k-input">
-                </div>
-                
-                <div class="k-divider"></div>
-                
-                <div class="k-input-group date-group">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <input type="date" class="k-date-input" id="car-pickup-date" value="<?php echo date('Y-m-d'); ?>">
-                    <select class="k-time-select" id="car-pickup-time">
-                        <?php for($h=0; $h<24; $h++): ?>
-                        <option value="<?php echo sprintf('%02d:00', $h); ?>" <?php echo ($h==12) ? 'selected' : ''; ?>><?php echo date('g A', mktime($h,0)); ?></option>
-                        <?php endfor; ?>
-                    </select>
-                </div>
-
-                <div class="k-divider"></div>
-                
-                <div class="k-input-group date-group">
-                    <span class="k-date-sep">–</span>
-                    <input type="date" class="k-date-input" id="car-dropoff-date" value="<?php echo date('Y-m-d', strtotime('+3 days')); ?>">
-                    <select class="k-time-select" id="car-dropoff-time">
-                        <?php for($h=0; $h<24; $h++): ?>
-                        <option value="<?php echo sprintf('%02d:00', $h); ?>" <?php echo ($h==12) ? 'selected' : ''; ?>><?php echo date('g A', mktime($h,0)); ?></option>
-                        <?php endfor; ?>
-                    </select>
-                </div>
-
-                <button class="k-search-btn">Search</button>
-            </div>
-
-            <!-- Comparison Checkbox -->
-            <div class="k-compare-row">
-                <span class="k-compare-label">Compare vs Bhuraro</span>
-                <label class="k-checkbox">
-                    <input type="checkbox" checked>
-                    <span class="checkmark"></span>
-                    <span class="label-text">Booking.com</span>
-                </label>
-                <label class="k-checkbox" style="margin-left: auto;">
-                    <input type="checkbox">
-                    <span class="checkmark"></span>
-                    <span class="label-text">SUVs only</span>
-                </label>
-            </div>
-
+            <!-- Redirection Prompt -->
+            <p class="section-subtitle" style="margin-top: 24px; font-weight: 500;">Please select a partner platform below to check real-time availability and book your transfer.</p>
         </div>
 
         <!-- Right Side: Image Collage -->
