@@ -8,7 +8,7 @@
                     <a href="index.php" class="footer-logo">
                         <img src="assets/images/logo_with_png.png" alt="Bhuraro Logo" style="height: 48px; width: auto;">
                     </a>
-                    <p class="footer-tagline">One Search. All Travel.<br>Compare 500+ airlines & 2M+ properties worldwide.</p>
+                    <p class="footer-tagline">One Search. All Travel.<br>Compare 500+ airlines & 2M+ properties. Transparent pricing. Smart AI filtering.</p>
                     <div class="footer-social">
                         <a href="#" aria-label="Facebook" class="footer-social-link">
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
@@ -70,12 +70,21 @@
     </div>
 </footer>
 
-<!-- Mobile Sticky Search (visible on small screens) -->
-<div class="mobile-sticky-search" id="mobileStickySearch">
-    <a href="index.php" class="mobile-sticky-search-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        Search
-    </a>
+<!-- Search Results Modal -->
+<div class="k-modal-overlay" id="flightResultsModal">
+    <div class="k-modal">
+        <div class="k-modal-header">
+            <h2 class="k-modal-title">International Flight Deals</h2>
+            <button class="k-modal-close" onclick="closeFlightModal()">&times;</button>
+        </div>
+        <div class="k-modal-body" id="flightResultsBody">
+            <!-- Results will be injected here -->
+            <div class="k-loading">
+                <div class="k-spinner"></div>
+                <p class="k-loading-text">Searching for best international deals...</p>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script src="assets/js/main.js"></script>

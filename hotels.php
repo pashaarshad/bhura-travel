@@ -35,7 +35,7 @@ require_once 'includes/header.php';
 
             <!-- Search Form -->
             <div class="kayak-search-bar">
-                <div class="k-input-group location-group">
+                <div class="k-input-group location-group" style="flex: 2;">
                     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     <input type="text" placeholder="Enter a city, hotel, airport, address or landmark" value="Salem, Tamil Nadu, India" class="k-input">
                 </div>
@@ -44,14 +44,46 @@ require_once 'includes/header.php';
                 
                 <div class="k-input-group date-group">
                     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <div class="date-display">Wed 18/3 — Wed 25/3</div>
+                    <input type="date" class="k-date-input" id="hotel-checkin" value="<?php echo date('Y-m-d'); ?>">
+                    <span class="k-date-sep">–</span>
+                    <input type="date" class="k-date-input" id="hotel-checkout" value="<?php echo date('Y-m-d', strtotime('+7 days')); ?>">
                 </div>
 
                 <div class="k-divider"></div>
 
-                <div class="k-input-group guests-group">
+                <div class="k-input-group guests-group" style="position: relative;">
                     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    <div class="guests-display">1 room, 1 guest</div>
+                    <div class="guests-display k-dropdown-trigger" onclick="toggleDropdown('hotel-guests-dd')">
+                        <span id="hotel-guests-text">1 room, 1 guest</span>
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <!-- Guests Dropdown -->
+                    <div class="k-dropdown" id="hotel-guests-dd">
+                        <div class="k-dd-row">
+                            <span>Rooms</span>
+                            <div class="k-counter">
+                                <button onclick="updateCount('h-rooms',-1)">−</button>
+                                <span id="h-rooms">1</span>
+                                <button onclick="updateCount('h-rooms',1)">+</button>
+                            </div>
+                        </div>
+                        <div class="k-dd-row">
+                            <span>Adults</span>
+                            <div class="k-counter">
+                                <button onclick="updateCount('h-adults',-1)">−</button>
+                                <span id="h-adults">1</span>
+                                <button onclick="updateCount('h-adults',1)">+</button>
+                            </div>
+                        </div>
+                        <div class="k-dd-row">
+                            <span>Children</span>
+                            <div class="k-counter">
+                                <button onclick="updateCount('h-children',-1)">−</button>
+                                <span id="h-children">0</span>
+                                <button onclick="updateCount('h-children',1)">+</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <button class="k-search-btn">Search</button>
@@ -59,7 +91,7 @@ require_once 'includes/header.php';
 
             <!-- Comparison Checkbox -->
             <div class="k-compare-row">
-                <span class="k-compare-label">Compare vs KAYAK</span>
+                <span class="k-compare-label">Compare vs Bhuraro</span>
                 <label class="k-checkbox">
                     <input type="checkbox" checked>
                     <span class="checkmark"></span>

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/config.php';
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
-$pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel. Travel with Trust.");
+$pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel.");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -52,12 +52,13 @@ $pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel.
 
             <!-- Right Actions -->
             <div class="header-actions">
-                <button class="header-currency-btn">
-                    English (IN) | INR
+                <button class="header-currency-btn" id="locale-btn">
+                    <span id="locale-flag">🇮🇳</span>
+                    <span id="locale-text">English (IN) | INR</span>
                 </button>
-                <button class="header-lang-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-                    EN
+                <button class="header-lang-btn" id="lang-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span id="lang-code">EN</span>
                 </button>
             </div>
 

@@ -193,6 +193,16 @@ button {
     height: 16px;
 }
 
+#locale-flag {
+    font-size: 18px;
+    line-height: 1;
+}
+
+#locale-text,
+#lang-code {
+    white-space: nowrap;
+}
+
 .header-login-btn {
     padding: 10px 24px;
     background: var(--color-primary);
@@ -3153,12 +3163,20 @@ button {
     font-weight: 800;
     color: #1a1a1a;
     line-height: 1.1;
-    margin-bottom: 40px;
+    margin-bottom: 8px;
     letter-spacing: -1px;
 }
 
 .orange-dot {
     color: #00BCD4;
+}
+
+.kayak-subheadline {
+    font-size: 16px;
+    color: #666;
+    font-weight: 400;
+    margin-bottom: 32px;
+    line-height: 1.5;
 }
 
 /* Tabs */
@@ -3207,30 +3225,169 @@ button {
     display: flex;
     align-items: center;
     background: white;
-    padding: 6px;
-    border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.05);
+    padding: 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     height: 64px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid #d1d5db;
+    overflow: visible;
+    position: relative;
+    max-width: 950px;
+    width: 100%;
+    margin-right: auto;
+    z-index: 10;
 }
 
 .k-input-group {
     display: flex;
     align-items: center;
-    padding: 0 16px;
-    flex: 1;
-    gap: 12px;
-    cursor: pointer;
+    padding: 0 12px;
     height: 100%;
+    position: relative;
 }
 
 .k-input-group:hover {
-    background: #f5f5f5;
-    border-radius: 12px;
+    background: #f9fafb;
 }
 
 .location-group {
     flex: 2;
+    min-width: 200px;
+}
+
+.k-from-group {
+    border: 1px solid #d1d5db;
+    border-radius: 8px 0 0 8px;
+    margin-right: -1px;
+}
+
+.k-pill-container {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    align-items: center;
+    width: 100%;
+}
+
+.k-pill-container::-webkit-scrollbar {
+    display: none;
+}
+
+.k-pill {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    white-space: nowrap;
+}
+
+.k-pill-remove {
+    cursor: pointer;
+    color: #9ca3af;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.k-pill-remove:hover {
+    color: #111827;
+}
+
+.autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 320px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: none;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.autocomplete-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item:hover {
+    background: #f9fafb;
+}
+
+.autocomplete-icon {
+    width: 36px;
+    height: 36px;
+    background: #f3f4f6;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    flex-shrink: 0;
+}
+
+.autocomplete-details {
+    flex-grow: 1;
+}
+
+.autocomplete-main {
+    font-weight: 700;
+    color: #111827;
+    font-size: 14px;
+}
+
+.autocomplete-sub {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.autocomplete-code {
+    color: #9ca3af;
+    font-weight: 500;
+    margin-left: 4px;
+}
+
+.autocomplete-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.autocomplete-item.selected .autocomplete-checkbox {
+    background: #00BCD4;
+    border-color: #00BCD4;
+    position: relative;
+}
+
+.autocomplete-item.selected .autocomplete-checkbox::after {
+    content: '✔';
+    color: white;
+    font-size: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 .search-icon {
@@ -3243,11 +3400,17 @@ button {
 .k-input {
     border: none;
     outline: none;
-    width: 100%;
+    flex: 1;
+    min-width: 60px;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 500;
     color: #1a1a1a;
     background: transparent;
+    padding: 8px 0;
+}
+
+.k-input:focus {
+    min-width: 120px;
 }
 
 .date-display,
@@ -3266,22 +3429,24 @@ button {
 }
 
 .k-search-btn {
-    background: #00BCD4;
+    background: #FF5722;
     color: white;
     border: none;
-    padding: 0 32px;
-    height: 52px;
-    border-radius: 12px;
-    font-size: 16px;
+    padding: 0 24px;
+    height: 100%;
+    border-radius: 0 8px 8px 0;
+    font-size: 18px;
     font-weight: 700;
     cursor: pointer;
     transition: background 0.2s;
-    margin-left: 6px;
     white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .k-search-btn:hover {
-    background: #0097A7;
+    background: #E64A19;
 }
 
 /* Compare Row */
@@ -3418,4 +3583,455 @@ button {
         width: 18px;
         height: 18px;
     }
+}
+
+/* ========================= */
+/* Interactive Search Elements */
+/* ========================= */
+
+.k-trip-type {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.k-select-mini {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    background: white;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.k-select-mini:hover,
+.k-select-mini:focus {
+    border-color: #00BCD4;
+}
+
+.k-swap-btn {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: white;
+    color: #00BCD4;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 2;
+}
+
+.k-swap-btn:hover {
+    background: #00BCD4;
+    color: white;
+    border-color: #00BCD4;
+}
+
+.k-date-input {
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    cursor: pointer;
+    outline: none;
+    width: 100px;
+    padding: 4px 0;
+    font-family: inherit;
+}
+
+.k-date-input::-webkit-calendar-picker-indicator {
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+.k-date-sep {
+    color: #999;
+    font-size: 14px;
+    margin: 0 4px;
+    flex-shrink: 0;
+}
+
+.k-time-select {
+    padding: 4px 6px;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    outline: none;
+    font-family: inherit;
+}
+
+.k-time-select:focus {
+    color: #00BCD4;
+}
+
+.k-dropdown-trigger {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+    height: 100%;
+    width: 100%;
+}
+
+.k-dropdown-trigger svg {
+    flex-shrink: 0;
+    opacity: 0.5;
+    transition: transform 0.2s;
+}
+
+.k-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 100;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 240px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.k-dropdown.show {
+    display: block;
+}
+
+.k-dd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #333;
+}
+
+.k-dd-row:last-child {
+    border-bottom: none;
+}
+
+.k-counter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.k-counter button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    line-height: 1;
+}
+
+.k-counter button:hover {
+    border-color: #00BCD4;
+    color: #00BCD4;
+}
+
+.k-counter span {
+    font-size: 16px;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* ========================= */
+/* Search Results Modal */
+/* ========================= */
+
+.k-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.k-modal-overlay.show {
+    display: flex;
+}
+
+.k-modal {
+    background: #fff;
+    width: 90%;
+    max-width: 800px;
+    max-height: 85vh;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalSlideUp 0.3s ease-out;
+}
+
+@keyframes modalSlideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.k-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+}
+
+.k-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.k-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.k-modal-close:hover {
+    color: #00BCD4;
+}
+
+.k-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    background: #fafafa;
+}
+
+/* Flight Card */
+.k-flight-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #eee;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.k-flight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border-color: #00BCD4;
+}
+
+.k-airline-info {
+    flex: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.k-airline-logo {
+    width: 40px;
+    height: 40px;
+    background: #f0f0f0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #666;
+    font-size: 12px;
+}
+
+.k-airline-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.k-flight-path {
+    flex: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.k-time-block {
+    flex: 1;
+}
+
+.k-flight-time {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.k-flight-code {
+    font-size: 12px;
+    color: #999;
+    font-weight: 500;
+}
+
+.k-path-line {
+    flex: 1.5;
+    position: relative;
+    padding: 0 10px;
+}
+
+.k-path-line::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    right: 10px;
+    height: 1px;
+    background: #ddd;
+}
+
+.k-duration {
+    font-size: 11px;
+    color: #888;
+    background: #fff;
+    padding: 0 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.k-stops {
+    font-size: 11px;
+    color: #00BCD4;
+    font-weight: 600;
+}
+
+.k-price-block {
+    flex: 1.2;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.k-flight-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.k-select-btn {
+    margin-top: 8px;
+    padding: 8px 20px;
+    background: #00BCD4;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.k-select-btn:hover {
+    background: #0097A7;
+}
+
+/* Loading State */
+.k-loading {
+    padding: 40px;
+    text-align: center;
+}
+
+.k-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #00BCD4;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.k-loading-text {
+    color: #666;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .k-flight-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .k-price-block {
+        align-items: center;
+        border-top: 1px solid #eee;
+        padding-top: 12px;
+        width: 100%;
+    }
+
+    .k-modal {
+        width: 95%;
+    }
+}
+
+.location-group {
+    position: relative;
+}
+
+.k-input-group .k-input {
+    padding-right: 40px;
 }

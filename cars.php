@@ -57,25 +57,48 @@ $transferLinks = [
                 </a>
             </div>
 
+            <!-- Car Options -->
+            <div class="k-trip-type">
+                <select class="k-select-mini" id="car-dropoff-type">
+                    <option>Same drop-off</option>
+                    <option>Different drop-off</option>
+                </select>
+                <select class="k-select-mini" id="car-driver-age">
+                    <option>Driver's age: 25-65</option>
+                    <option>Driver's age: 18-24</option>
+                    <option>Driver's age: 65+</option>
+                </select>
+            </div>
+
             <!-- Search Form -->
             <div class="kayak-search-bar">
-                <div class="k-input-group location-group">
+                <div class="k-input-group location-group" style="flex: 2;">
                     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <input type="text" placeholder="Pick-up location" class="k-input">
+                    <input type="text" placeholder="Pick-up location" value="Salem, Tamil Nadu, India" class="k-input">
                 </div>
                 
                 <div class="k-divider"></div>
                 
                 <div class="k-input-group date-group">
                     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <div class="date-display"><?php echo date('D d/n'); ?> — <?php echo date('D d/n', strtotime('+3 days')); ?></div>
+                    <input type="date" class="k-date-input" id="car-pickup-date" value="<?php echo date('Y-m-d'); ?>">
+                    <select class="k-time-select" id="car-pickup-time">
+                        <?php for($h=0; $h<24; $h++): ?>
+                        <option value="<?php echo sprintf('%02d:00', $h); ?>" <?php echo ($h==12) ? 'selected' : ''; ?>><?php echo date('g A', mktime($h,0)); ?></option>
+                        <?php endfor; ?>
+                    </select>
                 </div>
 
                 <div class="k-divider"></div>
-
-                <div class="k-input-group guests-group">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    <div class="guests-display">Driver age 30+</div>
+                
+                <div class="k-input-group date-group">
+                    <span class="k-date-sep">–</span>
+                    <input type="date" class="k-date-input" id="car-dropoff-date" value="<?php echo date('Y-m-d', strtotime('+3 days')); ?>">
+                    <select class="k-time-select" id="car-dropoff-time">
+                        <?php for($h=0; $h<24; $h++): ?>
+                        <option value="<?php echo sprintf('%02d:00', $h); ?>" <?php echo ($h==12) ? 'selected' : ''; ?>><?php echo date('g A', mktime($h,0)); ?></option>
+                        <?php endfor; ?>
+                    </select>
                 </div>
 
                 <button class="k-search-btn">Search</button>
@@ -83,16 +106,16 @@ $transferLinks = [
 
             <!-- Comparison Checkbox -->
             <div class="k-compare-row">
-                <span class="k-compare-label">Compare with</span>
+                <span class="k-compare-label">Compare vs Bhuraro</span>
                 <label class="k-checkbox">
                     <input type="checkbox" checked>
                     <span class="checkmark"></span>
-                    <span class="label-text">Rentalcars</span>
+                    <span class="label-text">Booking.com</span>
                 </label>
-                <label class="k-checkbox">
-                    <input type="checkbox" checked>
+                <label class="k-checkbox" style="margin-left: auto;">
+                    <input type="checkbox">
                     <span class="checkmark"></span>
-                    <span class="label-text">Europcar</span>
+                    <span class="label-text">SUVs only</span>
                 </label>
             </div>
 

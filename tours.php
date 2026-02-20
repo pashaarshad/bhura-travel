@@ -13,12 +13,17 @@ function getTourImage($name) {
     if (file_exists($imagePath)) {
         return $imagePath;
     }
+    // Try .webp extension
+    $imagePath = 'assets/images/affiliate/' . $name . '.webp';
+    if (file_exists($imagePath)) {
+        return $imagePath;
+    }
     // Fallback for special cases
     $nameLC = strtolower($name);
     if (strpos($nameLC, 'australia') !== false) {
         return 'assets/images/affiliate/Australia orNew Zealand.jpg';
     } elseif (strpos($nameLC, 'last minute') !== false) {
-        return 'assets/images/affiliate/Weekly Deals.jpg';
+        return 'assets/images/affiliate/Last Minute.webp';
     }
     // Default fallback
     return 'assets/images/affiliate/Europe.jpg';

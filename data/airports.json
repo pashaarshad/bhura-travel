@@ -1,53 +1,424 @@
 {
   "airports": [
-    {"code": "AKL", "city": "Auckland", "name": "Auckland Airport", "country": "NZ"},
-    {"code": "WLG", "city": "Wellington", "name": "Wellington Airport", "country": "NZ"},
-    {"code": "CHC", "city": "Christchurch", "name": "Christchurch Airport", "country": "NZ"},
-    {"code": "ZQN", "city": "Queenstown", "name": "Queenstown Airport", "country": "NZ"},
-    {"code": "DUD", "city": "Dunedin", "name": "Dunedin Airport", "country": "NZ"},
-    {"code": "NAN", "city": "Nadi", "name": "Nadi International Airport", "country": "FJ"},
-    {"code": "SUV", "city": "Suva", "name": "Nausori International Airport", "country": "FJ"},
-    {"code": "SYD", "city": "Sydney", "name": "Sydney Kingsford Smith Airport", "country": "AU"},
-    {"code": "MEL", "city": "Melbourne", "name": "Melbourne Tullamarine Airport", "country": "AU"},
-    {"code": "BNE", "city": "Brisbane", "name": "Brisbane Airport", "country": "AU"},
-    {"code": "OOL", "city": "Gold Coast", "name": "Gold Coast Airport", "country": "AU"},
-    {"code": "PER", "city": "Perth", "name": "Perth Airport", "country": "AU"},
-    {"code": "ADL", "city": "Adelaide", "name": "Adelaide Airport", "country": "AU"},
-    {"code": "CNS", "city": "Cairns", "name": "Cairns Airport", "country": "AU"},
-    {"code": "DPS", "city": "Bali", "name": "Ngurah Rai International Airport", "country": "ID"},
-    {"code": "CGK", "city": "Jakarta", "name": "Soekarno-Hatta International Airport", "country": "ID"},
-    {"code": "SIN", "city": "Singapore", "name": "Changi Airport", "country": "SG"},
-    {"code": "BKK", "city": "Bangkok", "name": "Suvarnabhumi Airport", "country": "TH"},
-    {"code": "HKT", "city": "Phuket", "name": "Phuket International Airport", "country": "TH"},
-    {"code": "CNX", "city": "Chiang Mai", "name": "Chiang Mai International Airport", "country": "TH"},
-    {"code": "KUL", "city": "Kuala Lumpur", "name": "Kuala Lumpur International Airport", "country": "MY"},
-    {"code": "HKG", "city": "Hong Kong", "name": "Hong Kong International Airport", "country": "HK"},
-    {"code": "NRT", "city": "Tokyo", "name": "Narita International Airport", "country": "JP"},
-    {"code": "HND", "city": "Tokyo", "name": "Haneda Airport", "country": "JP"},
-    {"code": "KIX", "city": "Osaka", "name": "Kansai International Airport", "country": "JP"},
-    {"code": "ICN", "city": "Seoul", "name": "Incheon International Airport", "country": "KR"},
-    {"code": "DXB", "city": "Dubai", "name": "Dubai International Airport", "country": "AE"},
-    {"code": "DOH", "city": "Doha", "name": "Hamad International Airport", "country": "QA"},
-    {"code": "LHR", "city": "London", "name": "Heathrow Airport", "country": "GB"},
-    {"code": "LGW", "city": "London", "name": "Gatwick Airport", "country": "GB"},
-    {"code": "CDG", "city": "Paris", "name": "Charles de Gaulle Airport", "country": "FR"},
-    {"code": "FCO", "city": "Rome", "name": "Fiumicino Leonardo da Vinci Airport", "country": "IT"},
-    {"code": "LAX", "city": "Los Angeles", "name": "Los Angeles International Airport", "country": "US"},
-    {"code": "SFO", "city": "San Francisco", "name": "San Francisco International Airport", "country": "US"},
-    {"code": "JFK", "city": "New York", "name": "John F. Kennedy International Airport", "country": "US"},
-    {"code": "HNL", "city": "Honolulu", "name": "Daniel K. Inouye International Airport", "country": "US"},
-    {"code": "PPT", "city": "Tahiti", "name": "Faa'a International Airport", "country": "PF"},
-    {"code": "RAR", "city": "Rarotonga", "name": "Rarotonga International Airport", "country": "CK"},
-    {"code": "APW", "city": "Apia", "name": "Faleolo International Airport", "country": "WS"},
-    {"code": "TBU", "city": "Nuku'alofa", "name": "Fua'amotu International Airport", "country": "TO"},
-    {"code": "VLI", "city": "Port Vila", "name": "Bauerfield International Airport", "country": "VU"},
-    {"code": "NOU", "city": "Noumea", "name": "La Tontouta International Airport", "country": "NC"},
-    {"code": "MNL", "city": "Manila", "name": "Ninoy Aquino International Airport", "country": "PH"},
-    {"code": "SGN", "city": "Ho Chi Minh City", "name": "Tan Son Nhat International Airport", "country": "VN"},
-    {"code": "HAN", "city": "Hanoi", "name": "Noi Bai International Airport", "country": "VN"},
-    {"code": "DEL", "city": "Delhi", "name": "Indira Gandhi International Airport", "country": "IN"},
-    {"code": "BOM", "city": "Mumbai", "name": "Chhatrapati Shivaji International Airport", "country": "IN"},
-    {"code": "CMB", "city": "Colombo", "name": "Bandaranaike International Airport", "country": "LK"},
-    {"code": "MLE", "city": "Male", "name": "Velana International Airport", "country": "MV"}
+    {
+      "code": "DEL",
+      "name": "Indira Gandhi International Airport",
+      "city": "New Delhi",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "BOM",
+      "name": "Chhatrapati Shivaji Maharaj International Airport",
+      "city": "Mumbai",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "BLR",
+      "name": "Kempegowda International Airport",
+      "city": "Bengaluru",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "MAA",
+      "name": "Chennai International Airport",
+      "city": "Chennai",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "CCU",
+      "name": "Netaji Subhas Chandra Bose International Airport",
+      "city": "Kolkata",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "HYD",
+      "name": "Rajiv Gandhi International Airport",
+      "city": "Hyderabad",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "COK",
+      "name": "Cochin International Airport",
+      "city": "Kochi",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "AMD",
+      "name": "Sardar Vallabhbhai Patel International Airport",
+      "city": "Ahmedabad",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "GOI",
+      "name": "Goa International Airport",
+      "city": "Goa",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "JAI",
+      "name": "Jaipur International Airport",
+      "city": "Jaipur",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "PNQ",
+      "name": "Pune Airport",
+      "city": "Pune",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "LKO",
+      "name": "Chaudhary Charan Singh International Airport",
+      "city": "Lucknow",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    {
+      "code": "DXB",
+      "name": "Dubai International Airport",
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "countryCode": "AE"
+    },
+    {
+      "code": "AUH",
+      "name": "Abu Dhabi International Airport",
+      "city": "Abu Dhabi",
+      "country": "United Arab Emirates",
+      "countryCode": "AE"
+    },
+    {
+      "code": "DOH",
+      "name": "Hamad International Airport",
+      "city": "Doha",
+      "country": "Qatar",
+      "countryCode": "QA"
+    },
+    {
+      "code": "SIN",
+      "name": "Singapore Changi Airport",
+      "city": "Singapore",
+      "country": "Singapore",
+      "countryCode": "SG"
+    },
+    {
+      "code": "BKK",
+      "name": "Suvarnabhumi Airport",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "countryCode": "TH"
+    },
+    {
+      "code": "KUL",
+      "name": "Kuala Lumpur International Airport",
+      "city": "Kuala Lumpur",
+      "country": "Malaysia",
+      "countryCode": "MY"
+    },
+    {
+      "code": "HKG",
+      "name": "Hong Kong International Airport",
+      "city": "Hong Kong",
+      "country": "Hong Kong",
+      "countryCode": "HK"
+    },
+    {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "United Kingdom",
+      "countryCode": "GB"
+    },
+    {
+      "code": "LGW",
+      "name": "London Gatwick Airport",
+      "city": "London",
+      "country": "United Kingdom",
+      "countryCode": "GB"
+    },
+    {
+      "code": "CDG",
+      "name": "Charles de Gaulle Airport",
+      "city": "Paris",
+      "country": "France",
+      "countryCode": "FR"
+    },
+    {
+      "code": "FRA",
+      "name": "Frankfurt Airport",
+      "city": "Frankfurt",
+      "country": "Germany",
+      "countryCode": "DE"
+    },
+    {
+      "code": "AMS",
+      "name": "Amsterdam Airport Schiphol",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "countryCode": "NL"
+    },
+    {
+      "code": "JFK",
+      "name": "John F. Kennedy International Airport",
+      "city": "New York",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "LAX",
+      "name": "Los Angeles International Airport",
+      "city": "Los Angeles",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "SFO",
+      "name": "San Francisco International Airport",
+      "city": "San Francisco",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "ORD",
+      "name": "O'Hare International Airport",
+      "city": "Chicago",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "MIA",
+      "name": "Miami International Airport",
+      "city": "Miami",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "NRT",
+      "name": "Narita International Airport",
+      "city": "Tokyo",
+      "country": "Japan",
+      "countryCode": "JP"
+    },
+    {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "Japan",
+      "countryCode": "JP"
+    },
+    {
+      "code": "ICN",
+      "name": "Incheon International Airport",
+      "city": "Seoul",
+      "country": "South Korea",
+      "countryCode": "KR"
+    },
+    {
+      "code": "SYD",
+      "name": "Sydney Airport",
+      "city": "Sydney",
+      "country": "Australia",
+      "countryCode": "AU"
+    },
+    {
+      "code": "MEL",
+      "name": "Melbourne Airport",
+      "city": "Melbourne",
+      "country": "Australia",
+      "countryCode": "AU"
+    },
+    {
+      "code": "MLE",
+      "name": "Velana International Airport",
+      "city": "Malé",
+      "country": "Maldives",
+      "countryCode": "MV"
+    },
+    {
+      "code": "CMB",
+      "name": "Bandaranaike International Airport",
+      "city": "Colombo",
+      "country": "Sri Lanka",
+      "countryCode": "LK"
+    },
+    {
+      "code": "KTM",
+      "name": "Tribhuvan International Airport",
+      "city": "Kathmandu",
+      "country": "Nepal",
+      "countryCode": "NP"
+    },
+    {
+      "code": "DAC",
+      "name": "Hazrat Shahjalal International Airport",
+      "city": "Dhaka",
+      "country": "Bangladesh",
+      "countryCode": "BD"
+    },
+    {
+      "code": "IST",
+      "name": "Istanbul Airport",
+      "city": "Istanbul",
+      "country": "Turkey",
+      "countryCode": "TR"
+    },
+    {
+      "code": "BCN",
+      "name": "Barcelona–El Prat Airport",
+      "city": "Barcelona",
+      "country": "Spain",
+      "countryCode": "ES"
+    },
+    {
+      "code": "FCO",
+      "name": "Leonardo da Vinci International Airport",
+      "city": "Rome",
+      "country": "Italy",
+      "countryCode": "IT"
+    },
+    {
+      "code": "ZRH",
+      "name": "Zurich Airport",
+      "city": "Zurich",
+      "country": "Switzerland",
+      "countryCode": "CH"
+    },
+    {
+      "code": "VIE",
+      "name": "Vienna International Airport",
+      "city": "Vienna",
+      "country": "Austria",
+      "countryCode": "AT"
+    },
+    {
+      "code": "CAI",
+      "name": "Cairo International Airport",
+      "city": "Cairo",
+      "country": "Egypt",
+      "countryCode": "EG"
+    },
+    {
+      "code": "JED",
+      "name": "King Abdulaziz International Airport",
+      "city": "Jeddah",
+      "country": "Saudi Arabia",
+      "countryCode": "SA"
+    },
+    {
+      "code": "RUH",
+      "name": "King Khalid International Airport",
+      "city": "Riyadh",
+      "country": "Saudi Arabia",
+      "countryCode": "SA"
+    },
+    {
+      "code": "MCT",
+      "name": "Muscat International Airport",
+      "city": "Muscat",
+      "country": "Oman",
+      "countryCode": "OM"
+    },
+    {
+      "code": "BAH",
+      "name": "Bahrain International Airport",
+      "city": "Manama",
+      "country": "Bahrain",
+      "countryCode": "BH"
+    },
+    {
+      "code": "KWI",
+      "name": "Kuwait International Airport",
+      "city": "Kuwait City",
+      "country": "Kuwait",
+      "countryCode": "KW"
+    },
+    {
+      "code": "CPT",
+      "name": "Cape Town International Airport",
+      "city": "Cape Town",
+      "country": "South Africa",
+      "countryCode": "ZA"
+    },
+    {
+      "code": "NBO",
+      "name": "Jomo Kenyatta International Airport",
+      "city": "Nairobi",
+      "country": "Kenya",
+      "countryCode": "KE"
+    },
+    {
+      "code": "MRU",
+      "name": "Sir Seewoosagur Ramgoolam International Airport",
+      "city": "Mauritius",
+      "country": "Mauritius",
+      "countryCode": "MU"
+    },
+    {
+      "code": "PEK",
+      "name": "Beijing Capital International Airport",
+      "city": "Beijing",
+      "country": "China",
+      "countryCode": "CN"
+    },
+    {
+      "code": "PVG",
+      "name": "Shanghai Pudong International Airport",
+      "city": "Shanghai",
+      "country": "China",
+      "countryCode": "CN"
+    },
+    {
+      "code": "CGK",
+      "name": "Soekarno-Hatta International Airport",
+      "city": "Jakarta",
+      "country": "Indonesia",
+      "countryCode": "ID"
+    },
+    {
+      "code": "DPS",
+      "name": "Ngurah Rai International Airport",
+      "city": "Bali",
+      "country": "Indonesia",
+      "countryCode": "ID"
+    },
+    {
+      "code": "MNL",
+      "name": "Ninoy Aquino International Airport",
+      "city": "Manila",
+      "country": "Philippines",
+      "countryCode": "PH"
+    },
+    {
+      "code": "SGN",
+      "name": "Tan Son Nhat International Airport",
+      "city": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "countryCode": "VN"
+    },
+    {
+      "code": "HAN",
+      "name": "Noi Bai International Airport",
+      "city": "Hanoi",
+      "country": "Vietnam",
+      "countryCode": "VN"
+    },
+    {
+      "code": "TPE",
+      "name": "Taiwan Taoyuan International Airport",
+      "city": "Taipei",
+      "country": "Taiwan",
+      "countryCode": "TW"
+    }
   ]
 }

@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "One Search. All Travel. Travel with Trust.";
+$pageTitle = "One Search. All Travel. Compare 500+ airlines & 2M+ properties.";
 include 'includes/header.php';
 ?>
 
@@ -10,8 +10,9 @@ include 'includes/header.php';
         <!-- Left Side: Search Interface -->
         <div class="kayak-search-col">
             <h1 class="kayak-headline">
-                Compare flight deals from 500+ airlines<span class="orange-dot">.</span>
+                One Search. All Travel<span class="orange-dot">.</span>
             </h1>
+            <p class="kayak-subheadline">Compare 500+ airlines & 2M+ properties. Transparent pricing. Smart AI filtering.</p>
 
             <!-- Services Tabs -->
             <div class="kayak-tabs">
@@ -33,32 +34,76 @@ include 'includes/header.php';
                 </a>
             </div>
 
+            <!-- Trip Type Selector -->
+            <div class="k-trip-type">
+                <select id="trip-type" class="k-select-mini">
+                    <option value="return">Return</option>
+                    <option value="oneway">One-way</option>
+                    <option value="multi">Multi-city</option>
+                </select>
+            </div>
+
             <!-- Search Form -->
-            <div class="kayak-search-bar">
-                <div class="k-input-group location-group">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <input type="text" placeholder="From where?" value="Salem, Tamil Nadu" class="k-input" id="origin-input">
+            <div class="kayak-search-bar" id="flight-search-bar">
+                <div class="k-input-group location-group k-from-group">
+                    <div class="k-pill-container" id="origin-pills">
+                        <!-- Pills will be injected here -->
+                    </div>
+                    <input type="text" placeholder="From?" class="k-input" id="origin-input" autocomplete="off">
+                    <button class="k-swap-btn" onclick="swapLocations()" title="Swap">⇄</button>
+                    <div class="autocomplete-dropdown" id="origin-results"></div>
                 </div>
-                
-                <div class="k-divider"></div>
 
                 <div class="k-input-group location-group">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <input type="text" placeholder="To where?" class="k-input" id="destination-input">
+                    <div class="k-pill-container" id="destination-pills">
+                        <!-- Pills will be injected here -->
+                    </div>
+                    <input type="text" placeholder="To?" class="k-input" id="destination-input" autocomplete="off">
+                    <div class="autocomplete-dropdown" id="destination-results"></div>
                 </div>
-                
+
                 <div class="k-divider"></div>
-                
+
                 <div class="k-input-group date-group">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <div class="date-display"><?php echo date('D d/n'); ?> — <?php echo date('D d/n', strtotime('+7 days')); ?></div>
+                    <input type="date" class="k-date-input" id="depart-date" value="<?php echo date('Y-m-d'); ?>">
+                    <span class="k-date-sep">–</span>
+                    <input type="date" class="k-date-input" id="return-date" value="<?php echo date('Y-m-d', strtotime('+7 days')); ?>">
                 </div>
 
                 <div class="k-divider"></div>
 
                 <div class="k-input-group guests-group">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    <div class="guests-display">1 traveler</div>
+                    <div class="guests-display k-dropdown-trigger" onclick="toggleDropdown('flight-guests-dd')">
+                        <span id="flight-guests-text">1 adult, Economy</span>
+                    </div>
+                    <!-- Guests Dropdown -->
+                    <div class="k-dropdown" id="flight-guests-dd">
+                        <div class="k-dd-row">
+                            <span>Adults</span>
+                            <div class="k-counter">
+                                <button onclick="updateCount('f-adults',-1)">−</button>
+                                <span id="f-adults">1</span>
+                                <button onclick="updateCount('f-adults',1)">+</button>
+                            </div>
+                        </div>
+                        <div class="k-dd-row">
+                            <span>Children</span>
+                            <div class="k-counter">
+                                <button onclick="updateCount('f-children',-1)">−</button>
+                                <span id="f-children">0</span>
+                                <button onclick="updateCount('f-children',1)">+</button>
+                            </div>
+                        </div>
+                        <div class="k-dd-row">
+                            <span>Class</span>
+                            <select id="f-class" class="k-select-mini" onchange="updateFlightText()">
+                                <option>Economy</option>
+                                <option>Premium Economy</option>
+                                <option>Business</option>
+                                <option>First</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
 
                 <button class="k-search-btn" id="search-flights-btn">Search</button>
@@ -76,6 +121,11 @@ include 'includes/header.php';
                     <input type="checkbox" checked>
                     <span class="checkmark"></span>
                     <span class="label-text">Expedia</span>
+                </label>
+                <label class="k-checkbox" style="margin-left: auto;">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    <span class="label-text">Direct flights only</span>
                 </label>
             </div>
 
