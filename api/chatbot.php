@@ -12,8 +12,8 @@ if (empty($message)) {
     exit;
 }
 
-$apiKey = env('OPENROUTER_API_KEY');
-$model = env('OPENROUTER_MODEL', 'google/gemini-2.0-flash-lite-preview-02-05:free');
+$apiKey = env('LLM_API_KEY');
+$model = env('LLM_MODEL', 'mistralai/mistral-7b-instruct');
 $baseUrl = env('LLM_BASE_URL', 'https://openrouter.ai/api/v1');
 
 if (!$apiKey) {

@@ -216,31 +216,32 @@
 
             const depart = departInput ? departInput.value : '';
             const ret = returnInput ? returnInput.value : '';
-            // Correctly calculate passengers from UI IDs
-            const adultsVal = document.getElementById('f-adults')?.textContent || '1';
-            const childrenVal = document.getElementById('f-children')?.textContent || '0';
-            const pax = parseInt(adultsVal) + parseInt(childrenVal);
+            // Compatibility-first passenger calculation
+            var adultsEl = document.getElementById('f-adults');
+            var childrenEl = document.getElementById('f-children');
+            var adultsVal = adultsEl ? adultsEl.textContent : '1';
+            var childrenVal = childrenEl ? childrenEl.textContent : '0';
+            var pax = parseInt(adultsVal) + parseInt(childrenVal);
+            if (isNaN(pax)) pax = 1;
 
-            const cabinSelect = document.getElementById('f-class');
-            const cabin = cabinSelect ? cabinSelect.value : 'Economy';
+            var cabinEl = document.getElementById('f-class');
+            var cabin = cabinEl ? cabinEl.value : 'Economy';
 
             if (!origins || !dests) {
                 alert('Please select origin and destination.');
                 return;
             }
 
-            // Build query string
-            const params = new URLSearchParams({
-                origin: origins.toUpperCase(),
-                destination: dests.toUpperCase(),
-                depart: depart,
-                return: ret,
-                passengers: pax,
-                class: cabin
-            });
+            // Build query string manually for maximum compatibility
+            var query = 'origin=' + encodeURIComponent(origins.toUpperCase()) +
+                '&destination=' + encodeURIComponent(dests.toUpperCase()) +
+                '&depart=' + encodeURIComponent(depart) +
+                '&return=' + encodeURIComponent(ret) +
+                '&passengers=' + pax +
+                '&class=' + encodeURIComponent(cabin);
 
-            // Redirect to results page (explicitly using relative path)
-            window.location.href = 'flights_search.php?' + params.toString();
+            // Redirect using explicit relative path
+            window.location.assign('flights_search.php?' + query);
         });
     }
 
