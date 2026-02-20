@@ -23,7 +23,7 @@ $insuranceProviders = [
             <!-- Services Tabs -->
             <div class="kayak-tabs">
                 <a href="index.php" class="kayak-tab">
-                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2"/></svg>
                     Flights
                 </a>
                 <a href="hotels.php" class="kayak-tab">
@@ -85,13 +85,13 @@ $insuranceProviders = [
         <div class="kayak-visual-col">
             <div class="collage-grid">
                 <div class="collage-item large">
-                    <img src="assets/images/generated/travel_deals.jpg" alt="Travel Insurance">
+                    <img src="assets/images/affiliate/Safari.jpg" alt="Travel Insurance">
                 </div>
                 <div class="collage-item small-top">
-                    <img src="assets/images/generated/luxury_hotel.jpg" alt="Protected Travel">
+                    <img src="assets/images/affiliate/River Cruise.jpg" alt="Protected Travel">
                 </div>
                 <div class="collage-item small-bottom">
-                    <img src="assets/images/generated/hiking.jpg" alt="Adventure Cover">
+                    <img src="assets/images/affiliate/Hiking & Trekking.jpg" alt="Adventure Cover">
                 </div>
             </div>
         </div>
@@ -134,7 +134,7 @@ $insuranceProviders = [
             </div>
             <div class="why-card">
                 <div class="why-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                 </div>
                 <h3 class="why-title">Luggage & Belongings</h3>
                 <p class="why-desc">Lost, stolen, or damaged luggage and personal items during your trip.</p>

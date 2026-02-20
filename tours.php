@@ -6,20 +6,22 @@ require_once 'includes/header.php';
 $jsonData = file_get_contents('data/affiliate_links.json');
 $links = json_decode($jsonData, true);
 
-// Helper function to get local image based on keyword
+// Helper function to get local image based on name
 function getTourImage($name) {
-    $name = strtolower($name);
-    if (strpos($name, 'europe') !== false || strpos($name, 'england') !== false) {
-        return 'assets/images/generated/europe_landmark.jpg';
-    } elseif (strpos($name, 'asia') !== false || strpos($name, 'korea') !== false) {
-        return 'assets/images/generated/asia_temple.jpg';
-    } elseif (strpos($name, 'hiking') !== false || strpos($name, 'adventure') !== false || strpos($name, 'africa') !== false || strpos($name, 'safari') !== false) {
-        return 'assets/images/generated/hiking.jpg';
-    } elseif (strpos($name, 'deals') !== false || strpos($name, 'minute') !== false || strpos($name, 'festival') !== false) {
-        return 'assets/images/generated/travel_deals.jpg';
-    } else {
-        return 'assets/images/generated/travel_deals.jpg';
+    // Direct mapping: image filename matches the item name
+    $imagePath = 'assets/images/affiliate/' . $name . '.jpg';
+    if (file_exists($imagePath)) {
+        return $imagePath;
     }
+    // Fallback for special cases
+    $nameLC = strtolower($name);
+    if (strpos($nameLC, 'australia') !== false) {
+        return 'assets/images/affiliate/Australia orNew Zealand.jpg';
+    } elseif (strpos($nameLC, 'last minute') !== false) {
+        return 'assets/images/affiliate/Weekly Deals.jpg';
+    }
+    // Default fallback
+    return 'assets/images/affiliate/Europe.jpg';
 }
 ?>
 
@@ -36,7 +38,7 @@ function getTourImage($name) {
             <!-- Services Tabs -->
             <div class="kayak-tabs">
                 <a href="index.php" class="kayak-tab">
-                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2"/></svg>
                     Flights
                 </a>
                 <a href="hotels.php" class="kayak-tab">
@@ -98,13 +100,13 @@ function getTourImage($name) {
         <div class="kayak-visual-col">
             <div class="collage-grid">
                 <div class="collage-item large">
-                    <img src="assets/images/generated/asia_temple.jpg" alt="Asia Temple">
+                    <img src="assets/images/affiliate/Asia.jpg" alt="Asia Temple">
                 </div>
                 <div class="collage-item small-top">
-                    <img src="assets/images/generated/europe_landmark.jpg" alt="Europe Landmarks">
+                    <img src="assets/images/affiliate/Europe.jpg" alt="Europe Landmarks">
                 </div>
                 <div class="collage-item small-bottom">
-                    <img src="assets/images/generated/hiking.jpg" alt="Hiking Adventure">
+                    <img src="assets/images/affiliate/Hiking & Trekking.jpg" alt="Hiking Adventure">
                 </div>
             </div>
         </div>

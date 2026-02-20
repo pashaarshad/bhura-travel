@@ -108,7 +108,7 @@ button {
 }
 
 .header-logo img {
-    height: 160px;
+    height: 180px;
     width: auto;
     object-fit: contain;
 }
@@ -3120,7 +3120,7 @@ button {
 }
 
 /* ===================================================================
-   KAYAK-STYLE DESIGN SYSTEM — Shared across all pages
+   BHURARO HERO DESIGN SYSTEM — Shared across all pages
    =================================================================== */
 
 /* Hero Section */
@@ -3158,7 +3158,7 @@ button {
 }
 
 .orange-dot {
-    color: #FF690F;
+    color: #00BCD4;
 }
 
 /* Tabs */
@@ -3191,9 +3191,9 @@ button {
 }
 
 .kayak-tab.active {
-    background: #FF690F;
+    background: #00BCD4;
     color: white;
-    box-shadow: 0 4px 12px rgba(255, 105, 15, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 188, 212, 0.3);
 }
 
 .tab-icon {
@@ -3266,7 +3266,7 @@ button {
 }
 
 .k-search-btn {
-    background: #FF690F;
+    background: #00BCD4;
     color: white;
     border: none;
     padding: 0 32px;
@@ -3281,7 +3281,7 @@ button {
 }
 
 .k-search-btn:hover {
-    background: #e65500;
+    background: #0097A7;
 }
 
 /* Compare Row */
@@ -3321,8 +3321,8 @@ button {
 }
 
 .k-checkbox input:checked+.checkmark {
-    background: #FF690F;
-    border-color: #FF690F;
+    background: #00BCD4;
+    border-color: #00BCD4;
 }
 
 .k-checkbox input:checked+.checkmark::after {

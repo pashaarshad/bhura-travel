@@ -6,7 +6,7 @@
                 <!-- Brand Column -->
                 <div class="footer-brand">
                     <a href="index.php" class="footer-logo">
-                        <span class="header-logo-text">BHURARO<span class="header-logo-dot">.</span></span>
+                        <img src="assets/images/logo_with_png.png" alt="Bhuraro Logo" style="height: 48px; width: auto;">
                     </a>
                     <p class="footer-tagline">One Search. All Travel.<br>Compare 500+ airlines & 2M+ properties worldwide.</p>
                     <div class="footer-social">
@@ -25,51 +25,35 @@
                     </div>
                 </div>
 
+                <!-- Travel Services -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Travel</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.php">Flights</a></li>
+                        <li><a href="hotels.php">Hotels</a></li>
+                        <li><a href="cars.php">Car Hire</a></li>
+                        <li><a href="tours.php">Tours</a></li>
+                        <li><a href="packages.php">Packages</a></li>
+                        <li><a href="insurance.php">Insurance</a></li>
+                    </ul>
+                </div>
+
                 <!-- Company -->
                 <div class="footer-column">
                     <h4 class="footer-column-title">Company</h4>
                     <ul class="footer-links">
                         <li><a href="about.php">About Us</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Press</a></li>
-                        <li><a href="#">Contact Us</a></li>
-                        <li><a href="#">Blog</a></li>
-                    </ul>
-                </div>
-
-                <!-- Support -->
-                <div class="footer-column">
-                    <h4 class="footer-column-title">Support</h4>
-                    <ul class="footer-links">
                         <li><a href="help.php">Help Center</a></li>
-                        <li><a href="#">Cancellation Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="affiliates.php">Affiliates</a></li>
                     </ul>
                 </div>
 
-                <!-- Partners -->
+                <!-- Contact -->
                 <div class="footer-column">
-                    <h4 class="footer-column-title">Partners</h4>
+                    <h4 class="footer-column-title">Contact</h4>
                     <ul class="footer-links">
-                        <li><a href="#">Airlines</a></li>
-                        <li><a href="#">Hotels</a></li>
-                        <li><a href="#">Car Rentals</a></li>
-                        <li><a href="#">Travel Agents</a></li>
-                        <li><a href="#">Affiliate Program</a></li>
-                    </ul>
-                </div>
-
-                <!-- Explore -->
-                <div class="footer-column">
-                    <h4 class="footer-column-title">Explore</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Flights to Fiji</a></li>
-                        <li><a href="#">Hotels in Bali</a></li>
-                        <li><a href="#">Australia Packages</a></li>
-                        <li><a href="#">Thailand Tours</a></li>
-                        <li><a href="#">Dubai Deals</a></li>
+                        <li><a href="mailto:support@bhuraro.com">support@bhuraro.com</a></li>
+                        <li><a href="https://bhuraro.com" target="_blank">bhuraro.com</a></li>
                     </ul>
                 </div>
             </div>
@@ -80,11 +64,6 @@
         <div class="container">
             <div class="footer-bottom-inner">
                 <p class="footer-copyright">&copy; <?php echo date('Y'); ?> Bhuraro. All rights reserved.</p>
-                <div class="footer-bottom-links">
-                    <a href="#">Terms</a>
-                    <a href="#">Privacy</a>
-                    <a href="#">Sitemap</a>
-                </div>
                 <p class="footer-disclaimer">Prices shown are estimates and may vary. Bhuraro is a travel comparison platform — bookings are completed with our partners.</p>
             </div>
         </div>

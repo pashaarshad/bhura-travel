@@ -16,7 +16,7 @@ include 'includes/header.php';
             <!-- Services Tabs -->
             <div class="kayak-tabs">
                 <a href="index.php" class="kayak-tab">
-                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2"/></svg>
                     Flights
                 </a>
                 <a href="hotels.php" class="kayak-tab">
@@ -44,13 +44,13 @@ include 'includes/header.php';
         <div class="kayak-visual-col">
             <div class="collage-grid">
                 <div class="collage-item large">
-                    <img src="assets/images/generated/europe_landmark.jpg" alt="Travel the World">
+                    <img src="assets/images/affiliate/Europe.jpg" alt="Travel the World">
                 </div>
                 <div class="collage-item small-top">
-                    <img src="assets/images/generated/asia_temple.jpg" alt="Asia">
+                    <img src="assets/images/affiliate/Asia.jpg" alt="Asia">
                 </div>
                 <div class="collage-item small-bottom">
-                    <img src="assets/images/generated/hiking.jpg" alt="Adventure">
+                    <img src="assets/images/affiliate/Africa.jpg" alt="Adventure">
                 </div>
             </div>
         </div>

@@ -16,7 +16,7 @@ include 'includes/header.php';
             <!-- Services Tabs -->
             <div class="kayak-tabs">
                 <a href="index.php" class="kayak-tab active">
-                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2"/></svg>
                     Flights
                 </a>
                 <a href="hotels.php" class="kayak-tab">
@@ -85,13 +85,13 @@ include 'includes/header.php';
         <div class="kayak-visual-col">
             <div class="collage-grid">
                 <div class="collage-item large">
-                    <img src="assets/images/generated/europe_landmark.jpg" alt="Europe Travel">
+                    <img src="assets/images/affiliate/Europe.jpg" alt="Europe Travel">
                 </div>
                 <div class="collage-item small-top">
-                    <img src="assets/images/generated/travel_deals.jpg" alt="Travel Deals">
+                    <img src="assets/images/affiliate/Asia.jpg" alt="Travel Deals">
                 </div>
                 <div class="collage-item small-bottom">
-                    <img src="assets/images/generated/hiking.jpg" alt="Adventure">
+                    <img src="assets/images/affiliate/Hiking & Trekking.jpg" alt="Adventure">
                 </div>
             </div>
         </div>
@@ -109,7 +109,7 @@ include 'includes/header.php';
                         <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z"/></svg>
                         Hot Deals
                     </span>
-                    <h2 class="section-title">Flight Deals from India</h2>
+                    <h2 class="section-title">Flight Deals from Indian Cities</h2>
                     <p class="section-subtitle">The lowest prices departing within the next three months. Act fast — these won't last.</p>
                 </div>
                 <button class="view-all-btn">View all deals →</button>
@@ -120,8 +120,8 @@ include 'includes/header.php';
             $deals = [
                 ['city' => 'Dubai', 'country' => 'UAE', 'price' => 15999, 'was' => 22999, 'img' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=400&fit=crop', 'badge' => 'hot', 'save' => '30%', 'desc' => 'Direct flights from Chennai'],
                 ['city' => 'Bali', 'country' => 'Indonesia', 'price' => 24999, 'was' => 35999, 'img' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=400&fit=crop', 'badge' => 'save', 'save' => '31%', 'desc' => 'Via Singapore or Kuala Lumpur'],
-                ['city' => 'Singapore', 'country' => 'Singapore', 'price' => 12999, 'was' => 18999, 'img' => 'https://images.unsplash.com/photo-1525625239513-3932cf8e8431?q=80&w=400&fit=crop', 'badge' => 'hot', 'save' => '32%', 'desc' => 'Multiple daily departures'],
-                ['city' => 'Bangkok', 'country' => 'Thailand', 'price' => 11999, 'was' => 16999, 'img' => 'https://images.unsplash.com/photo-1504214208698-ea1919a2f9df?q=80&w=400&fit=crop', 'badge' => 'special', 'save' => '29%', 'desc' => 'Thai Airways & IndiGo']
+                ['city' => 'Singapore', 'country' => 'Singapore', 'price' => 12999, 'was' => 18999, 'img' => 'https://images.unsplash.com/photo-1565967511849-76a60a516170?q=80&w=400&fit=crop', 'badge' => 'hot', 'save' => '32%', 'desc' => 'Multiple daily departures'],
+                ['city' => 'Bangkok', 'country' => 'Thailand', 'price' => 11999, 'was' => 16999, 'img' => 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?q=80&w=400&fit=crop', 'badge' => 'special', 'save' => '29%', 'desc' => 'Thai Airways & IndiGo']
             ];
             foreach ($deals as $d):
             ?>

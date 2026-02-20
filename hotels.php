@@ -16,7 +16,7 @@ require_once 'includes/header.php';
             <!-- Services Tabs -->
             <div class="kayak-tabs">
                 <a href="index.php" class="kayak-tab">
-                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2"/></svg>
                     Flights
                 </a>
                 <a href="#" class="kayak-tab active">
@@ -74,15 +74,15 @@ require_once 'includes/header.php';
             <div class="collage-grid">
                 <!-- Large Main Image -->
                 <div class="collage-item large">
-                    <img src="assets/images/generated/luxury_hotel.jpg" alt="Luxury Hotel">
+                    <img src="assets/images/affiliate/England.jpg" alt="Luxury Hotel">
                 </div>
                 <!-- Small Top Image -->
                 <div class="collage-item small-top">
-                    <img src="assets/images/generated/resort_pool.jpg" alt="Resort Pool">
+                    <img src="assets/images/affiliate/Latin America.jpg" alt="Resort Pool">
                 </div>
                 <!-- Small Bottom Image -->
                 <div class="collage-item small-bottom">
-                    <img src="assets/images/generated/hotel_room.jpg" alt="Hotel Room">
+                    <img src="assets/images/affiliate/North America.jpg" alt="Hotel Room">
                 </div>
             </div>
         </div>
