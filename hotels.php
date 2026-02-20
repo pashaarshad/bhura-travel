@@ -86,7 +86,7 @@ require_once 'includes/header.php';
                     </div>
                 </div>
 
-                <button class="k-search-btn">Search</button>
+                <button class="k-search-btn" id="search-hotels-btn">Search</button>
             </div>
 
             <!-- Comparison Checkbox -->

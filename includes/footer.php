@@ -70,22 +70,7 @@
     </div>
 </footer>
 
-<!-- Search Results Modal -->
-<div class="k-modal-overlay" id="flightResultsModal">
-    <div class="k-modal">
-        <div class="k-modal-header">
-            <h2 class="k-modal-title">International Flight Deals</h2>
-            <button class="k-modal-close" onclick="closeFlightModal()">&times;</button>
-        </div>
-        <div class="k-modal-body" id="flightResultsBody">
-            <!-- Results will be injected here -->
-            <div class="k-loading">
-                <div class="k-spinner"></div>
-                <p class="k-loading-text">Searching for best international deals...</p>
-            </div>
-        </div>
-    </div>
-</div>
+
 
 <!-- AI Chatbot UI -->
 <div class="chatbot-container">

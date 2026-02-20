@@ -1,19 +1,25 @@
 <?php
 header('Content-Type: application/json');
+require_once __DIR__ . '/../includes/config.php';
 
 function generateBookingOptions($origin, $destination, $departureDate, $returnDate = null, $adults = 1) {
     $options = [];
-    $marker = "703191"; // Default marker
+    $marker = env('TRAVELPAYOUTS_MARKER', '703191');
 
     // 1. Aviasales
-    $depParts = explode('-', $departureDate);
-    $depFormatted = $depParts[2] . $depParts[1]; // DDMM
-    $searchPath = $origin . $depFormatted . $destination;
-    if ($returnDate) {
-        $retParts = explode('-', $returnDate);
-        $searchPath .= $retParts[2] . $retParts[1];
+    // Date format for search link: DDMM
+    function fmtDate($date) {
+        if (!$date) return "";
+        $d = DateTime::createFromFormat('Y-m-d', $date);
+        return $d ? $d->format('dm') : "";
     }
-    $searchPath .= $adults;
+    
+    $cleanOrigin = strtoupper(trim($origin));
+    $cleanDest = strtoupper(trim($destination));
+    $depFormatted = fmtDate($departureDate);
+    $retFormatted = fmtDate($returnDate);
+    
+    $searchPath = $cleanOrigin . $depFormatted . $cleanDest . $retFormatted . $adults;
 
     $options[] = [
         'platform' => 'Aviasales',
@@ -22,33 +28,32 @@ function generateBookingOptions($origin, $destination, $departureDate, $returnDa
         'link' => "https://www.aviasales.com/search/$searchPath?marker=$marker"
     ];
 
-    // 2. Klook
     $options[] = [
         'platform' => 'Klook',
         'logo' => '🟠',
         'color' => '#FF5722',
-        'link' => "https://klook.tpm.li/87gS6fKW"
-    ];
-
-    $options[] = [
-        'platform' => 'Google Flights',
-        'logo' => '🔍',
-        'color' => '#4285F4',
-        'link' => "https://www.google.com/travel/flights?q=flights+from+$origin+to+$destination+on+$departureDate"
+        'link' => "https://klook.tpm.li/87gS6fKW?marker=$marker"
     ];
 
     return $options;
 }
 
-$origin = isset($_GET['origin']) ? strtoupper(substr($_GET['origin'], -4, 3)) : 'DEL';
-if (strlen($origin) != 3) $origin = 'DEL';
+$origin = isset($_GET['origin']) ? strtoupper(trim($_GET['origin'])) : 'DEL';
+// Fallback logic for extraction if full string passed
+if (strlen($origin) > 3 && preg_match('/\(([A-Z]{3})\)/', $origin, $matches)) {
+    $origin = $matches[1];
+}
+$origin = substr($origin, 0, 3);
 
-$destination = isset($_GET['destination']) ? strtoupper(substr($_GET['destination'], -4, 3)) : 'BOM';
-if (strlen($destination) != 3) $destination = 'BOM';
+$destination = isset($_GET['destination']) ? strtoupper(trim($_GET['destination'])) : 'BOM';
+if (strlen($destination) > 3 && preg_match('/\(([A-Z]{3})\)/', $destination, $matches)) {
+    $destination = $matches[1];
+}
+$destination = substr($destination, 0, 3);
 
-$departureDate = isset($_GET['departureDate']) ? $_GET['departureDate'] : date('Y-m-d');
-$returnDate = isset($_GET['returnDate']) ? $_GET['returnDate'] : null;
-$adults = isset($_GET['adults']) ? (int)$_GET['adults'] : 1;
+$departureDate = isset($_GET['depart']) ? $_GET['depart'] : (isset($_GET['departureDate']) ? $_GET['departureDate'] : date('Y-m-d'));
+$returnDate = isset($_GET['return']) ? $_GET['return'] : (isset($_GET['returnDate']) ? $_GET['returnDate'] : null);
+$adults = isset($_GET['passengers']) ? (int)$_GET['passengers'] : (isset($_GET['adults']) ? (int)$_GET['adults'] : 1);
 
 $airlines = [
     ['code' => '6E', 'name' => 'IndiGo', 'color' => '#0C2D83'],

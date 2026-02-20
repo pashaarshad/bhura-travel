@@ -4,9 +4,9 @@ include 'includes/header.php';
 
 $origin = isset($_GET['origin']) ? htmlspecialchars($_GET['origin']) : '';
 $destination = isset($_GET['destination']) ? htmlspecialchars($_GET['destination']) : '';
-$date = isset($_GET['date']) ? htmlspecialchars($_GET['date']) : '';
-$returnDate = isset($_GET['return_date']) ? htmlspecialchars($_GET['return_date']) : '';
-$adults = isset($_GET['adults']) ? htmlspecialchars($_GET['adults']) : '1';
+$date = isset($_GET['depart']) ? htmlspecialchars($_GET['depart']) : '';
+$returnDate = isset($_GET['return']) ? htmlspecialchars($_GET['return']) : '';
+$adults = isset($_GET['passengers']) ? htmlspecialchars($_GET['passengers']) : '1';
 ?>
 
 <div class="search-results-page">

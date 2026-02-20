@@ -205,73 +205,63 @@
 
     // ==================== FLIGHT SEARCH ====================
     const searchBtn = document.getElementById('search-flights-btn');
-    const modal = document.getElementById('flightResultsModal');
-    const resultsBody = document.getElementById('flightResultsBody');
-
-    if (searchBtn && modal && resultsBody) {
+    if (searchBtn) {
         searchBtn.addEventListener('click', () => {
             const originInput = document.getElementById('origin-input');
             const destInput = document.getElementById('destination-input');
+            const departInput = document.getElementById('depart-date');
+            const returnInput = document.getElementById('return-date');
 
-            // Show modal and loading state
-            modal.classList.add('show');
-            const origins = window.searchState['origin-pills'].join(', ') || originInput.value || 'current location';
-            const dests = window.searchState['destination-pills'].join(', ') || destInput.value || 'selected destination';
+            // Collect selected data (prioritize first IATA code for direct redirect)
+            const originCodes = window.searchState['origin-pills'];
+            const destCodes = window.searchState['destination-pills'];
 
-            resultsBody.innerHTML = `
-                <div class="k-loading">
-                    <div class="k-spinner"></div>
-                    <p class="k-loading-text">Searching for best international deals from <strong>${origins}</strong> to <strong>${dests}</strong>...</p>
-                </div>
-            `;
+            const origins = originCodes.length > 0 ? originCodes[0] : originInput.value;
+            const dests = destCodes.length > 0 ? destCodes[0] : destInput.value;
 
-            // Simulation delay for "WOW" effect
-            setTimeout(() => {
-                fetch('data/flights.json')
-                    .then(res => res.json())
-                    .then(data => {
-                        renderFlights(data.flights);
-                    })
-                    .catch(err => {
-                        resultsBody.innerHTML = '<div class="k-loading-text" style="color:#EF4444">Error loading international services. Please try again.</div>';
-                    });
-            }, 1200);
+            const depart = departInput ? departInput.value : '';
+            const ret = returnInput ? returnInput.value : '';
+            const pax = document.getElementById('total-travelers')?.textContent.split(' ')[0] || '1';
+            const cabin = document.getElementById('cabin-class')?.textContent || 'Economy';
+
+            if (!origins || !dests) {
+                alert('Please select origin and destination.');
+                return;
+            }
+
+            // Build query string
+            const params = new URLSearchParams({
+                origin: origins.toUpperCase(),
+                destination: dests.toUpperCase(),
+                depart: depart,
+                return: ret,
+                passengers: pax,
+                class: cabin
+            });
+
+            // Redirect to results page
+            window.location.href = `flights_search.php?${params.toString()}`;
         });
     }
 
-    function renderFlights(flights) {
-        if (!flights || flights.length === 0) {
-            resultsBody.innerHTML = '<div class="k-loading-text">No international services found for this route.</div>';
-            return;
-        }
+    // ==================== HOTEL SEARCH ====================
+    const hotelSearchBtn = document.getElementById('search-hotels-btn');
+    if (hotelSearchBtn) {
+        hotelSearchBtn.addEventListener('click', () => {
+            const locInput = document.querySelector('.location-group .k-input');
+            const checkin = document.getElementById('hotel-checkin')?.value;
+            const checkout = document.getElementById('hotel-checkout')?.value;
+            const marker = '703191';
 
-        resultsBody.innerHTML = flights.map(flight => `
-            <div class="k-flight-card">
-                <div class="k-airline-info">
-                    <div class="k-airline-logo">${flight.airline_code}</div>
-                    <span class="k-airline-name">${flight.airline}</span>
-                </div>
-                <div class="k-flight-path">
-                    <div class="k-time-block">
-                        <div class="k-flight-time">${flight.departure}</div>
-                        <div class="k-flight-code">${flight.from_code}</div>
-                    </div>
-                    <div class="k-path-line">
-                        <div class="k-duration">${flight.duration}</div>
-                        <div class="k-stops">${flight.stop_label}</div>
-                    </div>
-                    <div class="k-time-block">
-                        <div class="k-flight-time">${flight.arrival}</div>
-                        <div class="k-flight-code">${flight.to_code}</div>
-                    </div>
-                </div>
-                <div class="k-price-block">
-                    <div class="k-flight-price">₹${flight.price.toLocaleString()}</div>
-                    <button class="k-select-btn" onclick="alert('Booking feature coming soon with API integration!')">Select</button>
-                    <div style="font-size: 10px; color: #999; margin-top: 4px;">${flight.baggage} bag included</div>
-                </div>
-            </div>
-        `).join('');
+            if (!locInput || !locInput.value) {
+                alert('Please enter a destination.');
+                return;
+            }
+
+            // For hotels, redirect to HotelsCombined affiliate link
+            const affiliateUrl = `https://hotelscombined.tpm.li/P4BanGCF?marker=${marker}&query=${encodeURIComponent(locInput.value)}&checkin=${checkin}&checkout=${checkout}`;
+            window.open(affiliateUrl, '_blank');
+        });
     }
 
     window.closeFlightModal = function () {
@@ -410,7 +400,6 @@ function updateHotelText() {
     text.textContent = r + (r === 1 ? ' room, ' : ' rooms, ') + total + (total === 1 ? ' guest' : ' guests');
 }
 
-// Swap From/To locations
 // Swap From/To locations (Pill-based)
 function swapLocations() {
     const temp = window.searchState['origin-pills'];

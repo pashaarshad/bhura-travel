@@ -181,7 +181,7 @@ include 'includes/header.php';
             ];
             foreach ($deals as $d):
             ?>
-            <div class="deal-card" onclick="window.location.href='flights_search.php?destination=<?php echo urlencode($d['city']); ?>'">
+            <div class="deal-card" onclick="window.location.href='flights_search.php?origin=DEL&destination=<?php echo urlencode($d['city']); ?>'">
                 <div class="deal-img-wrap">
                     <img src="<?php echo $d['img']; ?>" alt="<?php echo $d['city']; ?>">
                     <span class="deal-badge deal-badge-<?php echo $d['badge']; ?>">
@@ -228,7 +228,7 @@ include 'includes/header.php';
             ];
             foreach ($destinations as $dest):
             ?>
-            <div class="dest-card" onclick="window.location.href='flights_search.php?destination=<?php echo urlencode($dest['name']); ?>'">
+            <div class="dest-card" onclick="window.location.href='flights_search.php?origin=DEL&destination=<?php echo urlencode($dest['name']); ?>'">
                 <img src="<?php echo $dest['img']; ?>" alt="<?php echo $dest['name']; ?>">
                 <div class="dest-overlay">
                     <h3 class="dest-name"><?php echo $dest['name']; ?></h3>
