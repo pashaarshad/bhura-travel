@@ -3,94 +3,169 @@ $pageTitle = "Help Center | Bhuraro";
 include 'includes/header.php';
 ?>
 
-<div class="container main-content" style="padding-top: 64px; padding-bottom: 64px;">
-    <div style="max-width: 800px; margin: 0 auto;">
-        <h1 class="page-title" style="text-align: center; margin-bottom: 48px;">How can we help?</h1>
-
-        <div class="search-helpbox" style="margin-bottom: 48px;">
-            <input type="text" placeholder="Search for help..." class="form-input" style="width: 100%; padding: 16px; font-size: 18px;">
-        </div>
-
-        <div class="help-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;">
-            <div class="help-card" style="padding: 24px; background: white; border: 1px solid var(--color-border-light); border-radius: var(--radius-md);">
-                <h3><a href="#" style="color: var(--color-primary); display: flex; align-items: center; gap: 8px;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
-                    Flights
-                </a></h3>
-                <p>Learn about booking, changes, and cancellations.</p>
-            </div>
-            <div class="help-card" style="padding: 24px; background: white; border: 1px solid var(--color-border-light); border-radius: var(--radius-md);">
-                <h3><a href="#" style="color: var(--color-primary); display: flex; align-items: center; gap: 8px;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z"/></svg>
-                    Hotels
-                </a></h3>
-                <p>Room bookings, amenities, and policies.</p>
-            </div>
-            <div class="help-card" style="padding: 24px; background: white; border: 1px solid var(--color-border-light); border-radius: var(--radius-md);">
-                <h3><a href="#" style="color: var(--color-primary); display: flex; align-items: center; gap: 8px;">
-                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
-                    Car Hire
-                </a></h3>
-                <p>Rentals, insurance, and pickup details.</p>
-            </div>
-            <div class="help-card" style="padding: 24px; background: white; border: 1px solid var(--color-border-light); border-radius: var(--radius-md);">
-               <h3><a href="#" style="color: var(--color-primary); display: flex; align-items: center; gap: 8px;">
-                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                   Got a question about a booking?
-               </a></h3>
-               <p>Find answers to specific booking queries.</p>
-            </div>
-        </div>
-
-        <div style="margin-top: 64px;">
-            <h2 class="section-title">Browse articles by topic</h2>
-            <ul class="help-topics" style="list-style: none; padding: 0; margin-top: 24px;">
-                <li style="border-bottom: 1px solid var(--color-border-light); padding: 16px 0;">
-                    <a href="#" style="display: flex; justify-content: space-between; align-items: center; color: var(--color-text);">
-                        <span>Searching</span>
-                        <span>Learn more →</span>
-                    </a>
-                </li>
-                 <li style="border-bottom: 1px solid var(--color-border-light); padding: 16px 0;">
-                    <a href="#" style="display: flex; justify-content: space-between; align-items: center; color: var(--color-text);">
-                        <span>Prices</span>
-                        <span>Learn more →</span>
-                    </a>
-                </li>
-                 <li style="border-bottom: 1px solid var(--color-border-light); padding: 16px 0;">
-                    <a href="#" style="display: flex; justify-content: space-between; align-items: center; color: var(--color-text);">
-                         <span>Bookings</span>
-                        <span>Learn more →</span>
-                    </a>
-                </li>
-                 <li style="border-bottom: 1px solid var(--color-border-light); padding: 16px 0;">
-                    <a href="#" style="display: flex; justify-content: space-between; align-items: center; color: var(--color-text);">
-                        <span>Travelling</span>
-                        <span>Learn more →</span>
-                    </a>
-                </li>
-                 <li style="border-bottom: 1px solid var(--color-border-light); padding: 16px 0;">
-                    <a href="#" style="display: flex; justify-content: space-between; align-items: center; color: var(--color-text);">
-                         <span>About</span>
-                        <span>Learn more →</span>
-                    </a>
-                </li>
-                 <li style="border-bottom: 1px solid var(--color-border-light); padding: 16px 0;">
-                    <a href="#" style="display: flex; justify-content: space-between; align-items: center; color: var(--color-text);">
-                         <span>Privacy, Trust and Online Safety</span>
-                        <span>Learn more →</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
+<!-- Kayak-Style Hero Section -->
+<section class="kayak-hero">
+    <div class="container kayak-container">
         
-        <div style="margin-top: 64px; text-align: center; padding: 32px; background: var(--color-bg-light); border-radius: var(--radius-md);">
-            <h2 class="section-title" style="margin-bottom: 16px;">Still need help?</h2>
-            <p style="margin-bottom: 24px; color: var(--color-text-secondary);">If you couldn't find the answer you're looking for, please contact our support team.</p>
-            <a href="mailto:support@bhuraro.com" class="btn-primary">Contact Us: support@bhuraro.com</a>
+        <!-- Left Side -->
+        <div class="kayak-search-col">
+            <h1 class="kayak-headline">
+                How can we help<span class="orange-dot">?</span>
+            </h1>
+
+            <!-- Services Tabs -->
+            <div class="kayak-tabs">
+                <a href="index.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+                    Flights
+                </a>
+                <a href="hotels.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z" stroke="currentColor" stroke-width="2"/></svg>
+                    Stays
+                </a>
+                <a href="cars.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><rect x="1" y="3" width="15" height="13" stroke="currentColor" stroke-width="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" stroke="currentColor" stroke-width="2"/><circle cx="5.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+                    Cars
+                </a>
+                <a href="tours.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="currentColor" stroke-width="2"/></svg>
+                    Tours
+                </a>
+            </div>
+
+            <!-- Search Form -->
+            <div class="kayak-search-bar">
+                <div class="k-input-group location-group" style="flex: 4;">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" placeholder="Search for help topics..." class="k-input">
+                </div>
+
+                <button class="k-search-btn">Search</button>
+            </div>
+
+            <!-- Quick links -->
+            <div class="k-compare-row">
+                <span class="k-compare-label">Need help with:</span>
+                <a href="#" style="color: #FF690F; font-weight: 600; font-size: 13px;">Flights</a>
+                <a href="#" style="color: #FF690F; font-weight: 600; font-size: 13px;">Hotels</a>
+                <a href="#" style="color: #FF690F; font-weight: 600; font-size: 13px;">Car Hire</a>
+                <a href="#" style="color: #FF690F; font-weight: 600; font-size: 13px;">Bookings</a>
+            </div>
+
+        </div>
+
+        <!-- Right Side: Image Collage -->
+        <div class="kayak-visual-col">
+            <div class="collage-grid">
+                <div class="collage-item large">
+                    <img src="assets/images/generated/luxury_hotel.jpg" alt="Help Center">
+                </div>
+                <div class="collage-item small-top">
+                    <img src="assets/images/generated/resort_pool.jpg" alt="Support">
+                </div>
+                <div class="collage-item small-bottom">
+                    <img src="assets/images/generated/hotel_room.jpg" alt="Assistance">
+                </div>
+            </div>
         </div>
 
     </div>
-</div>
+</section>
+
+<!-- Help Topics -->
+<section style="padding: 64px 0; background: #FAFAFA;">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            
+            <!-- Booking Question Dropdown -->
+            <div style="background: white; border: 1px solid #e0e0e0; padding: 16px 24px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; cursor: pointer;">
+                <div style="display: flex; align-items: center; gap: 12px; font-weight: 600; color: #444;">
+                    <span style="color: #FF690F;">📋</span>
+                    Got a question about a booking?
+                </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="color: #888;"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+
+            <h2 class="section-title" style="margin-bottom: 24px;">Browse articles by topic</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;">
+                <div class="help-topic-card">
+                    <div class="help-topic-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#FF690F" stroke-width="2" width="24" height="24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1a1a1a;">Searching</h3>
+                    <a href="#" style="color: #FF690F; font-weight: 600; font-size: 14px; text-decoration: none;">Learn more →</a>
+                </div>
+                <div class="help-topic-card">
+                    <div class="help-topic-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#FF690F" stroke-width="2" width="24" height="24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="2"/></svg>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1a1a1a;">Prices</h3>
+                    <a href="#" style="color: #FF690F; font-weight: 600; font-size: 14px; text-decoration: none;">Learn more →</a>
+                </div>
+                <div class="help-topic-card">
+                    <div class="help-topic-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#FF690F" stroke-width="2" width="24" height="24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1a1a1a;">Bookings</h3>
+                    <a href="#" style="color: #FF690F; font-weight: 600; font-size: 14px; text-decoration: none;">Learn more →</a>
+                </div>
+                <div class="help-topic-card">
+                    <div class="help-topic-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#FF690F" stroke-width="2" width="24" height="24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1a1a1a;">Travelling</h3>
+                    <a href="#" style="color: #FF690F; font-weight: 600; font-size: 14px; text-decoration: none;">Learn more →</a>
+                </div>
+                <div class="help-topic-card">
+                    <div class="help-topic-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#FF690F" stroke-width="2" width="24" height="24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1a1a1a;">About</h3>
+                    <a href="#" style="color: #FF690F; font-weight: 600; font-size: 14px; text-decoration: none;">Learn more →</a>
+                </div>
+                <div class="help-topic-card">
+                    <div class="help-topic-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#FF690F" stroke-width="2" width="24" height="24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1a1a1a;">Privacy, Trust and Online Safety</h3>
+                    <a href="#" style="color: #FF690F; font-weight: 600; font-size: 14px; text-decoration: none;">Learn more →</a>
+                </div>
+            </div>
+
+            <!-- Still need help -->
+            <div style="margin-top: 64px; text-align: center; padding: 48px 32px; background: white; border-radius: 16px; border: 1px solid #e0e0e0;">
+                <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 12px; color: #1a1a1a;">Still need help?</h2>
+                <p style="color: #666; margin-bottom: 24px;">If you couldn't find the answer you're looking for, please contact our support team.</p>
+                <a href="mailto:support@bhuraro.com" class="k-search-btn" style="display: inline-block; text-decoration: none; padding: 12px 32px;">Contact Us: support@bhuraro.com</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+.help-topic-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 24px;
+    background: white;
+    transition: all 0.2s ease;
+}
+.help-topic-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+}
+.help-topic-icon {
+    width: 48px;
+    height: 48px;
+    background: #FFF3E8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+</style>
 
 <?php include 'includes/footer.php'; ?>

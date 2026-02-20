@@ -3,18 +3,99 @@ $pageTitle = "Holiday Packages — Flight + Hotel Deals";
 include 'includes/header.php';
 
 $packages = [
-    ['dest' => 'Fiji', 'duration' => '7 nights', 'price' => 1299, 'was' => 1799, 'img' => 'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=400&fit=crop', 'includes' => 'Flights + Resort + Breakfast', 'badge' => 'Best Seller'],
-    ['dest' => 'Bali', 'duration' => '10 nights', 'price' => 1899, 'was' => 2499, 'img' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=400&fit=crop', 'includes' => 'Flights + Villa + Tours', 'badge' => 'Popular'],
-    ['dest' => 'Thailand', 'duration' => '8 nights', 'price' => 1599, 'was' => 2199, 'img' => 'https://images.unsplash.com/photo-1504214208698-ea1919a2f9df?q=80&w=400&fit=crop', 'includes' => 'Flights + Hotel + Day Tours', 'badge' => 'Great Value'],
-    ['dest' => 'Gold Coast', 'duration' => '5 nights', 'price' => 999, 'was' => 1399, 'img' => 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=400&fit=crop', 'includes' => 'Flights + Apartment + Theme Parks', 'badge' => 'Family']
+    ['dest' => 'Dubai', 'duration' => '7 nights', 'price' => 45999, 'was' => 65999, 'img' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=400&fit=crop', 'includes' => 'Flights + Resort + Breakfast', 'badge' => 'Best Seller'],
+    ['dest' => 'Bali', 'duration' => '10 nights', 'price' => 55999, 'was' => 79999, 'img' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=400&fit=crop', 'includes' => 'Flights + Villa + Tours', 'badge' => 'Popular'],
+    ['dest' => 'Thailand', 'duration' => '8 nights', 'price' => 39999, 'was' => 59999, 'img' => 'https://images.unsplash.com/photo-1504214208698-ea1919a2f9df?q=80&w=400&fit=crop', 'includes' => 'Flights + Hotel + Day Tours', 'badge' => 'Great Value'],
+    ['dest' => 'Maldives', 'duration' => '5 nights', 'price' => 89999, 'was' => 129999, 'img' => 'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=400&fit=crop', 'includes' => 'Flights + Water Villa + All-Inclusive', 'badge' => 'Luxury']
 ];
 ?>
 
-<!-- Page Hero -->
-<section class="page-hero">
-    <div class="container">
-        <h1>Holiday Packages</h1>
-        <p>Save up to 40% when you bundle flights, hotels, and experiences together.</p>
+<!-- Kayak-Style Hero Section -->
+<section class="kayak-hero">
+    <div class="container kayak-container">
+        
+        <!-- Left Side: Search Interface -->
+        <div class="kayak-search-col">
+            <h1 class="kayak-headline">
+                Save up to 40% with holiday packages<span class="orange-dot">.</span>
+            </h1>
+
+            <!-- Services Tabs -->
+            <div class="kayak-tabs">
+                <a href="index.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+                    Flights
+                </a>
+                <a href="hotels.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z" stroke="currentColor" stroke-width="2"/></svg>
+                    Stays
+                </a>
+                <a href="cars.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><rect x="1" y="3" width="15" height="13" stroke="currentColor" stroke-width="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" stroke="currentColor" stroke-width="2"/><circle cx="5.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+                    Cars
+                </a>
+                <a href="tours.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="currentColor" stroke-width="2"/></svg>
+                    Tours
+                </a>
+            </div>
+
+            <!-- Search Form -->
+            <div class="kayak-search-bar">
+                <div class="k-input-group location-group">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <input type="text" placeholder="Where do you want to go?" class="k-input">
+                </div>
+                
+                <div class="k-divider"></div>
+                
+                <div class="k-input-group date-group">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <div class="date-display"><?php echo date('D d/n'); ?> — <?php echo date('D d/n', strtotime('+7 days')); ?></div>
+                </div>
+
+                <div class="k-divider"></div>
+
+                <div class="k-input-group guests-group">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <div class="guests-display">2 travelers</div>
+                </div>
+
+                <button class="k-search-btn">Search</button>
+            </div>
+
+            <!-- Comparison Checkbox -->
+            <div class="k-compare-row">
+                <span class="k-compare-label">Compare with</span>
+                <label class="k-checkbox">
+                    <input type="checkbox" checked>
+                    <span class="checkmark"></span>
+                    <span class="label-text">Expedia</span>
+                </label>
+                <label class="k-checkbox">
+                    <input type="checkbox" checked>
+                    <span class="checkmark"></span>
+                    <span class="label-text">TripAdvisor</span>
+                </label>
+            </div>
+
+        </div>
+
+        <!-- Right Side: Image Collage -->
+        <div class="kayak-visual-col">
+            <div class="collage-grid">
+                <div class="collage-item large">
+                    <img src="assets/images/generated/resort_pool.jpg" alt="Resort Package">
+                </div>
+                <div class="collage-item small-top">
+                    <img src="assets/images/generated/luxury_hotel.jpg" alt="Luxury Hotel">
+                </div>
+                <div class="collage-item small-bottom">
+                    <img src="assets/images/generated/asia_temple.jpg" alt="Asia Tour">
+                </div>
+            </div>
+        </div>
+
     </div>
 </section>
 
@@ -25,8 +106,8 @@ $packages = [
             <div class="section-header-row">
                 <div>
                     <span class="section-label">✈️ Flight + Hotel</span>
-                    <h2 class="section-title">Package Deals from New Zealand</h2>
-                    <p class="section-subtitle">All-inclusive packages curated for Kiwi travellers. Flights, hotels, and more in one booking.</p>
+                    <h2 class="section-title">Package Deals from India</h2>
+                    <p class="section-subtitle">All-inclusive packages curated for you. Flights, hotels, and more in one booking.</p>
                 </div>
                 <button class="view-all-btn">View all packages →</button>
             </div>
@@ -45,7 +126,7 @@ $packages = [
                     <div class="deal-footer">
                         <div>
                             <span class="deal-price-label">Per person from</span>
-                            <span class="deal-price">$<?php echo $pkg['price']; ?> NZD</span>
+                            <span class="deal-price">₹<?php echo number_format($pkg['price']); ?></span>
                         </div>
                         <button class="deal-cta">View Package →</button>
                     </div>

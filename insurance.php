@@ -3,48 +3,106 @@ $pageTitle = "Travel Insurance — Compare & Protect Your Trip";
 include 'includes/header.php';
 
 $insuranceProviders = [
-    [
-        'name' => 'Cover-More',
-        'desc' => 'New Zealand\'s leading travel insurer. Comprehensive plans covering medical, cancellation, luggage, and more.',
-        'url' => '#',
-        'badge' => 'NZ #1',
-        'icon' => '🛡️'
-    ],
-    [
-        'name' => 'Southern Cross',
-        'desc' => 'Trusted by Kiwis for over 50 years. Single-trip and annual multi-trip plans with 24/7 emergency assistance.',
-        'url' => '#',
-        'badge' => 'Trusted',
-        'icon' => '🏥'
-    ],
-    [
-        'name' => 'World Nomads',
-        'desc' => 'Insurance designed for adventurous travellers. Covers 200+ activities including hiking, diving, and skiing.',
-        'url' => '#',
-        'badge' => 'Adventure',
-        'icon' => '🎒'
-    ],
-    [
-        'name' => 'Allianz Travel',
-        'desc' => 'Global insurance giant with comprehensive travel protection. Pre-existing conditions covered on select plans.',
-        'url' => '#',
-        'badge' => 'Global',
-        'icon' => '🌐'
-    ]
+    ['name' => 'Cover-More', 'desc' => 'India\'s leading travel insurer. Comprehensive plans covering medical, cancellation, luggage, and more.', 'url' => '#', 'badge' => 'Top Rated', 'icon' => '🛡️'],
+    ['name' => 'ICICI Lombard', 'desc' => 'Trusted by millions for travel insurance. Single-trip and annual multi-trip plans with 24/7 emergency assistance.', 'url' => '#', 'badge' => 'Trusted', 'icon' => '🏥'],
+    ['name' => 'World Nomads', 'desc' => 'Insurance designed for adventurous travellers. Covers 200+ activities including hiking, diving, and skiing.', 'url' => '#', 'badge' => 'Adventure', 'icon' => '🎒'],
+    ['name' => 'Allianz Travel', 'desc' => 'Global insurance giant with comprehensive travel protection. Pre-existing conditions covered on select plans.', 'url' => '#', 'badge' => 'Global', 'icon' => '🌐']
 ];
 ?>
 
-<!-- Page Hero -->
-<section class="page-hero">
-    <div class="container">
-        <h1>Travel Insurance</h1>
-        <p>Compare travel insurance plans from NZ's top providers. Protect your trip from the unexpected.</p>
+<!-- Kayak-Style Hero Section -->
+<section class="kayak-hero">
+    <div class="container kayak-container">
+        
+        <!-- Left Side: Search Interface -->
+        <div class="kayak-search-col">
+            <h1 class="kayak-headline">
+                Compare travel insurance from top providers<span class="orange-dot">.</span>
+            </h1>
+
+            <!-- Services Tabs -->
+            <div class="kayak-tabs">
+                <a href="index.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+                    Flights
+                </a>
+                <a href="hotels.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z" stroke="currentColor" stroke-width="2"/></svg>
+                    Stays
+                </a>
+                <a href="cars.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><rect x="1" y="3" width="15" height="13" stroke="currentColor" stroke-width="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" stroke="currentColor" stroke-width="2"/><circle cx="5.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+                    Cars
+                </a>
+                <a href="tours.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="currentColor" stroke-width="2"/></svg>
+                    Tours
+                </a>
+            </div>
+
+            <!-- Search Form -->
+            <div class="kayak-search-bar">
+                <div class="k-input-group location-group">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <input type="text" placeholder="Where are you travelling?" class="k-input">
+                </div>
+                
+                <div class="k-divider"></div>
+                
+                <div class="k-input-group date-group">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <div class="date-display"><?php echo date('D d/n'); ?> — <?php echo date('D d/n', strtotime('+14 days')); ?></div>
+                </div>
+
+                <div class="k-divider"></div>
+
+                <div class="k-input-group guests-group">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <div class="guests-display">1 traveler</div>
+                </div>
+
+                <button class="k-search-btn">Get Quote</button>
+            </div>
+
+            <!-- Comparison Checkbox -->
+            <div class="k-compare-row">
+                <span class="k-compare-label">Compare with</span>
+                <label class="k-checkbox">
+                    <input type="checkbox" checked>
+                    <span class="checkmark"></span>
+                    <span class="label-text">PolicyBazaar</span>
+                </label>
+                <label class="k-checkbox">
+                    <input type="checkbox" checked>
+                    <span class="checkmark"></span>
+                    <span class="label-text">Coverfox</span>
+                </label>
+            </div>
+
+        </div>
+
+        <!-- Right Side: Image Collage -->
+        <div class="kayak-visual-col">
+            <div class="collage-grid">
+                <div class="collage-item large">
+                    <img src="assets/images/generated/travel_deals.jpg" alt="Travel Insurance">
+                </div>
+                <div class="collage-item small-top">
+                    <img src="assets/images/generated/luxury_hotel.jpg" alt="Protected Travel">
+                </div>
+                <div class="collage-item small-bottom">
+                    <img src="assets/images/generated/hiking.jpg" alt="Adventure Cover">
+                </div>
+            </div>
+        </div>
+
     </div>
 </section>
 
 <!-- Insurance Providers -->
-<section style="background: var(--color-bg-light);">
+<section style="padding: 64px 0; background: #FAFAFA;">
     <div class="container">
+        <h2 class="section-title" style="margin-bottom: 32px;">Top Insurance Providers</h2>
         <div class="providers-grid">
             <?php foreach ($insuranceProviders as $link): ?>
             <a href="<?php echo $link['url']; ?>" target="_blank" rel="noopener" class="provider-card">
@@ -112,14 +170,14 @@ $insuranceProviders = [
                         <span>Do I really need travel insurance?</span>
                         <span class="faq-icon">▼</span>
                     </button>
-                    <div class="faq-answer">Yes. Medical costs overseas can be extremely expensive. Even a minor injury in the US could cost tens of thousands of dollars. Travel insurance provides essential financial protection.</div>
+                    <div class="faq-answer">Yes. Medical costs overseas can be extremely expensive. Travel insurance provides essential financial protection.</div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-trigger" onclick="toggleFaq(this)">
                         <span>When should I buy travel insurance?</span>
                         <span class="faq-icon">▼</span>
                     </button>
-                    <div class="faq-answer">Buy it as soon as you book your trip. This ensures you're covered for cancellations from the moment you book, not just from when you depart.</div>
+                    <div class="faq-answer">Buy it as soon as you book your trip. This ensures you're covered for cancellations from the moment you book.</div>
                 </div>
             </div>
             <div>
@@ -128,14 +186,14 @@ $insuranceProviders = [
                         <span>Are adventure activities covered?</span>
                         <span class="faq-icon">▼</span>
                     </button>
-                    <div class="faq-answer">It depends on the plan. Some providers like World Nomads cover 200+ adventure activities. Always check the policy details for your specific activities.</div>
+                    <div class="faq-answer">It depends on the plan. Some providers like World Nomads cover 200+ adventure activities. Always check the policy details.</div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-trigger" onclick="toggleFaq(this)">
                         <span>What about pre-existing conditions?</span>
                         <span class="faq-icon">▼</span>
                     </button>
-                    <div class="faq-answer">Some insurers offer cover for pre-existing conditions, often for an additional premium. Always declare all pre-existing conditions when applying.</div>
+                    <div class="faq-answer">Some insurers offer cover for pre-existing conditions, often for an additional premium. Always declare all pre-existing conditions.</div>
                 </div>
             </div>
         </div>

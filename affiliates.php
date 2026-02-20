@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "Affiliate Program";
+$pageTitle = "Affiliate Program — Bhuraro";
 require_once 'includes/header.php';
 
 // Read the JSON file
@@ -7,53 +7,70 @@ $jsonData = file_get_contents('data/affiliate_links.json');
 $links = json_decode($jsonData, true);
 ?>
 
-<!-- Affiliate Hero Section -->
-<section class="affiliate-hero">
-    <div class="affiliate-hero-overlay"></div>
-    <div class="container affiliate-hero-content">
-        <span class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Partner Program</span>
-        <h1>Turn Your Passion Into <span class="accent">Earnings</span></h1>
-        <p>Join the Bhura Travel Affiliate Program. Access 2,500+ brands and 50,000+ tours. Share your love for travel and earn commissions seamlessly.</p>
-        <div class="affiliate-cta-group">
-            <a href="#deals" class="btn-primary">Start Earning</a>
-            <a href="#how-it-works" class="btn-secondary">How it Works</a>
+<!-- Kayak-Style Hero Section -->
+<section class="kayak-hero">
+    <div class="container kayak-container">
+        
+        <!-- Left Side -->
+        <div class="kayak-search-col">
+            <h1 class="kayak-headline">
+                Turn your passion into earnings<span class="orange-dot">.</span>
+            </h1>
+
+            <!-- Services Tabs -->
+            <div class="kayak-tabs">
+                <a href="index.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+                    Flights
+                </a>
+                <a href="hotels.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z" stroke="currentColor" stroke-width="2"/></svg>
+                    Stays
+                </a>
+                <a href="cars.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><rect x="1" y="3" width="15" height="13" stroke="currentColor" stroke-width="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" stroke="currentColor" stroke-width="2"/><circle cx="5.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+                    Cars
+                </a>
+                <a href="tours.php" class="kayak-tab">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="currentColor" stroke-width="2"/></svg>
+                    Tours
+                </a>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div style="display: flex; gap: 16px; margin-top: 16px;">
+                <a href="#deals" class="k-search-btn" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Start Earning</a>
+                <a href="#how-it-works" class="k-search-btn" style="text-decoration: none; display: flex; align-items: center; justify-content: center; background: white; color: #1a1a1a; border: 1px solid #e0e0e0;">How it Works</a>
+            </div>
+
+            <div class="k-compare-row">
+                <span class="k-compare-label">Access 2,500+ brands and 50,000+ tours</span>
+            </div>
+
         </div>
+
+        <!-- Right Side: Image Collage -->
+        <div class="kayak-visual-col">
+            <div class="collage-grid">
+                <div class="collage-item large">
+                    <img src="assets/images/generated/europe_landmark.jpg" alt="Travel Affiliates">
+                </div>
+                <div class="collage-item small-top">
+                    <img src="assets/images/generated/travel_deals.jpg" alt="Earn">
+                </div>
+                <div class="collage-item small-bottom">
+                    <img src="assets/images/generated/asia_temple.jpg" alt="Partners">
+                </div>
+            </div>
+        </div>
+
     </div>
 </section>
 
-<!-- Adventurous Navigation (Sticky) -->
-<div class="adventure-nav-container" id="adventureNav">
-    <div class="container">
-        <nav class="adventure-nav">
-            <a href="#deals" class="adventure-nav-link active">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01"/></svg>
-                Deals
-            </a>
-            <a href="#destinations" class="adventure-nav-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Destinations
-            </a>
-            <a href="#styles" class="adventure-nav-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
-                Adventure Styles
-            </a>
-            <a href="#homepage" class="adventure-nav-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                General
-            </a>
-        </nav>
-        
-        <!-- The "Adventurous" Floating Action Button Context -->
-        <button class="adventure-fab" onclick="toggleAdventureMenu()" aria-label="Explore Categories">
-            <svg class="compass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-        </button>
-    </div>
-</div>
-
-<div class="container main-content">
+<div class="container" style="padding: 64px 0;">
     
     <!-- Deals Section -->
-    <section id="deals" class="affiliate-section">
+    <section id="deals" style="margin-bottom: 64px;">
         <div class="section-header">
             <span class="section-label">Exclusive Offers</span>
             <h2 class="section-title">Hot Deals & Last Minute</h2>
@@ -73,7 +90,7 @@ $links = json_decode($jsonData, true);
     </section>
 
     <!-- Destinations Section -->
-    <section id="destinations" class="affiliate-section">
+    <section id="destinations" style="margin-bottom: 64px;">
         <div class="section-header">
             <span class="section-label">Explore the World</span>
             <h2 class="section-title">Popular Destinations</h2>
@@ -93,7 +110,7 @@ $links = json_decode($jsonData, true);
     </section>
 
     <!-- Adventure Styles Section -->
-    <section id="styles" class="affiliate-section">
+    <section id="styles" style="margin-bottom: 64px;">
         <div class="section-header">
             <span class="section-label">Travel Your Way</span>
             <h2 class="section-title">Adventure Styles</h2>
@@ -103,7 +120,7 @@ $links = json_decode($jsonData, true);
             <?php foreach ($links['styles'] as $link): ?>
             <a href="<?php echo $link['url']; ?>" target="_blank" class="affiliate-card card-style">
                 <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 </div>
                 <h3><?php echo htmlspecialchars($link['name']); ?></h3>
                 <span class="copy-link-text">Get Link <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
@@ -113,57 +130,22 @@ $links = json_decode($jsonData, true);
     </section>
 
     <!-- Homepage/General -->
-    <section id="homepage" class="affiliate-section">
+    <section id="homepage">
         <div class="section-header">
             <span class="section-label">General Links</span>
-            <h2 class="section-title">Bhura Travel Home</h2>
+            <h2 class="section-title">Bhuraro Travel Home</h2>
         </div>
-        <div class="affiliate-banner">
-            <div class="affiliate-banner-content">
-                <h3>Bhura Travel Homepage</h3>
-                <p>The main landing page for all things Bhura Travel.</p>
+        <div style="background: white; border: 1px solid #e0e0e0; padding: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <h3 style="font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px;">Bhuraro Travel Homepage</h3>
+                <p style="color: #666;">The main landing page for all things Bhuraro Travel.</p>
             </div>
-            <a href="<?php echo $links['homepage'][0]['url']; ?>" target="_blank" class="btn-primary">
-                Open Homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;margin-left:4px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <a href="<?php echo $links['homepage'][0]['url']; ?>" target="_blank" class="k-search-btn" style="text-decoration: none; white-space: nowrap;">
+                Open Homepage
             </a>
         </div>
     </section>
 
 </div>
-
-<script>
-    // Smooth scroll for nav links
-    document.querySelectorAll('.adventure-nav-link').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-            
-            // Update active state
-            document.querySelectorAll('.adventure-nav-link').forEach(l => l.classList.remove('active'));
-            this.classList.add('active');
-        });
-    });
-
-    // Sticky Nav Logic
-    window.addEventListener('scroll', function() {
-        const nav = document.getElementById('adventureNav');
-        if (window.scrollY > 400) {
-            nav.classList.add('is-sticky');
-        } else {
-            nav.classList.remove('is-sticky');
-        }
-    });
-
-    function toggleAdventureMenu() {
-        // Just a fun interaction for the compass button
-        const btn = document.querySelector('.adventure-fab');
-        btn.style.transform = 'rotate(360deg)';
-        setTimeout(() => {
-            btn.style.transform = 'none';
-        }, 1000);
-    }
-</script>
 
 <?php require_once 'includes/footer.php'; ?>
