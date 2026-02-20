@@ -11,6 +11,8 @@ $pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel.
     <title><?php echo $pageTitle; ?></title>
     <meta name="description" content="Compare flights, hotels, car rentals & tours from 500+ airlines and 2M+ properties. One search — all travel.">
     <meta name="theme-color" content="#0B3C5D">
+    <link rel="icon" type="image/png" href="assets/images/icon.png">
+    <link rel="apple-touch-icon" href="assets/images/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

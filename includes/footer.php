@@ -6,7 +6,7 @@
                 <!-- Brand Column -->
                 <div class="footer-brand">
                     <a href="index.php" class="footer-logo">
-                        <img src="assets/images/logo_with_png.png" alt="Bhuraro Logo" style="height: 48px; width: auto;">
+                        <img src="assets/images/logo_with_png.png" alt="Bhuraro Logo" style="height: 72px; width: auto;">
                     </a>
                     <p class="footer-tagline">One Search. All Travel.<br>Compare 500+ airlines & 2M+ properties. Transparent pricing. Smart AI filtering.</p>
                     <div class="footer-social">
@@ -75,13 +75,13 @@
 <!-- AI Chatbot UI -->
 <div class="chatbot-container">
     <button class="chatbot-toggle" id="chat-toggle" title="Chat with Bhuraro AI">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <img src="assets/images/logo_with_png.png" alt="Bhuraro AI">
     </button>
     <div class="chatbot-window" id="chat-window">
         <div class="chatbot-header">
             <div class="chatbot-header-info">
                 <div class="chatbot-avatar">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M17 12a5 5 0 1 1-5-5"/></svg>
+                    <img src="assets/images/logo_with_png.png" alt="Logo">
                 </div>
                 <div>
                     <h3 class="chatbot-title">Bhuraro AI Assistant</h3>
