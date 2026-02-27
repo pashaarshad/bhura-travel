@@ -6,7 +6,7 @@
     const noResults = document.getElementById('no-results');
 
     function formatCurrency(amount) {
-        return '$' + amount.toLocaleString('en-NZ') + ' NZD';
+        return '₹' + amount.toLocaleString('en-IN');
     }
 
     function renderFlight(flight) {

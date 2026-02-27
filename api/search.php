@@ -73,7 +73,7 @@ for ($i = 0; $i < 20; $i++) {
     $durationMins = rand(0, 59);
     $arrHour = ($depHour + $duration) % 24;
     $stops = rand(0, 10) > 7 ? 1 : 0;
-    $basePrice = 3500 + rand(0, 12000);
+    $basePrice = 2500 + rand(0, 7000);
 
     $outbound = [
         'airline' => $airline['code'],
@@ -120,8 +120,7 @@ for ($i = 0; $i < 20; $i++) {
         'baggage' => ['cabin' => '7 kg', 'checked' => $stops === 0 ? '15 kg' : '23 kg'],
         'refundable' => rand(0, 1) == 1,
         'deepLink' => $bookingOptions[0]['link'],
-        'bookingOptions' => $bookingOptions,
-        'provider' => 'mock'
+        'bookingOptions' => $bookingOptions
     ];
 }
 
@@ -140,8 +139,7 @@ echo json_encode([
             'returnDate' => $returnDate,
             'adults' => $adults,
             'totalResults' => count($flights),
-            'currency' => 'INR',
-            'provider' => 'mock'
+            'currency' => 'INR'
         ]
     ]
 ]);

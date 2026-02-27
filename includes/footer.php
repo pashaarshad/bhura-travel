@@ -48,6 +48,15 @@
                     </ul>
                 </div>
 
+                <!-- Legal -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy.php">Privacy Policy</a></li>
+                        <li><a href="terms.php">Terms of Service</a></li>
+                    </ul>
+                </div>
+
                 <!-- Contact -->
                 <div class="footer-column">
                     <h4 class="footer-column-title">Contact</h4>
@@ -64,7 +73,7 @@
         <div class="container">
             <div class="footer-bottom-inner">
                 <p class="footer-copyright">&copy; <?php echo date('Y'); ?> Bhuraro. All rights reserved.</p>
-                <p class="footer-disclaimer">Prices shown are estimates and may vary. Bhuraro is a travel comparison platform — bookings are completed with our partners.</p>
+                <p class="footer-disclaimer">Bhuraro is a travel comparison platform — bookings are completed with our partners. Prices are estimates and may vary. | <a href="privacy.php" style="color: #ccc; text-decoration: underline;">Privacy</a> · <a href="terms.php" style="color: #ccc; text-decoration: underline;">Terms</a></p>
             </div>
         </div>
     </div>

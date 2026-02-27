@@ -120,13 +120,23 @@ include 'includes/header.php';
     </div>
 </section>
 
-<!-- World Map Section -->
+<!-- Our Partners Section -->
 <section style="padding: 64px 0; background: #FAFAFA;">
     <div class="container">
         <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-            <h2 class="section-title">Bhuraro World Map</h2>
-            <div style="width: 100%; height: 400px; background-color: #f0f0f0; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-top: 24px; border: 1px solid #e0e0e0;">
-                <p style="color: #999;">[Interactive World Map Coming Soon]</p>
+            <h2 class="section-title">Our Trusted Partners</h2>
+            <p style="color: #666; margin-bottom: 32px;">We compare prices from hundreds of trusted travel providers worldwide.</p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; align-items: center; padding: 32px; background: white; border-radius: 16px; border: 1px solid #e0e0e0;">
+                <span style="font-size: 18px; font-weight: 700; color: #FF6C00;">Aviasales</span>
+                <span style="font-size: 18px; font-weight: 700; color: #003580;">Booking.com</span>
+                <span style="font-size: 18px; font-weight: 700; color: #FF5722;">Klook</span>
+                <span style="font-size: 18px; font-weight: 700; color: #1A8B9D;">HotelsCombined</span>
+                <span style="font-size: 18px; font-weight: 700; color: #E8490F;">TourRadar</span>
+                <span style="font-size: 18px; font-weight: 700; color: #00BCD4;">Viator</span>
+                <span style="font-size: 18px; font-weight: 700; color: #4CAF50;">GetTransfer</span>
+                <span style="font-size: 18px; font-weight: 700; color: #0C2D83;">IndiGo</span>
+                <span style="font-size: 18px; font-weight: 700; color: #DA2128;">Air India</span>
+                <span style="font-size: 18px; font-weight: 700; color: #50286B;">Vistara</span>
             </div>
         </div>
     </div>
