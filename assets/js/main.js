@@ -78,7 +78,7 @@
     let airports = [];
     window.searchState = {
         'origin-pills': [],
-        'destination-pills': ['SXV']
+        'destination-pills': []
     };
 
     window.refreshPillsUI = function () {
@@ -211,8 +211,27 @@
             const originCodes = window.searchState['origin-pills'];
             const destCodes = window.searchState['destination-pills'];
 
-            const origins = originCodes.length > 0 ? originCodes[0] : originInput.value;
-            const dests = destCodes.length > 0 ? destCodes[0] : destInput.value;
+            // Helper: try to extract a valid IATA code from typed text
+            function resolveCode(codes, inputEl) {
+                if (codes.length > 0) return codes[0];
+                if (!inputEl || !inputEl.value.trim()) return '';
+                var val = inputEl.value.trim();
+                // If it's already a 3-letter code, use it directly
+                if (/^[A-Za-z]{3}$/.test(val)) return val.toUpperCase();
+                // Try to find a matching airport from loaded data
+                var lowerVal = val.toLowerCase();
+                var match = (typeof airports !== 'undefined' ? airports : []).find(function (a) {
+                    return a.city.toLowerCase() === lowerVal ||
+                        a.code.toLowerCase() === lowerVal ||
+                        a.name.toLowerCase().indexOf(lowerVal) !== -1;
+                });
+                if (match) return match.code;
+                // Last resort: take first 3 chars
+                return val.substring(0, 3).toUpperCase();
+            }
+
+            var origins = resolveCode(originCodes, originInput);
+            var dests = resolveCode(destCodes, destInput);
 
             const depart = departInput ? departInput.value : '';
             const ret = returnInput ? returnInput.value : '';
@@ -233,8 +252,8 @@
             }
 
             // Build query string manually for maximum compatibility
-            var query = 'origin=' + encodeURIComponent(origins.toUpperCase()) +
-                '&destination=' + encodeURIComponent(dests.toUpperCase()) +
+            var query = 'origin=' + encodeURIComponent(origins) +
+                '&destination=' + encodeURIComponent(dests) +
                 '&depart=' + encodeURIComponent(depart) +
                 '&return=' + encodeURIComponent(ret) +
                 '&passengers=' + pax +
