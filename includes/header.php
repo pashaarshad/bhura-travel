@@ -55,14 +55,128 @@ $pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel.
 
             <!-- Right Actions -->
             <div class="header-actions">
-                <button class="header-currency-btn" id="locale-btn">
-                    <span id="locale-flag">🇮🇳</span>
-                    <span id="locale-text">English (IN) | INR</span>
-                </button>
-                <button class="header-lang-btn" id="lang-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    <span id="lang-code">EN</span>
-                </button>
+                <div style="position:relative;display:inline-block;">
+                    <button class="header-currency-btn" id="locale-btn" onclick="document.getElementById('locale-dropdown').classList.toggle('show')">
+                        <span id="locale-flag">🇮🇳</span>
+                        <span id="locale-text">English (IN) | INR</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="margin-left:4px;"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div id="locale-dropdown" style="display:none;position:absolute;top:100%;right:0;background:#fff;border:1px solid #e0e0e0;border-radius:10px;min-width:220px;z-index:1000;box-shadow:0 12px 32px rgba(0,0,0,.15);overflow:hidden;margin-top:6px;">
+                        <div style="padding:12px 16px;font-size:12px;font-weight:700;color:#999;text-transform:uppercase;border-bottom:1px solid #f0f0f0;">Language</div>
+                        <div class="locale-option" onclick="switchLang('en','🇮🇳','English (IN)')" style="padding:12px 16px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:10px;">
+                            <span>🇮🇳</span> <span>English</span>
+                        </div>
+                        <div class="locale-option" onclick="switchLang('hi','🇮🇳','हिन्दी (IN)')" style="padding:12px 16px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:10px;">
+                            <span>🇮🇳</span> <span>हिन्दी (Hindi)</span>
+                        </div>
+                        <div class="locale-option" onclick="switchLang('ta','🇮🇳','தமிழ் (IN)')" style="padding:12px 16px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:10px;">
+                            <span>🇮🇳</span> <span>தமிழ் (Tamil)</span>
+                        </div>
+                        <div class="locale-option" onclick="switchLang('te','🇮🇳','తెలుగు (IN)')" style="padding:12px 16px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:10px;">
+                            <span>🇮🇳</span> <span>తెలుగు (Telugu)</span>
+                        </div>
+                        <div class="locale-option" onclick="switchLang('bn','🇮🇳','বাংলা (IN)')" style="padding:12px 16px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #f0f0f0;">
+                            <span>🇮🇳</span> <span>বাংলা (Bengali)</span>
+                        </div>
+                        <div style="padding:12px 16px;font-size:12px;font-weight:700;color:#999;text-transform:uppercase;border-bottom:1px solid #f0f0f0;">Currency</div>
+                        <div class="locale-option" onclick="switchCurrency('INR','₹')" style="padding:12px 16px;cursor:pointer;font-size:14px;">₹ INR — Indian Rupee</div>
+                        <div class="locale-option" onclick="switchCurrency('USD','$')" style="padding:12px 16px;cursor:pointer;font-size:14px;">$ USD — US Dollar</div>
+                        <div class="locale-option" onclick="switchCurrency('EUR','€')" style="padding:12px 16px;cursor:pointer;font-size:14px;">€ EUR — Euro</div>
+                        <div class="locale-option" onclick="switchCurrency('GBP','£')" style="padding:12px 16px;cursor:pointer;font-size:14px;">£ GBP — British Pound</div>
+                    </div>
+                </div>
+
+                <!-- Google Translate (hidden widget, triggered programmatically) -->
+                <div id="google_translate_element" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;"></div>
+
+                <script>
+                    // Show/hide dropdown
+                    document.addEventListener('click', function(e) {
+                        var dd = document.getElementById('locale-dropdown');
+                        if (dd && !e.target.closest('#locale-btn') && !e.target.closest('#locale-dropdown')) {
+                            dd.classList.remove('show');
+                        }
+                    });
+                    var _localeStyle = document.createElement('style');
+                    _localeStyle.textContent = '#locale-dropdown.show{display:block!important} .locale-option:hover{background:#f5f5f5} .goog-te-banner-frame,.skiptranslate{display:none!important} body{top:0!important}';
+                    document.head.appendChild(_localeStyle);
+
+                    // Google Translate initialization
+                    function googleTranslateElementInit() {
+                        new google.translate.TranslateElement({
+                            pageLanguage: 'en',
+                            autoDisplay: false
+                        }, 'google_translate_element');
+
+                        // After Google Translate loads, apply saved language
+                        setTimeout(function() {
+                            var savedLang = localStorage.getItem('bhuraro_lang') || 'en';
+                            if (savedLang !== 'en') {
+                                triggerGoogleTranslate(savedLang);
+                            }
+                        }, 1000);
+                    }
+
+                    function triggerGoogleTranslate(langCode) {
+                        var select = document.querySelector('#google_translate_element select');
+                        if (select) {
+                            select.value = langCode;
+                            select.dispatchEvent(new Event('change'));
+                        }
+                    }
+
+                    var langNames = {
+                        'en': 'English (IN)',
+                        'hi': 'हिन्दी (IN)',
+                        'ta': 'தமிழ் (IN)',
+                        'te': 'తెలుగు (IN)',
+                        'bn': 'বাংলা (IN)'
+                    };
+
+                    function switchLang(code, flag, label) {
+                        document.getElementById('locale-flag').textContent = flag;
+                        var curr = (localStorage.getItem('bhuraro_currency') || 'INR');
+                        document.getElementById('locale-text').textContent = label + ' | ' + curr;
+                        localStorage.setItem('bhuraro_lang', code);
+                        document.getElementById('locale-dropdown').classList.remove('show');
+
+                        // Trigger Google Translate
+                        if (code === 'en') {
+                            // Reset to English — remove Google Translate cookie
+                            var iframe = document.querySelector('.goog-te-menu-frame');
+                            if (iframe) {
+                                // Try to restore original
+                                var select = document.querySelector('#google_translate_element select');
+                                if (select) { select.value = 'en'; select.dispatchEvent(new Event('change')); }
+                            }
+                            // Clear translation cookie
+                            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + location.hostname;
+                            location.reload();
+                        } else {
+                            triggerGoogleTranslate(code);
+                        }
+                    }
+
+                    function switchCurrency(code, symbol) {
+                        var lang = localStorage.getItem('bhuraro_lang') || 'en';
+                        var langLabel = langNames[lang] || 'English (IN)';
+                        document.getElementById('locale-text').textContent = langLabel + ' | ' + code;
+                        localStorage.setItem('bhuraro_currency', code);
+                        document.getElementById('locale-dropdown').classList.remove('show');
+                    }
+
+                    // Restore saved preferences on load
+                    (function(){
+                        var lang = localStorage.getItem('bhuraro_lang') || 'en';
+                        var curr = localStorage.getItem('bhuraro_currency') || 'INR';
+                        var langLabel = langNames[lang] || 'English (IN)';
+                        document.getElementById('locale-text').textContent = langLabel + ' | ' + curr;
+                    })();
+                </script>
+
+                <!-- Load Google Translate API -->
+                <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
             </div>
 
             <!-- Mobile Menu Toggle -->

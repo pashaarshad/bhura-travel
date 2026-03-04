@@ -290,15 +290,93 @@
     };
 
     // ==================== TRIP TYPE TOGGLE ====================
-    const tripRadios = document.querySelectorAll('input[name="tripType"]');
-    const returnField = document.getElementById('return-field');
-    tripRadios.forEach(radio => {
-        radio.addEventListener('change', () => {
-            if (returnField) {
-                returnField.style.display = radio.value === 'one-way' ? 'none' : 'block';
+    var tripSelect = document.getElementById('trip-type');
+    var returnDateInput = document.getElementById('return-date');
+    var returnDateSep = returnDateInput ? returnDateInput.previousElementSibling : null;
+    var flightSearchBar = document.getElementById('flight-search-bar');
+
+    // Multi-city container (will be injected dynamically)
+    var multiCityContainer = null;
+
+    function handleTripTypeChange() {
+        if (!tripSelect) return;
+        var val = tripSelect.value;
+
+        if (val === 'oneway') {
+            // Hide return date + separator
+            if (returnDateInput) returnDateInput.style.display = 'none';
+            if (returnDateSep) returnDateSep.style.display = 'none';
+            // Show normal search bar, hide multi-city
+            if (flightSearchBar) flightSearchBar.style.display = '';
+            if (multiCityContainer) multiCityContainer.style.display = 'none';
+        } else if (val === 'return') {
+            // Show return date + separator
+            if (returnDateInput) returnDateInput.style.display = '';
+            if (returnDateSep) returnDateSep.style.display = '';
+            // Show normal search bar, hide multi-city
+            if (flightSearchBar) flightSearchBar.style.display = '';
+            if (multiCityContainer) multiCityContainer.style.display = 'none';
+        } else if (val === 'multi') {
+            // Hide normal search bar, show multi-city
+            if (flightSearchBar) flightSearchBar.style.display = 'none';
+            if (!multiCityContainer) {
+                multiCityContainer = document.createElement('div');
+                multiCityContainer.id = 'multi-city-container';
+                multiCityContainer.style.cssText = 'margin-top:16px;';
+                multiCityContainer.innerHTML =
+                    '<div id="multi-city-legs">' +
+                    buildLegHTML(1) +
+                    buildLegHTML(2) +
+                    '</div>' +
+                    '<button type="button" id="add-leg-btn" style="background:none;border:1px dashed #00BCD4;color:#00BCD4;padding:10px 20px;border-radius:8px;cursor:pointer;margin-top:12px;font-weight:600;font-size:14px;">+ Add another flight</button>' +
+                    '<button type="button" id="multi-search-btn" class="k-search-btn" style="display:block;width:100%;margin-top:16px;padding:14px;background:#00BCD4;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;">Search Multi-city Flights</button>';
+                flightSearchBar.parentNode.insertBefore(multiCityContainer, flightSearchBar.nextSibling);
+
+                document.getElementById('add-leg-btn').addEventListener('click', function () {
+                    var legsDiv = document.getElementById('multi-city-legs');
+                    var legCount = legsDiv.querySelectorAll('.multi-leg').length + 1;
+                    if (legCount > 6) return;
+                    var temp = document.createElement('div');
+                    temp.innerHTML = buildLegHTML(legCount);
+                    legsDiv.appendChild(temp.firstChild);
+                });
+
+                document.getElementById('multi-search-btn').addEventListener('click', function () {
+                    // Redirect first leg to Aviasales
+                    var firstFrom = document.getElementById('multi-from-1');
+                    var firstTo = document.getElementById('multi-to-1');
+                    var firstDate = document.getElementById('multi-date-1');
+                    if (firstFrom && firstTo && firstFrom.value && firstTo.value) {
+                        var q = 'origin=' + encodeURIComponent(firstFrom.value.substring(0, 3).toUpperCase()) +
+                            '&destination=' + encodeURIComponent(firstTo.value.substring(0, 3).toUpperCase()) +
+                            '&depart=' + encodeURIComponent(firstDate ? firstDate.value : '') +
+                            '&passengers=1&class=Economy';
+                        window.location.assign('flights_search.php?' + q);
+                    } else {
+                        alert('Please fill in at least the first flight leg.');
+                    }
+                });
             }
-        });
-    });
+            multiCityContainer.style.display = 'block';
+        }
+    }
+
+    function buildLegHTML(n) {
+        return '<div class="multi-leg" style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">' +
+            '<span style="font-weight:700;color:#1a1a1a;min-width:70px;">Flight ' + n + '</span>' +
+            '<input id="multi-from-' + n + '" type="text" placeholder="From?" style="flex:1;min-width:100px;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;">' +
+            '<span style="font-size:18px;">→</span>' +
+            '<input id="multi-to-' + n + '" type="text" placeholder="To?" style="flex:1;min-width:100px;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;">' +
+            '<input id="multi-date-' + n + '" type="date" value="' + new Date().toISOString().split('T')[0] + '" style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;">' +
+            (n > 2 ? '<button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;color:#ff4444;cursor:pointer;font-size:18px;padding:4px 8px;" title="Remove">✕</button>' : '') +
+            '</div>';
+    }
+
+    if (tripSelect) {
+        tripSelect.addEventListener('change', handleTripTypeChange);
+        // Run once on load to set correct initial state
+        handleTripTypeChange();
+    }
 
     // ==================== ANIMATE ON SCROLL ====================
     const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };

@@ -36,9 +36,9 @@ $adults = isset($_GET['passengers']) ? htmlspecialchars($_GET['passengers']) : '
                 </div>
                 <div class="filter-card">
                     <h3 class="filter-title">Price Range</h3>
-                    <label class="filter-option"><input type="checkbox" checked> Under $500</label>
-                    <label class="filter-option"><input type="checkbox" checked> $500 – $1000</label>
-                    <label class="filter-option"><input type="checkbox" checked> $1000+</label>
+                    <label class="filter-option"><input type="checkbox" checked> Under ₹5,000</label>
+                    <label class="filter-option"><input type="checkbox" checked> ₹5,000 – ₹10,000</label>
+                    <label class="filter-option"><input type="checkbox" checked> ₹10,000+</label>
                 </div>
                 <div class="filter-card">
                     <h3 class="filter-title">Airlines</h3>

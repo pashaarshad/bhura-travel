@@ -6,7 +6,12 @@
     const noResults = document.getElementById('no-results');
 
     function formatCurrency(amount) {
-        return '₹' + amount.toLocaleString('en-IN');
+        if (typeof amount !== 'number' || isNaN(amount)) return '₹--';
+        try {
+            return '₹' + amount.toLocaleString('en-IN');
+        } catch (e) {
+            return '₹' + Math.round(amount);
+        }
     }
 
     function renderFlight(flight) {

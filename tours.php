@@ -60,31 +60,83 @@ function getTourImage($name) {
                 </a>
             </div>
 
-            <!-- Search Form -->
-            <div class="kayak-search-bar">
-                <div class="k-input-group location-group">
+            <!-- Search Form (Simplified: location only) -->
+            <div class="kayak-search-bar" id="tours-search-bar">
+                <div class="k-input-group location-group" style="flex:1; position: relative;">
                     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <input type="text" placeholder="Where do you want to go?" class="k-input">
-                </div>
-                
-                <div class="k-divider"></div>
-                
-                <div class="k-input-group date-group">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <div class="date-display"><?php echo date('D d/n'); ?> — <?php echo date('D d/n', strtotime('+7 days')); ?></div>
+                    <input type="text" placeholder="Where do you want to go?" class="k-input" id="tours-location-input" autocomplete="off">
+                    <div class="autocomplete-dropdown" id="tours-location-results" style="display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid #ddd; border-radius:0 0 10px 10px; max-height:260px; overflow-y:auto; z-index:100; box-shadow:0 8px 24px rgba(0,0,0,.12);"></div>
                 </div>
 
-                <div class="k-divider"></div>
-
-                <div class="k-input-group guests-group">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    <div class="guests-display">2 travelers</div>
-                </div>
-
-                <button class="k-search-btn">
+                <button class="k-search-btn" id="search-tours-btn">
                     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                 </button>
             </div>
+
+            <script>
+            (function() {
+                var toursInput = document.getElementById('tours-location-input');
+                var toursResults = document.getElementById('tours-location-results');
+                var searchToursBtn = document.getElementById('search-tours-btn');
+                if (!toursInput) return;
+
+                // Use global cache so data loads once across pages
+                if (!window._bhuraroLocations) {
+                    window._bhuraroLocations = [];
+                    window._bhuraroLocationsReady = false;
+                    fetch('data/airports.json')
+                        .then(function(r) { return r.json(); })
+                        .then(function(d) {
+                            window._bhuraroLocations = d.airports || d;
+                            window._bhuraroLocationsReady = true;
+                        });
+                }
+
+                function showSuggestions() {
+                    var val = toursInput.value.trim().toLowerCase();
+                    if (val.length < 1 || !window._bhuraroLocationsReady) {
+                        toursResults.style.display = 'none';
+                        return;
+                    }
+                    var matches = window._bhuraroLocations.filter(function(a) {
+                        return a.city.toLowerCase().indexOf(val) !== -1 ||
+                               a.name.toLowerCase().indexOf(val) !== -1 ||
+                               a.country.toLowerCase().indexOf(val) !== -1 ||
+                               a.code.toLowerCase().indexOf(val) !== -1;
+                    }).slice(0, 10);
+                    if (matches.length === 0) { toursResults.style.display = 'none'; return; }
+                    toursResults.innerHTML = matches.map(function(m) {
+                        return '<div class="autocomplete-item" style="padding:12px 16px;cursor:pointer;border-bottom:1px solid #f0f0f0;font-size:14px;transition:background .15s;" onmouseover="this.style.background=\'#f5f5f5\'" onmouseout="this.style.background=\'#fff\'" data-city="' + m.city + '" data-country="' + m.country + '">' +
+                            '<strong>' + m.city + '</strong>, ' + m.country + ' <span style="color:#999;font-size:12px;">(' + m.code + ')</span></div>';
+                    }).join('');
+                    toursResults.style.display = 'block';
+                    toursResults.querySelectorAll('.autocomplete-item').forEach(function(item) {
+                        item.addEventListener('mousedown', function(e) {
+                            e.preventDefault();
+                            toursInput.value = item.getAttribute('data-city') + ', ' + item.getAttribute('data-country');
+                            toursResults.style.display = 'none';
+                        });
+                    });
+                }
+
+                toursInput.addEventListener('input', showSuggestions);
+                toursInput.addEventListener('focus', showSuggestions);
+
+                document.addEventListener('click', function(e) {
+                    if (!e.target.closest('#tours-search-bar')) toursResults.style.display = 'none';
+                });
+
+                if (searchToursBtn) {
+                    searchToursBtn.addEventListener('click', function() {
+                        var q = toursInput.value.trim();
+                        if (!q) { alert('Please enter a destination.'); return; }
+                        var tourRadarUrl = 'https://www.tourradar.com/d/' + encodeURIComponent(q.split(',')[0].toLowerCase().replace(/\s+/g,'-')) +
+                            '?utm_source=partner-traveller-1352228&utm_medium=ambassador&utm_campaign=destination';
+                        window.open(tourRadarUrl, '_blank');
+                    });
+                }
+            })();
+            </script>
 
             <!-- Comparison Checkbox -->
             <div class="k-compare-row">
