@@ -51,6 +51,50 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
     <link rel="stylesheet" href="assets/css/style.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="assets/css/chatbot.css?v=<?php echo time(); ?>">
     <?php if(isset($extraCSS)) echo $extraCSS; ?>
+
+    <!-- WebSite JSON-LD — enables Google Sitelinks Searchbox -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>",
+      "url": "<?php echo htmlspecialchars(SITE_URL, ENT_QUOTES, 'UTF-8'); ?>",
+      "description": "Bhuraro is an online travel booking platform. Compare cheap flights, hotel deals, holiday packages, tour packages, car rental and travel insurance in one search.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "<?php echo htmlspecialchars(rtrim(SITE_URL,'/'), ENT_QUOTES, 'UTF-8'); ?>/blog.php?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- TravelAgency Organization JSON-LD — brand recognition signal -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      "name": "Bhuraro",
+      "url": "<?php echo htmlspecialchars(SITE_URL, ENT_QUOTES, 'UTF-8'); ?>",
+      "logo": "<?php echo htmlspecialchars(rtrim(SITE_URL,'/') . '/assets/images/logo_with_png.png', ENT_QUOTES, 'UTF-8'); ?>",
+      "description": "Bhuraro is a modern travel agency and online travel booking platform. Search cheap flights, compare hotel deals, book holiday packages, adventure tours, car rental and travel insurance.",
+      "knowsAbout": [
+        "cheap flights", "flight comparison", "hotel deals", "holiday packages",
+        "tour packages", "car rental", "travel insurance", "adventure tours",
+        "travel guides", "travel stories", "budget travel tips"
+      ],
+      "sameAs": [
+        "<?php echo htmlspecialchars(SITE_URL, ENT_QUOTES, 'UTF-8'); ?>"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "<?php echo htmlspecialchars(rtrim(SITE_URL,'/') . '/help.php', ENT_QUOTES, 'UTF-8'); ?>"
+      }
+    }
+    </script>
 </head>
 <body>
 

@@ -207,6 +207,143 @@ include 'includes/header.php';
     </div>
 </section>
 
+<!-- ====================================================
+     From the Blog — SEO featured articles section
+     Keywords: travel blog, travel guides, travel stories,
+     adventure tours, budget travel tips, cheap flights,
+     hotel deals, holiday packages, best destinations to visit
+ ==================================================== -->
+<section style="padding:64px 0; background:#f8fafc;">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-header-row">
+                <div>
+                    <span class="section-label">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                        Travel Blog
+                    </span>
+                    <h2 class="section-title">From the Bhuraro Travel Blog</h2>
+                    <p class="section-subtitle">Expert travel guides, adventure tour ideas, budget travel tips and real travel stories — updated weekly.</p>
+                </div>
+                <a href="blog.php" class="view-all-btn" style="white-space:nowrap;">View all articles →</a>
+            </div>
+        </div>
+
+        <?php
+        // Load latest 3 blog posts for SEO-rich homepage feature
+        $homeBlogFile  = __DIR__ . '/data/blog_posts.json';
+        $homeBlogPosts = [];
+        if (file_exists($homeBlogFile)) {
+            $hbJson = file_get_contents($homeBlogFile);
+            $hbData = json_decode($hbJson, true);
+            if (is_array($hbData)) {
+                // Sort newest first, take 3
+                usort($hbData, fn($a, $b) => strtotime($b['published_at'] ?? 'now') <=> strtotime($a['published_at'] ?? 'now'));
+                $homeBlogPosts = array_slice($hbData, 0, 3);
+            }
+        }
+        ?>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; margin-top:8px;">
+            <?php foreach ($homeBlogPosts as $hbp):
+                $hbType  = $hbp['type'] ?? 'guide';
+                $hbColor = $hbType === 'guide' ? '#0b84ff' : ($hbType === 'itinerary' ? '#10b981' : ($hbType === 'story' ? '#f59e0b' : '#8b5cf6'));
+            ?>
+            <article itemscope itemtype="https://schema.org/BlogPosting"
+                     style="background:#fff; border-radius:18px; overflow:hidden;
+                            box-shadow:0 4px 20px rgba(0,0,0,.07); border:1px solid #f0f0f0;
+                            display:flex; flex-direction:column; transition:transform .2s,box-shadow .2s;"
+                     onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 36px rgba(11,132,255,.12)'"
+                     onmouseleave="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(0,0,0,.07)'">
+
+                <?php if (!empty($hbp['image'])): ?>
+                <div style="height:190px; overflow:hidden; position:relative;">
+                    <img src="<?php echo htmlspecialchars($hbp['image'], ENT_QUOTES, 'UTF-8'); ?>"
+                         alt="<?php echo htmlspecialchars($hbp['title'], ENT_QUOTES, 'UTF-8'); ?>"
+                         style="width:100%;height:100%;object-fit:cover;" loading="lazy"
+                         itemprop="image">
+                    <span style="position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;
+                                 letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;
+                                 border-radius:999px;color:#fff;background:<?php echo $hbColor; ?>;">
+                        <?php echo htmlspecialchars(ucfirst($hbType), ENT_QUOTES, 'UTF-8'); ?>
+                    </span>
+                    <?php if (!empty($hbp['read_time'])): ?>
+                    <span style="position:absolute;bottom:10px;right:10px;font-size:11px;color:#fff;
+                                 font-weight:600;background:rgba(0,0,0,.45);padding:3px 8px;
+                                 border-radius:999px;">
+                        ⏱ <?php echo htmlspecialchars($hbp['read_time'], ENT_QUOTES, 'UTF-8'); ?>
+                    </span>
+                    <?php endif; ?>
+                </div>
+                <?php endif; ?>
+
+                <div style="padding:18px 20px 20px; flex:1; display:flex; flex-direction:column;">
+                    <p style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+                               color:<?php echo $hbColor; ?>;margin-bottom:6px;">
+                        📍 <?php echo htmlspecialchars($hbp['destination'] ?? 'Global', ENT_QUOTES, 'UTF-8'); ?>
+                    </p>
+                    <h3 itemprop="headline"
+                        style="font-size:16px;font-weight:700;color:#0f172a;margin-bottom:8px;line-height:1.35;">
+                        <?php echo htmlspecialchars($hbp['title'], ENT_QUOTES, 'UTF-8'); ?>
+                    </h3>
+                    <p style="font-size:13px;color:#6b7280;line-height:1.55;flex:1;margin-bottom:14px;">
+                        <?php
+                        $exc = $hbp['excerpt'] ?? '';
+                        echo htmlspecialchars(strlen($exc) > 90 ? substr($exc, 0, 90) . '…' : $exc, ENT_QUOTES, 'UTF-8');
+                        ?>
+                    </p>
+                    <div style="display:flex;align-items:center;justify-content:space-between;
+                                border-top:1px solid #f3f4f6;padding-top:12px;">
+                        <span style="font-size:12px;color:#9ca3af;">
+                            <time itemprop="datePublished"
+                                  datetime="<?php echo htmlspecialchars($hbp['published_at'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                                <?php echo date('M j, Y', strtotime($hbp['published_at'] ?? 'now')); ?>
+                            </time>
+                        </span>
+                        <a href="blog.php?slug=<?php echo urlencode($hbp['slug']); ?>"
+                           itemprop="url"
+                           style="font-size:13px;font-weight:700;color:<?php echo $hbColor; ?>;
+                                  text-decoration:none;display:flex;align-items:center;gap:4px;
+                                  transition:gap .2s;"
+                           onmouseenter="this.style.gap='8px'"
+                           onmouseleave="this.style.gap='4px'">
+                            Read guide →
+                        </a>
+                    </div>
+                </div>
+            </article>
+            <?php endforeach; ?>
+        </div>
+
+        <!-- SEO keyword row — natural internal linking -->
+        <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+            <?php
+            $blogTopics = [
+                ['label'=>'Adventure Tours', 'url'=>'blog.php?slug=best-adventure-tours-nepal'],
+                ['label'=>'Budget Travel Tips', 'url'=>'blog.php?slug=budget-travel-india-to-southeast-asia'],
+                ['label'=>'Cheap Flights Guide', 'url'=>'blog.php?slug=how-to-find-cheap-international-flights'],
+                ['label'=>'Bali Honeymoon', 'url'=>'blog.php?slug=bali-honeymoon-complete-guide'],
+                ['label'=>'Solo Travel Tips', 'url'=>'blog.php?slug=solo-backpacking-europe-30-days'],
+                ['label'=>'New Zealand Travel', 'url'=>'blog.php?slug=new-zealand-scenic-road-trip'],
+                ['label'=>'All Travel Guides', 'url'=>'blog.php'],
+                ['label'=>'Travel Stories', 'url'=>'travel-stories.php'],
+            ];
+            foreach ($blogTopics as $bt):
+            ?>
+                <a href="<?php echo htmlspecialchars($bt['url'], ENT_QUOTES, 'UTF-8'); ?>"
+                   style="font-size:12px;padding:6px 14px;border-radius:999px;
+                          background:#e8f4ff;color:#0b84ff;text-decoration:none;
+                          font-weight:600;border:1px solid #bfdbfe;
+                          transition:background .2s;"
+                   onmouseenter="this.style.background='#dbeafe'"
+                   onmouseleave="this.style.background='#e8f4ff'">
+                    <?php echo htmlspecialchars($bt['label'], ENT_QUOTES, 'UTF-8'); ?>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
 <!-- Popular Destinations -->
 <section class="destinations-section">
     <div class="container">

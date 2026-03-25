@@ -33,9 +33,15 @@ define('SITE_URL', env('APP_URL', 'http://localhost/bhura-travel'));
 define('DEFAULT_CURRENCY', env('DEFAULT_CURRENCY', 'NZD'));
 define('DEFAULT_LANGUAGE', env('DEFAULT_LANGUAGE', 'en'));
 
-// Global SEO keywords (primary + secondary)
-// Used as a sensible default across pages; individual pages can override.
-define('SEO_KEYWORDS', implode(', ', [
+// ============================================================
+// SEO KEYWORDS — 15 Primary + 15 Secondary (30 Total)
+// Purpose: Maximum Google ranking coverage across all travel verticals.
+// Primary = transactional / booking intent
+// Secondary = informational / content / long-tail
+// ============================================================
+
+// PRIMARY KEYWORDS (High-Volume, Transaction Intent)
+define('SEO_PRIMARY_KEYWORDS', [
     'travel agency',
     'online travel booking',
     'cheap flights',
@@ -44,13 +50,33 @@ define('SEO_KEYWORDS', implode(', ', [
     'holiday packages',
     'tour packages',
     'car rental',
+    'international flights',
+    'best travel deals',
+    'book flights online',
+    'travel booking site',
+    'compare flights',
+    'cheap holiday packages',
+    'last minute travel deals',
+]);
+
+// SECONDARY KEYWORDS (Informational / Long-Tail / Content SEO)
+define('SEO_SECONDARY_KEYWORDS', [
     'airport transfers',
     'travel insurance',
     'travel blog',
     'travel guides',
     'travel stories',
-    'New Zealand travel deals',
-    'international flights',
+    'adventure tours',
     'budget travel tips',
-    'adventure tours'
-]));
+    'New Zealand travel deals',
+    'Bali honeymoon packages',
+    'solo travel tips',
+    'family holiday packages',
+    'best destinations to visit',
+    'travel itinerary planner',
+    'luxury tour packages',
+    'backpacking travel guide',
+]);
+
+// Combined fallback for meta keywords tag
+define('SEO_KEYWORDS', implode(', ', array_merge(SEO_PRIMARY_KEYWORDS, SEO_SECONDARY_KEYWORDS)));
