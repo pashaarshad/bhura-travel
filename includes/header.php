@@ -126,6 +126,7 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
                     Tours
                 </a>
                 <a href="blog.php" class="header-nav-link <?php echo $currentPage === 'blog' ? 'active' : ''; ?>">Blog</a>
+                <a href="articles.php" class="header-nav-link <?php echo $currentPage === 'articles' ? 'active' : ''; ?>">Articles</a>
                 <a href="travel-stories.php" class="header-nav-link <?php echo $currentPage === 'travel-stories' ? 'active' : ''; ?>">Travel Stories</a>
                 <a href="about.php" class="header-nav-link <?php echo $currentPage === 'about' ? 'active' : ''; ?>">About</a>
                 <a href="help.php" class="header-nav-link <?php echo $currentPage === 'help' ? 'active' : ''; ?>">Help</a>

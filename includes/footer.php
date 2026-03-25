@@ -34,6 +34,7 @@
                         <li><a href="cars.php">Car Hire</a></li>
                         <li><a href="tours.php">Tours</a></li>
                         <li><a href="blog.php">Travel Blog & Guides</a></li>
+                        <li><a href="articles.php">Articles & Tips</a></li>
                         <li><a href="travel-stories.php">Travel Stories & Reviews</a></li>
                         <li><a href="packages.php">Packages</a></li>
                         <li><a href="insurance.php">Insurance</a></li>
