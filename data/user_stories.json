@@ -1,0 +1,20 @@
+[
+  {
+    "id": "story-safari-kenya",
+    "name": "Anika",
+    "destination": "Kenya safari",
+    "title": "First Time on an African Safari",
+    "story": "We booked our international flights and safari lodge through Bhuraro and everything lined up perfectly. From airport transfers in Nairobi to game drives in the Maasai Mara, the tour operator was professional and our guide seemed to know exactly where to find lions and elephants. My favourite moment was watching the sunrise over the savannah while zebras crossed in front of our jeep.",
+    "rating": 5,
+    "created_at": "2026-02-15T10:00:00+00:00"
+  },
+  {
+    "id": "story-aurora-iceland",
+    "name": "Liam",
+    "destination": "Iceland",
+    "title": "Chasing the Northern Lights in Iceland",
+    "story": "Using the flight comparison on Bhuraro we found surprisingly cheap flights to Reykjavik from London. We rented a car and followed the Ring Road, soaking in hot springs and stopping at waterfalls whenever we saw a parking bay. On the third night the sky exploded with green and purple aurora. It felt like the whole trip, from planning to hotel deals, revolved around that one perfect moment.",
+    "rating": 4,
+    "created_at": "2026-01-05T18:30:00+00:00"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "island-hopping-thailand",
+    "slug": "island-hopping-thailand-budget-guide",
+    "title": "Island Hopping in Thailand: Budget Travel Guide",
+    "type": "guide",
+    "destination": "Thailand",
+    "excerpt": "Plan a budget-friendly island hopping trip in Thailand with cheap flights, ferry tips, and handpicked beach stays.",
+    "content": "From Phuket to Krabi and Koh Phi Phi, Thailand's islands are perfect for budget travellers. Start by using Bhuraro to compare cheap flights into Bangkok or Phuket, then connect with low-cost domestic routes. Travel outside of peak Christmas and New Year for the best hotel deals and tour packages. Mix popular islands with quieter spots, and always book ferries and transfers from trusted partners.",
+    "image": "assets/images/generated/thailand-islands.jpg",
+    "keywords": ["travel agency", "cheap flights", "tour packages", "budget travel tips", "adventure tours"],
+    "published_at": "2026-03-01"
+  },
+  {
+    "id": "europe-rail-adventure",
+    "slug": "two-weeks-europe-rail-adventure",
+    "title": "Two Weeks in Europe: Classic Rail Adventure",
+    "type": "itinerary",
+    "destination": "Europe",
+    "excerpt": "A classic two week Europe itinerary by train with must-see cities, hotels near the stations, and money-saving tips.",
+    "content": "Travelling Europe by rail lets you visit multiple iconic cities on one ticket. Fly into London or Paris using our flight comparison tool, then connect by high-speed trains to Amsterdam, Berlin, Prague and Vienna. Book flexible hotel deals near major stations and use city passes for attractions. This guide walks through a sample day-by-day route with options for couples and solo travellers.",
+    "image": "assets/images/generated/europe-rail.jpg",
+    "keywords": ["flight comparison", "hotel deals", "travel guides", "international flights"],
+    "published_at": "2026-02-10"
+  },
+  {
+    "id": "new-zealand-roadtrip",
+    "slug": "new-zealand-scenic-road-trip",
+    "title": "Epic New Zealand Road Trip: From Beaches to Glaciers",
+    "type": "story",
+    "destination": "New Zealand",
+    "excerpt": "Follow a traveller's road trip from Auckland to Queenstown with car rental tips and scenic stops.",
+    "content": "New Zealand is built for road trips. Pick up a car rental in Auckland, drive the Coromandel Peninsula, then head south through Rotorua and Wellington. Cross by ferry to the South Island for glaciers, lakes and alpine passes. This travel story is packed with practical notes on fuel costs, campground bookings and free lookouts that feel like private viewpoints.",
+    "image": "assets/images/generated/new-zealand-roadtrip.jpg",
+    "keywords": ["New Zealand travel deals", "car rental", "travel stories", "adventure tours"],
+    "published_at": "2026-01-20"
+  }
+]

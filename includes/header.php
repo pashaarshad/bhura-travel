@@ -1,7 +1,22 @@
 <?php
 require_once __DIR__ . '/config.php';
+
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
-$pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel.");
+
+// Page-level SEO variables can be set before including this header.
+// Provide robust defaults so every page has crawlable metadata.
+$rawTitle = $pageTitle ?? 'Bhuraro — One Search. All Travel.';
+$pageTitle = htmlspecialchars($rawTitle, ENT_QUOTES, 'UTF-8');
+
+$defaultDescription = 'Bhuraro is a modern travel agency platform for online travel booking. Compare cheap flights, hotel deals, holiday packages, car rental, tours and travel insurance in one search.';
+$metaDescription = htmlspecialchars($metaDescription ?? $defaultDescription, ENT_QUOTES, 'UTF-8');
+
+$metaKeywords = htmlspecialchars($metaKeywords ?? SEO_KEYWORDS, ENT_QUOTES, 'UTF-8');
+$metaRobots = htmlspecialchars($metaRobots ?? 'index,follow', ENT_QUOTES, 'UTF-8');
+
+// Canonical URL without query parameters
+$requestPath = strtok($_SERVER['REQUEST_URI'] ?? '/', '?') ?: '/';
+$canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -9,7 +24,24 @@ $pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel.
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $pageTitle; ?></title>
-    <meta name="description" content="Compare flights, hotels, car rentals & tours from 500+ airlines and 2M+ properties. One search — all travel.">
+    <meta name="description" content="<?php echo $metaDescription; ?>">
+    <meta name="keywords" content="<?php echo $metaKeywords; ?>">
+    <meta name="robots" content="<?php echo $metaRobots; ?>">
+    <link rel="canonical" href="<?php echo $canonicalUrl; ?>">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?php echo $pageTitle; ?>">
+    <meta property="og:description" content="<?php echo $metaDescription; ?>">
+    <meta property="og:url" content="<?php echo $canonicalUrl; ?>">
+    <meta property="og:site_name" content="<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:image" content="<?php echo htmlspecialchars(rtrim(SITE_URL, '/') . '/assets/images/logo_with_png.png', ENT_QUOTES, 'UTF-8'); ?>">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo $pageTitle; ?>">
+    <meta name="twitter:description" content="<?php echo $metaDescription; ?>">
+    <meta name="twitter:image" content="<?php echo htmlspecialchars(rtrim(SITE_URL, '/') . '/assets/images/logo_with_png.png', ENT_QUOTES, 'UTF-8'); ?>">
     <meta name="theme-color" content="#0B3C5D">
     <link rel="icon" type="image/png" href="assets/images/icon.png">
     <link rel="apple-touch-icon" href="assets/images/icon.png">
@@ -49,6 +81,8 @@ $pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel.
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                     Tours
                 </a>
+                <a href="blog.php" class="header-nav-link <?php echo $currentPage === 'blog' ? 'active' : ''; ?>">Blog</a>
+                <a href="travel-stories.php" class="header-nav-link <?php echo $currentPage === 'travel-stories' ? 'active' : ''; ?>">Travel Stories</a>
                 <a href="about.php" class="header-nav-link <?php echo $currentPage === 'about' ? 'active' : ''; ?>">About</a>
                 <a href="help.php" class="header-nav-link <?php echo $currentPage === 'help' ? 'active' : ''; ?>">Help</a>
             </nav>
@@ -208,6 +242,8 @@ $pageTitle = htmlspecialchars($pageTitle ?? "Bhuraro — One Search. All Travel.
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
             Tours
         </a>
+        <a href="blog.php" class="mobile-nav-link">Blog</a>
+        <a href="travel-stories.php" class="mobile-nav-link">Travel Stories</a>
     </div>
     <div class="mobile-nav-divider"></div>
     <div class="mobile-nav-links">

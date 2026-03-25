@@ -1,5 +1,7 @@
 <?php
 $pageTitle = "One Search. All Travel. Compare 500+ airlines & 2M+ properties.";
+$metaDescription = "Bhuraro is a global travel agency platform for online travel booking. Compare cheap flights, hotel deals, holiday packages, car rental, tours and travel insurance in one powerful search.";
+$metaKeywords = "travel agency, online travel booking, cheap flights, flight comparison, hotel deals, holiday packages, tour packages, car rental, airport transfers, travel insurance, travel guides, travel stories";
 include 'includes/header.php';
 ?>
 

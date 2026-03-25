@@ -1,0 +1,35 @@
+# robots.txt for Bhuraro travel agency platform
+# Primary SEO focus: make key travel pages crawlable while hiding system routes.
+
+User-agent: *
+
+# Allow core landing pages
+Allow: /index.php
+Allow: /about.php
+Allow: /tours.php
+Allow: /cars.php
+Allow: /packages.php
+Allow: /insurance.php
+Allow: /affiliates.php
+Allow: /help.php
+Allow: /blog.php
+Allow: /travel-stories.php
+
+# Disallow sensitive or non-SEO endpoints
+Disallow: /api/
+Disallow: /includes/
+Disallow: /data/
+Disallow: /src/
+Disallow: /tmp/
+Disallow: /vendor/
+Disallow: /flights_search.php
+
+# Assets
+Allow: /assets/css/
+Allow: /assets/images/
+
+# Primary keywords (for documentation only)
+# travel agency, online travel booking, cheap flights, flight comparison,
+# hotel deals, holiday packages, tour packages, car rental, airport transfers,
+# travel insurance, travel blog, travel guides, travel stories,
+# New Zealand travel deals, international flights, budget travel tips, adventure tours

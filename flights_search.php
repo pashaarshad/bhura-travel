@@ -1,5 +1,8 @@
 <?php
-$pageTitle = "Flight Search Results";
+$pageTitle = "Flight Search Results | Bhuraro";
+// Search results pages are useful for users but usually not ideal for indexing.
+$metaRobots = 'noindex,follow';
+$metaDescription = "Live flight search results from Bhuraro. Compare cheap flights and international routes from hundreds of airlines in seconds.";
 include 'includes/header.php';
 
 $origin = isset($_GET['origin']) ? htmlspecialchars($_GET['origin']) : '';
