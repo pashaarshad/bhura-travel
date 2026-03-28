@@ -95,6 +95,16 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
       }
     }
     </script>
+
+    <!-- Travelpayouts Drive Script -->
+    <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
+      (function () {
+          var script = document.createElement("script");
+          script.async = 1;
+          script.src = 'https://tp-em.com/NDk3ODA4.js?t=497808';
+          document.head.appendChild(script);
+      })();
+    </script>
 </head>
 <body>
 
