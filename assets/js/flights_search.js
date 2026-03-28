@@ -16,7 +16,7 @@
 
     function renderFlight(flight) {
         const outbound = flight.outbound;
-        return `
+        return ` 
             <div class="flight-card">
                 <div class="flight-main">
                     <div class="flight-leg">

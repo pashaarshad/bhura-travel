@@ -251,16 +251,26 @@
                 return;
             }
 
-            // Build query string manually for maximum compatibility
-            var query = 'origin=' + encodeURIComponent(origins) +
-                '&destination=' + encodeURIComponent(dests) +
-                '&depart=' + encodeURIComponent(depart) +
-                '&return=' + encodeURIComponent(ret) +
-                '&passengers=' + pax +
-                '&class=' + encodeURIComponent(cabin);
+            // Parse Dates for Aviasales format (DDMM)
+            function formatAviasalesDate(dateStr) {
+                if (!dateStr) return '';
+                var d = new Date(dateStr);
+                if (isNaN(d)) return '';
+                var day = ('0' + d.getDate()).slice(-2);
+                var month = ('0' + (d.getMonth() + 1)).slice(-2);
+                return day + month;
+            }
 
-            // Redirect using explicit relative path
-            window.location.assign('flights_search.php?' + query);
+            var depFormatted = formatAviasalesDate(depart);
+            var retFormatted = ret ? formatAviasalesDate(ret) : '';
+            var tripPath = origins + depFormatted + dests + retFormatted + pax;
+
+            // Optional: class modifiers can be appended if needed, but basic search is robust
+            var affiliateMarker = '703191';
+            var redirectUrl = 'https://www.aviasales.com/search/' + tripPath + '?marker=' + affiliateMarker;
+
+            // Direct redirect to live search!
+            window.location.href = redirectUrl;
         });
     }
 
@@ -347,11 +357,19 @@
                     var firstTo = document.getElementById('multi-to-1');
                     var firstDate = document.getElementById('multi-date-1');
                     if (firstFrom && firstTo && firstFrom.value && firstTo.value) {
-                        var q = 'origin=' + encodeURIComponent(firstFrom.value.substring(0, 3).toUpperCase()) +
-                            '&destination=' + encodeURIComponent(firstTo.value.substring(0, 3).toUpperCase()) +
-                            '&depart=' + encodeURIComponent(firstDate ? firstDate.value : '') +
-                            '&passengers=1&class=Economy';
-                        window.location.assign('flights_search.php?' + q);
+                        var o = firstFrom.value.substring(0, 3).toUpperCase();
+                        var d = firstTo.value.substring(0, 3).toUpperCase();
+                        var depDt = firstDate ? firstDate.value : '';
+                        
+                        function dateToDDMM(dx) {
+                            if (!dx) return '';
+                            var dObj = new Date(dx);
+                            if (isNaN(dObj)) return '';
+                            return ('0' + dObj.getDate()).slice(-2) + ('0' + (dObj.getMonth() + 1)).slice(-2);
+                        }
+                        
+                        var tripStr = o + dateToDDMM(depDt) + d + '1';
+                        window.location.href = 'https://www.aviasales.com/search/' + tripStr + '?marker=703191';
                     } else {
                         alert('Please fill in at least the first flight leg.');
                     }
