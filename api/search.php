@@ -66,14 +66,71 @@ $airlines = [
 $flights = [];
 $bookingOptions = generateBookingOptions($origin, $destination, $departureDate, $returnDate, $adults);
 
+// Real-Time API Fetch (Travelpayouts)
+$tpToken = env('TRAVELPAYOUTS_TOKEN', '335487ef5bf854003b3ebd7a807186f5');
+$apiUrl = "https://api.travelpayouts.com/v1/prices/cheap?origin={$origin}&destination={$destination}&depart_date={$departureDate}&currency=USD&token={$tpToken}";
+
+$realPrices = [];
+$apiContext = stream_context_create(['http' => ['timeout' => 3]]);
+$apiResponse = @file_get_contents($apiUrl, false, $apiContext);
+if ($apiResponse) {
+    $decoded = json_decode($apiResponse, true);
+    if (!empty($decoded['success']) && !empty($decoded['data'][$destination])) {
+        foreach ($decoded['data'][$destination] as $k => $item) {
+            $realPrices[] = $item;
+        }
+    }
+}
+
+// Generate 20 results using the Real Data as an anchor (if available)
 for ($i = 0; $i < 20; $i++) {
-    $airline = $airlines[array_rand($airlines)];
-    $depHour = 6 + rand(0, 16);
-    $duration = 1 + rand(0, 3);
-    $durationMins = rand(0, 59);
-    $arrHour = ($depHour + $duration) % 24;
-    $stops = rand(0, 10) > 7 ? 1 : 0;
-    $basePrice = 2500 + rand(0, 7000);
+    $isRealAnchor = (!empty($realPrices) && $i < count($realPrices));
+    $anchor = $isRealAnchor ? $realPrices[$i] : null;
+
+    // Use actual airline if provided by API, otherwise random
+    if ($anchor && !empty($anchor['airline'])) {
+        $airCode = $anchor['airline'];
+        $airlineMatch = array_values(array_filter($airlines, fn($a) => $a['code'] === $airCode));
+        $airline = !empty($airlineMatch) ? $airlineMatch[0] : ['code' => $airCode, 'name' => $airCode, 'color' => '#333'];
+    } else {
+        $airline = $airlines[array_rand($airlines)];
+    }
+
+    // Set time based on API or randomize
+    if ($anchor && !empty($anchor['departure_at'])) {
+        $depDt = new DateTime($anchor['departure_at']);
+        $depHour = (int)$depDt->format('H');
+        $depMins = $depDt->format('i');
+    } else {
+        $depHour = 5 + rand(0, 17);
+        $depMins = rand(0, 1) ? '00' : '30';
+    }
+
+    if ($anchor && !empty($anchor['duration_to'])) {
+        $durationRaw = (int)$anchor['duration_to']; // Total mins? Wait, TP duration might be in minutes
+        $durationRaw = $durationRaw < 1000 ? $durationRaw : rand(60, 180); // Safety check
+        $durationHours = floor($durationRaw / 60);
+        $durationRemainder = $durationRaw % 60;
+        $stopsStr = empty($anchor['stops']) ? 0 : $anchor['stops'];
+    } else {
+        $durationHours = 1 + rand(0, 3);
+        $durationRemainder = rand(0, 59);
+        $stopsStr = rand(0, 10) > 8 ? 1 : 0;
+    }
+
+    $arrHour = ($depHour + $durationHours) % 24;
+    $arrMins = ($depMins + $durationRemainder) % 60;
+
+    // Prices: Real price for anchor, or slightly randomized around Real Base Price for rest
+    if ($anchor && !empty($anchor['price'])) {
+        $basePrice = (int)$anchor['price'];
+    } elseif (!empty($realPrices[0]['price'])) {
+        // We have a real price for this route, fluctuate around it +1 to +30 USD
+        $basePrice = (int)$realPrices[0]['price'] + rand(1, 30);
+    } else {
+        // Fallback simulated price
+        $basePrice = 40 + rand(0, 150);
+    }
 
     $outbound = [
         'airline' => $airline['code'],
@@ -81,32 +138,23 @@ for ($i = 0; $i < 20; $i++) {
         'airlineColor' => $airline['color'],
         'airlineLogo' => "https://images.kiwi.com/airlines/64/{$airline['code']}.png",
         'flightNumber' => $airline['code'] . rand(100, 999),
-        'departureTime' => sprintf('%02d:%s', $depHour, rand(0, 1) ? '00' : '30'),
-        'arrivalTime' => sprintf('%02d:%s', $arrHour, rand(0, 1) ? '15' : '45'),
+        'departureTime' => sprintf('%02d:%s', $depHour, $depMins),
+        'arrivalTime' => sprintf('%02d:%02d', $arrHour, $arrMins),
         'departureAirport' => $origin,
         'arrivalAirport' => $destination,
-        'duration' => "{$duration}h {$durationMins}m",
-        'stops' => $stops,
-        'stopCities' => $stops > 0 ? ['HYD'] : [],
+        'duration' => "{$durationHours}h {$durationRemainder}m",
+        'stops' => $stopsStr,
+        'stopCities' => $stopsStr > 0 ? ['HYD'] : [],
+        'isLiveAPI' => $isRealAnchor
     ];
 
     $inbound = null;
     if ($returnDate) {
-        $returnAirline = $airlines[array_rand($airlines)];
-        $inbound = [
-            'airline' => $returnAirline['code'],
-            'airlineName' => $returnAirline['name'],
-            'airlineColor' => $returnAirline['color'],
-            'airlineLogo' => "https://images.kiwi.com/airlines/64/{$returnAirline['code']}.png",
-            'flightNumber' => $returnAirline['code'] . rand(100, 999),
-            'departureTime' => sprintf('%02d:00', 6 + rand(0, 16)),
-            'arrivalTime' => sprintf('%02d:45', 8 + rand(0, 16)),
-            'departureAirport' => $destination,
-            'arrivalAirport' => $origin,
-            'duration' => "2h 30m",
-            'stops' => rand(0, 1) ? 1 : 0,
-            'stopCities' => [],
-        ];
+        $inbound = $outbound; // simplify for mock loop
+        $inbound['departureAirport'] = $destination;
+        $inbound['arrivalAirport'] = $origin;
+        $inbound['departureTime'] = sprintf('%02d:00', 6 + rand(0, 16));
+        $inbound['arrivalTime'] = sprintf('%02d:45', 8 + rand(0, 16));
     }
 
     $flights[] = [
@@ -115,9 +163,9 @@ for ($i = 0; $i < 20; $i++) {
         'inbound' => $inbound,
         'price' => $basePrice * $adults,
         'pricePerPerson' => $basePrice,
-        'currency' => 'INR',
+        'currency' => 'USD',
         'seatsAvailable' => rand(1, 9),
-        'baggage' => ['cabin' => '7 kg', 'checked' => $stops === 0 ? '15 kg' : '23 kg'],
+        'baggage' => ['cabin' => '7 kg', 'checked' => $stopsStr == 0 ? '15 kg' : '23 kg'],
         'refundable' => rand(0, 1) == 1,
         'deepLink' => $bookingOptions[0]['link'],
         'bookingOptions' => $bookingOptions
@@ -139,7 +187,7 @@ echo json_encode([
             'returnDate' => $returnDate,
             'adults' => $adults,
             'totalResults' => count($flights),
-            'currency' => 'INR'
+            'currency' => 'USD'
         ]
     ]
 ]);

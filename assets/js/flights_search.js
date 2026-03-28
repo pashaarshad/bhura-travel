@@ -6,11 +6,11 @@
     const noResults = document.getElementById('no-results');
 
     function formatCurrency(amount) {
-        if (typeof amount !== 'number' || isNaN(amount)) return '₹--';
+        if (typeof amount !== 'number' || isNaN(amount)) return '$--';
         try {
-            return '₹' + amount.toLocaleString('en-IN');
+            return '$' + amount.toLocaleString('en-US');
         } catch (e) {
-            return '₹' + Math.round(amount);
+            return '$' + Math.round(amount);
         }
     }
 
