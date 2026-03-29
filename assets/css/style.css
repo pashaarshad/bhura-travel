@@ -4104,7 +4104,248 @@ button {
     left: 10px;
     right: 10px;
     height: 1px;
+}
+
+.k-counter button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    line-height: 1;
+}
+
+.k-counter button:hover {
+    border-color: #00BCD4;
+    color: #00BCD4;
+}
+
+.k-counter span {
+    font-size: 16px;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* ========================= */
+/* Search Results Modal */
+/* ========================= */
+
+.k-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.k-modal-overlay.show {
+    display: flex;
+}
+
+.k-modal {
+    background: #fff;
+    width: 90%;
+    max-width: 800px;
+    max-height: 85vh;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalSlideUp 0.3s ease-out;
+}
+
+@keyframes modalSlideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.k-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+}
+
+.k-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.k-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.k-modal-close:hover {
+    color: #00BCD4;
+}
+
+.k-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    background: #fafafa;
+}
+
+/* Flight Card */
+.k-flight-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #eee;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.k-flight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border-color: #00BCD4;
+}
+
+.k-airline-info {
+    flex: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.k-airline-logo {
+    width: 40px;
+    height: 40px;
+    background: #f0f0f0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #666;
+    font-size: 12px;
+}
+
+.k-airline-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.k-flight-path {
+    flex: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.k-time-block {
+    flex: 1;
+}
+
+.k-flight-time {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.k-flight-code {
+    font-size: 12px;
+    color: #999;
+    font-weight: 500;
+}
+
+.k-path-line {
+    flex: 1.5;
+    position: relative;
+    padding: 0 10px;
+}
+
+.k-path-line::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    right: 10px;
+    height: 1px;
     background: #ddd;
+}
+
+.k-duration {
+    font-size: 11px;
+    color: #888;
+    background: #fff;
+    padding: 0 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.k-stops {
+    font-size: 11px;
+    color: #00BCD4;
+    font-weight: 600;
+}
+
+.k-price-block {
+    flex: 1.2;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.k-flight-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.k-select-btn {
+    margin-top: 8px;
+    padding: 8px 20px;
+    background: #00BCD4;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.k-select-btn:hover {
+    background: #0097A7;
 }
 
 .k-duration {
@@ -4213,7 +4454,6 @@ button {
     height: 100%;
     flex: 1;
     min-width: 80px;
-    /* Slightly more room for clicking */
     padding: 0 12px;
     font-size: 14px;
     outline: none;
@@ -4224,29 +4464,55 @@ button {
 
 .k-from-group .k-input {
     padding-right: 40px;
-    /* Space for the swap button */
 }
 
 .k-input-group .k-input::placeholder {
     color: #888;
     opacity: 1;
-}/ *   U p d a t e   f r o m   U s e r   F e e d b a c k   * / 
- . h e a d e r   . c o n t a i n e r   { 
-         m a x - w i d t h :   1 2 8 0 p x   ! i m p o r t a n t ; 
- } 
- . h e a d e r - n a v   {   g a p :   1 6 p x ;   } 
- 
- @ m e d i a   ( m a x - w i d t h :   9 0 0 p x )   { 
-         . k a y a k - h e r o   { 
-                 m i n - h e i g h t :   c a l c ( 1 0 0 v h   -   6 0 p x ) ; 
-                 d i s p l a y :   f l e x ; 
-                 f l e x - d i r e c t i o n :   c o l u m n ; 
-                 j u s t i f y - c o n t e n t :   c e n t e r ; 
-                 p a d d i n g - t o p :   1 0 p x   ! i m p o r t a n t ; 
-                 p a d d i n g - b o t t o m :   1 0 p x   ! i m p o r t a n t ; 
-         } 
-         . k a y a k - h e r o - g r i d   { 
-                 m a r g i n - t o p :   0   ! i m p o r t a n t ; 
-         } 
- }  
- 
+}
+
+/* --- Mobile Hero Spacing & Header Width Fixes --- */
+
+.header .container {
+    max-width: 1150px !important;
+}
+.header-nav { 
+    gap: 12px !important; 
+}
+
+@media (max-width: 900px) {
+    .kayak-hero {
+        min-height: calc(100vh - 70px) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding-top: 5px !important;
+        padding-bottom: 5px !important;
+    }
+
+    .kayak-hero .container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .kayak-hero-grid {
+        margin-top: 0 !important;
+    }
+
+    .hero-title {
+        font-size: 24px !important;
+        margin-bottom: 8px !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 14px !important;
+        margin-bottom: 20px !important;
+    }
+    
+    .kayak-visual-col {
+        display: none !important;
+    }
+}

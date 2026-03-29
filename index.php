@@ -5,132 +5,291 @@ $metaKeywords = "travel agency, online travel booking, cheap flights, flight com
 include 'includes/header.php';
 ?>
 
-<!-- Kayak-Style Hero Section -->
-<section class="kayak-hero">
-    <div class="container kayak-container">
+<style>
+/* Clean Blue Hero Design (Client Request) */
+.clean-blue-hero {
+    position: relative;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: calc(100vh - 70px);
+    align-items: center;
+    background: #f8fafc; /* Subtle light background below the form */
+}
+
+/* The solid blue top banner that cuts off halfway */
+.clean-blue-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65%; /* The blue background reaches only 65% down */
+    background-color: #0b7bff;
+    z-index: 0;
+}
+
+.cb-container {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2; /* Put content above the blue background */
+}
+
+.cb-title {
+    color: white;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 20px 0;
+    letter-spacing: -0.5px;
+}
+
+.cb-toggle-container {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 40px;
+    padding: 4px;
+    margin-bottom: 24px;
+}
+
+.cb-toggle-btn {
+    padding: 10px 40px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.cb-toggle-btn.active {
+    background: white;
+    color: #0b7bff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.cb-toggle-btn:not(.active) {
+    color: white;
+}
+
+.cb-toggle-btn:not(.active):hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Form Container */
+.cb-form-box {
+    background: white;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 10px 30px rgba(0, 50, 150, 0.2);
+    text-align: left;
+}
+
+.cb-input-row {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 5px 0;
+    position: relative;
+}
+
+.cb-input-row.bottom-row {
+    border-bottom: none;
+    padding-top: 10px;
+}
+
+.cb-icon {
+    font-size: 20px;
+    color: #64748b;
+    width: 40px;
+    text-align: center;
+}
+
+.cb-input {
+    flex: 1;
+    border: none;
+    padding: 12px 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    width: 100%;
+    outline: none;
+    background: transparent;
+}
+
+.cb-input::placeholder {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.cb-swap-btn {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0b7bff;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    z-index: 10;
+}
+
+.cb-date-guests {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.cb-half {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.cb-date-input {
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: #64748b;
+    outline: none;
+    width: 100px;
+    background: transparent;
+}
+
+.cb-guest-display {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+}
+
+.cb-search-btn {
+    background: #f97316;
+    color: white;
+    width: 100%;
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.cb-search-btn:hover {
+    background: #ea580c;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .cb-title { font-size: 26px; }
+    .cb-toggle-btn { padding: 8px 25px; font-size: 15px; }
+    .clean-blue-hero { padding: 30px 15px; }
+    .cb-form-box { margin-bottom: 20px; }
+}
+</style>
+
+<!-- Clean Blue Hero Section -->
+<section class="clean-blue-hero">
+    <div class="cb-container">
         
-        <!-- Left Side: Search Interface -->
-        <div class="kayak-search-col">
-            <h1 class="kayak-headline">
-                One Search. All Travel<span class="orange-dot">.</span>
-            </h1>
-            <p class="kayak-subheadline">Compare 500+ airlines & 2M+ properties. Transparent pricing. Smart AI filtering.</p>
+        <h1 class="cb-title">Search cheap flight tickets</h1>
 
-            <!-- Services Tabs -->
-            <div class="kayak-tabs">
-                <a href="index.php" class="kayak-tab active">
-                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2"/></svg>
-                    Flights
-                </a>
-                <!-- <a href="hotels.php" class="kayak-tab">
-                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z" stroke="currentColor" stroke-width="2"/></svg>
-                    Stays
-                </a> -->
-                <a href="cars.php" class="kayak-tab">
-                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><rect x="1" y="3" width="15" height="13" stroke="currentColor" stroke-width="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" stroke="currentColor" stroke-width="2"/><circle cx="5.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
-                    Cars
-                </a>
-                <a href="tours.php" class="kayak-tab">
-                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="currentColor" stroke-width="2"/></svg>
-                    Tours
-                </a>
-            </div>
-
-            <!-- Trip Type Selector -->
-            <div class="k-trip-type">
-                <select id="trip-type" class="k-select-mini">
-                    <option value="return">Return</option>
-                    <option value="oneway">One-way</option>
-                </select>
-            </div>
-
-            <!-- Search Form -->
-            <div class="kayak-search-bar" id="flight-search-bar">
-                <div class="k-input-group location-group k-from-group">
-                    <div class="k-pill-container" id="origin-pills">
-                        <!-- Pills will be injected here -->
-                    </div>
-                    <input type="text" placeholder="From?" class="k-input" id="origin-input" autocomplete="off">
-                    <button class="k-swap-btn" onclick="swapLocations()" title="Swap">⇄</button>
-                    <div class="autocomplete-dropdown" id="origin-results"></div>
-                </div>
-
-                <div class="k-input-group location-group">
-                    <div class="k-pill-container" id="destination-pills">
-                        <!-- Pills will be injected here -->
-                    </div>
-                    <input type="text" placeholder="To?" class="k-input" id="destination-input" autocomplete="off">
-                    <div class="autocomplete-dropdown" id="destination-results"></div>
-                </div>
-
-                <div class="k-divider"></div>
-
-                <div class="k-input-group date-group">
-                    <input type="date" class="k-date-input" id="depart-date" value="<?php echo date('Y-m-d'); ?>">
-                    <span class="k-date-sep">–</span>
-                    <input type="date" class="k-date-input" id="return-date" value="<?php echo date('Y-m-d', strtotime('+7 days')); ?>">
-                </div>
-
-                <div class="k-divider"></div>
-
-                <div class="k-input-group guests-group">
-                    <div class="guests-display k-dropdown-trigger" onclick="toggleDropdown('flight-guests-dd')">
-                        <span id="flight-guests-text">1 adult, Economy</span>
-                    </div>
-                    <!-- Guests Dropdown -->
-                    <div class="k-dropdown" id="flight-guests-dd">
-                        <div class="k-dd-row">
-                            <span>Adults</span>
-                            <div class="k-counter">
-                                <button onclick="updateCount('f-adults',-1)">−</button>
-                                <span id="f-adults">1</span>
-                                <button onclick="updateCount('f-adults',1)">+</button>
-                            </div>
-                        </div>
-                        <div class="k-dd-row">
-                            <span>Children</span>
-                            <div class="k-counter">
-                                <button onclick="updateCount('f-children',-1)">−</button>
-                                <span id="f-children">0</span>
-                                <button onclick="updateCount('f-children',1)">+</button>
-                            </div>
-                        </div>
-                        <div class="k-dd-row">
-                            <span>Class</span>
-                            <select id="f-class" class="k-select-mini" onchange="updateFlightText()">
-                                <option>Economy</option>
-                                <option>Premium Economy</option>
-                                <option>Business</option>
-                                <option>First</option>
-                            </select>
-                        </div>
-                        <div class="k-dd-done">
-                            <button class="k-btn-done" onclick="toggleDropdown('flight-guests-dd')">Done</button>
-                        </div>
-                    </div>
-                </div>
-
-                <button class="k-search-btn" id="search-flights-btn">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                </button>
-            </div>
-
-
+        <div class="cb-toggle-container">
+            <a href="index.php" class="cb-toggle-btn active">Flights</a>
+            <a href="hotels.php" class="cb-toggle-btn">Hotels</a>
         </div>
 
-        <!-- Right Side: Image Collage -->
-        <div class="kayak-visual-col">
-            <div class="collage-grid">
-                <div class="collage-item large">
-                    <img src="assets/images/affiliate/Europe.jpg" alt="Europe Travel">
+        <div class="cb-form-box" id="flight-search-bar">
+            <!-- Origin -->
+            <div class="cb-input-row">
+                <div class="cb-icon">🔍</div>
+                <div style="flex:1; position:relative;">
+                    <div id="origin-pills" style="position:absolute; top:12px; left:10px; z-index:5;"></div>
+                    <input type="text" class="cb-input" id="origin-input" placeholder="Bengaluru" autocomplete="off" style="padding-left:10px; position:relative; z-index:1;">
+                    <div class="autocomplete-dropdown" id="origin-results" style="left:0; top:100%; width:100%;"></div>
                 </div>
-                <div class="collage-item small-top">
-                    <img src="assets/images/affiliate/Asia.jpg" alt="Travel Deals">
-                </div>
-                <div class="collage-item small-bottom">
-                    <img src="assets/images/affiliate/Hiking & Trekking.jpg" alt="Adventure">
+                <button class="cb-swap-btn" onclick="swapLocations()">⇅</button>
+            </div>
+
+            <!-- Destination -->
+            <div class="cb-input-row">
+                <div class="cb-icon" style="opacity:0;">🔍</div> <!-- Spacer -->
+                <div style="flex:1; position:relative;">
+                    <div id="destination-pills" style="position:absolute; top:12px; left:10px; z-index:5;"></div>
+                    <input type="text" class="cb-input" id="destination-input" placeholder="To" autocomplete="off" style="padding-left:10px; position:relative; z-index:1;">
+                    <div class="autocomplete-dropdown" id="destination-results" style="left:0; top:100%; width:100%;"></div>
                 </div>
             </div>
+
+            <!-- Dates and Guests -->
+            <div class="cb-input-row bottom-row">
+                <div class="cb-date-guests">
+                    <!-- Date Pickers -->
+                    <div class="cb-half" style="border-right: 1px solid #e2e8f0;">
+                        <div class="cb-icon" style="font-size:16px;">📅</div>
+                        <div style="display:flex; align-items:center;">
+                            <input type="date" class="cb-date-input" id="depart-date" value="<?php echo date('Y-m-d'); ?>" style="color:#0f172a; margin-right:5px;">
+                            <span style="color:#cbd5e1; margin:0 5px;">-</span>
+                            <input type="date" class="cb-date-input" id="return-date" value="<?php echo date('Y-m-d', strtotime('+7 days')); ?>">
+                        </div>
+                    </div>
+
+                    <!-- Guests -->
+                    <div class="cb-half" style="padding-left: 10px; position:relative;">
+                        <div class="cb-icon" style="font-size:16px; width:30px;">👤</div>
+                        <div class="cb-guest-display guests-display" onclick="toggleDropdown('flight-guests-dd')">
+                            <span id="flight-guests-text">1, economy</span>
+                        </div>
+
+                        <!-- Dropdown (Hidden initially, identical logic to before) -->
+                        <div class="k-dropdown" id="flight-guests-dd" style="top:45px; right:0; left:auto; width:260px; z-index:50;">
+                            <div class="k-dd-row">
+                                <span>Adults</span>
+                                <div class="k-counter">
+                                    <button onclick="updateCount('f-adults',-1)">−</button>
+                                    <span id="f-adults">1</span>
+                                    <button onclick="updateCount('f-adults',1)">+</button>
+                                </div>
+                            </div>
+                            <div class="k-dd-row">
+                                <span>Children</span>
+                                <div class="k-counter">
+                                    <button onclick="updateCount('f-children',-1)">−</button>
+                                    <span id="f-children">0</span>
+                                    <button onclick="updateCount('f-children',1)">+</button>
+                                </div>
+                            </div>
+                            <div class="k-dd-row">
+                                <span>Class</span>
+                                <select id="f-class" class="k-select-mini" onchange="updateFlightText()" style="padding:4px 8px; border-radius:4px; border:1px solid #ccc;">
+                                    <option value="economy">Economy</option>
+                                    <option value="premium">Premium</option>
+                                    <option value="business">Business</option>
+                                    <option value="first">First</option>
+                                </select>
+                            </div>
+                            <div class="k-dd-done">
+                                <button class="k-btn-done" style="background:#0b7bff; color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer;" onclick="toggleDropdown('flight-guests-dd')">Done</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wide Orange Search Button -->
+            <button class="cb-search-btn" id="search-flights-btn">Search flights</button>
         </div>
 
     </div>
