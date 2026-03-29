@@ -80,3 +80,37 @@ define('SEO_SECONDARY_KEYWORDS', [
 
 // Combined fallback for meta keywords tag
 define('SEO_KEYWORDS', implode(', ', array_merge(SEO_PRIMARY_KEYWORDS, SEO_SECONDARY_KEYWORDS)));
+
+// ============================================================
+// Database Connection
+// ============================================================
+function getDbConnection() {
+    static $pdo = null;
+    if ($pdo === null) {
+        $host = env('DB_HOST', '127.0.0.1');
+        $port = env('DB_PORT', '3306');
+        $db   = env('DB_NAME', 'bhuraro_travel');
+        $user = env('DB_USER', 'root');
+        $pass = env('DB_PASS', '');
+
+        $dsn = "mysql:host=$host;port=$port;charset=utf8mb4";
+        
+        try {
+            // Connect to MySQL server first
+            $pdo = new PDO($dsn, $user, $pass, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+            ]);
+
+            // Ensure database exists, create if not
+            $pdo->exec("CREATE DATABASE IF NOT EXISTS `$db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            // Select the database
+            $pdo->exec("USE `$db`");
+            
+        } catch (\PDOException $e) {
+            die("Database connection failed: " . $e->getMessage());
+        }
+    }
+    return $pdo;
+}

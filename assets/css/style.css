@@ -4230,4 +4230,23 @@ button {
 .k-input-group .k-input::placeholder {
     color: #888;
     opacity: 1;
-}
+}/ *   U p d a t e   f r o m   U s e r   F e e d b a c k   * / 
+ . h e a d e r   . c o n t a i n e r   { 
+         m a x - w i d t h :   1 2 8 0 p x   ! i m p o r t a n t ; 
+ } 
+ . h e a d e r - n a v   {   g a p :   1 6 p x ;   } 
+ 
+ @ m e d i a   ( m a x - w i d t h :   9 0 0 p x )   { 
+         . k a y a k - h e r o   { 
+                 m i n - h e i g h t :   c a l c ( 1 0 0 v h   -   6 0 p x ) ; 
+                 d i s p l a y :   f l e x ; 
+                 f l e x - d i r e c t i o n :   c o l u m n ; 
+                 j u s t i f y - c o n t e n t :   c e n t e r ; 
+                 p a d d i n g - t o p :   1 0 p x   ! i m p o r t a n t ; 
+                 p a d d i n g - b o t t o m :   1 0 p x   ! i m p o r t a n t ; 
+         } 
+         . k a y a k - h e r o - g r i d   { 
+                 m a r g i n - t o p :   0   ! i m p o r t a n t ; 
+         } 
+ }  
+ 

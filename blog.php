@@ -6,20 +6,57 @@
  *      best destinations to visit, backpacking travel guide, solo travel tips,
  *      travel itinerary planner, Bali honeymoon packages, luxury tour packages
  */
-$pageTitle       = 'Travel Blog & Guides — Bhuraro';
-$metaDescription = 'Discover Bhuraro\'s travel blog: expert destination guides, travel itineraries, budget travel tips, adventure tours, solo travel tips and real travel stories to inspire your next cheap flight booking or holiday package.';
-$metaKeywords    = 'travel blog, travel guides, travel stories, adventure tours, budget travel tips, solo travel tips, backpacking travel guide, best destinations to visit, travel itinerary planner, cheap flights, hotel deals, holiday packages, tour packages, Bali honeymoon packages, luxury tour packages, online travel booking, travel agency';
+$pageTitle = 'Travel Blog & Guides — Bhuraro';
+$metaDescription = 'Explore expert travel guides, budget tips, and curated itineraries. Follow Bhuraro\'s travel blog to discover the world’s best destinations on a budget.';
+$metaKeywords = 'travel blog, budget travel tips, travel guides, best destinations to visit, travel itinerary planner';
 
-$blogFile = __DIR__ . '/data/blog_posts.json';
-$posts    = [];
+require_once __DIR__ . '/includes/header.php';
 
-if (file_exists($blogFile)) {
-    $json    = file_get_contents($blogFile);
-    $decoded = json_decode($json, true);
-    if (is_array($decoded)) {
-        $posts = $decoded;
+// Prepare Array for All Posts
+$all_posts = [];
+
+// 1. Fetch from the new XAMPP MySQL Database
+try {
+    $db = getDbConnection();
+    // Ensure table exists just in case
+    $db->exec("CREATE TABLE IF NOT EXISTS blogs ( id INT AUTO_INCREMENT PRIMARY KEY, slug VARCHAR(255) NOT NULL, title VARCHAR(255) NOT NULL, type VARCHAR(50) DEFAULT 'article', destination VARCHAR(100), author VARCHAR(100), read_time VARCHAR(50), excerpt TEXT, content LONGTEXT, image VARCHAR(255), keywords VARCHAR(255), published_at DATE NOT NULL ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
+    
+    $stmt = $db->query("SELECT * FROM blogs ORDER BY published_at DESC");
+    $db_posts = $stmt->fetchAll();
+    
+    foreach($db_posts as $post) {
+        $post['keywords'] = explode(',', $post['keywords']);
+        $all_posts[] = $post;
+    }
+} catch (Exception $e) { /* Fail silently if DB not yet init or no entries */ }
+
+// 2. Load Legacy JSON files (preserving existing content)
+$jsonFiles = ['data/blog_posts.json', 'data/user_stories.json'];
+foreach ($jsonFiles as $file) {
+    if (file_exists($file)) {
+        $json_data = json_decode(file_get_contents($file), true);
+        if (is_array($json_data)) {
+            $all_posts = array_merge($all_posts, $json_data);
+        }
     }
 }
+
+// Ensure published_at exists fallback and Sort by Date Descending
+usort($all_posts, function($a, $b) {
+    $dateA = strtotime($a['published_at'] ?? '2026-01-01');
+    $dateB = strtotime($b['published_at'] ?? '2026-01-01');
+    return $dateB - $dateA;
+});
+
+// Pagination Setup
+$page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int)$_GET['page'] : 1;
+$limit = 9; // Display 9 posts per page via a 3-column css grid
+$total_posts = count($all_posts);
+$total_pages = ceil($total_posts / $limit);
+$offset = ($page - 1) * $limit;
+
+// Slice the array for the current page
+$posts = array_slice($all_posts, $offset, $limit);
 
 // Fallback single post
 if (!$posts) {
