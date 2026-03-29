@@ -230,3 +230,30 @@
         z-index: 10000;
     }
 }
+
+/* Quick Replies */
+.chat-quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.chat-qr-btn {
+    text-decoration: none;
+    background: #e0f2fe; /* Light blue */
+    padding: 8px 12px;
+    border-radius: 16px;
+    border: 1px solid #00BCD4;
+    color: #0369a1; /* Dark blue text */
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.chat-qr-btn:hover {
+    background: #00BCD4;
+    color: white;
+}

@@ -18,6 +18,15 @@ document.addEventListener('DOMContentLoaded', () => {
             chatInput.focus();
             if (chatMessages.children.length === 0) {
                 addMessage('bot', 'Hello! How can I help you with your holiday plans today? ✈️');
+                addMessage('bot', `
+                    <div class="chat-quick-replies">
+                        <button class="chat-qr-btn" data-link="index.php">🛫 Find Flights</button>
+                        <button class="chat-qr-btn" data-link="hotels.php">🏨 Book Hotels</button>
+                        <button class="chat-qr-btn" data-link="cars.php">🚗 Rent a Car</button>
+                        <button class="chat-qr-btn" data-link="tours.php">🏝️ Tour Packages</button>
+                        <button class="chat-qr-btn" data-link="blog.php">📖 Travel Articles</button>
+                    </div>
+                `);
             }
             scrollChat();
         }
@@ -72,14 +81,11 @@ document.addEventListener('DOMContentLoaded', () => {
         msgDiv.className = `message message-${type}`;
 
         if (type === 'bot') {
-            // Escape HTML and then linkify URLs for the bot
-            const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-            const linkified = escaped.replace(/(https?:\/\/[^\s]+|[\w-]+\.php[^\s]*)/g, (url) => {
-                const label = url.includes('.php') ? url.split('?')[0] : url;
-                return `<a href="${url}" ${url.startsWith('http') ? 'target="_blank"' : ''}>${label}</a>`;
-            });
-            msgDiv.innerHTML = linkified;
+            // The bot now sends clean, formatting-safe HTML (buttons, links).
+            // We directly assign it to innerHTML to render the elements properly.
+            msgDiv.innerHTML = text;
         } else {
+            // User input requires textContent to prevent XSS.
             msgDiv.textContent = text;
         }
 
@@ -99,4 +105,31 @@ document.addEventListener('DOMContentLoaded', () => {
     function scrollChat() {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
+
+    // Handle Quick Reply Clicks
+    chatMessages.addEventListener('click', (e) => {
+        if (e.target.classList.contains('chat-qr-btn')) {
+            const title = e.target.textContent;
+            const link = e.target.getAttribute('data-link');
+            
+            // Fade out the buttons so they aren't spammed repeatedly
+            const parent = e.target.closest('.chat-quick-replies');
+            if (parent) {
+                parent.style.pointerEvents = 'none';
+                parent.style.opacity = '0.6';
+                parent.style.transition = 'opacity 0.3s';
+            }
+
+            // Simulate user sending message
+            addMessage('user', `I am looking for ${title}`);
+
+            // Simulate bot response
+            const typingIndicator = addTypingIndicator();
+            setTimeout(() => {
+                typingIndicator.remove();
+                addMessage('bot', `Okay! You can click right here to get it: <br><br> <a href="${link}" style="display:inline-block; background:#00BCD4; color:white; padding:8px 16px; border-radius:8px; text-decoration:none; font-weight:600;">Go to ${title} ↗</a> <br><br> Thank you!`);
+            }, 700);
+        }
+    });
+
 });
