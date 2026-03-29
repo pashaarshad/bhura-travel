@@ -1,10 +1,68 @@
 <?php
-$pageTitle = 'Blog Admin Panel - Bhuraro';
+session_start();
+$pageTitle = 'Admin Dashboard - Bhuraro';
 $metaRobots = 'noindex,nofollow';
 require_once __DIR__ . '/includes/header.php';
 
-// Initialize Database Connection and Table securely
+// Handle Login
+$login_error = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login_submit'])) {
+    if (strtolower($_POST['username']) === 'raj' && $_POST['password'] === 'raj@555') {
+        $_SESSION['admin_logged_in'] = true;
+    } else {
+        $login_error = 'Invalid Username or Password!';
+    }
+}
+
+// Handle Logout
+if (isset($_GET['logout'])) {
+    session_destroy();
+    header("Location: admin_blog.php");
+    exit;
+}
+
+// ---------------------------------------------------------
+// IF NOT LOGGED IN: SHOW LOGIN PAGE
+// ---------------------------------------------------------
+if (empty($_SESSION['admin_logged_in'])):
+?>
+<main style="background:linear-gradient(135deg, #f8fafc, #e2e8f0); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; font-family:'Inter', sans-serif;">
+    <div style="background:white; padding:50px 40px; border-radius:24px; box-shadow:0 20px 40px rgba(10, 25, 47, 0.08); width:100%; max-width:420px; text-align:center; border:1px solid #f1f5f9;">
+        <div style="width:70px; height:70px; background:linear-gradient(135deg, #0A192F, #112B50); border-radius:18px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px auto; font-size:32px; box-shadow:0 10px 20px rgba(10, 25, 47, 0.15);">🔒</div>
+        <h1 style="color:#0A192F; font-size:28px; font-weight:800; margin:0 0 8px 0;">Admin Portal</h1>
+        <p style="color:#64748b; font-size:15px; margin:0 0 30px 0;">Sign in to access the Bhuraro dashboard.</p>
+        
+        <?php if($login_error): ?>
+            <div style="background:#fef2f2; color:#b91c1c; padding:14px; border-radius:12px; margin-bottom:25px; font-weight:600; font-size:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
+                ⚠️ <?php echo $login_error; ?>
+            </div>
+        <?php endif; ?>
+
+        <form method="POST" action="admin_blog.php" style="display:flex; flex-direction:column; gap:20px;">
+            <div style="text-align:left;">
+                <label style="display:block; font-size:14px; font-weight:600; color:#334155; margin-bottom:8px;">Username</label>
+                <input type="text" name="username" placeholder="e.g. Raj" required style="width:100%; padding:15px 18px; border:1px solid #cbd5e1; border-radius:12px; font-size:15px; background:#f8fafc; transition:all 0.2s; outline:none;" onfocus="this.style.borderColor='#0ea5e9'; this.style.background='white'; this.style.boxShadow='0 0 0 3px rgba(14, 165, 233, 0.15)';" onblur="this.style.borderColor='#cbd5e1'; this.style.background='#f8fafc'; this.style.boxShadow='none';">
+            </div>
+            
+            <div style="text-align:left;">
+                <label style="display:block; font-size:14px; font-weight:600; color:#334155; margin-bottom:8px;">Secure Password</label>
+                <input type="password" name="password" placeholder="••••••••" required style="width:100%; padding:15px 18px; border:1px solid #cbd5e1; border-radius:12px; font-size:15px; background:#f8fafc; transition:all 0.2s; outline:none;" onfocus="this.style.borderColor='#0ea5e9'; this.style.background='white'; this.style.boxShadow='0 0 0 3px rgba(14, 165, 233, 0.15)';" onblur="this.style.borderColor='#cbd5e1'; this.style.background='#f8fafc'; this.style.boxShadow='none';">
+            </div>
+
+            <button type="submit" name="login_submit" style="background:linear-gradient(135deg, #00BCD4, #0ea5e9); color:white; padding:16px; border:none; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; margin-top:10px; box-shadow:0 8px 16px rgba(14, 165, 233, 0.2); transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)';" onmouseout="this.style.transform='none';">Secure Login</button>
+        </form>
+    </div>
+</main>
+<?php require_once __DIR__ . '/includes/footer.php'; exit; endif; ?>
+
+
+<?php
+// ---------------------------------------------------------
+// LOGGED IN SECURE ADMIN PANEL
+// ---------------------------------------------------------
 $db = getDbConnection();
+
+// Create DB if missing
 $db->exec("
 CREATE TABLE IF NOT EXISTS blogs (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -22,10 +80,15 @@ CREATE TABLE IF NOT EXISTS blogs (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
 
+// Fetch DB Counters
+$stmt = $db->query("SELECT COUNT(*) as unique_count FROM blogs");
+$total_blogs = $stmt->fetch()['unique_count'] ?? 0;
+
 $success_msg = '';
 $error_msg = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+// Handle Post Submission
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['publish_post'])) {
     $title = trim($_POST['title'] ?? '');
     $author = trim($_POST['author'] ?? '');
     $type = trim($_POST['type'] ?? 'article');
@@ -37,23 +100,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $slug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $title));
     $published_at = date('Y-m-d');
     
-    // Handle Image Upload
     $image_path = '';
     if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
         $upload_dir = __DIR__ . '/assets/images/blog/';
         if (!is_dir($upload_dir)) mkdir($upload_dir, 0777, true);
-        
         $filename = time() . '_' . basename($_FILES['image']['name']);
-        $target_file = $upload_dir . $filename;
-        
-        if (move_uploaded_file($_FILES['image']['tmp_name'], $target_file)) {
+        if (move_uploaded_file($_FILES['image']['tmp_name'], $upload_dir . $filename)) {
             $image_path = 'assets/images/blog/' . $filename;
         }
     }
-    // Fallback to URL if provided
-    if (!$image_path && !empty($_POST['image_url'])) {
-        $image_path = trim($_POST['image_url']);
-    }
+    if (!$image_path && !empty($_POST['image_url'])) $image_path = trim($_POST['image_url']);
 
     if (empty($title) || empty($content)) {
         $error_msg = 'Title and Content are required fields.';
@@ -62,6 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $db->prepare("INSERT INTO blogs (slug, title, type, destination, author, read_time, excerpt, content, image, keywords, published_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
             $stmt->execute([$slug, $title, $type, $destination, $author, $read_time, $excerpt, $content, $image_path, $keywords, $published_at]);
             $success_msg = 'Blog post successfully created!';
+            $total_blogs++; // Update counter immediately
         } catch (PDOException $e) {
             $error_msg = 'Database error: ' . $e->getMessage();
         }
@@ -69,82 +126,137 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<main class="main-content" style="background:#f4f7f6; padding: 40px 20px; min-height: 80vh;">
-    <div class="container" style="max-width: 800px; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+<main style="background:#f4f7fa; min-height:calc(100vh - 80px); padding: 50px 20px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <div class="container" style="max-width: 1200px; display:flex; gap: 40px; align-items: flex-start;">
         
-        <h1 style="color: #0A192F; font-size: 28px; font-weight: 700; margin-bottom: 24px; border-bottom: 2px solid #00BCD4; padding-bottom: 12px;">Publish New Blog Post</h1>
-        
-        <?php if($success_msg): ?>
-            <div style="background: #e6f7e4; color: #2e7d32; padding: 16px; border-radius: 8px; margin-bottom: 20px; font-weight: 600;">
-                ✓ <?php echo $success_msg; ?>
+        <!-- Premium Sidebar Navigation -->
+        <aside style="width: 280px; background:white; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); overflow:hidden; position:sticky; top:20px;">
+            <div style="background:linear-gradient(135deg, #0A192F, #112B50); color:white; padding:30px 25px; text-align:center;">
+                <div style="width:60px; height:60px; background:rgba(255,255,255,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px auto; font-size:24px;">👑</div>
+                <h3 style="margin:0; font-size:20px; font-weight:700;">Raj</h3>
+                <p style="margin:5px 0 0 0; font-size:13px; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; font-weight:600;">Super Admin</p>
             </div>
-        <?php endif; ?>
+            <ul style="list-style:none; margin:0; padding:15px 0;">
+                <li><a href="#" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#475569; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span style="font-size:18px;">📊</span> Dashboard Overview</a></li>
+                <li style="position:relative;"><a href="#" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#0A192F; text-decoration:none; font-weight:700; font-size:15px; background:#f0f9ff;"><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><span style="font-size:18px;">✍️</span> Publish Article</a></li>
+                <li><a href="#" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#94a3b8; text-decoration:none; font-weight:600; font-size:15px; cursor:not-allowed;"><span style="font-size:18px;">📚</span> Manage (Soon)</a></li>
+                <li style="margin-top:20px; padding-top:20px; border-top:1px solid #f1f5f9;"><a href="?logout=1" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#ef4444; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span style="font-size:18px;">🚪</span> Secure Logout</a></li>
+            </ul>
+        </aside>
 
-        <?php if($error_msg): ?>
-            <div style="background: #ffebee; color: #c62828; padding: 16px; border-radius: 8px; margin-bottom: 20px; font-weight: 600;">
-                ✗ <?php echo $error_msg; ?>
-            </div>
-        <?php endif; ?>
-
-        <form method="POST" action="admin_blog.php" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+        <!-- Main Workspace -->
+        <div style="flex:1;">
             
-            <div style="display:flex; gap: 20px; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 250px;">
-                    <label style="display:block; font-weight:600; color:#4a5568; margin-bottom:8px;">Post Title *</label>
-                    <input type="text" name="title" required style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px;">
+            <!-- Sleek KPI Dashboard -->
+            <div style="display:flex; gap:25px; margin-bottom:40px;">
+                <div style="flex:1; background:white; padding:30px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); display:flex; align-items:center; justify-content:space-between; border: 1px solid #f1f5f9;">
+                    <div>
+                        <h4 style="margin:0 0 8px 0; font-size:13px; color:#64748b; text-transform:uppercase; letter-spacing:1px; font-weight:700;">Total Published</h4>
+                        <div style="display:flex; align-items:baseline; gap:8px;">
+                            <span style="font-size:42px; font-weight:800; color:#0A192F; line-height:1;"><?php echo $total_blogs; ?></span>
+                            <span style="font-size:14px; font-weight:600; color:#10b981;">Live Posts ✨</span>
+                        </div>
+                    </div>
+                    <div style="width:54px; height:54px; background:#e0f2fe; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#0ea5e9; font-size:24px;">📈</div>
                 </div>
-                <div style="flex: 0.5; min-width: 200px;">
-                    <label style="display:block; font-weight:600; color:#4a5568; margin-bottom:8px;">Author Name</label>
-                    <input type="text" name="author" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px;">
-                </div>
-            </div>
-
-            <div style="display:flex; gap: 20px; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 200px;">
-                    <label style="display:block; font-weight:600; color:#4a5568; margin-bottom:8px;">Category / Type</label>
-                    <select name="type" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; background: white;">
-                        <option value="article">Article</option>
-                        <option value="guide">Guide</option>
-                        <option value="itinerary">Itinerary</option>
-                        <option value="story">Travel Story</option>
-                    </select>
-                </div>
-                <div style="flex: 1; min-width: 200px;">
-                    <label style="display:block; font-weight:600; color:#4a5568; margin-bottom:8px;">Destination Tag</label>
-                    <input type="text" name="destination" placeholder="e.g. Thailand, Europe..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px;">
+                
+                <div style="flex:1; background:white; padding:30px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); display:flex; align-items:center; justify-content:space-between; border: 1px solid #f1f5f9;">
+                    <div>
+                        <h4 style="margin:0 0 8px 0; font-size:13px; color:#64748b; text-transform:uppercase; letter-spacing:1px; font-weight:700;">System Status</h4>
+                        <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+                            <div style="width:12px; height:12px; background:#10b981; border-radius:50%; box-shadow:0 0 10px rgba(16, 185, 129, 0.5);"></div>
+                            <span style="font-size:20px; font-weight:700; color:#0A192F;">Secured & Active</span>
+                        </div>
+                    </div>
+                    <div style="width:54px; height:54px; background:#f0fdf4; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#10b981; font-size:24px;">🛡️</div>
                 </div>
             </div>
 
-            <div style="display:flex; gap: 20px; flex-wrap: wrap;">
-                <div style="flex: 1;">
-                    <label style="display:block; font-weight:600; color:#4a5568; margin-bottom:8px;">Upload Cover Image</label>
-                    <input type="file" name="image" accept="image/*" style="width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #f8fafc;">
+            <!-- Premium Publish Form -->
+            <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+                    <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">Compose New Article</h2>
+                    <p style="color:#64748b; margin:0; font-size:15px;">Fill in the details below to instantly publish a post to the live database.</p>
                 </div>
-                <div style="flex: 1;">
-                    <label style="display:block; font-weight:600; color:#4a5568; margin-bottom:8px;">Or Image URL</label>
-                    <input type="url" name="image_url" placeholder="https://" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px;">
-                </div>
-            </div>
+                
+                <?php if($success_msg): ?>
+                    <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600; display:flex; align-items:center; gap:12px;">
+                        <span style="font-size:20px;">✅</span> <?php echo $success_msg; ?>
+                    </div>
+                <?php endif; ?>
 
-            <div>
-                <label style="display:block; font-weight:600; color:#4a5568; margin-bottom:8px;">SEO Keywords (comma separated)</label>
-                <input type="text" name="keywords" placeholder="cheap flights, hotel deals, etc." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px;">
-            </div>
+                <?php if($error_msg): ?>
+                    <div style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600; display:flex; align-items:center; gap:12px;">
+                        <span style="font-size:20px;">⚠️</span> <?php echo $error_msg; ?>
+                    </div>
+                <?php endif; ?>
 
-            <div>
-                <label style="display:block; font-weight:600; color:#4a5568; margin-bottom:8px;">Short Excerpt (shows on cards)</label>
-                <textarea name="excerpt" rows="2" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; resize: vertical;"></textarea>
-            </div>
+                <style>
+                    .admin-input { width:100%; padding:14px 18px; border:1px solid #cbd5e1; border-radius:10px; font-size:15px; transition:all 0.2s; background:#f8fafc; font-family:inherit; }
+                    .admin-input:focus { outline:none; border-color:#0ea5e9; background:white; box-shadow:0 0 0 3px rgba(14, 165, 233, 0.15); }
+                    .admin-label { display:block; font-weight:600; color:#334155; margin-bottom:10px; font-size:14px; }
+                    .admin-row { display:flex; gap:25px; margin-bottom:25px; flex-wrap:wrap; }
+                    .admin-col { flex:1; min-width:250px; }
+                </style>
 
-            <div>
-                <label style="display:block; font-weight:600; color:#4a5568; margin-bottom:8px;">Full Content Body *</label>
-                <textarea name="content" required rows="10" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; resize: vertical;"></textarea>
-            </div>
+                <form method="POST" action="admin_blog.php" enctype="multipart/form-data">
+                    <div class="admin-row">
+                        <div class="admin-col" style="flex:2;">
+                            <label class="admin-label">Post Title <span style="color:#ef4444;">*</span></label>
+                            <input type="text" name="title" class="admin-input" required placeholder="Enter a compelling headline...">
+                        </div>
+                        <div class="admin-col" style="flex:1;">
+                            <label class="admin-label">Author Name</label>
+                            <input type="text" name="author" class="admin-input" value="Raj">
+                        </div>
+                    </div>
 
-            <button type="submit" style="background:#f44b2a; color:white; padding:16px 24px; border:none; border-radius:8px; font-size:16px; font-weight:700; cursor:pointer; margin-top:10px; transition: background 0.3s;">
-                Publish Blog Post
-            </button>
-        </form>
+                    <div class="admin-row">
+                        <div class="admin-col">
+                            <label class="admin-label">Category</label>
+                            <select name="type" class="admin-input" style="appearance:none; cursor:pointer;">
+                                <option value="article">Article 📄</option>
+                                <option value="guide">Destination Guide 🗺️</option>
+                                <option value="itinerary">Travel Itinerary 🗓️</option>
+                                <option value="story">Personal Story 🎒</option>
+                            </select>
+                        </div>
+                        <div class="admin-col">
+                            <label class="admin-label">Destination Tag</label>
+                            <input type="text" name="destination" class="admin-input" placeholder="e.g. Bali, Indonesia">
+                        </div>
+                    </div>
+
+                    <div class="admin-row">
+                        <div class="admin-col">
+                            <label class="admin-label">Upload Cover Image</label>
+                            <input type="file" name="image" accept="image/*" class="admin-input" style="padding:11px 15px;">
+                        </div>
+                        <div class="admin-col">
+                            <label class="admin-label">Or paste Image URL</label>
+                            <input type="url" name="image_url" class="admin-input" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:25px;">
+                        <label class="admin-label">Short Excerpt Summary</label>
+                        <textarea name="excerpt" class="admin-input" rows="2" placeholder="A short 1-2 sentence hook for the blog card preview..."></textarea>
+                    </div>
+
+                    <div style="margin-bottom:30px;">
+                        <label class="admin-label">Full Article Content <span style="color:#ef4444;">*</span></label>
+                        <textarea name="content" class="admin-input" required rows="12" placeholder="Write your full story here... Use standard HTML tags for bolding or headers if needed."></textarea>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end;">
+                        <button type="submit" name="publish_post" style="background:linear-gradient(135deg, #00BCD4, #0ea5e9); color:white; padding:16px 36px; border:none; border-radius:10px; font-size:16px; font-weight:700; cursor:pointer; box-shadow:0 8px 16px rgba(14, 165, 233, 0.2); transition:transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 12px 20px rgba(14, 165, 233, 0.3)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 8px 16px rgba(14, 165, 233, 0.2)';">
+                            🚀 Publish Automatically
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
     </div>
 </main>
 

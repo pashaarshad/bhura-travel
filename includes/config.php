@@ -87,13 +87,13 @@ define('SEO_KEYWORDS', implode(', ', array_merge(SEO_PRIMARY_KEYWORDS, SEO_SECON
 function getDbConnection() {
     static $pdo = null;
     if ($pdo === null) {
-        $host = env('DB_HOST', '127.0.0.1');
+        $host = env('DB_HOST', 'localhost');
         $port = env('DB_PORT', '3306');
         $db   = env('DB_NAME', 'bhuraro_travel');
         $user = env('DB_USER', 'root');
         $pass = env('DB_PASS', '');
 
-        $dsn = "mysql:host=$host;port=$port;charset=utf8mb4";
+        $dsn = "mysql:host=$host" . ($host !== 'localhost' ? ";port=$port" : "") . ";charset=utf8mb4";
         
         try {
             // Connect to MySQL server first

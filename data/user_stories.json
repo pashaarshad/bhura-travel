@@ -1,62 +1,78 @@
 [
-  {
-    "id": "story-safari-kenya",
-    "name": "Anika Sharma",
-    "destination": "Kenya safari",
-    "trip_type": "Couple",
-    "title": "First Time on an African Safari — A Dream Come True",
-    "story": "We booked our international flights and safari lodge through Bhuraro and everything lined up perfectly. From airport transfers in Nairobi to game drives in the Maasai Mara, the tour operator was professional and our guide seemed to know exactly where to find lions and elephants. The tented camp was luxurious in a raw, beautiful way — falling asleep to hyenas circling outside and waking to birdsong. My favourite moment was watching the sunrise over the savannah while a massive herd of wildebeest crossed the river in front of our jeep. This adventure tour was the best travel decision we ever made. If you're comparing tour packages for Africa, don't overthink it — just go to the Mara.",
-    "rating": 5,
-    "created_at": "2026-02-15T10:00:00+00:00"
-  },
-  {
-    "id": "story-aurora-iceland",
-    "name": "Liam O'Brien",
-    "destination": "Iceland",
-    "trip_type": "Couple",
-    "title": "Chasing the Northern Lights — We Actually Found Them",
-    "story": "Using the flight comparison on Bhuraro we found surprisingly cheap flights to Reykjavik from London — under £180 return in February. We rented a car at the airport and followed the Ring Road, soaking in hot springs and stopping at waterfalls whenever we saw a parking bay. Seljalandsfoss at sunset, inside the waterfall — no tour package in the world can replicate that feeling of standing behind a curtain of falling water as the light turns gold. On the third night the sky exploded with green and purple aurora above our guesthouse in Vík. It felt like the whole trip revolved around that one perfect moment. Hotel deals in Iceland are not cheap, but compare a few weeks out and you'll be surprised. Northern Iceland in January–February is genuinely magical.",
-    "rating": 5,
-    "created_at": "2026-01-05T18:30:00+00:00"
-  },
-  {
-    "id": "story-japan-ryokan",
-    "name": "Priya Subramanian",
-    "destination": "Japan — Tokyo to Kyoto",
-    "trip_type": "Solo",
-    "title": "11 Days Alone in Japan Changed Me Completely",
-    "story": "I was terrified to travel solo internationally for the first time. Japan turned out to be the perfect solo travel destination because it is simultaneously the most orderly and the most surprising country I've ever visited. I booked cheap flights from Bengaluru via Singapore — under ₹35,000 return if you look 8 weeks out using a good travel booking site. The ryokan experience in Kyoto was transformative — sleeping on a futon, wearing a yukata and eating a 12-course kaiseki dinner alone while the bamboo forest swayed outside. The solo travel tips in Bhuraro's blog helped me plan my JR Pass and bullet train route. Nothing was chaotic. Everything was beautiful. The cherry blossoms in Maruyama Park at 6 AM with only a handful of other visitors — that's a memory I'll carry for the rest of my life.",
-    "rating": 5,
-    "created_at": "2026-03-10T06:15:00+00:00"
-  },
-  {
-    "id": "story-peru-macchu-picchu",
-    "name": "Diego Hernandez",
-    "destination": "Peru — Cusco & Machu Picchu",
-    "trip_type": "Group",
-    "title": "The Inca Trail: Four Days That Rewired My Brain",
-    "story": "Our group of six friends booked the Inca Trail through an adventure tour operator — four days trekking at altitude through cloud forest and Andean passes to arrive at Machu Picchu through the Sun Gate at dawn. Permits sell out months in advance, so book early. International flights from India to Lima are expensive (₹75,000–₹95,000 return) but the experience is priceless. We compared holiday packages that bundled Lima city stay, Sacred Valley tour, Inca Trail and Cusco culinary experience — better value than booking separately. Altitude sickness was real — we spent two nights in Cusco acclimatising before the trail. The moment we stepped through the Sun Gate and saw the citadel materialise through morning mist is something no photo can prepare you for. Every single step of the climb was worth it.",
-    "rating": 5,
-    "created_at": "2026-02-28T14:00:00+00:00"
-  },
-  {
-    "id": "story-greece-island",
-    "name": "Meera Pillai",
-    "destination": "Greece — Santorini & Crete",
-    "trip_type": "Couple",
-    "title": "Santorini on a Budget — We Made It Work",
-    "story": "Everyone said Santorini was too expensive for us. We proved them wrong. The secret is to skip the flagship hotel deals on the caldera edge and instead book a private room in Firostefani or Imerovigli — 10 minutes' walk from Oia, half the price, same view at sunset. We found cheap flights via Athens from Delhi using Bhuraro's flight comparison — ₹42,000 return per person in May (shoulder season). Athens to Santorini is a quick 45-minute domestic flight or a scenic 8-hour ferry. We spent 4 days in Santorini (hired ATVs, not quad bikes — cheaper and easier to park), then a 4-day fast ferry to Crete. Crete's beaches, gorges and food scene are genuinely underrated. Balos Lagoon looked like a postcard. The lamb slow-cooked in a clay pot in a village taverna in Rethymno was the best meal of the year. Total cost for 10 days including flights from Delhi — ₹1.1 lakh per person. Not cheap, but absolutely worth it.",
-    "rating": 4,
-    "created_at": "2026-01-20T09:30:00+00:00"
-  },
-  {
-    "id": "story-morocco-medina",
-    "name": "Arjun Reddy",
-    "destination": "Morocco — Marrakech & Sahara",
-    "trip_type": "Solo",
-    "title": "Lost in Marrakech — And That Was the Best Part",
-    "story": "Morocco was never on my travel radar until I saw the fares on Bhuraro — international flights from Mumbai to Casablanca via Istanbul were under ₹30,000 return during a random Tuesday search in January. I booked them impulsively. Best decision ever. Marrakech's Djemaa el-Fna square at night is a multi-sensory overload — storytellers, snake charmers, all the tagine you can eat. The medina's alleys genuinely swallow you whole. I got lost 15 times in two days and loved every second. The budget travel tip that saved me most: street food from market stalls inside the souks instead of the tourist restaurants facing the square. Same food, one-fifth the price. The highlight was the 3-day group adventure tour to the Sahara — camel trek at sunset, sleeping in a desert camp under visible moons and stars. My phone camera could not do it justice. Travel insurance was essential — the camel did bite another tourist on day two.",
-    "rating": 5,
-    "created_at": "2026-03-05T20:00:00+00:00"
-  }
+    {
+        "id": "story-safari-kenya",
+        "name": "Anika Sharma",
+        "destination": "Kenya safari",
+        "trip_type": "Couple",
+        "title": "First Time on an African Safari — A Dream Come True",
+        "story": "We booked our international flights and safari lodge through Bhuraro and everything lined up perfectly. From airport transfers in Nairobi to game drives in the Maasai Mara, the tour operator was professional and our guide seemed to know exactly where to find lions and elephants. The tented camp was luxurious in a raw, beautiful way — falling asleep to hyenas circling outside and waking to birdsong. My favourite moment was watching the sunrise over the savannah while a massive herd of wildebeest crossed the river in front of our jeep. This adventure tour was the best travel decision we ever made. If you're comparing tour packages for Africa, don't overthink it — just go to the Mara.",
+        "rating": 5,
+        "created_at": "2026-02-15T10:00:00+00:00"
+    },
+    {
+        "id": "story-aurora-iceland",
+        "name": "Liam O'Brien",
+        "destination": "Iceland",
+        "trip_type": "Couple",
+        "title": "Chasing the Northern Lights — We Actually Found Them",
+        "story": "Using the flight comparison on Bhuraro we found surprisingly cheap flights to Reykjavik from London — under £180 return in February. We rented a car at the airport and followed the Ring Road, soaking in hot springs and stopping at waterfalls whenever we saw a parking bay. Seljalandsfoss at sunset, inside the waterfall — no tour package in the world can replicate that feeling of standing behind a curtain of falling water as the light turns gold. On the third night the sky exploded with green and purple aurora above our guesthouse in Vík. It felt like the whole trip revolved around that one perfect moment. Hotel deals in Iceland are not cheap, but compare a few weeks out and you'll be surprised. Northern Iceland in January–February is genuinely magical.",
+        "rating": 5,
+        "created_at": "2026-01-05T18:30:00+00:00"
+    },
+    {
+        "id": "story-japan-ryokan",
+        "name": "Priya Subramanian",
+        "destination": "Japan — Tokyo to Kyoto",
+        "trip_type": "Solo",
+        "title": "11 Days Alone in Japan Changed Me Completely",
+        "story": "I was terrified to travel solo internationally for the first time. Japan turned out to be the perfect solo travel destination because it is simultaneously the most orderly and the most surprising country I've ever visited. I booked cheap flights from Bengaluru via Singapore — under ₹35,000 return if you look 8 weeks out using a good travel booking site. The ryokan experience in Kyoto was transformative — sleeping on a futon, wearing a yukata and eating a 12-course kaiseki dinner alone while the bamboo forest swayed outside. The solo travel tips in Bhuraro's blog helped me plan my JR Pass and bullet train route. Nothing was chaotic. Everything was beautiful. The cherry blossoms in Maruyama Park at 6 AM with only a handful of other visitors — that's a memory I'll carry for the rest of my life.",
+        "rating": 5,
+        "created_at": "2026-03-10T06:15:00+00:00"
+    },
+    {
+        "id": "story-peru-macchu-picchu",
+        "name": "Diego Hernandez",
+        "destination": "Peru — Cusco & Machu Picchu",
+        "trip_type": "Group",
+        "title": "The Inca Trail: Four Days That Rewired My Brain",
+        "story": "Our group of six friends booked the Inca Trail through an adventure tour operator — four days trekking at altitude through cloud forest and Andean passes to arrive at Machu Picchu through the Sun Gate at dawn. Permits sell out months in advance, so book early. International flights from India to Lima are expensive (₹75,000–₹95,000 return) but the experience is priceless. We compared holiday packages that bundled Lima city stay, Sacred Valley tour, Inca Trail and Cusco culinary experience — better value than booking separately. Altitude sickness was real — we spent two nights in Cusco acclimatising before the trail. The moment we stepped through the Sun Gate and saw the citadel materialise through morning mist is something no photo can prepare you for. Every single step of the climb was worth it.",
+        "rating": 5,
+        "created_at": "2026-02-28T14:00:00+00:00"
+    },
+    {
+        "id": "story-greece-island",
+        "name": "Meera Pillai",
+        "destination": "Greece — Santorini & Crete",
+        "trip_type": "Couple",
+        "title": "Santorini on a Budget — We Made It Work",
+        "story": "Everyone said Santorini was too expensive for us. We proved them wrong. The secret is to skip the flagship hotel deals on the caldera edge and instead book a private room in Firostefani or Imerovigli — 10 minutes' walk from Oia, half the price, same view at sunset. We found cheap flights via Athens from Delhi using Bhuraro's flight comparison — ₹42,000 return per person in May (shoulder season). Athens to Santorini is a quick 45-minute domestic flight or a scenic 8-hour ferry. We spent 4 days in Santorini (hired ATVs, not quad bikes — cheaper and easier to park), then a 4-day fast ferry to Crete. Crete's beaches, gorges and food scene are genuinely underrated. Balos Lagoon looked like a postcard. The lamb slow-cooked in a clay pot in a village taverna in Rethymno was the best meal of the year. Total cost for 10 days including flights from Delhi — ₹1.1 lakh per person. Not cheap, but absolutely worth it.",
+        "rating": 4,
+        "created_at": "2026-01-20T09:30:00+00:00"
+    },
+    {
+        "id": "story-morocco-medina",
+        "name": "Arjun Reddy",
+        "destination": "Morocco — Marrakech & Sahara",
+        "trip_type": "Solo",
+        "title": "Lost in Marrakech — And That Was the Best Part",
+        "story": "Morocco was never on my travel radar until I saw the fares on Bhuraro — international flights from Mumbai to Casablanca via Istanbul were under ₹30,000 return during a random Tuesday search in January. I booked them impulsively. Best decision ever. Marrakech's Djemaa el-Fna square at night is a multi-sensory overload — storytellers, snake charmers, all the tagine you can eat. The medina's alleys genuinely swallow you whole. I got lost 15 times in two days and loved every second. The budget travel tip that saved me most: street food from market stalls inside the souks instead of the tourist restaurants facing the square. Same food, one-fifth the price. The highlight was the 3-day group adventure tour to the Sahara — camel trek at sunset, sleeping in a desert camp under visible moons and stars. My phone camera could not do it justice. Travel insurance was essential — the camel did bite another tourist on day two.",
+        "rating": 5,
+        "created_at": "2026-03-05T20:00:00+00:00"
+    },
+    {
+        "id": "story-69c97723d801d",
+        "name": "Arshad Pasha",
+        "email": "arshadpashaintern@gmail.com",
+        "destination": "Hyderabad",
+        "trip_type": "Solo",
+        "title": "sad",
+        "story": "sdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sf",
+        "rating": 5,
+        "keywords": [
+            "travel stories",
+            "travel reviews",
+            "hyderabad"
+        ],
+        "created_at": "2026-03-29T21:01:55+02:00"
+    }
 ]

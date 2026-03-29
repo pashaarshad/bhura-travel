@@ -10,7 +10,7 @@ $pageTitle = 'Travel Blog & Guides — Bhuraro';
 $metaDescription = 'Explore expert travel guides, budget tips, and curated itineraries. Follow Bhuraro\'s travel blog to discover the world’s best destinations on a budget.';
 $metaKeywords = 'travel blog, budget travel tips, travel guides, best destinations to visit, travel itinerary planner';
 
-require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/config.php';
 
 // Prepare Array for All Posts
 $all_posts = [];
