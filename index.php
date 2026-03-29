@@ -5,6 +5,111 @@ $metaKeywords = "travel agency, online travel booking, cheap flights, flight com
 include 'includes/header.php';
 ?>
 
+<!-- FORCE MOBILE OVERRIDE (Bypasses Cache) -->
+<style>
+/* --- Structure Matching User Sketch --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* FORCE PREMIUM APP LAYOUT FOR ALL WIDTHS (Bypasses Cache & Media Queries) */
+.kayak-hero {
+    min-height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    padding: 30px 20px !important;
+    background: #FAFAFA !important;
+    animation: fadeIn 0.4s ease-out;
+}
+.kayak-container { display: block !important; padding: 0 !important; }
+.kayak-search-col { width: 100% !important; }
+.kayak-visual-col { display: none !important; }
+
+/* Headline & Sub */
+.kayak-headline { font-size: 26px !important; letter-spacing: -1px !important; margin-bottom: 4px !important; }
+.kayak-subheadline { font-size: 13px !important; margin-bottom: 20px !important; color: #666 !important; }
+
+/* Tabs */
+.kayak-tabs { display: flex !important; gap: 8px !important; margin-bottom: 16px !important; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
+.kayak-tabs::-webkit-scrollbar { display: none; }
+.kayak-tab { flex: 0 0 auto !important; height: 42px !important; min-width: 90px !important; border-radius: 10px !important; background: #fff !important; color: #444 !important; font-size: 13px !important; font-weight: 700 !important; border: 1px solid #e2e8f0 !important; }
+.kayak-tab.active { background: #FF690F !important; color: #fff !important; border-color: #FF690F !important; }
+
+/* Search Bar Grid (Sketch Match) */
+.kayak-search-bar {
+    display: grid !important;
+    gap: 12px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.k-input-group { 
+    background: #fff !important; 
+    border: 1.5px solid #edf2f7 !important; 
+    border-radius: 12px !important; 
+    min-height: 58px !important; 
+    padding: 10px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* 100% Width Rows */
+.k-from-group, .location-group:not(.k-from-group) { width: 100% !important; }
+
+/* 50% Double Row for Dates */
+.date-group { 
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important; /* 50% each */
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+.date-group .k-date-input {
+    width: 100% !important;
+    background: #fff !important;
+    border: 1.5px solid #edf2f7 !important;
+    border-radius: 12px !important;
+    height: 58px !important;
+    padding: 0 12px !important;
+}
+.k-date-sep { display: none !important; }
+
+/* Bottom Row: Guests (50%) and Search Button (20%) */
+.bottom-row-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+.guests-group { 
+    width: 50% !important; /* User requested 50% */
+}
+
+.k-search-btn { 
+    width: 20% !important; /* User requested 20% */
+    min-height: 58px !important; 
+    background: #FF690F !important; 
+    border-radius: 14px !important; 
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    color: white !important;
+    border: none !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+}
+
+.k-search-btn svg { display: block !important; width: 24px !important; height: 24px !important; }
+.k-search-btn::after { content: "" !important; } /* Remove "Search" text for 20% width icon look */
+
+.k-divider { display: none !important; }
+.k-swap-btn { right: 10px !important; background: #fff !important; border: 1.5px solid #edf2f7 !important; transform: rotate(90deg) !important; }
+</style>
+
 <!-- Kayak-Style Hero Section -->
 <section class="kayak-hero">
     <div class="container kayak-container">
@@ -74,67 +179,50 @@ include 'includes/header.php';
 
                 <div class="k-divider"></div>
 
-                <div class="k-input-group guests-group">
-                    <div class="guests-display k-dropdown-trigger" onclick="toggleDropdown('flight-guests-dd')">
-                        <span id="flight-guests-text">1 adult, Economy</span>
-                    </div>
-                    <!-- Guests Dropdown -->
-                    <div class="k-dropdown" id="flight-guests-dd">
-                        <div class="k-dd-row">
-                            <span>Adults</span>
-                            <div class="k-counter">
-                                <button onclick="updateCount('f-adults',-1)">−</button>
-                                <span id="f-adults">1</span>
-                                <button onclick="updateCount('f-adults',1)">+</button>
+                <div class="bottom-row-wrapper">
+                    <div class="k-input-group guests-group">
+                        <div class="guests-display k-dropdown-trigger" onclick="toggleDropdown('flight-guests-dd')">
+                            <span id="flight-guests-text">1 adult, Economy</span>
+                        </div>
+                        <!-- Guests Dropdown -->
+                        <div class="k-dropdown" id="flight-guests-dd">
+                            <div class="k-dd-row">
+                                <span>Adults</span>
+                                <div class="k-counter">
+                                    <button onclick="updateCount('f-adults',-1)">−</button>
+                                    <span id="f-adults">1</span>
+                                    <button onclick="updateCount('f-adults',1)">+</button>
+                                </div>
+                            </div>
+                            <div class="k-dd-row">
+                                <span>Children</span>
+                                <div class="k-counter">
+                                    <button onclick="updateCount('f-children',-1)">−</button>
+                                    <span id="f-children">0</span>
+                                    <button onclick="updateCount('f-children',1)">+</button>
+                                </div>
+                            </div>
+                            <div class="k-dd-row">
+                                <span>Class</span>
+                                <select id="f-class" class="k-select-mini" onchange="updateFlightText()">
+                                    <option>Economy</option>
+                                    <option>Premium Economy</option>
+                                    <option>Business</option>
+                                    <option>First</option>
+                                </select>
+                            </div>
+                            <div class="k-dd-done">
+                                <button class="k-btn-done" onclick="toggleDropdown('flight-guests-dd')">Done</button>
                             </div>
                         </div>
-                        <div class="k-dd-row">
-                            <span>Children</span>
-                            <div class="k-counter">
-                                <button onclick="updateCount('f-children',-1)">−</button>
-                                <span id="f-children">0</span>
-                                <button onclick="updateCount('f-children',1)">+</button>
-                            </div>
-                        </div>
-                        <div class="k-dd-row">
-                            <span>Class</span>
-                            <select id="f-class" class="k-select-mini" onchange="updateFlightText()">
-                                <option>Economy</option>
-                                <option>Premium Economy</option>
-                                <option>Business</option>
-                                <option>First</option>
-                            </select>
-                        </div>
-                        <div class="k-dd-done">
-                            <button class="k-btn-done" onclick="toggleDropdown('flight-guests-dd')">Done</button>
-                        </div>
                     </div>
+
+                    <button class="k-search-btn" id="search-flights-btn">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    </button>
                 </div>
-
-                <button class="k-search-btn" id="search-flights-btn">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                </button>
             </div>
 
-            <!-- Comparison Checkbox -->
-            <div class="k-compare-row">
-                <span class="k-compare-label">Compare with</span>
-                <label class="k-checkbox">
-                    <input type="checkbox" checked>
-                    <span class="checkmark"></span>
-                    <span class="label-text">Skyscanner</span>
-                </label>
-                <label class="k-checkbox">
-                    <input type="checkbox" checked>
-                    <span class="checkmark"></span>
-                    <span class="label-text">Expedia</span>
-                </label>
-                <label class="k-checkbox" style="margin-left: auto;">
-                    <input type="checkbox">
-                    <span class="checkmark"></span>
-                    <span class="label-text">Direct flights only</span>
-                </label>
-            </div>
 
         </div>
 

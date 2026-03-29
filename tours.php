@@ -138,20 +138,6 @@ function getTourImage($name) {
             })();
             </script>
 
-            <!-- Comparison Checkbox -->
-            <div class="k-compare-row">
-                <span class="k-compare-label">Compare with</span>
-                <label class="k-checkbox">
-                    <input type="checkbox" checked>
-                    <span class="checkmark"></span>
-                    <span class="label-text">Viator</span>
-                </label>
-                <label class="k-checkbox">
-                    <input type="checkbox" checked>
-                    <span class="checkmark"></span>
-                    <span class="label-text">TourRadar</span>
-                </label>
-            </div>
 
         </div>
 
