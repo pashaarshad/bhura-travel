@@ -1442,8 +1442,6 @@ button {
     height: 18px;
 }
 
-.footer-column {}
-
 .footer-column-title {
     font-size: 13px;
     font-weight: 700;
@@ -3552,54 +3550,190 @@ button {
 
 /* Mobile responsive adjustments */
 @media (max-width: 900px) {
+    .kayak-hero {
+        background: #3d80e6;
+        padding-bottom: 24px;
+    }
+
     .kayak-container {
         flex-direction: column;
     }
 
-    .kayak-visual-col {
+    .kayak-visual-col,
+    .kayak-headline,
+    .kayak-subheadline,
+    .kayak-tabs {
         display: none;
     }
 
-    .kayak-headline {
-        font-size: 32px;
+    .kayak-search-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "trip trip"
+            "from from"
+            "to to"
+            "dates guests"
+            "compare compare"
+            "button button";
+        gap: 0;
+        width: 100%;
+    }
+
+    .k-trip-type {
+        grid-area: trip;
+        margin-bottom: 4px;
+        /* Pull closer to the white box */
+    }
+
+    .k-select-mini {
+        background: #0A192F;
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        padding: 6px 12px;
+        position: relative;
+        left: 4px;
+        margin-bottom: 8px;
     }
 
     .kayak-search-bar {
-        flex-direction: column;
-        height: auto;
-        padding: 16px;
-        gap: 12px;
+        display: contents;
+        /* Break out the wrapper to let children act as grid items */
     }
 
     .k-divider {
         display: none;
     }
 
+    /* Common input group styles for the authentic white bounding box */
     .k-input-group {
-        width: 100%;
-        padding: 12px;
-        background: #f5f5f5;
-        border-radius: 8px;
+        background: white;
+        border: 1px solid #1a1a1a;
+        /* Darker border matching image */
+        min-height: 56px;
+        padding: 12px 16px;
+        border-radius: 0;
+    }
+
+    .k-from-group {
+        grid-area: from;
+        border-radius: 8px 8px 0 0 !important;
+        border-bottom: none;
+        position: relative;
+    }
+
+    .location-group:not(.k-from-group) {
+        grid-area: to;
+        border-bottom: none;
+    }
+
+    .date-group {
+        grid-area: dates;
+        border-radius: 0 0 0 8px !important;
+        border-right: none;
+    }
+
+    .guests-group {
+        grid-area: guests;
+        border-radius: 0 0 8px 0 !important;
+    }
+
+    .k-swap-btn {
+        position: absolute;
+        right: 16px;
+        top: 100%;
+        transform: translateY(-50%) rotate(90deg);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1px solid #1a1a1a;
+        z-index: 10;
+        box-shadow: none;
+    }
+
+    .k-compare-row {
+        grid-area: compare;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 16px;
+        margin-bottom: 24px;
+        color: white;
+        font-weight: 500;
+        padding-left: 4px;
+    }
+
+    .k-compare-label {
+        display: none;
+    }
+
+    .k-compare-row .k-checkbox {
+        margin-left: 0 !important;
+        font-size: 15px;
+    }
+
+    .k-checkbox input:checked+.checkmark {
+        background: #0062E3;
+        border-color: #0062E3;
     }
 
     .k-search-btn {
+        grid-area: button;
         width: 100%;
-        margin-left: 0;
+        background: #0062E3;
+        /* Matches the blue in screenshot */
+        color: white;
+        border-radius: 8px;
+        padding: 18px 16px;
+        margin-top: 0;
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: none;
+        /* Turn off uppercase */
+        box-shadow: none;
     }
 
-    .kayak-tabs {
-        flex-wrap: wrap;
+    .k-search-btn svg {
+        display: none;
+        /* Hide icon for authentic look which just says "Search" */
     }
 
-    .kayak-tab {
-        width: 60px;
-        height: 56px;
-        font-size: 11px;
+    .k-search-btn::after {
+        content: 'Search';
     }
 
-    .tab-icon {
-        width: 18px;
-        height: 18px;
+    .k-input-group .k-input {
+        color: #1a1a1a;
+        font-size: 16px;
+    }
+
+    .date-display,
+    .guests-display {
+        color: #1a1a1a;
+        font-size: 15px;
+        font-weight: 400;
+    }
+
+    .k-dropdown-trigger {
+        justify-content: flex-start;
+    }
+
+    .k-date-input {
+        width: 45%;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    .k-date-sep {
+        margin: 0 2px;
+    }
+
+    .k-dropdown {
+        left: 0;
+        width: 100%;
+        right: auto;
     }
 }
 

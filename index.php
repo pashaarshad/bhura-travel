@@ -41,7 +41,6 @@ include 'includes/header.php';
                 <select id="trip-type" class="k-select-mini">
                     <option value="return">Return</option>
                     <option value="oneway">One-way</option>
-                    <option value="multi">Multi-city</option>
                 </select>
             </div>
 
@@ -116,25 +115,6 @@ include 'includes/header.php';
                 </button>
             </div>
 
-            <!-- Comparison Checkbox -->
-            <div class="k-compare-row">
-                <span class="k-compare-label">Compare with</span>
-                <label class="k-checkbox">
-                    <input type="checkbox" checked>
-                    <span class="checkmark"></span>
-                    <span class="label-text">Skyscanner</span>
-                </label>
-                <label class="k-checkbox">
-                    <input type="checkbox" checked>
-                    <span class="checkmark"></span>
-                    <span class="label-text">Expedia</span>
-                </label>
-                <label class="k-checkbox" style="margin-left: auto;">
-                    <input type="checkbox">
-                    <span class="checkmark"></span>
-                    <span class="label-text">Direct flights only</span>
-                </label>
-            </div>
 
         </div>
 
