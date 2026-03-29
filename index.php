@@ -7,107 +7,108 @@ include 'includes/header.php';
 
 <!-- FORCE MOBILE OVERRIDE (Bypasses Cache) -->
 <style>
-/* --- Structure Matching User Sketch --- */
+/* ANIMATIONS (Keep global) */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* FORCE PREMIUM APP LAYOUT FOR ALL WIDTHS (Bypasses Cache & Media Queries) */
-.kayak-hero {
-    min-height: auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    padding: 30px 20px !important;
-    background: #FAFAFA !important;
-    animation: fadeIn 0.4s ease-out;
+@media (max-width: 1024px) {
+    /* --- Structure Matching User Sketch --- */
+    .kayak-hero {
+        min-height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 24px 16px !important;
+        background: #FAFAFA !important;
+        animation: fadeIn 0.4s ease-out;
+    }
+    .kayak-container { display: block !important; padding: 0 !important; }
+    .kayak-search-col { width: 100% !important; }
+    .kayak-visual-col { display: none !important; }
+
+    /* Headline & Sub */
+    .kayak-headline { font-size: 26px !important; letter-spacing: -1px !important; margin-bottom: 4px !important; }
+    .kayak-subheadline { font-size: 13px !important; margin-bottom: 20px !important; color: #666 !important; }
+
+    /* Tabs */
+    .kayak-tabs { display: flex !important; gap: 8px !important; margin-bottom: 16px !important; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
+    .kayak-tabs::-webkit-scrollbar { display: none; }
+    .kayak-tab { flex: 0 0 auto !important; height: 42px !important; min-width: 90px !important; border-radius: 10px !important; background: #fff !important; color: #444 !important; font-size: 13px !important; font-weight: 700 !important; border: 1px solid #e2e8f0 !important; }
+    .kayak-tab.active { background: #FF690F !important; color: #fff !important; border-color: #FF690F !important; }
+
+    /* Search Bar Grid (Sketch Match) */
+    .kayak-search-bar {
+        display: grid !important;
+        gap: 12px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .k-input-group { 
+        background: #fff !important; 
+        border: 1.5px solid #edf2f7 !important; 
+        border-radius: 12px !important; 
+        min-height: 58px !important; 
+        padding: 10px 14px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .k-from-group, .location-group:not(.k-from-group) { width: 100% !important; }
+
+    .date-group { 
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .date-group .k-date-input {
+        width: 100% !important;
+        background: #fff !important;
+        border: 1.5px solid #edf2f7 !important;
+        border-radius: 12px !important;
+        height: 58px !important;
+        padding: 0 12px !important;
+    }
+    .k-date-sep { display: none !important; }
+
+    /* Bottom Row: Guests and Search Button (Sketch Match) */
+    .bottom-row-wrapper {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+        margin-top: 5px !important;
+    }
+
+    .guests-group { 
+        width: 75% !important; 
+    }
+
+    .k-search-btn { 
+        width: 25% !important; 
+        height: 58px !important; 
+        min-height: 58px !important;
+        background: #FF690F !important; 
+        border-radius: 12px !important; 
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        color: white !important;
+        border: none !important;
+        padding: 0 !important;
+        box-shadow: 0 4px 12px rgba(255, 105, 15, 0.3) !important;
+    }
+
+    .k-search-btn svg { display: block !important; width: 28px !important; height: 28px !important; fill: #fff !important; }
+    .k-search-btn::after { display: none !important; } 
+
+    .k-divider { display: none !important; }
+    .k-swap-btn { right: 10px !important; background: #fff !important; border: 1.5px solid #edf2f7 !important; border-radius: 50% !important; transform: rotate(90deg) !important; width: 34px !important; height: 34px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
 }
-.kayak-container { display: block !important; padding: 0 !important; }
-.kayak-search-col { width: 100% !important; }
-.kayak-visual-col { display: none !important; }
-
-/* Headline & Sub */
-.kayak-headline { font-size: 26px !important; letter-spacing: -1px !important; margin-bottom: 4px !important; }
-.kayak-subheadline { font-size: 13px !important; margin-bottom: 20px !important; color: #666 !important; }
-
-/* Tabs */
-.kayak-tabs { display: flex !important; gap: 8px !important; margin-bottom: 16px !important; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
-.kayak-tabs::-webkit-scrollbar { display: none; }
-.kayak-tab { flex: 0 0 auto !important; height: 42px !important; min-width: 90px !important; border-radius: 10px !important; background: #fff !important; color: #444 !important; font-size: 13px !important; font-weight: 700 !important; border: 1px solid #e2e8f0 !important; }
-.kayak-tab.active { background: #FF690F !important; color: #fff !important; border-color: #FF690F !important; }
-
-/* Search Bar Grid (Sketch Match) */
-.kayak-search-bar {
-    display: grid !important;
-    gap: 12px !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border: none !important;
-}
-
-.k-input-group { 
-    background: #fff !important; 
-    border: 1.5px solid #edf2f7 !important; 
-    border-radius: 12px !important; 
-    min-height: 58px !important; 
-    padding: 10px 14px !important;
-    display: flex !important;
-    align-items: center !important;
-}
-
-/* 100% Width Rows */
-.k-from-group, .location-group:not(.k-from-group) { width: 100% !important; }
-
-/* 50% Double Row for Dates */
-.date-group { 
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important; /* 50% each */
-    gap: 10px !important;
-    width: 100% !important;
-}
-
-.date-group .k-date-input {
-    width: 100% !important;
-    background: #fff !important;
-    border: 1.5px solid #edf2f7 !important;
-    border-radius: 12px !important;
-    height: 58px !important;
-    padding: 0 12px !important;
-}
-.k-date-sep { display: none !important; }
-
-/* Bottom Row: Guests (50%) and Search Button (20%) */
-.bottom-row-wrapper {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    width: 100% !important;
-}
-
-.guests-group { 
-    width: 50% !important; /* User requested 50% */
-}
-
-.k-search-btn { 
-    width: 20% !important; /* User requested 20% */
-    min-height: 58px !important; 
-    background: #FF690F !important; 
-    border-radius: 14px !important; 
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    color: white !important;
-    border: none !important;
-    margin-top: 0 !important;
-    padding: 0 !important;
-}
-
-.k-search-btn svg { display: block !important; width: 24px !important; height: 24px !important; }
-.k-search-btn::after { content: "" !important; } /* Remove "Search" text for 20% width icon look */
-
-.k-divider { display: none !important; }
-.k-swap-btn { right: 10px !important; background: #fff !important; border: 1.5px solid #edf2f7 !important; transform: rotate(90deg) !important; }
 </style>
 
 <!-- Kayak-Style Hero Section -->
