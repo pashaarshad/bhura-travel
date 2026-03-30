@@ -419,6 +419,342 @@
       "city": "Taipei",
       "country": "Taiwan",
       "countryCode": "TW"
+    },
+    {
+      "code": "AKL",
+      "name": "Auckland Airport",
+      "city": "Auckland",
+      "country": "New Zealand",
+      "countryCode": "NZ"
+    },
+    {
+      "code": "WLG",
+      "name": "Wellington International Airport",
+      "city": "Wellington",
+      "country": "New Zealand",
+      "countryCode": "NZ"
+    },
+    {
+      "code": "CHC",
+      "name": "Christchurch Airport",
+      "city": "Christchurch",
+      "country": "New Zealand",
+      "countryCode": "NZ"
+    },
+    {
+      "code": "ZQN",
+      "name": "Queenstown Airport",
+      "city": "Queenstown",
+      "country": "New Zealand",
+      "countryCode": "NZ"
+    },
+    {
+      "code": "BNE",
+      "name": "Brisbane Airport",
+      "city": "Brisbane",
+      "country": "Australia",
+      "countryCode": "AU"
+    },
+    {
+      "code": "PER",
+      "name": "Perth Airport",
+      "city": "Perth",
+      "country": "Australia",
+      "countryCode": "AU"
+    },
+    {
+      "code": "ADL",
+      "name": "Adelaide Airport",
+      "city": "Adelaide",
+      "country": "Australia",
+      "countryCode": "AU"
+    },
+    {
+      "code": "YYZ",
+      "name": "Toronto Pearson International Airport",
+      "city": "Toronto",
+      "country": "Canada",
+      "countryCode": "CA"
+    },
+    {
+      "code": "YVR",
+      "name": "Vancouver International Airport",
+      "city": "Vancouver",
+      "country": "Canada",
+      "countryCode": "CA"
+    },
+    {
+      "code": "YUL",
+      "name": "Montreal-Trudeau International Airport",
+      "city": "Montreal",
+      "country": "Canada",
+      "countryCode": "CA"
+    },
+    {
+      "code": "MAD",
+      "name": "Adolfo Suarez Madrid-Barajas Airport",
+      "city": "Madrid",
+      "country": "Spain",
+      "countryCode": "ES"
+    },
+    {
+      "code": "LIS",
+      "name": "Humberto Delgado Airport",
+      "city": "Lisbon",
+      "country": "Portugal",
+      "countryCode": "PT"
+    },
+    {
+      "code": "ATH",
+      "name": "Athens International Airport",
+      "city": "Athens",
+      "country": "Greece",
+      "countryCode": "GR"
+    },
+    {
+      "code": "DUB",
+      "name": "Dublin Airport",
+      "city": "Dublin",
+      "country": "Ireland",
+      "countryCode": "IE"
+    },
+    {
+      "code": "MAN",
+      "name": "Manchester Airport",
+      "city": "Manchester",
+      "country": "United Kingdom",
+      "countryCode": "GB"
+    },
+    {
+      "code": "EDI",
+      "name": "Edinburgh Airport",
+      "city": "Edinburgh",
+      "country": "United Kingdom",
+      "countryCode": "GB"
+    },
+    {
+      "code": "BRU",
+      "name": "Brussels Airport",
+      "city": "Brussels",
+      "country": "Belgium",
+      "countryCode": "BE"
+    },
+    {
+      "code": "CPH",
+      "name": "Copenhagen Airport",
+      "city": "Copenhagen",
+      "country": "Denmark",
+      "countryCode": "DK"
+    },
+    {
+      "code": "ARN",
+      "name": "Stockholm Arlanda Airport",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "countryCode": "SE"
+    },
+    {
+      "code": "OSL",
+      "name": "Oslo Airport",
+      "city": "Oslo",
+      "country": "Norway",
+      "countryCode": "NO"
+    },
+    {
+      "code": "PRG",
+      "name": "Vaclav Havel Airport Prague",
+      "city": "Prague",
+      "country": "Czech Republic",
+      "countryCode": "CZ"
+    },
+    {
+      "code": "WAW",
+      "name": "Warsaw Chopin Airport",
+      "city": "Warsaw",
+      "country": "Poland",
+      "countryCode": "PL"
+    },
+    {
+      "code": "MUC",
+      "name": "Munich Airport",
+      "city": "Munich",
+      "country": "Germany",
+      "countryCode": "DE"
+    },
+    {
+      "code": "BER",
+      "name": "Berlin Brandenburg Airport",
+      "city": "Berlin",
+      "country": "Germany",
+      "countryCode": "DE"
+    },
+    {
+      "code": "GVA",
+      "name": "Geneva Airport",
+      "city": "Geneva",
+      "country": "Switzerland",
+      "countryCode": "CH"
+    },
+    {
+      "code": "IAD",
+      "name": "Washington Dulles International Airport",
+      "city": "Washington",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "EWR",
+      "name": "Newark Liberty International Airport",
+      "city": "Newark",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "BOS",
+      "name": "Logan International Airport",
+      "city": "Boston",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "SEA",
+      "name": "Seattle-Tacoma International Airport",
+      "city": "Seattle",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "LAS",
+      "name": "Harry Reid International Airport",
+      "city": "Las Vegas",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "DFW",
+      "name": "Dallas Fort Worth International Airport",
+      "city": "Dallas",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "ATL",
+      "name": "Hartsfield-Jackson Atlanta International Airport",
+      "city": "Atlanta",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "IAH",
+      "name": "George Bush Intercontinental Airport",
+      "city": "Houston",
+      "country": "United States",
+      "countryCode": "US"
+    },
+    {
+      "code": "MEX",
+      "name": "Mexico City International Airport",
+      "city": "Mexico City",
+      "country": "Mexico",
+      "countryCode": "MX"
+    },
+    {
+      "code": "CUN",
+      "name": "Cancun International Airport",
+      "city": "Cancun",
+      "country": "Mexico",
+      "countryCode": "MX"
+    },
+    {
+      "code": "GRU",
+      "name": "Sao Paulo-Guarulhos International Airport",
+      "city": "Sao Paulo",
+      "country": "Brazil",
+      "countryCode": "BR"
+    },
+    {
+      "code": "GIG",
+      "name": "Rio de Janeiro-Galeao International Airport",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "countryCode": "BR"
+    },
+    {
+      "code": "EZE",
+      "name": "Ministro Pistarini International Airport",
+      "city": "Buenos Aires",
+      "country": "Argentina",
+      "countryCode": "AR"
+    },
+    {
+      "code": "SCL",
+      "name": "Arturo Merino Benitez International Airport",
+      "city": "Santiago",
+      "country": "Chile",
+      "countryCode": "CL"
+    },
+    {
+      "code": "LIM",
+      "name": "Jorge Chavez International Airport",
+      "city": "Lima",
+      "country": "Peru",
+      "countryCode": "PE"
+    },
+    {
+      "code": "BOG",
+      "name": "El Dorado International Airport",
+      "city": "Bogota",
+      "country": "Colombia",
+      "countryCode": "CO"
+    },
+    {
+      "code": "JNB",
+      "name": "O. R. Tambo International Airport",
+      "city": "Johannesburg",
+      "country": "South Africa",
+      "countryCode": "ZA"
+    },
+    {
+      "code": "ADD",
+      "name": "Addis Ababa Bole International Airport",
+      "city": "Addis Ababa",
+      "country": "Ethiopia",
+      "countryCode": "ET"
+    },
+    {
+      "code": "CMN",
+      "name": "Mohammed V International Airport",
+      "city": "Casablanca",
+      "country": "Morocco",
+      "countryCode": "MA"
+    },
+    {
+      "code": "KIX",
+      "name": "Kansai International Airport",
+      "city": "Osaka",
+      "country": "Japan",
+      "countryCode": "JP"
+    },
+    {
+      "code": "NGO",
+      "name": "Chubu Centrair International Airport",
+      "city": "Nagoya",
+      "country": "Japan",
+      "countryCode": "JP"
+    },
+    {
+      "code": "CAN",
+      "name": "Guangzhou Baiyun International Airport",
+      "city": "Guangzhou",
+      "country": "China",
+      "countryCode": "CN"
+    },
+    {
+      "code": "SZX",
+      "name": "Shenzhen Baoan International Airport",
+      "city": "Shenzhen",
+      "country": "China",
+      "countryCode": "CN"
     }
   ]
 }

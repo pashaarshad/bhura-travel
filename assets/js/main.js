@@ -128,20 +128,42 @@
         // Support both legacy "pill" layout and current single-input layout.
         const hasPills = !!pillsContainer;
 
+        function normalizeText(text) {
+            return (text || '')
+                .toString()
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+        }
+
         function showResults(val) {
-            val = val.toLowerCase().trim();
-            if (val.length < 1) {
+            const query = normalizeText(val);
+            if (query.length < 1) {
                 dropdown.style.display = 'none';
                 return;
             }
 
+            const terms = query.split(/\s+/).filter(Boolean);
+
             const activeCodes = window.searchState[pillsId] || [];
-            const filtered = airports.filter(a =>
-                a.code.toLowerCase().includes(val) ||
-                a.city.toLowerCase().includes(val) ||
-                a.name.toLowerCase().includes(val) ||
-                a.country.toLowerCase().includes(val)
-            ).slice(0, 10); // Show up to 10 results
+            const filtered = airports
+                .filter(a => {
+                    const hay = normalizeText(`${a.code} ${a.city} ${a.name} ${a.country}`);
+                    return terms.every(t => hay.includes(t));
+                })
+                .sort((a, b) => {
+                    const aCode = normalizeText(a.code);
+                    const bCode = normalizeText(b.code);
+                    const aCity = normalizeText(a.city);
+                    const bCity = normalizeText(b.city);
+                    if (aCode.startsWith(query) && !bCode.startsWith(query)) return -1;
+                    if (!aCode.startsWith(query) && bCode.startsWith(query)) return 1;
+                    if (aCity.startsWith(query) && !bCity.startsWith(query)) return -1;
+                    if (!aCity.startsWith(query) && bCity.startsWith(query)) return 1;
+                    return a.city.localeCompare(b.city);
+                })
+                .slice(0, 12); // Show up to 12 results
 
             if (filtered.length > 0) {
                 dropdown.innerHTML = filtered.map(item => `
@@ -236,10 +258,17 @@
                 if (/^[A-Za-z]{3}$/.test(val)) return val.toUpperCase();
                 // Try to find a matching airport from loaded data
                 var lowerVal = val.toLowerCase();
+                var normalizedVal = lowerVal
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '');
                 var match = (typeof airports !== 'undefined' ? airports : []).find(function (a) {
+                    var hay = `${a.city} ${a.code} ${a.name} ${a.country}`
+                        .toLowerCase()
+                        .normalize('NFD')
+                        .replace(/[\u0300-\u036f]/g, '');
                     return a.city.toLowerCase() === lowerVal ||
                         a.code.toLowerCase() === lowerVal ||
-                        a.name.toLowerCase().indexOf(lowerVal) !== -1;
+                        hay.indexOf(normalizedVal) !== -1;
                 });
                 if (match) return match.code;
                 // Last resort: take first 3 chars
