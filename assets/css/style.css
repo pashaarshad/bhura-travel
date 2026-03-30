@@ -3428,7 +3428,7 @@ button {
 }
 
 .k-search-btn {
-    background: linear-gradient(135deg, #FF6E40, #FF5722);
+    background: #0B3C5D !important;
     color: white;
     border: none;
     padding: 0 24px;

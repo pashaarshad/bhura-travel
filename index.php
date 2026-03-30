@@ -51,7 +51,7 @@
         .kayak-subheadline { font-size: 13px !important; margin-bottom: 20px !important; color: #666 !important; }
 
         .kayak-tab { flex: 0 0 auto !important; height: 42px !important; min-width: 90px !important; border-radius: 10px !important; background: #fff !important; color: #444 !important; font-size: 13px !important; font-weight: 700 !important; border: 1px solid #e2e8f0 !important; }
-        .kayak-tab.active { background: #FF690F !important; color: #fff !important; border-color: #FF690F !important; }
+        .kayak-tab.active { background: #0B3C5D !important; color: #fff !important; border-color: #0B3C5D !important; }
 
         .kayak-search-bar {
             display: grid !important;
@@ -101,7 +101,7 @@
         .k-search-btn { 
             width: 25% !important; 
             height: 58px !important; 
-            background: #FF690F !important; 
+            background: #0B3C5D !important; 
             border-radius: 12px !important; 
             display: flex !important;
             justify-content: center !important;
