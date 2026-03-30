@@ -2808,13 +2808,14 @@ button {
     position: fixed;
     top: 0;
     right: -320px;
-    width: 320px;
+    width: min(320px, 88vw);
     height: 100%;
     background: white;
     z-index: 10000;
-    padding: 24px;
+    padding: 16px 18px 24px;
     transition: right 0.3s ease;
     overflow-y: auto;
+    box-shadow: -16px 0 32px rgba(0, 0, 0, 0.16);
 }
 
 .mobile-nav.open {
@@ -2825,32 +2826,36 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: var(--color-bg-light);
-    border: none;
-    border-radius: var(--radius-sm);
-    margin-bottom: 24px;
-    font-size: 20px;
+    width: 34px;
+    height: 34px;
+    background: #f2f4f7;
+    border: 1px solid #e3e7ee;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 16px;
+    color: #4b5563;
     cursor: pointer;
 }
 
 .mobile-nav-links {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
+    align-items: flex-start;
 }
 
 .mobile-nav-link {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 14px 16px;
-    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
     font-weight: 600;
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 1.2;
     color: var(--color-text);
     transition: var(--transition);
+    width: fit-content;
 }
 
 .mobile-nav-link:hover {
@@ -2859,9 +2864,19 @@ button {
 }
 
 .mobile-nav-link svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.mobile-nav-link.active {
+    background: rgba(11, 60, 93, 0.08);
+    color: var(--color-primary);
+}
+
+.mobile-nav-link.active svg {
+    color: var(--color-primary);
 }
 
 .mobile-nav-divider {
