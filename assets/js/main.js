@@ -123,7 +123,10 @@
         const input = document.getElementById(inputId);
         const dropdown = document.getElementById(dropdownId);
         const pillsContainer = document.getElementById(pillsId);
-        if (!input || !dropdown || !pillsContainer) return;
+        if (!input || !dropdown) return;
+
+        // Support both legacy "pill" layout and current single-input layout.
+        const hasPills = !!pillsContainer;
 
         function showResults(val) {
             val = val.toLowerCase().trim();
@@ -166,13 +169,26 @@
             const item = e.target.closest('.autocomplete-item');
             if (item) {
                 const code = item.dataset.code;
-                if (!window.searchState[pillsId].includes(code)) {
-                    window.searchState[pillsId].push(code);
+                const airport = airports.find(a => a.code === code);
+
+                if (hasPills) {
+                    if (!window.searchState[pillsId].includes(code)) {
+                        window.searchState[pillsId].push(code);
+                    } else {
+                        window.searchState[pillsId] = window.searchState[pillsId].filter(c => c !== code);
+                    }
+                    window.refreshPillsUI();
+                    input.value = '';
                 } else {
-                    window.searchState[pillsId] = window.searchState[pillsId].filter(c => c !== code);
+                    // Single-select mode for current hero markup.
+                    window.searchState[pillsId] = [code];
+                    if (airport) {
+                        input.value = `${airport.city} (${airport.code})`;
+                    } else {
+                        input.value = code;
+                    }
                 }
-                window.refreshPillsUI();
-                input.value = '';
+
                 dropdown.style.display = 'none';
                 input.focus();
             }
@@ -524,5 +540,14 @@ function swapLocations() {
 
     if (window.refreshPillsUI) {
         window.refreshPillsUI();
+    }
+
+    // Fallback swap for current non-pill input layout.
+    const originInput = document.getElementById('origin-input');
+    const destinationInput = document.getElementById('destination-input');
+    if (originInput && destinationInput) {
+        const fromVal = originInput.value;
+        originInput.value = destinationInput.value;
+        destinationInput.value = fromVal;
     }
 }
