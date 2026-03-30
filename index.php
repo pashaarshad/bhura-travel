@@ -33,25 +33,41 @@
     
     <!-- Mobile Responsive Overrides -->
     <style>
+    .header .container {
+        max-width: 1200px;
+    }
+
     @keyframes fadeIn {
         from { opacity: 0; transform: translateY(5px); }
         to { opacity: 1; transform: translateY(0); }
     }
 
     @media (max-width: 1024px) {
+        .header-inner { height: 76px !important; }
+        .header-logo img { height: 132px !important; }
+
         .kayak-hero {
-            min-height: auto !important;
-            padding: 24px 16px !important;
+            min-height: calc(100vh - 76px) !important;
+            min-height: calc(100dvh - 76px) !important;
+            padding: 10px 16px 14px !important;
             background: #FAFAFA !important;
             animation: fadeIn 0.4s ease-out;
         }
         .kayak-container { display: block !important; padding: 0 !important; }
         .kayak-visual-col { display: none !important; }
         .kayak-headline { font-size: 26px !important; letter-spacing: -1px !important; margin-bottom: 4px !important; }
-        .kayak-subheadline { font-size: 13px !important; margin-bottom: 20px !important; color: #666 !important; }
+        .kayak-subheadline { font-size: 13px !important; margin-bottom: 10px !important; color: #666 !important; }
+
+        .kayak-tabs { margin-bottom: 12px !important; }
+        .k-trip-type { margin-bottom: 8px !important; }
 
         .kayak-tab { flex: 0 0 auto !important; height: 42px !important; min-width: 90px !important; border-radius: 10px !important; background: #fff !important; color: #444 !important; font-size: 13px !important; font-weight: 700 !important; border: 1px solid #e2e8f0 !important; }
-        .kayak-tab.active { background: #0B3C5D !important; color: #fff !important; border-color: #0B3C5D !important; }
+        .kayak-tab.active {
+            background: #00BCD4 !important;
+            color: #fff !important;
+            border-color: #00BCD4 !important;
+            box-shadow: 0 4px 12px rgba(0, 188, 212, 0.28) !important;
+        }
 
         .kayak-search-bar {
             display: grid !important;
@@ -100,7 +116,7 @@
         .guests-group { width: 75% !important; }
         .k-search-btn { 
             width: 25% !important; 
-            height: 58px !important; 
+            min-height: 58px !important;
             background: #0B3C5D !important; 
             border-radius: 12px !important; 
             display: flex !important;
