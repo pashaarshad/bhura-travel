@@ -143,6 +143,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['publish_post'])) {
         }
     }
 }
+
+// Handle Post Deletion
+if (isset($_GET['delete_id'])) {
+    $del_id = (int)$_GET['delete_id'];
+    try {
+        $stmt = $db->prepare("DELETE FROM blogs WHERE id = ?");
+        $stmt->execute([$del_id]);
+        $success_msg = 'Article deleted successfully!';
+        
+        $stmt = $db->query("SELECT COUNT(*) as unique_count FROM blogs");
+        $total_blogs = $stmt->fetch()['unique_count'] ?? 0;
+    } catch (PDOException $e) {
+        $error_msg = 'Database error: ' . $e->getMessage();
+    }
+}
+$current_view = $_GET['view'] ?? 'publish';
 ?>
 
 <main
@@ -166,15 +182,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['publish_post'])) {
                 <li><a href="#"
                         style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#475569; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span
                             style="font-size:18px;">📊</span> Dashboard Overview</a></li>
-                <li style="position:relative;"><a href="#"
-                        style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#0A192F; text-decoration:none; font-weight:700; font-size:15px; background:#f0f9ff;">
-                        <div
+                <li style="position:relative;"><a href="?view=publish"
+                        style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo $current_view === 'publish' ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                        <?php if ($current_view === 'publish'): ?><div
                             style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;">
-                        </div><span style="font-size:18px;">✍️</span> Publish Article
+                        </div><?php endif; ?><span style="font-size:18px;">✍️</span> Publish Article
                     </a></li>
-                <li><a href="#"
-                        style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#94a3b8; text-decoration:none; font-weight:600; font-size:15px; cursor:not-allowed;"><span
-                            style="font-size:18px;">📚</span> Manage (Soon)</a></li>
+                <li style="position:relative;"><a href="?view=manage"
+                        style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo $current_view === 'manage' ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                        <?php if ($current_view === 'manage'): ?><div
+                            style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;">
+                        </div><?php endif; ?><span style="font-size:18px;">📚</span> Manage Articles
+                    </a></li>
                 <li style="margin-top:20px; padding-top:20px; border-top:1px solid #f1f5f9;"><a href="?logout=1"
                         style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#ef4444; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span
                             style="font-size:18px;">🚪</span> Secure Logout</a></li>
@@ -222,6 +241,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['publish_post'])) {
                 </div>
             </div>
 
+            <?php if ($current_view === 'manage'): ?>
+                <?php
+                $stmt = $db->query("SELECT * FROM blogs ORDER BY id DESC");
+                $articles = $stmt->fetchAll();
+                ?>
+                <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+                        <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">Manage Articles</h2>
+                        <p style="color:#64748b; margin:0; font-size:15px;">View and manage all published blog posts.</p>
+                    </div>
+                    
+                    <?php if($success_msg): ?>
+                        <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600; display:flex; align-items:center; gap:12px;"><span style="font-size:20px;">✅</span> <?php echo $success_msg; ?></div>
+                    <?php endif; ?>
+                    <?php if($error_msg): ?>
+                        <div style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600; display:flex; align-items:center; gap:12px;"><span style="font-size:20px;">⚠️</span> <?php echo $error_msg; ?></div>
+                    <?php endif; ?>
+
+                    <div style="overflow-x:auto;">
+                        <table style="width:100%; border-collapse:collapse; text-align:left;">
+                            <thead>
+                                <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px;">Title</th>
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px;">Author</th>
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px;">Date</th>
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px; text-align:right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($articles as $article): ?>
+                                <tr style="border-bottom:1px solid #f1f5f9; transition:background 0.2s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
+                                    <td style="padding:16px; color:#0A192F; font-weight:600; font-size:15px;"><?php echo htmlspecialchars($article['title']); ?></td>
+                                    <td style="padding:16px; color:#64748b; font-size:14px;"><?php echo htmlspecialchars($article['author']); ?></td>
+                                    <td style="padding:16px; color:#64748b; font-size:14px;"><?php echo $article['published_at']; ?></td>
+                                    <td style="padding:16px; text-align:right;">
+                                        <a href="?view=manage&delete_id=<?php echo $article['id']; ?>" onclick="return confirm('Are you sure you want to delete this article? \n\nTitle: <?php echo addslashes($article['title']); ?>');" style="background:#fee2e2; color:#ef4444; padding:8px 12px; border-radius:6px; font-size:13px; font-weight:600; text-decoration:none; display:inline-block; transition:all 0.2s;" onmouseover="this.style.background='#fecaca'" onmouseout="this.style.background='#fee2e2'">Delete</a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                                <?php if(empty($articles)): ?>
+                                <tr>
+                                    <td colspan="4" style="padding:30px; text-align:center; color:#64748b; font-size:15px;">No articles found. Start publishing new articles!</td>
+                                </tr>
+                                <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            <?php else: ?>
             <!-- Premium Publish Form -->
             <div
                 style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
@@ -350,6 +419,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['publish_post'])) {
                     </div>
                 </form>
             </div>
+            <?php endif; ?>
 
         </div>
     </div>
