@@ -1,0 +1,384 @@
+<?php
+session_start();
+// Increase security layer
+$pageTitle = 'Admin Dashboard - Bhuraro';
+$metaRobots = 'noindex,nofollow';
+require_once __DIR__ . '/includes/header.php';
+
+// Handle Login
+$login_error = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login_submit'])) {
+    if (strtolower($_POST['username']) === 'raj' && ($_POST['password'] === 'Raj@7755' || $_POST['password'] === 'raj@7755')) {
+        $_SESSION['admin_logged_in'] = true;
+    } else {
+        $login_error = 'Invalid Username or Password!';
+    }
+}
+
+// Handle Logout
+if (isset($_GET['logout'])) {
+    session_destroy();
+    header("Location: admin.php");
+    exit;
+}
+
+// ---------------------------------------------------------
+// IF NOT LOGGED IN: SHOW LOGIN PAGE
+// ---------------------------------------------------------
+if (empty($_SESSION['admin_logged_in'])):
+    ?>
+    <main style="background:linear-gradient(135deg, #f8fafc, #e2e8f0); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; font-family:'Inter', sans-serif;">
+        <div style="background:white; padding:50px 40px; border-radius:24px; box-shadow:0 20px 40px rgba(10, 25, 47, 0.08); width:100%; max-width:420px; text-align:center; border:1px solid #f1f5f9;">
+            <div style="width:70px; height:70px; background:linear-gradient(135deg, #0A192F, #112B50); border-radius:18px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px auto; font-size:32px; box-shadow:0 10px 20px rgba(10, 25, 47, 0.15);">🔒</div>
+            <h1 style="color:#0A192F; font-size:28px; font-weight:800; margin:0 0 8px 0;">Admin Portal</h1>
+            <p style="color:#64748b; font-size:15px; margin:0 0 30px 0;">Sign in to access the Bhuraro dashboard.</p>
+
+            <?php if ($login_error): ?>
+                <div style="background:#fef2f2; color:#b91c1c; padding:14px; border-radius:12px; margin-bottom:25px; font-weight:600; font-size:14px; display:flex; align-items:center; justify-content:center; gap:8px;">⚠️ <?php echo $login_error; ?></div>
+            <?php endif; ?>
+
+            <form method="POST" action="admin.php" style="display:flex; flex-direction:column; gap:20px;">
+                <div style="text-align:left;">
+                    <label style="display:block; font-size:14px; font-weight:600; color:#334155; margin-bottom:8px;">Username</label>
+                    <input type="text" name="username" placeholder="e.g. Raj" required style="width:100%; padding:15px 18px; border:1px solid #cbd5e1; border-radius:12px; font-size:15px; background:#f8fafc; transition:all 0.2s; outline:none;" onfocus="this.style.borderColor='#0ea5e9'; this.style.background='white'; this.style.boxShadow='0 0 0 3px rgba(14, 165, 233, 0.15)';" onblur="this.style.borderColor='#cbd5e1'; this.style.background='#f8fafc'; this.style.boxShadow='none';">
+                </div>
+                <div style="text-align:left;">
+                    <label style="display:block; font-size:14px; font-weight:600; color:#334155; margin-bottom:8px;">Secure Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required style="width:100%; padding:15px 18px; border:1px solid #cbd5e1; border-radius:12px; font-size:15px; background:#f8fafc; transition:all 0.2s; outline:none;" onfocus="this.style.borderColor='#0ea5e9'; this.style.background='white'; this.style.boxShadow='0 0 0 3px rgba(14, 165, 233, 0.15)';" onblur="this.style.borderColor='#cbd5e1'; this.style.background='#f8fafc'; this.style.boxShadow='none';">
+                </div>
+                <button type="submit" name="login_submit" style="background:linear-gradient(135deg, #00BCD4, #0ea5e9); color:white; padding:16px; border:none; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; margin-top:10px; box-shadow:0 8px 16px rgba(14, 165, 233, 0.2); transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)';" onmouseout="this.style.transform='none';">Secure Login</button>
+            </form>
+        </div>
+    </main>
+    <?php require_once __DIR__ . '/includes/footer.php'; exit; endif; ?>
+
+<?php
+// ---------------------------------------------------------
+// LOGGED IN SECURE ADMIN PANEL
+// ---------------------------------------------------------
+$db = getDbConnection();
+
+// Create DB if missing
+$db->exec("
+CREATE TABLE IF NOT EXISTS blogs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    slug VARCHAR(255) NOT NULL UNIQUE,
+    title VARCHAR(255) NOT NULL,
+    type VARCHAR(50) DEFAULT 'article',
+    destination VARCHAR(100),
+    author VARCHAR(100),
+    read_time VARCHAR(50),
+    excerpt TEXT,
+    content LONGTEXT,
+    image VARCHAR(255),
+    keywords VARCHAR(255),
+    published_at DATE NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+");
+
+// Fetch DB Counters
+$stmt = $db->query("SELECT COUNT(*) as unique_count FROM blogs");
+$total_blogs = $stmt->fetch()['unique_count'] ?? 0;
+
+// Fetch Stories Counter
+$storiesFile = __DIR__ . '/data/user_stories.json';
+$total_stories = 0;
+if (file_exists($storiesFile)) {
+    $storiesData = json_decode(file_get_contents($storiesFile), true);
+    if (is_array($storiesData)) $total_stories = count($storiesData);
+}
+
+$success_msg = '';
+$error_msg = '';
+
+// Handle Post Submission
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['publish_post'])) {
+    $title = trim($_POST['title'] ?? '');
+    $author = trim($_POST['author'] ?? '');
+    $type = trim($_POST['type'] ?? 'article');
+    $destination = trim($_POST['destination'] ?? '');
+    $read_time = trim($_POST['read_time'] ?? '5 min read');
+    $keywords = trim($_POST['keywords'] ?? '');
+    $excerpt = trim($_POST['excerpt'] ?? '');
+    $content = trim($_POST['content'] ?? '');
+    $slug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $title));
+    $published_at = date('Y-m-d');
+
+    $image_path = '';
+    if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+        $upload_dir = __DIR__ . '/assets/images/blog/';
+        if (!is_dir($upload_dir)) mkdir($upload_dir, 0777, true);
+        $filename = time() . '_' . basename($_FILES['image']['name']);
+        if (move_uploaded_file($_FILES['image']['tmp_name'], $upload_dir . $filename)) {
+            $image_path = 'assets/images/blog/' . $filename;
+        }
+    }
+    if (!$image_path && !empty($_POST['image_url'])) $image_path = trim($_POST['image_url']);
+
+    if (empty($title) || empty($content)) {
+        $error_msg = 'Title and Content are required fields.';
+    } else {
+        try {
+            $stmt = $db->prepare("INSERT INTO blogs (slug, title, type, destination, author, read_time, excerpt, content, image, keywords, published_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->execute([$slug, $title, $type, $destination, $author, $read_time, $excerpt, $content, $image_path, $keywords, $published_at]);
+            $success_msg = 'Blog post successfully created!';
+            $total_blogs++; // Update counter immediately
+        } catch (PDOException $e) {
+            $error_msg = 'Database error: ' . $e->getMessage();
+        }
+    }
+}
+
+// Handle Post Deletion (Blogs)
+if (isset($_GET['delete_id'])) {
+    $del_id = (int)$_GET['delete_id'];
+    try {
+        $stmt = $db->prepare("DELETE FROM blogs WHERE id = ?");
+        $stmt->execute([$del_id]);
+        $success_msg = 'Article deleted successfully!';
+        $stmt = $db->query("SELECT COUNT(*) as unique_count FROM blogs");
+        $total_blogs = $stmt->fetch()['unique_count'] ?? 0;
+    } catch (PDOException $e) {
+        $error_msg = 'Database error: ' . $e->getMessage();
+    }
+}
+
+// Handle Stories Deletion
+if (isset($_GET['delete_story'])) {
+    $del_id = $_GET['delete_story'];
+    if (file_exists($storiesFile)) {
+        $stories = json_decode(file_get_contents($storiesFile), true);
+        if (is_array($stories)) {
+            $initialCount = count($stories);
+            $stories = array_filter($stories, function($s) use ($del_id) { return isset($s['id']) && $s['id'] !== $del_id; });
+            
+            if (count($stories) < $initialCount) {
+                file_put_contents($storiesFile, json_encode(array_values($stories), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+                $success_msg = 'User travel story deleted securely!';
+                $total_stories = count($stories);
+            }
+        }
+    }
+}
+
+$current_view = $_GET['view'] ?? 'publish';
+?>
+
+<main style="background:#f4f7fa; min-height:calc(100vh - 80px); padding: 50px 20px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <div class="container" style="max-width: 1200px; display:flex; gap: 40px; align-items: flex-start;">
+
+        <!-- Premium Sidebar Navigation -->
+        <aside style="width: 280px; background:white; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); overflow:hidden; position:sticky; top:20px;">
+            <div style="background:linear-gradient(135deg, #0A192F, #112B50); color:white; padding:30px 25px; text-align:center;">
+                <div style="width:60px; height:60px; background:rgba(255,255,255,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px auto; font-size:24px;">👑</div>
+                <h3 style="margin:0; font-size:20px; font-weight:700;">Raj</h3>
+                <p style="margin:5px 0 0 0; font-size:13px; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; font-weight:600;">Super Admin</p>
+            </div>
+            <ul style="list-style:none; margin:0; padding:15px 0;">
+                <li><a href="#" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#475569; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span style="font-size:18px;">📊</span> Dashboard Overview</a></li>
+                <li style="position:relative;"><a href="?view=publish" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo $current_view === 'publish' ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                    <?php if ($current_view === 'publish'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">✍️</span> Publish Article
+                </a></li>
+                <li style="position:relative;"><a href="?view=manage" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo $current_view === 'manage' ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                    <?php if ($current_view === 'manage'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">📚</span> Manage Articles
+                </a></li>
+                <li style="position:relative;"><a href="?view=stories" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo $current_view === 'stories' ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                    <?php if ($current_view === 'stories'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">🎒</span> Manage Stories
+                </a></li>
+                <li style="margin-top:20px; padding-top:20px; border-top:1px solid #f1f5f9;"><a href="?logout=1" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#ef4444; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span style="font-size:18px;">🚪</span> Secure Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div style="flex:1;">
+
+            <!-- Sleek KPI Dashboard -->
+            <div style="display:flex; gap:25px; margin-bottom:40px;">
+                <div style="flex:1; background:white; padding:30px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); display:flex; align-items:center; justify-content:space-between; border: 1px solid #f1f5f9;">
+                    <div>
+                        <h4 style="margin:0 0 8px 0; font-size:13px; color:#64748b; text-transform:uppercase; letter-spacing:1px; font-weight:700;">Total Published</h4>
+                        <div style="display:flex; align-items:baseline; gap:8px;">
+                            <span style="font-size:42px; font-weight:800; color:#0A192F; line-height:1;"><?php echo $total_blogs; ?></span>
+                            <span style="font-size:14px; font-weight:600; color:#10b981;">Live Posts ✨</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="flex:1; background:white; padding:30px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); display:flex; align-items:center; justify-content:space-between; border: 1px solid #f1f5f9;">
+                    <div>
+                        <h4 style="margin:0 0 8px 0; font-size:13px; color:#64748b; text-transform:uppercase; letter-spacing:1px; font-weight:700;">Stories Submitted</h4>
+                        <div style="display:flex; align-items:baseline; gap:8px;">
+                            <span style="font-size:42px; font-weight:800; color:#0A192F; line-height:1;"><?php echo $total_stories; ?></span>
+                            <span style="font-size:14px; font-weight:600; color:#0ea5e9;">UGC ✨</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <?php if ($current_view === 'manage'): ?>
+                <?php
+                $stmt = $db->query("SELECT * FROM blogs ORDER BY id DESC");
+                $articles = $stmt->fetchAll();
+                ?>
+                <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+                        <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">Manage Articles</h2>
+                        <p style="color:#64748b; margin:0; font-size:15px;">View and manage all published blog posts.</p>
+                    </div>
+                    <?php if($success_msg): ?>
+                        <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600; display:flex; align-items:center; gap:12px;"><span style="font-size:20px;">✅</span> <?php echo $success_msg; ?></div>
+                    <?php endif; ?>
+                    <div style="overflow-x:auto;">
+                        <table style="width:100%; border-collapse:collapse; text-align:left;">
+                            <thead>
+                                <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px;">Title</th>
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px;">Author</th>
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px;">Date</th>
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px; text-align:right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($articles as $article): ?>
+                                <tr style="border-bottom:1px solid #f1f5f9; transition:background 0.2s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
+                                    <td style="padding:16px; color:#0A192F; font-weight:600; font-size:15px;"><?php echo htmlspecialchars($article['title']); ?></td>
+                                    <td style="padding:16px; color:#64748b; font-size:14px;"><?php echo htmlspecialchars($article['author']); ?></td>
+                                    <td style="padding:16px; color:#64748b; font-size:14px;"><?php echo $article['published_at']; ?></td>
+                                    <td style="padding:16px; text-align:right;">
+                                        <a href="?view=manage&delete_id=<?php echo $article['id']; ?>" onclick="return confirm('Are you sure you want to delete this article?');" style="background:#fee2e2; color:#ef4444; padding:8px 12px; border-radius:6px; font-size:13px; font-weight:600; text-decoration:none; display:inline-block;">Delete</a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            <?php elseif ($current_view === 'stories'): ?>
+                <?php
+                $userStories = [];
+                if (file_exists($storiesFile)) {
+                    $storiesData = json_decode(file_get_contents($storiesFile), true);
+                    if (is_array($storiesData)) $userStories = array_reverse($storiesData); // newest first
+                }
+                ?>
+                <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+                        <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">Manage User Stories</h2>
+                        <p style="color:#64748b; margin:0; font-size:15px;">View and moderate travel stories submitted by community users.</p>
+                    </div>
+                    <?php if($success_msg): ?>
+                        <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600; display:flex; align-items:center; gap:12px;"><span style="font-size:20px;">✅</span> <?php echo $success_msg; ?></div>
+                    <?php endif; ?>
+                    <div style="overflow-x:auto;">
+                        <table style="width:100%; border-collapse:collapse; text-align:left;">
+                            <thead>
+                                <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px;">Story Title</th>
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px;">User</th>
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px;">Destination</th>
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px;">Rating</th>
+                                    <th style="padding:16px; color:#475569; font-weight:700; font-size:14px; text-align:right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($userStories as $story): ?>
+                                <tr style="border-bottom:1px solid #f1f5f9; transition:background 0.2s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
+                                    <td style="padding:16px; color:#0A192F; font-weight:600; font-size:15px;"><?php echo htmlspecialchars($story['title'] ?? 'N/A'); ?></td>
+                                    <td style="padding:16px; color:#64748b; font-size:14px;"><?php echo htmlspecialchars($story['name'] ?? 'Guest'); ?></td>
+                                    <td style="padding:16px; color:#64748b; font-size:14px;"><?php echo htmlspecialchars($story['destination'] ?? 'N/A'); ?></td>
+                                    <td style="padding:16px; color:#f59e0b; font-size:14px;"><?php echo str_repeat('★', max(1, min(5, (int)($story['rating'] ?? 5)))); ?></td>
+                                    <td style="padding:16px; text-align:right;">
+                                        <a href="?view=stories&delete_story=<?php echo urlencode($story['id']); ?>" onclick="return confirm('Are you sure you want to delete this user story? This cannot be undone.');" style="background:#fee2e2; color:#ef4444; padding:8px 12px; border-radius:6px; font-size:13px; font-weight:600; text-decoration:none; display:inline-block;">Delete</a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                                <?php if(empty($userStories)): ?>
+                                    <tr><td colspan="5" style="padding:30px; text-align:center; color:#64748b;">No user stories found.</td></tr>
+                                <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            <?php else: ?>
+            <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+                    <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">Compose New Article</h2>
+                </div>
+                <?php if ($success_msg): ?>
+                    <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600; display:flex; align-items:center; gap:12px;"><span style="font-size:20px;">✅</span> <?php echo $success_msg; ?></div>
+                <?php endif; ?>
+                <?php if ($error_msg): ?>
+                    <div style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600; display:flex; align-items:center; gap:12px;"><span style="font-size:20px;">⚠️</span> <?php echo $error_msg; ?></div>
+                <?php endif; ?>
+
+                <style>
+                    .admin-input { width: 100%; padding: 14px 18px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; transition: all 0.2s; background: #f8fafc; font-family: inherit; }
+                    .admin-input:focus { outline: none; border-color: #0ea5e9; background: white; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15); }
+                    .admin-label { display: block; font-weight: 600; color: #334155; margin-bottom: 10px; font-size: 14px; }
+                    .admin-row { display: flex; gap: 25px; margin-bottom: 25px; flex-wrap: wrap; }
+                    .admin-col { flex: 1; min-width: 250px; }
+                </style>
+
+                <form method="POST" action="admin.php" enctype="multipart/form-data">
+                    <div class="admin-row">
+                        <div class="admin-col" style="flex:2;">
+                            <label class="admin-label">Post Title <span style="color:#ef4444;">*</span></label>
+                            <input type="text" name="title" class="admin-input" required placeholder="Enter a compelling headline...">
+                        </div>
+                        <div class="admin-col" style="flex:1;">
+                            <label class="admin-label">Author Name</label>
+                            <input type="text" name="author" class="admin-input" value="Raj">
+                        </div>
+                    </div>
+
+                    <div class="admin-row">
+                        <div class="admin-col">
+                            <label class="admin-label">Category</label>
+                            <select name="type" class="admin-input" style="appearance:none; cursor:pointer;">
+                                <option value="article">Article 📄</option>
+                                <option value="guide">Destination Guide 🗺️</option>
+                                <option value="itinerary">Travel Itinerary 🗓️</option>
+                                <option value="story">Personal Story 🎒</option>
+                            </select>
+                        </div>
+                        <div class="admin-col">
+                            <label class="admin-label">Destination Tag</label>
+                            <input type="text" name="destination" class="admin-input" placeholder="e.g. Bali, Indonesia">
+                        </div>
+                    </div>
+
+                    <div class="admin-row">
+                        <div class="admin-col">
+                            <label class="admin-label">Upload Cover Image</label>
+                            <input type="file" name="image" accept="image/*" class="admin-input" style="padding:11px 15px;">
+                        </div>
+                        <div class="admin-col">
+                            <label class="admin-label">Or paste Image URL</label>
+                            <input type="url" name="image_url" class="admin-input" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:25px;">
+                        <label class="admin-label">Short Excerpt Summary</label>
+                        <textarea name="excerpt" class="admin-input" rows="2" placeholder="A short 1-2 sentence hook for the blog card preview..."></textarea>
+                    </div>
+
+                    <div style="margin-bottom:30px;">
+                        <label class="admin-label">Full Article Content <span style="color:#ef4444;">*</span></label>
+                        <textarea name="content" class="admin-input" required rows="12" placeholder="Write your full story here... Use standard HTML tags for bolding or headers if needed."></textarea>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end;">
+                         <button type="submit" name="publish_post" style="background:linear-gradient(135deg, #00BCD4, #0ea5e9); color:white; padding:16px 36px; border:none; border-radius:10px; font-size:16px; font-weight:700; cursor:pointer; box-shadow:0 8px 16px rgba(14, 165, 233, 0.2); transition:transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 12px 20px rgba(14, 165, 233, 0.3)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 8px 16px rgba(14, 165, 233, 0.2)';">
+                            🚀 Publish Automatically
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</main>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
