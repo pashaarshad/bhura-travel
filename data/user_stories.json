@@ -58,53 +58,5 @@
         "story": "Morocco was never on my travel radar until I saw the fares on Bhuraro — international flights from Mumbai to Casablanca via Istanbul were under ₹30,000 return during a random Tuesday search in January. I booked them impulsively. Best decision ever. Marrakech's Djemaa el-Fna square at night is a multi-sensory overload — storytellers, snake charmers, all the tagine you can eat. The medina's alleys genuinely swallow you whole. I got lost 15 times in two days and loved every second. The budget travel tip that saved me most: street food from market stalls inside the souks instead of the tourist restaurants facing the square. Same food, one-fifth the price. The highlight was the 3-day group adventure tour to the Sahara — camel trek at sunset, sleeping in a desert camp under visible moons and stars. My phone camera could not do it justice. Travel insurance was essential — the camel did bite another tourist on day two.",
         "rating": 5,
         "created_at": "2026-03-05T20:00:00+00:00"
-    },
-    {
-        "id": "story-69c97723d801d",
-        "name": "Arshad Pasha",
-        "email": "arshadpashaintern@gmail.com",
-        "destination": "Hyderabad",
-        "trip_type": "Solo",
-        "title": "sad",
-        "story": "sdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sfsdf sdf sf",
-        "rating": 5,
-        "keywords": [
-            "travel stories",
-            "travel reviews",
-            "hyderabad"
-        ],
-        "created_at": "2026-03-29T21:01:55+02:00"
-    },
-    {
-        "id": "story-69ca44f5d4009",
-        "name": "Mysore",
-        "email": "arshadpashaintern@gmail.com",
-        "destination": "dsfg",
-        "trip_type": "Solo",
-        "title": "asdad",
-        "story": "asdadaf sdfsa sdfsad fsdf asfdsa fsadf sadfsa dfasd fsdaf sd f",
-        "rating": 5,
-        "keywords": [
-            "travel stories",
-            "travel reviews",
-            "dsfg"
-        ],
-        "created_at": "2026-03-30T11:40:05+02:00"
-    },
-    {
-        "id": "story-69ca45048d42f",
-        "name": "Mysore",
-        "email": "arshadpashaintern@gmail.com",
-        "destination": "dsfg",
-        "trip_type": "Solo",
-        "title": "asdad",
-        "story": "asdadaf sdfsa sdfsad fsdf asfdsa fsadf sadfsa dfasd fsdaf sd f",
-        "rating": 5,
-        "keywords": [
-            "travel stories",
-            "travel reviews",
-            "dsfg"
-        ],
-        "created_at": "2026-03-30T11:40:20+02:00"
     }
 ]
