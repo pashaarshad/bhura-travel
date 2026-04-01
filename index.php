@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>One Search. All Travel. Compare 500+ airlines &amp; 2M+ properties.</title>
-    <meta name="description" content="Bhuraro is a global travel agency platform for online travel booking. Compare cheap flights, hotel deals, holiday packages, car rental, tours and travel insurance in one powerful search.">
-    <meta name="keywords" content="travel agency, online travel booking, cheap flights, flight comparison, hotel deals, holiday packages, tour packages, car rental, airport transfers, travel insurance, travel guides, travel stories">
+    <title>Bhuraro | Cheap Flights from Bhuraro | Cheapest Flights Bhuraro Travel</title>
+    <meta name="description" content="Bhuraro offers the cheapest flights and best travel deals. Book cheap flights from Bhuraro. Your ultimate travel agency for Bhuraro travel, flights, tours, and more.">
+    <meta name="keywords" content="Bhuraro, cheap flights from Bhuraro, cheapest flights Bhuraro travel, Bhuraro travel agency, online travel booking Bhuraro, cheap flights, flight comparison Bhuraro">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://bhuraro.com/index.php">
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="One Search. All Travel. Compare 500+ airlines &amp; 2M+ properties.">
-    <meta property="og:description" content="Bhuraro is a global travel agency platform for online travel booking. Compare cheap flights, hotel deals, holiday packages, car rental, tours and travel insurance in one powerful search.">
+    <meta property="og:title" content="Bhuraro | Cheap Flights from Bhuraro | Cheapest Flights Bhuraro Travel">
+    <meta property="og:description" content="Bhuraro offers the cheapest flights and best travel deals. Book cheap flights from Bhuraro. Your ultimate travel agency for Bhuraro travel, flights, tours, and more.">
     <meta property="og:url" content="https://bhuraro.com/index.php">
     <meta property="og:site_name" content="Bhuraro">
     <meta property="og:image" content="https://bhuraro.com/assets/images/logo_with_png.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="One Search. All Travel. Compare 500+ airlines &amp; 2M+ properties.">
-    <meta name="twitter:description" content="Bhuraro is a global travel agency platform for online travel booking. Compare cheap flights, hotel deals, holiday packages, car rental, tours and travel insurance in one powerful search.">
+    <meta name="twitter:title" content="Bhuraro | Cheap Flights from Bhuraro | Cheapest Flights Bhuraro Travel">
+    <meta name="twitter:description" content="Bhuraro offers the cheapest flights and best travel deals. Book cheap flights from Bhuraro. Your ultimate travel agency for Bhuraro travel, flights, tours, and more.">
     <meta name="twitter:image" content="https://bhuraro.com/assets/images/logo_with_png.png">
     <meta name="theme-color" content="#0B3C5D">
     <link rel="icon" type="image/png" href="assets/images/icon.png">
@@ -140,7 +140,7 @@
       "@type": "WebSite",
       "name": "Bhuraro",
       "url": "https://bhuraro.com",
-      "description": "Bhuraro is an online travel booking platform. Compare cheap flights, hotel deals, holiday packages, tour packages, car rental and travel insurance in one search.",
+      "description": "Bhuraro is an online travel booking platform offering the cheapest flights from Bhuraro. Compare cheap flights, hotel deals, and travel insurance in one search.",
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
@@ -160,9 +160,10 @@
       "name": "Bhuraro",
       "url": "https://bhuraro.com",
       "logo": "https://bhuraro.com/assets/images/logo_with_png.png",
-      "description": "Bhuraro is a modern travel agency and online travel booking platform. Search cheap flights, compare hotel deals, book holiday packages, adventure tours, car rental and travel insurance.",
+      "description": "Bhuraro is a modern travel agency and online travel booking platform for cheapest flights from Bhuraro. Search cheap flights and adventure tours.",
       "knowsAbout": [
-        "cheap flights", "flight comparison", "hotel deals", "holiday packages",
+        "Bhuraro", "cheap flights from Bhuraro", "cheapest flights Bhuraro travel", "Bhuraro travel",
+        "flight comparison", "hotel deals", "holiday packages",
         "tour packages", "car rental", "travel insurance", "adventure tours",
         "travel guides", "travel stories", "budget travel tips"
       ],
@@ -311,8 +312,8 @@
 <section class="kayak-hero">
     <div class="container kayak-container">
         <div class="kayak-search-col">
-            <h1 class="kayak-headline">One Search. All Travel<span class="orange-dot">.</span></h1>
-            <p class="kayak-subheadline">Compare 500+ airlines & 2M+ properties. Transparent pricing. Smart AI filtering.</p>
+            <h1 class="kayak-headline">Cheap Flights from Bhuraro<span class="orange-dot">.</span></h1>
+            <p class="kayak-subheadline">Find the cheapest flights with Bhuraro Travel. Compare top airlines & grab the best deals today.</p>
 
             <div class="kayak-tabs">
                 <a href="index.php" class="kayak-tab active">
@@ -432,7 +433,7 @@
     <div class="container footer-grid">
         <div class="footer-brand">
             <img src="assets/images/logo_with_png.png" alt="Bhuraro" style="height: 50px;">
-            <p>One Search. All Travel. Compare 500+ airlines & 2M+ properties.</p>
+            <p>Bhuraro | Cheap flights from Bhuraro. Your ultimate travel agency for cheapest flights.</p>
         </div>
         <div class="footer-column">
             <h4>Travel</h4>

@@ -8,7 +8,7 @@
                     <a href="index.php" class="footer-logo">
                         <img src="assets/images/logo_with_png.png" alt="Bhuraro Logo" style="height: 72px; width: auto;">
                     </a>
-                    <p class="footer-tagline">One Search. All Travel.<br>Compare 500+ airlines & 2M+ properties. Transparent pricing. Smart AI filtering.</p>
+                    <p class="footer-tagline">Bhuraro | Cheap Flights from Bhuraro<br>Compare top airlines & grab the best deals today. Transparent pricing. Smart AI filtering.</p>
                     <div class="footer-social">
                         <a href="#" aria-label="Facebook" class="footer-social-link">
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
