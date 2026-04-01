@@ -143,6 +143,37 @@ if (isset($_GET['delete_id'])) {
     }
 }
 
+// Handle Story Submission (Admin Manual Add)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_story_submit'])) {
+    $name = trim($_POST['name'] ?? 'Admin');
+    $destination = trim($_POST['destination'] ?? '');
+    $trip_type = trim($_POST['trip_type'] ?? 'Solo');
+    $title = trim($_POST['title'] ?? '');
+    $story_text = trim($_POST['story'] ?? '');
+    $rating = (int)($_POST['rating'] ?? 5);
+
+    if (file_exists($storiesFile)) {
+        $stories = json_decode(file_get_contents($storiesFile), true);
+        if (!is_array($stories)) $stories = [];
+
+        $stories[] = [
+            'id' => 'story-' . uniqid(),
+            'name' => $name,
+            'email' => 'admin@bhuraro.com',
+            'destination' => $destination,
+            'trip_type' => $trip_type,
+            'title' => $title,
+            'story' => $story_text,
+            'rating' => $rating,
+            'created_at' => date(DATE_ATOM)
+        ];
+
+        file_put_contents($storiesFile, json_encode(array_values($stories), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        $success_msg = 'New community story added successfully!';
+        $total_stories = count($stories);
+    }
+}
+
 // Handle Stories Deletion
 if (isset($_GET['delete_story'])) {
     $del_id = $_GET['delete_story'];
@@ -182,8 +213,8 @@ $current_view = $_GET['view'] ?? 'publish';
                 <li style="position:relative;"><a href="?view=manage" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo $current_view === 'manage' ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
                     <?php if ($current_view === 'manage'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">📚</span> Manage Articles
                 </a></li>
-                <li style="position:relative;"><a href="?view=stories" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo $current_view === 'stories' ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
-                    <?php if ($current_view === 'stories'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">🎒</span> Manage Stories
+                <li style="position:relative;"><a href="?view=stories" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo ($current_view === 'stories' || $current_view === 'add-story') ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                    <?php if ($current_view === 'stories' || $current_view === 'add-story'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">🎒</span> Manage Stories
                 </a></li>
                 <li style="margin-top:20px; padding-top:20px; border-top:1px solid #f1f5f9;"><a href="?logout=1" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#ef4444; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span style="font-size:18px;">🚪</span> Secure Logout</a></li>
             </ul>
@@ -263,9 +294,12 @@ $current_view = $_GET['view'] ?? 'publish';
                 }
                 ?>
                 <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
-                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
-                        <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">Manage User Stories</h2>
-                        <p style="color:#64748b; margin:0; font-size:15px;">View and moderate travel stories submitted by community users.</p>
+                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">Manage User Stories</h2>
+                            <p style="color:#64748b; margin:0; font-size:15px;">View and moderate travel stories submitted by community users.</p>
+                        </div>
+                        <a href="?view=add-story" style="background:#00BCD4; color:white; padding:12px 20px; border-radius:10px; text-decoration:none; font-weight:700; font-size:14px; box-shadow:0 4px 10px rgba(0, 188, 212, 0.3);">+ Add New Story</a>
                     </div>
                     <?php if($success_msg): ?>
                         <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600; display:flex; align-items:center; gap:12px;"><span style="font-size:20px;">✅</span> <?php echo $success_msg; ?></div>
@@ -299,6 +333,60 @@ $current_view = $_GET['view'] ?? 'publish';
                             </tbody>
                         </table>
                     </div>
+                </div>
+
+            <?php elseif ($current_view === 'add-story'): ?>
+                <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+                        <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">Add New Community Story</h2>
+                        <p style="color:#64748b; margin:0; font-size:15px;">Manually add a high-quality travel story to the feed.</p>
+                    </div>
+
+                    <form method="POST" action="admin.php?view=stories">
+                        <div class="admin-row">
+                            <div class="admin-col">
+                                <label class="admin-label">User / Pen Name</label>
+                                <input type="text" name="name" class="admin-input" placeholder="e.g. Travel Enthusiast" required>
+                            </div>
+                            <div class="admin-col">
+                                <label class="admin-label">Destination</label>
+                                <input type="text" name="destination" class="admin-input" placeholder="e.g. Goa, India" required>
+                            </div>
+                        </div>
+                        <div class="admin-row">
+                            <div class="admin-col">
+                                <label class="admin-label">Trip Type</label>
+                                <select name="trip_type" class="admin-input">
+                                    <option value="Solo">Solo 🧘</option>
+                                    <option value="Couple">Couple 💑</option>
+                                    <option value="Family">Family 👨‍👩‍👧‍👦</option>
+                                    <option value="Friends Group">Friends 🍻</option>
+                                </select>
+                            </div>
+                            <div class="admin-col">
+                                <label class="admin-label">Star Rating (1-5)</label>
+                                <select name="rating" class="admin-input">
+                                    <option value="5">5 Stars ★★★★★</option>
+                                    <option value="4">4 Stars ★★★★☆</option>
+                                    <option value="3">3 Stars ★★★☆☆</option>
+                                    <option value="2">2 Stars ★★☆☆☆</option>
+                                    <option value="1">1 Star ★☆☆☆☆</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="margin-bottom:25px;">
+                            <label class="admin-label">Story Title</label>
+                            <input type="text" name="title" class="admin-input" required placeholder="Catchy title...">
+                        </div>
+                        <div style="margin-bottom:30px;">
+                            <label class="admin-label">Story Content</label>
+                            <textarea name="story" class="admin-input" required rows="8" placeholder="The full travel experience..."></textarea>
+                        </div>
+                        <div style="display:flex; justify-content:flex-end; gap:15px;">
+                            <a href="?view=stories" style="padding:16px 25px; border-radius:10px; color:#64748b; text-decoration:none; font-weight:600;">Cancel</a>
+                            <button type="submit" name="add_story_submit" style="background:linear-gradient(135deg, #00BCD4, #0ea5e9); color:white; padding:16px 36px; border:none; border-radius:10px; font-weight:700; cursor:pointer;">💾 Save Story</button>
+                        </div>
+                    </form>
                 </div>
 
             <?php else: ?>

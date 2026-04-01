@@ -480,16 +480,24 @@ function expandStory(bodyId, btnId) {
 // Star rating hover effect
 (function() {
     var stars = document.querySelectorAll('.rating-option label');
+    var inputs = document.querySelectorAll('.rating-option input');
     stars.forEach(function(star, idx) {
         star.addEventListener('mouseenter', function() {
             stars.forEach(function(s, i) {
                 s.style.filter = i <= idx ? 'none' : 'grayscale(1) opacity(.4)';
+                s.style.color = i <= idx ? '#f59e0b' : '#cbd5e1';
                 s.style.transform = i === idx ? 'scale(1.2)' : '';
             });
         });
     });
     document.getElementById('starRating').addEventListener('mouseleave', function() {
-        stars.forEach(function(s) { s.style.filter = ''; s.style.transform = ''; });
+        var checkedIdx = -1;
+        inputs.forEach(function(inp, i) { if(inp.checked) checkedIdx = i; });
+        stars.forEach(function(s, i) { 
+            s.style.filter = ''; 
+            s.style.transform = ''; 
+            s.style.color = (i <= checkedIdx) ? '#f59e0b' : '#cbd5e1';
+        });
     });
 })();
 </script>
