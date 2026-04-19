@@ -1,6 +1,5 @@
 # PHP Environment
-.env
-.env.local
+# (Removed from ignore as requested for private repo)
 *.log
 
 # OS files
