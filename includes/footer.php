@@ -116,6 +116,7 @@
 
 <script src="assets/js/main.js?v=<?php echo time(); ?>"></script>
 <script src="assets/js/chatbot.js?v=<?php echo time(); ?>"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=<?php echo time(); ?>">
 <?php if(isset($extraJS)) echo $extraJS; ?>
 </body>
 </html>
