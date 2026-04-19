@@ -429,23 +429,7 @@
 </section>
 
 <!-- Footer -->
-<footer class="footer">
-    <div class="container footer-grid">
-        <div class="footer-brand">
-            <img src="assets/images/logo_with_png.png" alt="Bhuraro" style="height: 50px;">
-            <p>Bhuraro | Cheap flights from Bhuraro. Your ultimate travel agency for cheapest flights.</p>
-        </div>
-        <div class="footer-column">
-            <h4>Travel</h4>
-            <ul><li><a href="index.php">Flights</a></li><li><a href="cars.php">Car Hire</a></li><li><a href="tours.php">Tours</a></li></ul>
-        </div>
-        <div class="footer-column">
-            <h4>Company</h4>
-            <ul><li><a href="about.php">About Us</a></li><li><a href="help.php">Help Center</a></li></ul>
-        </div>
-    </div>
-    <div class="footer-bottom"><div class="container"><p>&copy; 2026 Bhuraro. All rights reserved.</p></div></div>
-</footer>
+<?php include 'includes/footer.php'; ?>
 
 <!-- AI Chatbot -->
 <div class="chatbot-container">
