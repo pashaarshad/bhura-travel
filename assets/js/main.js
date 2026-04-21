@@ -16,6 +16,116 @@
         }, { passive: true });
     }
 
+    // ==================== DATE VALIDATION LOGIC ====================
+    // Helper: get today's date string in YYYY-MM-DD
+    function getTodayStr() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = ('0' + (now.getMonth() + 1)).slice(-2);
+        var d = ('0' + now.getDate()).slice(-2);
+        return y + '-' + m + '-' + d;
+    }
+
+    // Helper: add N days to a date string and return YYYY-MM-DD
+    function addDays(dateStr, days) {
+        var d = new Date(dateStr);
+        d.setDate(d.getDate() + days);
+        var y = d.getFullYear();
+        var m = ('0' + (d.getMonth() + 1)).slice(-2);
+        var dd = ('0' + d.getDate()).slice(-2);
+        return y + '-' + m + '-' + dd;
+    }
+
+    // ---- FLIGHT DATE VALIDATION ----
+    function initFlightDateValidation() {
+        var departInput = document.getElementById('depart-date');
+        var returnInput = document.getElementById('return-date');
+        if (!departInput) return;
+
+        var today = getTodayStr();
+
+        // Ensure departure min is always today
+        departInput.setAttribute('min', today);
+
+        // If the current departure value is in the past, reset it to today
+        if (departInput.value < today) {
+            departInput.value = today;
+        }
+
+        // Sync return date constraints
+        function syncReturnDate() {
+            if (!returnInput) return;
+            var departVal = departInput.value || today;
+            var minReturn = addDays(departVal, 1); // Return must be at least 1 day after departure
+
+            returnInput.setAttribute('min', minReturn);
+
+            // If return date is now invalid (before departure or same day), auto-fix
+            if (returnInput.value <= departVal) {
+                returnInput.value = minReturn;
+            }
+        }
+
+        // Run on page load
+        syncReturnDate();
+
+        // Run whenever departure date changes
+        departInput.addEventListener('change', syncReturnDate);
+
+        // Also validate return on direct change (prevent manual invalid entry)
+        if (returnInput) {
+            returnInput.addEventListener('change', function () {
+                var departVal = departInput.value || today;
+                if (returnInput.value <= departVal) {
+                    returnInput.value = addDays(departVal, 1);
+                }
+            });
+        }
+    }
+
+    // ---- HOTEL DATE VALIDATION ----
+    function initHotelDateValidation() {
+        var checkinInput = document.getElementById('hotel-checkin');
+        var checkoutInput = document.getElementById('hotel-checkout');
+        if (!checkinInput) return;
+
+        var today = getTodayStr();
+
+        checkinInput.setAttribute('min', today);
+        if (checkinInput.value < today) {
+            checkinInput.value = today;
+        }
+
+        function syncCheckout() {
+            if (!checkoutInput) return;
+            var checkinVal = checkinInput.value || today;
+            var minCheckout = addDays(checkinVal, 1);
+
+            checkoutInput.setAttribute('min', minCheckout);
+
+            if (checkoutInput.value <= checkinVal) {
+                checkoutInput.value = minCheckout;
+            }
+        }
+
+        syncCheckout();
+
+        checkinInput.addEventListener('change', syncCheckout);
+
+        if (checkoutInput) {
+            checkoutInput.addEventListener('change', function () {
+                var checkinVal = checkinInput.value || today;
+                if (checkoutInput.value <= checkinVal) {
+                    checkoutInput.value = addDays(checkinVal, 1);
+                }
+            });
+        }
+    }
+
+    // Initialize all date validation
+    initFlightDateValidation();
+    initHotelDateValidation();
+
     // ==================== AUTO-DETECT COUNTRY (IP GEO) ====================
     function countryCodeToFlag(code) {
         return String.fromCodePoint(...[...code.toUpperCase()].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
@@ -36,7 +146,7 @@
 
     function detectLocale() {
         // Use https-compatible service for live hosting
-        fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent('https://ipapi.co/json/'))
+        fetch('https://ipapi.co/json/')
             .then(res => res.json())
             .then(data => {
                 const cc = data.country_code || 'IN';
@@ -239,20 +349,11 @@
     // ==================== FLIGHT SEARCH ====================
     const searchBtn = document.getElementById('search-flights-btn');
     if (searchBtn) {
-        searchBtn.addEventListener('click', function(event) {
-    event.preventDefault();
-    // existing code follows
-    const originInput = document.getElementById('origin-input');
-    const destInput = document.getElementById('destination-input');
-    const departInput = document.getElementById('depart-date');
-    const returnInput = document.getElementById('return-date');
-    // Define depart and ret values
-    const depart = departInput ? departInput.value : '';
-    const ret = returnInput ? returnInput.value : '';
-    // ... rest of code unchanged ...
-// Cleaned up duplicate code – variables already defined above
-    // ... rest of code unchanged ...
-// duplicate variable declarations removed – already defined above
+        searchBtn.addEventListener('click', () => {
+            const originInput = document.getElementById('origin-input');
+            const destInput = document.getElementById('destination-input');
+            const departInput = document.getElementById('depart-date');
+            const returnInput = document.getElementById('return-date');
 
             // Collect selected data (prioritize first IATA code for direct redirect)
             const originCodes = window.searchState['origin-pills'];
@@ -287,22 +388,9 @@
             var origins = resolveCode(originCodes, originInput);
             var dests = resolveCode(destCodes, destInput);
 
-            // Ensure return date cannot be before depart date
-            if (departInput && returnInput) {
-                // Set initial min for return date based on depart date
-                returnInput.min = departInput.value;
-                // If current return date is earlier, clear it
-                if (returnInput.value && returnInput.value < departInput.value) {
-                    returnInput.value = '';
-                }
-                // Update min when depart date changes
-                departInput.addEventListener('change', function () {
-                    returnInput.min = departInput.value;
-                    if (returnInput.value && returnInput.value < departInput.value) {
-                        returnInput.value = '';
-                    }
-                });
-            }            // Compatibility-first passenger calculation
+            const depart = departInput ? departInput.value : '';
+            const ret = returnInput ? returnInput.value : '';
+            // Compatibility-first passenger calculation
             var adultsEl = document.getElementById('f-adults');
             var childrenEl = document.getElementById('f-children');
             var adultsVal = adultsEl ? adultsEl.textContent : '1';
@@ -452,7 +540,7 @@
             '<input id="multi-from-' + n + '" type="text" placeholder="From?" style="flex:1;min-width:100px;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;">' +
             '<span style="font-size:18px;">→</span>' +
             '<input id="multi-to-' + n + '" type="text" placeholder="To?" style="flex:1;min-width:100px;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;">' +
-            '<input id="multi-date-' + n + '" type="date" value="' + new Date().toISOString().split('T')[0] + '" style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;">' +
+            '<input id="multi-date-' + n + '" type="date" value="' + new Date().toISOString().split('T')[0] + '" min="' + new Date().toISOString().split('T')[0] + '" style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;">' +
             (n > 2 ? '<button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;color:#ff4444;cursor:pointer;font-size:18px;padding:4px 8px;" title="Remove">✕</button>' : '') +
             '</div>';
     }

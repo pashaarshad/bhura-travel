@@ -353,9 +353,13 @@
                 <div class="k-divider"></div>
 
                 <div class="k-input-group date-group">
-                    <input type="date" class="k-date-input" id="depart-date" value="<?php echo date('Y-m-d'); ?>" min="<?php echo date('Y-m-d'); ?>">
+                    <input type="date" class="k-date-input" id="depart-date"
+                           value="<?php echo date('Y-m-d'); ?>"
+                           min="<?php echo date('Y-m-d'); ?>">
                     <span class="k-date-sep">–</span>
-                    <input type="date" class="k-date-input" id="return-date" value="2026-04-05">
+                    <input type="date" class="k-date-input" id="return-date"
+                           value="<?php echo date('Y-m-d', strtotime('+1 day')); ?>"
+                           min="<?php echo date('Y-m-d', strtotime('+1 day')); ?>">
                 </div>
 
                 <div class="k-divider"></div>
@@ -373,7 +377,7 @@
                         </div>
                     </div>
 
-                    <button type="button" class="k-search-btn" id="search-flights-btn">
+                    <button class="k-search-btn" id="search-flights-btn">
                         <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                         <span class="btn-text">Search</span>
                     </button>
