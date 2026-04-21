@@ -353,7 +353,7 @@
                 <div class="k-divider"></div>
 
                 <div class="k-input-group date-group">
-                    <input type="date" class="k-date-input" id="depart-date" value="2026-03-29">
+                    <input type="date" class="k-date-input" id="depart-date" value="<?php echo date('Y-m-d'); ?>" min="<?php echo date('Y-m-d'); ?>">
                     <span class="k-date-sep">–</span>
                     <input type="date" class="k-date-input" id="return-date" value="2026-04-05">
                 </div>

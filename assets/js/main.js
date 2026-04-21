@@ -278,9 +278,22 @@
             var origins = resolveCode(originCodes, originInput);
             var dests = resolveCode(destCodes, destInput);
 
-            const depart = departInput ? departInput.value : '';
-            const ret = returnInput ? returnInput.value : '';
-            // Compatibility-first passenger calculation
+            // Ensure return date cannot be before depart date
+            if (departInput && returnInput) {
+                // Set initial min for return date based on depart date
+                returnInput.min = departInput.value;
+                // If current return date is earlier, clear it
+                if (returnInput.value && returnInput.value < departInput.value) {
+                    returnInput.value = '';
+                }
+                // Update min when depart date changes
+                departInput.addEventListener('change', function () {
+                    returnInput.min = departInput.value;
+                    if (returnInput.value && returnInput.value < departInput.value) {
+                        returnInput.value = '';
+                    }
+                });
+            }            // Compatibility-first passenger calculation
             var adultsEl = document.getElementById('f-adults');
             var childrenEl = document.getElementById('f-children');
             var adultsVal = adultsEl ? adultsEl.textContent : '1';
