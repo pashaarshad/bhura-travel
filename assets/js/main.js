@@ -36,7 +36,7 @@
 
     function detectLocale() {
         // Use https-compatible service for live hosting
-        fetch('https://ipapi.co/json/')
+        fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent('https://ipapi.co/json/'))
             .then(res => res.json())
             .then(data => {
                 const cc = data.country_code || 'IN';
@@ -239,11 +239,20 @@
     // ==================== FLIGHT SEARCH ====================
     const searchBtn = document.getElementById('search-flights-btn');
     if (searchBtn) {
-        searchBtn.addEventListener('click', () => {
-            const originInput = document.getElementById('origin-input');
-            const destInput = document.getElementById('destination-input');
-            const departInput = document.getElementById('depart-date');
-            const returnInput = document.getElementById('return-date');
+        searchBtn.addEventListener('click', function(event) {
+    event.preventDefault();
+    // existing code follows
+    const originInput = document.getElementById('origin-input');
+    const destInput = document.getElementById('destination-input');
+    const departInput = document.getElementById('depart-date');
+    const returnInput = document.getElementById('return-date');
+    // Define depart and ret values
+    const depart = departInput ? departInput.value : '';
+    const ret = returnInput ? returnInput.value : '';
+    // ... rest of code unchanged ...
+// Cleaned up duplicate code – variables already defined above
+    // ... rest of code unchanged ...
+// duplicate variable declarations removed – already defined above
 
             // Collect selected data (prioritize first IATA code for direct redirect)
             const originCodes = window.searchState['origin-pills'];
