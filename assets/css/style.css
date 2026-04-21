@@ -1,39 +1,44 @@
 /* ============================================
    BHURARO - Premium Travel UI Stylesheet
-   Style: Premium • Clean • Smart • Travel-Focused
-   Palette: Royal Blue (#0B3C5D), Gold (#D4AF37), White
+   Style: Airbnb-Inspired Design System
+   Palette: Royal Blue (#0B3C5D), Ink Black (#222222), Canvas White
    ============================================ */
 
 :root {
-    --color-primary: #0B3C5D;
-    --color-primary-light: #dbbe3b;
+    /* Color Palette */
+    --color-primary: #0B3C5D; /* Mapped from Rausch for logo parity */
     --color-primary-dark: #082C44;
-    --color-accent: #D4AF37;
-    --color-accent-hover: #C49B2F;
-    --color-accent-light: #F5E6B8;
-    --color-bg: #FFFFFF;
-    --color-bg-light: #F8F9FB;
-    --color-bg-section: #F1F3F7;
-    --color-text: #1A1A2E;
-    --color-text-secondary: #6B7280;
-    --color-text-muted: #9CA3AF;
-    --color-border: #E5E7EB;
-    --color-border-light: #F3F4F6;
+    --color-bg: #ffffff; /* Canvas White */
+    --color-bg-light: #f7f7f7; /* Soft Cloud */
+    --color-text: #222222; /* Ink Black */
+    --color-text-secondary: #6a6a6a; /* Ash Gray */
+    --color-text-muted: #929292; /* Mute Gray */
+    --color-border: #dddddd; /* Hairline Gray */
     --color-success: #10B981;
-    --color-error: #EF4444;
-    --color-warning: #F59E0B;
-    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --color-error: #c13515; /* Error Red */
+    --color-info-link: #428bff; /* Info Blue */
+    
+    /* Typography System */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, Roboto, Helvetica Neue, sans-serif;
+    --font-weight-regular: 500; /* Airbnb default body weight */
+    --font-weight-medium: 600;
+    --font-weight-bold: 700;
+    
+    /* Layout & Geometry */
     --container-max: 1280px;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 24px;
-    --radius-full: 9999px;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius-sm: 8px; /* utility */
+    --radius-md: 14px; /* photos, general cards */
+    --radius-lg: 20px; /* booking panels, large images */
+    --radius-xl: 32px; /* search pill */
+    --radius-full: 50%; /* circular icons */
+    
+    /* Elevation & Depth */
+    --shadow-sm: none; /* Listings have no elevation */
+    --shadow-interaction: rgba(0, 0, 0, 0.08) 0 4px 12px; /* Active/pressed state */
+    --shadow-dropdown: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0; /* Sticky panels */
+    --focus-ring: 0 0 0 2px #222222;
+    
+    --transition: 0.2s ease-in-out;
 }
 
 *,
@@ -52,7 +57,8 @@ html {
 body {
     font-family: var(--font-family);
     color: var(--color-text);
-    line-height: 1.6;
+    font-weight: var(--font-weight-regular); /* Default is now slightly heavier than classic web 400 */
+    line-height: 1.43; /* Adjusted for reading comfort */
     background: var(--color-bg);
     overflow-x: hidden;
 }
