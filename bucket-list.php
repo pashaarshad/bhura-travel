@@ -57,6 +57,17 @@ $stmt = $pdo->prepare("SELECT mobile FROM users WHERE id = ?");
 $stmt->execute([$_SESSION['user_id']]);
 $user = $stmt->fetch();
 $mobile_val = $user['mobile'] ?? '';
+
+// Fetch user's previous bucket list requests
+$dataFile = __DIR__ . '/data/bucket_list.json';
+$allBucketData = [];
+if (file_exists($dataFile)) {
+    $allBucketData = json_decode(file_get_contents($dataFile), true) ?? [];
+}
+$myBucketList = array_filter($allBucketData, function($item) {
+    return isset($item['user_id']) && $item['user_id'] == $_SESSION['user_id'];
+});
+$myBucketList = array_reverse($myBucketList);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -149,6 +160,26 @@ $mobile_val = $user['mobile'] ?? '';
             <button type="submit" class="bucket-submit">Submit My Bucket List</button>
         </form>
     </div>
+
+    <?php if (!empty($myBucketList)): ?>
+    <div class="bucket-container" style="margin-top: 0; padding-top: 30px;">
+        <h3 style="margin-top:0; color:#0B3C5D; border-bottom:1px solid #e2e8f0; padding-bottom:15px; margin-bottom:20px; font-size:22px;">Your Past Requests</h3>
+        <?php foreach($myBucketList as $req): ?>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:20px; border-radius:10px; margin-bottom:15px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+                    <h4 style="margin:0; color:#0A192F; font-size:16px;">🏝️ <?php echo htmlspecialchars($req['destinations']); ?></h4>
+                    <span style="background:<?php echo ($req['status'] ?? 'Pending') === 'Pending' ? '#fef3c7' : '#dcfce3'; ?>; color:<?php echo ($req['status'] ?? 'Pending') === 'Pending' ? '#b45309' : '#166534'; ?>; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:700;">
+                        <?php echo htmlspecialchars($req['status'] ?? 'Pending'); ?>
+                    </span>
+                </div>
+                <div style="font-size:14px; color:#475569; margin-bottom:6px;"><strong>Dates:</strong> <?php echo htmlspecialchars($req['dates'] ?: 'Flexible'); ?></div>
+                <div style="font-size:14px; color:#475569; margin-bottom:4px;"><strong>Preferences:</strong> <?php echo htmlspecialchars($req['preferences'] ?: 'None'); ?></div>
+                <div style="font-size:12px; color:#94a3b8; margin-top:12px;">Submitted on: <?php echo date('M d, Y', strtotime($req['submitted_at'])); ?></div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+
 </div>
 
 <?php include 'includes/footer.php'; ?>

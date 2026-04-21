@@ -216,6 +216,9 @@ $current_view = $_GET['view'] ?? 'publish';
                 <li style="position:relative;"><a href="?view=stories" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo ($current_view === 'stories' || $current_view === 'add-story') ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
                     <?php if ($current_view === 'stories' || $current_view === 'add-story'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">🎒</span> Manage Stories
                 </a></li>
+                <li style="position:relative;"><a href="?view=bucketlist" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo ($current_view === 'bucketlist') ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                    <?php if ($current_view === 'bucketlist'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">🧳</span> Bucket Lists
+                </a></li>
                 <li style="margin-top:20px; padding-top:20px; border-top:1px solid #f1f5f9;"><a href="?logout=1" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#ef4444; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span style="font-size:18px;">🚪</span> Secure Logout</a></li>
             </ul>
         </aside>
@@ -241,6 +244,16 @@ $current_view = $_GET['view'] ?? 'publish';
                         <div style="display:flex; align-items:baseline; gap:8px;">
                             <span style="font-size:42px; font-weight:800; color:#0A192F; line-height:1;"><?php echo $total_stories; ?></span>
                             <span style="font-size:14px; font-weight:600; color:#0ea5e9;">UGC ✨</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="flex:1; background:white; padding:30px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); display:flex; align-items:center; justify-content:space-between; border: 1px solid #f1f5f9;">
+                    <div>
+                        <h4 style="margin:0 0 8px 0; font-size:13px; color:#64748b; text-transform:uppercase; letter-spacing:1px; font-weight:700;">Bucket Lists</h4>
+                        <div style="display:flex; align-items:baseline; gap:8px;">
+                            <span style="font-size:42px; font-weight:800; color:#0A192F; line-height:1;"><?php echo count(json_decode(@file_get_contents(__DIR__ . '/data/bucket_list.json') ?: '[]', true)); ?></span>
+                            <span style="font-size:14px; font-weight:600; color:#f59e0b;">Requests 🧳</span>
                         </div>
                     </div>
                 </div>
@@ -387,6 +400,68 @@ $current_view = $_GET['view'] ?? 'publish';
                             <button type="submit" name="add_story_submit" style="background:linear-gradient(135deg, #00BCD4, #0ea5e9); color:white; padding:16px 36px; border:none; border-radius:10px; font-weight:700; cursor:pointer;">💾 Save Story</button>
                         </div>
                     </form>
+                </div>
+
+            <?php elseif ($current_view === 'bucketlist'): ?>
+                <?php
+                $bucketData = json_decode(@file_get_contents(__DIR__ . '/data/bucket_list.json') ?: '[]', true);
+                $bucketData = array_reverse($bucketData); // Show newest first
+                ?>
+                <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+                        <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">Bucket List Requests</h2>
+                        <p style="color:#64748b; margin:0; font-size:15px;">Review customized travel plans submitted by users.</p>
+                    </div>
+                    
+                    <?php if(empty($bucketData)): ?>
+                        <div style="text-align:center; padding:50px 0; color:#94a3b8;">
+                            <div style="font-size:48px; margin-bottom:15px;">🧳</div>
+                            <h3 style="margin:0 0 10px 0; color:#475569;">No Requests Yet</h3>
+                            <p style="margin:0;">Bucket list requests will appear here once submitted.</p>
+                        </div>
+                    <?php else: ?>
+                        <div style="overflow-x:auto;">
+                            <table style="width:100%; border-collapse:collapse; min-width:800px;">
+                                <thead>
+                                    <tr style="border-bottom:2px solid #e2e8f0;">
+                                        <th style="text-align:left; padding:15px; color:#475569; font-weight:700; font-size:14px; text-transform:uppercase;">Date</th>
+                                        <th style="text-align:left; padding:15px; color:#475569; font-weight:700; font-size:14px; text-transform:uppercase;">User Info</th>
+                                        <th style="text-align:left; padding:15px; color:#475569; font-weight:700; font-size:14px; text-transform:uppercase;">Destinations & Dates</th>
+                                        <th style="text-align:left; padding:15px; color:#475569; font-weight:700; font-size:14px; text-transform:uppercase;">Preferences</th>
+                                        <th style="text-align:left; padding:15px; color:#475569; font-weight:700; font-size:14px; text-transform:uppercase;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach($bucketData as $req): ?>
+                                    <tr style="border-bottom:1px solid #f1f5f9;">
+                                        <td style="padding:15px; color:#64748b; font-size:14px; vertical-align:top;">
+                                            <?php echo date('M d, Y', strtotime($req['submitted_at'])); ?>
+                                        </td>
+                                        <td style="padding:15px; vertical-align:top;">
+                                            <div style="font-weight:700; color:#0A192F; font-size:15px;"><?php echo htmlspecialchars($req['name'] ?? 'Unknown'); ?></div>
+                                            <div style="color:#64748b; font-size:13px; margin-top:4px;"><a href="mailto:<?php echo htmlspecialchars($req['email'] ?? ''); ?>" style="color:#0ea5e9; text-decoration:none;"><?php echo htmlspecialchars($req['email'] ?? ''); ?></a></div>
+                                            <div style="color:#64748b; font-size:13px; margin-top:2px;">📞 <?php echo htmlspecialchars($req['mobile'] ?? ''); ?></div>
+                                        </td>
+                                        <td style="padding:15px; vertical-align:top; max-width:250px;">
+                                            <div style="font-weight:600; color:#0A192F; font-size:14px; margin-bottom:5px;"><?php echo htmlspecialchars($req['destinations'] ?? ''); ?></div>
+                                            <?php if(!empty($req['dates'])): ?>
+                                                <div style="background:#f0f9ff; color:#0369a1; padding:4px 8px; border-radius:4px; font-size:12px; display:inline-block; font-weight:600;">🗓️ <?php echo htmlspecialchars($req['dates']); ?></div>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td style="padding:15px; vertical-align:top; color:#475569; font-size:14px; max-width:250px;">
+                                            <?php echo nl2br(htmlspecialchars($req['preferences'] ?? '-')); ?>
+                                        </td>
+                                        <td style="padding:15px; vertical-align:top;">
+                                            <span style="background:<?php echo ($req['status'] ?? 'Pending') === 'Pending' ? '#fef3c7' : '#dcfce3'; ?>; color:<?php echo ($req['status'] ?? 'Pending') === 'Pending' ? '#b45309' : '#166534'; ?>; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:700;">
+                                                <?php echo htmlspecialchars($req['status'] ?? 'Pending'); ?>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php endif; ?>
                 </div>
 
             <?php else: ?>
