@@ -191,8 +191,27 @@ if (isset($_GET['delete_story'])) {
         }
     }
 }
+// Handle Bucket List Status Update
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_bucket_status'])) {
+    $req_id = $_POST['req_id'];
+    $new_status = $_POST['status'];
+    $bucketFile = __DIR__ . '/data/bucket_list.json';
+    if (file_exists($bucketFile)) {
+        $bData = json_decode(file_get_contents($bucketFile), true);
+        if (is_array($bData)) {
+            foreach ($bData as &$req) {
+                if ($req['id'] === $req_id) {
+                    $req['status'] = $new_status;
+                    break;
+                }
+            }
+            file_put_contents($bucketFile, json_encode(array_values($bData), JSON_PRETTY_PRINT));
+            $success_msg = 'Bucket list status updated to ' . htmlspecialchars($new_status) . '!';
+        }
+    }
+}
 
-$current_view = $_GET['view'] ?? 'publish';
+$current_view = $_GET['view'] ?? 'dashboard';
 ?>
 
 <main style="background:#f4f7fa; min-height:calc(100vh - 80px); padding: 50px 20px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
@@ -206,7 +225,9 @@ $current_view = $_GET['view'] ?? 'publish';
                 <p style="margin:5px 0 0 0; font-size:13px; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; font-weight:600;">Super Admin</p>
             </div>
             <ul style="list-style:none; margin:0; padding:15px 0;">
-                <li><a href="#" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#475569; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span style="font-size:18px;">📊</span> Dashboard Overview</a></li>
+                <li style="position:relative;"><a href="?view=dashboard" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo $current_view === 'dashboard' ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                    <?php if ($current_view === 'dashboard'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">📊</span> Dashboard Overview
+                </a></li>
                 <li style="position:relative;"><a href="?view=publish" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo $current_view === 'publish' ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
                     <?php if ($current_view === 'publish'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">✍️</span> Publish Article
                 </a></li>
@@ -227,6 +248,7 @@ $current_view = $_GET['view'] ?? 'publish';
         <div style="flex:1;">
 
             <!-- Sleek KPI Dashboard -->
+            <?php if ($current_view === 'dashboard'): ?>
             <div style="display:flex; gap:25px; margin-bottom:40px;">
                 <div style="flex:1; background:white; padding:30px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); display:flex; align-items:center; justify-content:space-between; border: 1px solid #f1f5f9;">
                     <div>
@@ -258,6 +280,7 @@ $current_view = $_GET['view'] ?? 'publish';
                     </div>
                 </div>
             </div>
+            <?php endif; ?>
 
             <?php if ($current_view === 'manage'): ?>
                 <?php
@@ -452,9 +475,19 @@ $current_view = $_GET['view'] ?? 'publish';
                                             <?php echo nl2br(htmlspecialchars($req['preferences'] ?? '-')); ?>
                                         </td>
                                         <td style="padding:15px; vertical-align:top;">
-                                            <span style="background:<?php echo ($req['status'] ?? 'Pending') === 'Pending' ? '#fef3c7' : '#dcfce3'; ?>; color:<?php echo ($req['status'] ?? 'Pending') === 'Pending' ? '#b45309' : '#166534'; ?>; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:700;">
-                                                <?php echo htmlspecialchars($req['status'] ?? 'Pending'); ?>
-                                            </span>
+                                            <form method="POST" action="?view=bucketlist" style="display:flex; align-items:center; gap:8px;">
+                                                <input type="hidden" name="update_bucket_status" value="1">
+                                                <input type="hidden" name="req_id" value="<?php echo htmlspecialchars($req['id'] ?? ''); ?>">
+                                                <select name="status" style="padding:6px; border-radius:6px; border:1px solid #cbd5e1; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; outline:none;">
+                                                    <option value="Pending" <?php echo ($req['status'] ?? 'Pending') === 'Pending' ? 'selected' : ''; ?>>Pending</option>
+                                                    <option value="Accepted" <?php echo ($req['status'] ?? '') === 'Accepted' ? 'selected' : ''; ?>>Accepted</option>
+                                                    <option value="Rejected" <?php echo ($req['status'] ?? '') === 'Rejected' ? 'selected' : ''; ?>>Rejected</option>
+                                                </select>
+                                                <button type="submit" style="background:#0284c7; color:#fff; border:none; padding:6px 10px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">Update</button>
+                                            </form>
+                                            <?php if (($req['status'] ?? '') === 'Accepted'): ?>
+                                                <div style="font-size:11px; color:#166534; margin-top:6px; font-weight:600;">Contact user directly.</div>
+                                            <?php endif; ?>
                                         </td>
                                     </tr>
                                     <?php endforeach; ?>

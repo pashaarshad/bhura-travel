@@ -124,10 +124,6 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                     Flights
                 </a>
-                <!-- <a href="hotels.php" class="header-nav-link <?php echo $currentPage === 'hotels' ? 'active' : ''; ?>">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z"/></svg>
-                    Hotels
-                </a> -->
                 <a href="cars.php" class="header-nav-link <?php echo $currentPage === 'cars' ? 'active' : ''; ?>">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                     Cars
@@ -135,6 +131,10 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
                 <a href="tours.php" class="header-nav-link <?php echo $currentPage === 'tours' ? 'active' : ''; ?>">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-7-.5-14.5T799-507q-5 29-27 48t-52 19h-80q-33 0-56.5-23.5T560-520v-40H400v-80q0-33 23.5-56.5T480-720h40q0-23 12.5-40.5T563-789q-20-5-40.5-8t-42.5-3q-134 0-227 93t-93 227h200q66 0 113 47t47 113v40H400v110q20 5 39.5 7.5T480-160Z"/></svg>
                     Tours
+                </a>
+                <a href="bucket-list.php" class="header-nav-link <?php echo $currentPage === 'bucket-list' ? 'active' : ''; ?>">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="margin-right:2px; vertical-align:middle;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    Bucket List
                 </a>
                 <a href="blog.php" class="header-nav-link <?php echo $currentPage === 'blog' ? 'active' : ''; ?>">Blog</a>
                 <a href="articles.php" class="header-nav-link <?php echo $currentPage === 'articles' ? 'active' : ''; ?>">Articles</a>
@@ -145,6 +145,15 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
 
             <!-- Right Actions -->
             <div class="header-actions">
+                <!-- User Auth Section -->
+                <div style="display:inline-flex; align-items:center; margin-right: 15px;">
+                    <?php if(isset($_SESSION['user_id'])): ?>
+                        <span style="font-weight:600; color:#0B3C5D; margin-right:10px; font-size:14px;">Hi, <?php echo htmlspecialchars(explode(' ', $_SESSION['user_name'])[0]); ?></span>
+                        <a href="logout.php" style="font-weight:600; color:#e74c3c; text-decoration:none; font-size:13px; border:1px solid #e74c3c; padding:4px 8px; border-radius:6px; transition:0.3s;">Logout</a>
+                    <?php else: ?>
+                        <a href="login.php" style="font-weight:600; background:#00BCD4; color:#fff; text-decoration:none; font-size:14px; padding:6px 16px; border-radius:6px; transition:0.3s;">Sign In</a>
+                    <?php endif; ?>
+                </div>
                 <div style="position:relative;display:inline-block;">
                     <button class="header-currency-btn" id="locale-btn" onclick="document.getElementById('locale-dropdown').classList.toggle('show')">
                         <span id="locale-flag">🇮🇳</span>
@@ -297,6 +306,10 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
         <a href="tours.php" class="mobile-nav-link <?php echo $currentPage === 'tours' ? 'active' : ''; ?>">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-7-.5-14.5T799-507q-5 29-27 48t-52 19h-80q-33 0-56.5-23.5T560-520v-40H400v-80q0-33 23.5-56.5T480-720h40q0-23 12.5-40.5T563-789q-20-5-40.5-8t-42.5-3q-134 0-227 93t-93 227h200q66 0 113 47t47 113v40H400v110q20 5 39.5 7.5T480-160Z"/></svg>
             Tours
+        </a>
+        <a href="bucket-list.php" class="mobile-nav-link <?php echo $currentPage === 'bucket-list' ? 'active' : ''; ?>">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="display:inline-block;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Bucket List
         </a>
         <a href="blog.php" class="mobile-nav-link <?php echo $currentPage === 'blog' ? 'active' : ''; ?>">Blog</a>
         <a href="travel-stories.php" class="mobile-nav-link <?php echo $currentPage === 'travel-stories' ? 'active' : ''; ?>">Travel Stories</a>

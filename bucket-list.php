@@ -69,56 +69,26 @@ $myBucketList = array_filter($allBucketData, function($item) {
 });
 $myBucketList = array_reverse($myBucketList);
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plan Your Bucket List - Bhuraro</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <style>
-        .bucket-hero { background: #0B3C5D; color: #fff; padding: 60px 20px; text-align: center; }
-        .bucket-hero h1 { font-size: 36px; margin-bottom: 10px; }
-        .bucket-hero p { font-size: 16px; opacity: 0.9; max-width: 600px; margin: 0 auto; line-height: 1.6; }
-        .bucket-container { max-width: 700px; margin: -40px auto 60px; background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); position: relative; z-index: 10; }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #333; }
-        .form-group input, .form-group textarea { width: 100%; padding: 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 15px; font-family: 'Inter', sans-serif; transition: 0.3s; }
-        .form-group input:focus, .form-group textarea:focus { border-color: #00BCD4; outline: none; box-shadow: 0 0 0 3px rgba(0,188,212,0.1); }
-        .bucket-submit { background: #00BCD4; color: #fff; border: none; padding: 16px 30px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s; }
-        .bucket-submit:hover { background: #009eb3; transform: translateY(-2px); }
-        .alert { padding: 15px; border-radius: 8px; font-weight: 500; margin-bottom: 20px; }
-        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-        .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-        
-        .header-auth { display: flex; align-items: center; gap: 15px; }
-        .user-welcome { font-size: 14px; font-weight: 600; color: #0B3C5D; }
-        .btn-logout { font-size: 13px; color: #e74c3c; text-decoration: none; font-weight: 600; border: 1px solid #e74c3c; padding: 6px 12px; border-radius: 6px; }
-        .btn-logout:hover { background: #e74c3c; color: #fff; }
-    </style>
-</head>
-<body>
-
-<header class="header" id="mainHeader">
-    <div class="container">
-        <div class="header-inner">
-            <a href="index.php" class="header-logo"><img src="assets/images/logo_with_png.png" alt="Bhuraro Logo"></a>
-            <nav class="header-nav">
-                <a href="index.php" class="header-nav-link">Flights</a>
-                <a href="cars.php" class="header-nav-link">Cars</a>
-                <a href="tours.php" class="header-nav-link">Tours</a>
-                <a href="bucket-list.php" class="header-nav-link active">Bucket List</a>
-            </nav>
-            <div class="header-actions">
-                <div class="header-auth">
-                    <span class="user-welcome">Hi, <?php echo htmlspecialchars($_SESSION['user_name']); ?></span>
-                    <a href="logout.php" class="btn-logout">Logout</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</header>
+$pageTitle = 'Plan Your Bucket List - Bhuraro';
+$extraCSS = "
+<style>
+    .bucket-hero { background: #0B3C5D; color: #fff; padding: 60px 20px; text-align: center; }
+    .bucket-hero h1 { font-size: 36px; margin-bottom: 10px; }
+    .bucket-hero p { font-size: 16px; opacity: 0.9; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+    .bucket-container { max-width: 700px; margin: -40px auto 60px; background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); position: relative; z-index: 10; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #333; }
+    .form-group input, .form-group textarea { width: 100%; padding: 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 15px; font-family: 'Inter', sans-serif; transition: 0.3s; }
+    .form-group input:focus, .form-group textarea:focus { border-color: #00BCD4; outline: none; box-shadow: 0 0 0 3px rgba(0,188,212,0.1); }
+    .bucket-submit { background: #00BCD4; color: #fff; border: none; padding: 16px 30px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s; }
+    .bucket-submit:hover { background: #009eb3; transform: translateY(-2px); }
+    .alert { padding: 15px; border-radius: 8px; font-weight: 500; margin-bottom: 20px; }
+    .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+</style>
+";
+require_once 'includes/header.php';
+?>
 
 <section class="bucket-hero">
     <div class="container">
@@ -168,7 +138,15 @@ $myBucketList = array_reverse($myBucketList);
             <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:20px; border-radius:10px; margin-bottom:15px;">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
                     <h4 style="margin:0; color:#0A192F; font-size:16px;">🏝️ <?php echo htmlspecialchars($req['destinations']); ?></h4>
-                    <span style="background:<?php echo ($req['status'] ?? 'Pending') === 'Pending' ? '#fef3c7' : '#dcfce3'; ?>; color:<?php echo ($req['status'] ?? 'Pending') === 'Pending' ? '#b45309' : '#166534'; ?>; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:700;">
+                    <span style="background:<?php 
+                        if(($req['status'] ?? 'Pending') === 'Pending') echo '#fef3c7'; 
+                        elseif(($req['status'] ?? '') === 'Accepted') echo '#dcfce3'; 
+                        else echo '#fee2e2'; 
+                    ?>; color:<?php 
+                        if(($req['status'] ?? 'Pending') === 'Pending') echo '#b45309'; 
+                        elseif(($req['status'] ?? '') === 'Accepted') echo '#166534'; 
+                        else echo '#991b1b'; 
+                    ?>; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:700;">
                         <?php echo htmlspecialchars($req['status'] ?? 'Pending'); ?>
                     </span>
                 </div>

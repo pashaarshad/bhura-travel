@@ -211,17 +211,16 @@
                 <a href="about.php" class="header-nav-link ">About</a>
                 <a href="help.php" class="header-nav-link ">Help</a>
             </nav>
-            <div class="header-actions">
-                <!-- User Auth Section -->
-                <div style="display:inline-flex; align-items:center; margin-right: 15px;">
-                    <?php if(isset($_SESSION['user_id'])): ?>
-                        <span style="font-weight:600; color:#0B3C5D; margin-right:10px; font-size:14px;">Hi, <?php echo htmlspecialchars(explode(' ', $_SESSION['user_name'])[0]); ?></span>
-                        <a href="logout.php" style="font-weight:600; color:#e74c3c; text-decoration:none; font-size:13px; border:1px solid #e74c3c; padding:4px 8px; border-radius:6px; transition:0.3s;">Logout</a>
-                    <?php else: ?>
-                        <a href="login.php" style="font-weight:600; color:#0B3C5D; text-decoration:none; margin-right:10px; font-size:14px;">Sign In</a>
-                        <a href="signup.php" style="font-weight:600; background:#00BCD4; color:#fff; text-decoration:none; font-size:14px; padding:6px 12px; border-radius:6px; transition:0.3s;">Sign Up</a>
-                    <?php endif; ?>
-                </div>
+        <div class="header-actions">
+            <!-- User Auth Section -->
+            <div style="display:inline-flex; align-items:center; margin-right: 15px;">
+                <?php if(isset($_SESSION['user_id'])): ?>
+                    <span style="font-weight:600; color:#0B3C5D; margin-right:10px; font-size:14px;">Hi, <?php echo htmlspecialchars(explode(' ', $_SESSION['user_name'])[0]); ?></span>
+                    <a href="logout.php" style="font-weight:600; color:#e74c3c; text-decoration:none; font-size:13px; border:1px solid #e74c3c; padding:4px 8px; border-radius:6px; transition:0.3s;">Logout</a>
+                <?php else: ?>
+                    <a href="login.php" style="font-weight:600; background:#00BCD4; color:#fff; text-decoration:none; font-size:14px; padding:6px 16px; border-radius:6px; transition:0.3s;">Sign In</a>
+                <?php endif; ?>
+            </div>
                 <div style="position:relative;display:inline-block;">
                     <button class="header-currency-btn" id="locale-btn" onclick="document.getElementById('locale-dropdown').classList.toggle('show')">
                         <span id="locale-flag">🇮🇳</span>
