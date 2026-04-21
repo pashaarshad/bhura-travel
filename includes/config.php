@@ -1,4 +1,7 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 /**
  * BHURARO - Configuration Loader
  * Reads .env file and provides helper functions
@@ -32,6 +35,7 @@ define('SITE_NAME', env('APP_NAME', 'Bhuraro'));
 define('SITE_URL', env('APP_URL', 'http://localhost/bhura-travel'));
 define('DEFAULT_CURRENCY', env('DEFAULT_CURRENCY', 'NZD'));
 define('DEFAULT_LANGUAGE', env('DEFAULT_LANGUAGE', 'en'));
+define('GOOGLE_CLIENT_ID', env('GOOGLE_CLIENT_ID', 'YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com'));
 
 // ============================================================
 // SEO KEYWORDS — 15 Primary + 15 Secondary (30 Total)
@@ -108,6 +112,16 @@ function getDbConnection() {
             // Select the database
             $pdo->exec("USE `$db`");
             
+            // Auto-create users table for authentication
+            $pdo->exec("CREATE TABLE IF NOT EXISTS `users` (
+                `id` INT AUTO_INCREMENT PRIMARY KEY,
+                `name` VARCHAR(100) NOT NULL,
+                `email` VARCHAR(100) NOT NULL UNIQUE,
+                `password` VARCHAR(255) NOT NULL,
+                `mobile` VARCHAR(20) NULL,
+                `google_id` VARCHAR(100) NULL,
+                `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
         } catch (\PDOException $e) {
             die("Database connection failed: " . $e->getMessage());
         }
