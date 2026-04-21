@@ -497,7 +497,7 @@ $current_view = $_GET['view'] ?? 'dashboard';
                     <?php endif; ?>
                 </div>
 
-            <?php else: ?>
+            <?php elseif ($current_view === 'publish'): ?>
             <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
                 <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
                     <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">Compose New Article</h2>
