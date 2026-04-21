@@ -330,66 +330,9 @@
                 </a>
             </div>
 
-            <div class="k-trip-type">
-                <select id="trip-type" class="k-select-mini">
-                    <option value="return">Return</option>
-                    <option value="oneway">One-way</option>
-                    <option value="multi">Multi-city</option>
-                </select>
-            </div>
-
-            <div class="kayak-search-bar" id="flight-search-bar">
-                <div class="k-input-group location-group k-from-group">
-                    <input type="text" placeholder="From?" class="k-input" id="origin-input" autocomplete="off">
-                    <button class="k-swap-btn" onclick="swapLocations()" title="Swap">⇄</button>
-                    <div class="autocomplete-dropdown" id="origin-results"></div>
-                </div>
-
-                <div class="k-input-group location-group">
-                    <input type="text" placeholder="To?" class="k-input" id="destination-input" autocomplete="off">
-                    <div class="autocomplete-dropdown" id="destination-results"></div>
-                </div>
-
-                <div class="k-divider"></div>
-
-                <div class="k-input-group date-group">
-                    <input type="date" class="k-date-input" id="depart-date"
-                           value="<?php echo date('Y-m-d'); ?>"
-                           min="<?php echo date('Y-m-d'); ?>">
-                    <span class="k-date-sep">–</span>
-                    <input type="date" class="k-date-input" id="return-date"
-                           value="<?php echo date('Y-m-d', strtotime('+1 day')); ?>"
-                           min="<?php echo date('Y-m-d', strtotime('+1 day')); ?>">
-                </div>
-
-                <div class="k-divider"></div>
-
-                <div class="bottom-row-wrapper">
-                    <div class="k-input-group guests-group">
-                        <div class="guests-display k-dropdown-trigger" onclick="toggleDropdown('flight-guests-dd')">
-                            <span id="flight-guests-text">1 adult, Economy</span>
-                        </div>
-                        <div class="k-dropdown" id="flight-guests-dd">
-                            <div class="k-dd-row"><span>Adults</span><div class="k-counter"><button onclick="updateCount('f-adults',-1)">−</button><span id="f-adults">1</span><button onclick="updateCount('f-adults',1)">+</button></div></div>
-                            <div class="k-dd-row"><span>Children</span><div class="k-counter"><button onclick="updateCount('f-children',-1)">−</button><span id="f-children">0</span><button onclick="updateCount('f-children',1)">+</button></div></div>
-                            <div class="k-dd-row"><span>Class</span><select id="f-class" class="k-select-mini" onchange="updateFlightText()"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select></div>
-                            <div class="k-dd-done"><button class="k-btn-done" onclick="toggleDropdown('flight-guests-dd')">Done</button></div>
-                        </div>
-                    </div>
-
-                    <button class="k-search-btn" id="search-flights-btn">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                        <span class="btn-text">Search</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Comparison Row (Desktop) -->
-            <div class="k-compare-row">
-                <span class="k-compare-label">Compare with</span>
-                <label class="k-checkbox"><input type="checkbox" checked><span class="checkmark"></span><span class="label-text">Skyscanner</span></label>
-                <label class="k-checkbox"><input type="checkbox" checked><span class="checkmark"></span><span class="label-text">Expedia</span></label>
-                <label class="k-checkbox" style="margin-left: auto;"><input type="checkbox"><span class="checkmark"></span><span class="label-text">Direct flights only</span></label>
+            <!-- Aviasales / TravelPayouts Official Search Widget -->
+            <div class="tp-widget-container" style="margin-top: 20px; width: 100%;">
+                <script async src="https://tpwdgt.com/content?currency=usd&trs=497808&shmarker=703191&show_hotels=true&powered_by=true&locale=en&searchUrl=www.aviasales.com%2Fsearch&primary_override=%2332a8dd&color_button=%2332a8dd&color_icons=%2332a8dd&dark=%23262626&light=%23FFFFFF&secondary=%23FFFFFF&special=%23C4C4C4&color_focused=%2332a8dd&border_radius=0&plain=false&promo_id=7879&campaign_id=100" charset="utf-8"></script>
             </div>
         </div>
 
