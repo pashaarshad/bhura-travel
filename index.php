@@ -350,14 +350,9 @@
             </div>
         </div>
 
-        <div class="kayak-visual-col">
-            <div class="collage-grid">
-                <div class="collage-item large"><img src="assets/images/affiliate/Europe.jpg" alt="Europe"></div>
-                <div class="collage-item small-top"><img src="assets/images/affiliate/Asia.jpg" alt="Asia"></div>
-                <div class="collage-item small-bottom"><img src="assets/images/affiliate/Hiking & Trekking.jpg" alt="Hiking"></div>
-            </div>
         </div>
     </div>
+
 </section>
 
 <!-- Deals Section -->
