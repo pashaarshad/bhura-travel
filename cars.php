@@ -57,119 +57,17 @@ $transferLinks = [
                 </a>
             </div>
 
-            <!-- Search Form (Simplified: location only) -->
-            <div class="kayak-search-bar" id="cars-search-bar">
-                <div class="k-input-group location-group" style="flex:1; position: relative;">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <input type="text" placeholder="Pick-up location?" class="k-input" id="cars-location-input" autocomplete="off">
-                    <div class="autocomplete-dropdown" id="cars-location-results" style="display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid #ddd; border-radius:0 0 10px 10px; max-height:260px; overflow-y:auto; z-index:100; box-shadow:0 8px 24px rgba(0,0,0,.12);"></div>
-                </div>
-
-                <button class="k-search-btn" id="search-cars-btn">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                </button>
-            </div>
-
-            <script>
-            (function() {
-                var carsInput = document.getElementById('cars-location-input');
-                var carsResults = document.getElementById('cars-location-results');
-                var searchCarsBtn = document.getElementById('search-cars-btn');
-                if (!carsInput) return;
-
-                // Use global cache so data loads once across pages
-                if (!window._bhuraroLocations) {
-                    window._bhuraroLocations = [];
-                    window._bhuraroLocationsReady = false;
-                    fetch('data/airports.json')
-                        .then(function(r) { return r.json(); })
-                        .then(function(d) {
-                            window._bhuraroLocations = d.airports || d;
-                            window._bhuraroLocationsReady = true;
-                        });
-                }
-
-                function showSuggestions() {
-                    var val = carsInput.value.trim().toLowerCase();
-                    if (val.length < 1 || !window._bhuraroLocationsReady) {
-                        carsResults.style.display = 'none';
-                        return;
-                    }
-                    var matches = window._bhuraroLocations.filter(function(a) {
-                        return a.city.toLowerCase().indexOf(val) !== -1 ||
-                               a.name.toLowerCase().indexOf(val) !== -1 ||
-                               a.country.toLowerCase().indexOf(val) !== -1 ||
-                               a.code.toLowerCase().indexOf(val) !== -1;
-                    }).slice(0, 10);
-                    if (matches.length === 0) { carsResults.style.display = 'none'; return; }
-                    carsResults.innerHTML = matches.map(function(m) {
-                        return '<div class="autocomplete-item" style="padding:12px 16px;cursor:pointer;border-bottom:1px solid #f0f0f0;font-size:14px;transition:background .15s;" onmouseover="this.style.background=\'#f5f5f5\'" onmouseout="this.style.background=\'#fff\'" data-city="' + m.city + '" data-country="' + m.country + '">' +
-                            '<strong>' + m.city + '</strong>, ' + m.country + ' <span style="color:#999;font-size:12px;">(' + m.code + ')</span></div>';
-                    }).join('');
-                    carsResults.style.display = 'block';
-                    carsResults.querySelectorAll('.autocomplete-item').forEach(function(item) {
-                        item.addEventListener('mousedown', function(e) {
-                            e.preventDefault();
-                            carsInput.value = item.getAttribute('data-city') + ', ' + item.getAttribute('data-country');
-                            carsResults.style.display = 'none';
-                        });
-                    });
-                }
-
-                carsInput.addEventListener('input', showSuggestions);
-                carsInput.addEventListener('focus', showSuggestions);
-
-                document.addEventListener('click', function(e) {
-                    if (!e.target.closest('#cars-search-bar')) carsResults.style.display = 'none';
-                });
-
-                if (searchCarsBtn) {
-                    searchCarsBtn.addEventListener('click', function() {
-                        var q = carsInput.value.trim();
-                        if (!q) { alert('Please enter a pick-up location.'); return; }
-                        var kiwitaxiUrl = 'https://kiwitaxi.tpm.li/3fq7J6vI?query=' + encodeURIComponent(q);
-                        window.open(kiwitaxiUrl, '_blank');
-                    });
-                }
-            })();
-            </script>
-        </div>
-
-        <!-- Right Side: Image Collage -->
-        <div class="kayak-visual-col">
-            <div class="collage-grid">
-                <div class="collage-item large">
-                    <img src="assets/images/affiliate/USA.jpg" alt="Car Travel">
-                </div>
-                <div class="collage-item small-top">
-                    <img src="assets/images/affiliate/Europe.jpg" alt="Europe Roads">
-                </div>
-                <div class="collage-item small-bottom">
-                    <img src="assets/images/affiliate/North America.jpg" alt="Road Trip">
-                </div>
+            <!-- Primary Transfer Search Widget -->
+            <div style="margin-top: 24px; width: 100%; min-height: 250px;">
+                <script async src="//tpwdgt.com/content?trs=497808&shmarker=703191&locale=en&country=153&city=68511&powered_by=true&campaign_id=87&promo_id=2466" charset="utf-8"></script>
             </div>
         </div>
+
 
     </div>
 </section>
 
-<!-- Transfer Providers -->
-<section style="padding: 64px 0; background: #FAFAFA;">
-    <div class="container">
-        <h2 class="section-title" style="margin-bottom: 32px;">Transfer Providers</h2>
-        <div class="providers-grid">
-            <?php foreach ($transferLinks as $link): ?>
-            <a href="<?php echo $link['url']; ?>" target="_blank" rel="noopener" class="provider-card">
-                <span class="provider-icon"><?php echo $link['icon']; ?></span>
-                <span class="provider-badge"><?php echo $link['badge']; ?></span>
-                <h3 class="provider-name"><?php echo $link['name']; ?></h3>
-                <p class="provider-desc"><?php echo $link['desc']; ?></p>
-                <span class="provider-link">Check Prices →</span>
-            </a>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
+
 
 <!-- Why Section -->
 <section class="why-section">
