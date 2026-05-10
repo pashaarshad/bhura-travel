@@ -113,8 +113,9 @@ function getDbConnection() {
     if ($pdo === null) {
         if (IS_LOCAL) {
             // ---- LOCAL XAMPP DEVELOPMENT ----
-            $host = 'localhost';
-            $port = '3306';
+            // Port 6565 & host 127.0.0.1 per phpMyAdmin config
+            $host = '127.0.0.1';
+            $port = '6565';
             $db   = 'bhuraro_local';
             $user = 'root';
             $pass = '';
@@ -127,7 +128,7 @@ function getDbConnection() {
             $pass = env('DB_PASS', '');
         }
 
-        $dsn = "mysql:host=$host" . ($host !== 'localhost' ? ";port=$port" : "") . ";charset=utf8mb4";
+        $dsn = "mysql:host=$host;port=$port;charset=utf8mb4";
         
         try {
             // Connect to MySQL server first
