@@ -106,6 +106,8 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
           document.head.appendChild(script);
       })();
     </script>
+
+    <?php if (!empty($extraCSS)) echo $extraCSS . "\n"; ?>
 </head>
 <body>
 
@@ -135,6 +137,10 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
                 <a href="bucket-list.php" class="header-nav-link <?php echo $currentPage === 'bucket-list' ? 'active' : ''; ?>">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="margin-right:2px; vertical-align:middle;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                     Bucket List
+                </a>
+                <a href="medical-tourism.php" class="header-nav-link <?php echo $currentPage === 'medical-tourism' ? 'active' : ''; ?>">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="margin-right:2px; vertical-align:middle;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    Medical Tourism
                 </a>
                 <a href="blog.php" class="header-nav-link <?php echo $currentPage === 'blog' ? 'active' : ''; ?>">Blog</a>
                 <a href="articles.php" class="header-nav-link <?php echo $currentPage === 'articles' ? 'active' : ''; ?>">Articles</a>
@@ -310,6 +316,10 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
         <a href="bucket-list.php" class="mobile-nav-link <?php echo $currentPage === 'bucket-list' ? 'active' : ''; ?>">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="display:inline-block;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
             Bucket List
+        </a>
+        <a href="medical-tourism.php" class="mobile-nav-link <?php echo $currentPage === 'medical-tourism' ? 'active' : ''; ?>">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="display:inline-block;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            Medical Tourism
         </a>
         <a href="blog.php" class="mobile-nav-link <?php echo $currentPage === 'blog' ? 'active' : ''; ?>">Blog</a>
         <a href="travel-stories.php" class="mobile-nav-link <?php echo $currentPage === 'travel-stories' ? 'active' : ''; ?>">Travel Stories</a>

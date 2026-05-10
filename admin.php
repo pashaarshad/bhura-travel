@@ -57,6 +57,8 @@ if (empty($_SESSION['admin_logged_in'])):
 // LOGGED IN SECURE ADMIN PANEL
 // ---------------------------------------------------------
 $db = getDbConnection();
+require_once __DIR__ . '/includes/medical-db.php';
+initMedicalTables();
 
 // Create DB if missing
 $db->exec("
@@ -240,6 +242,12 @@ $current_view = $_GET['view'] ?? 'dashboard';
                 <li style="position:relative;"><a href="?view=bucketlist" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo ($current_view === 'bucketlist') ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
                     <?php if ($current_view === 'bucketlist'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">🧳</span> Bucket Lists
                 </a></li>
+                <li style="position:relative;"><a href="?view=hospitals" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo ($current_view === 'hospitals') ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                    <?php if ($current_view === 'hospitals'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">🏥</span> Hospitals
+                </a></li>
+                <li style="position:relative;"><a href="?view=medical-leads" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo ($current_view === 'medical-leads') ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                    <?php if ($current_view === 'medical-leads'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">📩</span> Medical Leads
+                </a></li>
                 <li style="margin-top:20px; padding-top:20px; border-top:1px solid #f1f5f9;"><a href="?logout=1" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#ef4444; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span style="font-size:18px;">🚪</span> Secure Logout</a></li>
             </ul>
         </aside>
@@ -276,6 +284,36 @@ $current_view = $_GET['view'] ?? 'dashboard';
                         <div style="display:flex; align-items:baseline; gap:8px;">
                             <span style="font-size:42px; font-weight:800; color:#0A192F; line-height:1;"><?php echo count(json_decode(@file_get_contents(__DIR__ . '/data/bucket_list.json') ?: '[]', true)); ?></span>
                             <span style="font-size:14px; font-weight:600; color:#f59e0b;">Requests 🧳</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Medical Tourism KPIs -->
+            <div style="display:flex; gap:25px; margin-bottom:40px;">
+                <div style="flex:1; background:white; padding:30px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div>
+                        <h4 style="margin:0 0 8px 0; font-size:13px; color:#64748b; text-transform:uppercase; letter-spacing:1px; font-weight:700;">Hospitals</h4>
+                        <div style="display:flex; align-items:baseline; gap:8px;">
+                            <span style="font-size:42px; font-weight:800; color:#0A192F; line-height:1;"><?php echo $db->query("SELECT COUNT(*) FROM hospitals")->fetchColumn(); ?></span>
+                            <span style="font-size:14px; font-weight:600; color:#10b981;">Registered 🏥</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:1; background:white; padding:30px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div>
+                        <h4 style="margin:0 0 8px 0; font-size:13px; color:#64748b; text-transform:uppercase; letter-spacing:1px; font-weight:700;">Medical Leads</h4>
+                        <div style="display:flex; align-items:baseline; gap:8px;">
+                            <span style="font-size:42px; font-weight:800; color:#0A192F; line-height:1;"><?php echo $db->query("SELECT COUNT(*) FROM medical_inquiries")->fetchColumn(); ?></span>
+                            <span style="font-size:14px; font-weight:600; color:#8B5CF6;">Inquiries 📩</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:1; background:white; padding:30px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div>
+                        <h4 style="margin:0 0 8px 0; font-size:13px; color:#64748b; text-transform:uppercase; letter-spacing:1px; font-weight:700;">Pending Approval</h4>
+                        <div style="display:flex; align-items:baseline; gap:8px;">
+                            <span style="font-size:42px; font-weight:800; color:#0A192F; line-height:1;"><?php echo $db->query("SELECT COUNT(*) FROM hospitals WHERE status='pending'")->fetchColumn(); ?></span>
+                            <span style="font-size:14px; font-weight:600; color:#f59e0b;">Hospitals ⏳</span>
                         </div>
                     </div>
                 </div>
@@ -573,6 +611,144 @@ $current_view = $_GET['view'] ?? 'dashboard';
                     </div>
                 </form>
             </div>
+            <?php elseif ($current_view === 'hospitals'): ?>
+                <?php
+                // Handle hospital status update
+                if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_hospital_status'])) {
+                    $hid = (int)$_POST['hospital_id'];
+                    $newStatus = $_POST['hospital_status'];
+                    $allowed = ['pending','approved','rejected','suspended'];
+                    if (in_array($newStatus, $allowed)) {
+                        $stmt = $db->prepare("UPDATE hospitals SET status = ? WHERE id = ?");
+                        $stmt->execute([$newStatus, $hid]);
+                        $success_msg = 'Hospital status updated to ' . htmlspecialchars($newStatus) . '!';
+                    }
+                }
+                $allHospitals = $db->query("SELECT * FROM hospitals WHERE slug != 'bhuraro-general-pool' ORDER BY FIELD(status,'pending','approved','rejected','suspended'), id DESC")->fetchAll();
+                ?>
+                <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+                        <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">🏥 Manage Hospitals</h2>
+                        <p style="color:#64748b; margin:0; font-size:15px;">Review, approve, or reject hospital registrations.</p>
+                    </div>
+                    <?php if($success_msg): ?>
+                        <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600;">✅ <?php echo $success_msg; ?></div>
+                    <?php endif; ?>
+                    <?php if(empty($allHospitals)): ?>
+                        <div style="text-align:center; padding:50px; color:#94a3b8;"><div style="font-size:48px; margin-bottom:15px;">🏥</div><p>No hospitals registered yet.</p></div>
+                    <?php else: ?>
+                    <div style="overflow-x:auto;">
+                        <table style="width:100%; border-collapse:collapse; min-width:900px;">
+                            <thead>
+                                <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                                    <th style="padding:14px; color:#475569; font-weight:700; font-size:13px; text-align:left;">Hospital</th>
+                                    <th style="padding:14px; color:#475569; font-weight:700; font-size:13px; text-align:left;">City</th>
+                                    <th style="padding:14px; color:#475569; font-weight:700; font-size:13px; text-align:left;">Email</th>
+                                    <th style="padding:14px; color:#475569; font-weight:700; font-size:13px; text-align:left;">Accreditation</th>
+                                    <th style="padding:14px; color:#475569; font-weight:700; font-size:13px; text-align:left;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($allHospitals as $h): ?>
+                                <tr style="border-bottom:1px solid #f1f5f9;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
+                                    <td style="padding:14px; font-weight:600; color:#0A192F; font-size:14px;"><?php echo htmlspecialchars($h['name']); ?></td>
+                                    <td style="padding:14px; color:#64748b; font-size:14px;"><?php echo htmlspecialchars($h['city']); ?></td>
+                                    <td style="padding:14px; font-size:13px;"><a href="mailto:<?php echo htmlspecialchars($h['email']); ?>" style="color:#0ea5e9; text-decoration:none;"><?php echo htmlspecialchars($h['email']); ?></a></td>
+                                    <td style="padding:14px; color:#64748b; font-size:13px;"><?php echo htmlspecialchars($h['accreditation'] ?: '-'); ?></td>
+                                    <td style="padding:14px;">
+                                        <form method="POST" style="display:flex; gap:6px; align-items:center;">
+                                            <input type="hidden" name="update_hospital_status" value="1">
+                                            <input type="hidden" name="hospital_id" value="<?php echo $h['id']; ?>">
+                                            <select name="hospital_status" style="padding:5px 8px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px; font-weight:600;">
+                                                <?php foreach(['pending','approved','rejected','suspended'] as $st): ?>
+                                                <option value="<?php echo $st; ?>" <?php echo $h['status'] === $st ? 'selected' : ''; ?>><?php echo ucfirst($st); ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <button type="submit" style="background:#0284c7; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">Save</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                    <?php endif; ?>
+                </div>
+
+            <?php elseif ($current_view === 'medical-leads'): ?>
+                <?php
+                // Handle lead status update
+                if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_lead_status'])) {
+                    $lid = (int)$_POST['lead_id'];
+                    $ls = $_POST['lead_status'];
+                    $ln = trim($_POST['admin_notes'] ?? '');
+                    $allowed = ['new','contacted','converted','closed'];
+                    if (in_array($ls, $allowed)) {
+                        $stmt = $db->prepare("UPDATE medical_inquiries SET status = ?, admin_notes = ? WHERE id = ?");
+                        $stmt->execute([$ls, $ln, $lid]);
+                        $success_msg = 'Lead #' . $lid . ' updated!';
+                    }
+                }
+                $leads = $db->query("SELECT mi.*, h.name as hospital_name FROM medical_inquiries mi LEFT JOIN hospitals h ON mi.hospital_id = h.id ORDER BY mi.id DESC LIMIT 100")->fetchAll();
+                ?>
+                <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+                        <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">📩 Medical Inquiries / Leads</h2>
+                        <p style="color:#64748b; margin:0; font-size:15px;">Track and manage patient inquiries from the medical tourism section.</p>
+                    </div>
+                    <?php if($success_msg): ?>
+                        <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600;">✅ <?php echo $success_msg; ?></div>
+                    <?php endif; ?>
+                    <?php if(empty($leads)): ?>
+                        <div style="text-align:center; padding:50px; color:#94a3b8;"><div style="font-size:48px; margin-bottom:15px;">📩</div><p>No medical inquiries yet.</p></div>
+                    <?php else: ?>
+                    <div style="overflow-x:auto;">
+                        <table style="width:100%; border-collapse:collapse; min-width:1000px;">
+                            <thead>
+                                <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Patient</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Country</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Treatment</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Hospital</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Budget</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Date</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($leads as $l): ?>
+                                <tr style="border-bottom:1px solid #f1f5f9;">
+                                    <td style="padding:12px; vertical-align:top;">
+                                        <div style="font-weight:700; color:#0A192F; font-size:14px;"><?php echo htmlspecialchars($l['patient_name']); ?></div>
+                                        <div style="font-size:12px; color:#64748b; margin-top:2px;"><a href="mailto:<?php echo htmlspecialchars($l['patient_email']); ?>" style="color:#0ea5e9; text-decoration:none;"><?php echo htmlspecialchars($l['patient_email']); ?></a></div>
+                                        <?php if($l['patient_whatsapp']): ?><div style="font-size:12px; color:#64748b;">📱 <?php echo htmlspecialchars($l['patient_whatsapp']); ?></div><?php endif; ?>
+                                    </td>
+                                    <td style="padding:12px; color:#475569; font-size:13px; vertical-align:top;"><?php echo htmlspecialchars($l['patient_country']); ?></td>
+                                    <td style="padding:12px; color:#475569; font-size:13px; font-weight:600; vertical-align:top;"><?php echo htmlspecialchars($l['treatment_slug']); ?></td>
+                                    <td style="padding:12px; color:#475569; font-size:13px; vertical-align:top;"><?php echo htmlspecialchars($l['hospital_name'] ?? 'Unassigned'); ?></td>
+                                    <td style="padding:12px; color:#475569; font-size:13px; vertical-align:top;"><?php echo htmlspecialchars($l['budget_range'] ?: '-'); ?></td>
+                                    <td style="padding:12px; color:#64748b; font-size:12px; vertical-align:top;"><?php echo date('M d, Y', strtotime($l['created_at'])); ?></td>
+                                    <td style="padding:12px; vertical-align:top;">
+                                        <form method="POST" style="display:flex; flex-direction:column; gap:4px;">
+                                            <input type="hidden" name="update_lead_status" value="1">
+                                            <input type="hidden" name="lead_id" value="<?php echo $l['id']; ?>">
+                                            <select name="lead_status" style="padding:4px 6px; border-radius:4px; border:1px solid #cbd5e1; font-size:11px; font-weight:600;">
+                                                <?php foreach(['new','contacted','converted','closed'] as $ls): ?>
+                                                <option value="<?php echo $ls; ?>" <?php echo $l['status'] === $ls ? 'selected' : ''; ?>><?php echo ucfirst($ls); ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <input type="text" name="admin_notes" value="<?php echo htmlspecialchars($l['admin_notes'] ?? ''); ?>" placeholder="Notes..." style="padding:4px 6px; border-radius:4px; border:1px solid #cbd5e1; font-size:11px;">
+                                            <button type="submit" style="background:#0284c7; color:#fff; border:none; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:700; cursor:pointer;">Update</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                    <?php endif; ?>
+                </div>
+
             <?php endif; ?>
         </div>
     </div>

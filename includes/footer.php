@@ -27,6 +27,17 @@
             </ul>
         </div>
 
+        <!-- Medical Tourism -->
+        <div class="footer-col">
+            <h3>Medical Tourism</h3>
+            <ul>
+                <li><a href="medical-tourism.php">Overview</a></li>
+                <li><a href="hospitals.php">Hospitals</a></li>
+                <li><a href="medical-visa.php">Visa Guide</a></li>
+                <li><a href="hospital-register.php">List Your Hospital</a></li>
+            </ul>
+        </div>
+
         <!-- Company Info -->
         <div class="footer-col">
             <h3>Company</h3>
