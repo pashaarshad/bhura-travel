@@ -209,6 +209,10 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="margin-right:2px; vertical-align:middle;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                     Medical Tourism
                 </a>
+                <a href="hospital-register.php" class="header-nav-link " style="color:#00BCD4; font-weight:700;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="margin-right:2px; vertical-align:middle;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Become a Partner
+                </a>
                 <a href="blog.php" class="header-nav-link ">Blog</a>
                 <a href="articles.php" class="header-nav-link ">Articles</a>
                 <a href="travel-stories.php" class="header-nav-link ">Travel Stories</a>
