@@ -248,6 +248,9 @@ $current_view = $_GET['view'] ?? 'dashboard';
                 <li style="position:relative;"><a href="?view=medical-leads" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo ($current_view === 'medical-leads') ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
                     <?php if ($current_view === 'medical-leads'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">📩</span> Medical Leads
                 </a></li>
+                <li style="position:relative;"><a href="?view=partnerships" style="display:flex; align-items:center; gap:12px; padding:16px 25px; text-decoration:none; font-size:15px; transition:all 0.2s; <?php echo ($current_view === 'partnerships') ? 'color:#0A192F; background:#f0f9ff; font-weight:700;' : 'color:#475569; font-weight:600;'; ?>">
+                    <?php if ($current_view === 'partnerships'): ?><div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:#00BCD4; border-radius:0 4px 4px 0;"></div><?php endif; ?><span style="font-size:18px;">🤝</span> Partnership IDs
+                </a></li>
                 <li style="margin-top:20px; padding-top:20px; border-top:1px solid #f1f5f9;"><a href="?logout=1" style="display:flex; align-items:center; gap:12px; padding:16px 25px; color:#ef4444; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.2s;"><span style="font-size:18px;">🚪</span> Secure Logout</a></li>
             </ul>
         </aside>
@@ -802,6 +805,81 @@ $current_view = $_GET['view'] ?? 'dashboard';
                                             <button type="submit" style="background:#0284c7; color:#fff; border:none; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:700; cursor:pointer;">Update</button>
                                         </form>
                                     </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                    <?php endif; ?>
+                </div>
+
+            <?php elseif ($current_view === 'partnerships'): ?>
+                <?php
+                $partnerTypes = getPartnerTypes();
+                // Fetch all partners with IDs
+                $allPartners = $db->query("SELECT * FROM hospitals WHERE partner_id IS NOT NULL AND partner_id != '' ORDER BY approved_at DESC")->fetchAll();
+                $pendingPartners = $db->query("SELECT COUNT(*) FROM hospitals WHERE status='pending'")->fetchColumn();
+                $totalPartners = count($allPartners);
+
+                // Group by type
+                $groupedPartners = [];
+                foreach ($allPartners as $p) {
+                    $type = $p['partner_type'] ?? 'HOSP';
+                    $groupedPartners[$type][] = $p;
+                }
+                ?>
+                <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
+                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
+                        <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">🤝 Partnership IDs</h2>
+                        <p style="color:#64748b; margin:0; font-size:15px;">All issued Partnership IDs across all verticals. <strong><?php echo $totalPartners; ?></strong> active · <strong><?php echo $pendingPartners; ?></strong> pending approval.</p>
+                    </div>
+
+                    <!-- Summary Cards -->
+                    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px;">
+                        <?php foreach ($partnerTypes as $code => $info):
+                            $count = count($groupedPartners[$code] ?? []);
+                            if ($count === 0) continue;
+                        ?>
+                        <div style="background:<?php echo $info['color']; ?>10; padding:14px 20px; border-radius:12px; border:1px solid <?php echo $info['color']; ?>30; min-width:130px;">
+                            <div style="font-size:24px; margin-bottom:4px;"><?php echo $info['icon']; ?></div>
+                            <div style="font-size:22px; font-weight:800; color:#0A192F;"><?php echo $count; ?></div>
+                            <div style="font-size:12px; color:#64748B; font-weight:600;"><?php echo $info['label']; ?></div>
+                        </div>
+                        <?php endforeach; ?>
+                    </div>
+
+                    <?php if (empty($allPartners)): ?>
+                    <div style="text-align:center; padding:50px; color:#94a3b8;">
+                        <div style="font-size:48px; margin-bottom:15px;">🤝</div>
+                        <p>No Partnership IDs issued yet. Approve a registration from the <a href="?view=hospitals" style="color:#0284C7;">Hospitals</a> tab to auto-generate one.</p>
+                    </div>
+                    <?php else: ?>
+                    <div style="overflow-x:auto;">
+                        <table style="width:100%; border-collapse:collapse; min-width:900px;">
+                            <thead>
+                                <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Partnership ID</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Type</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Partner Name</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">City</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Plan</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Approved</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($allPartners as $p):
+                                    $pt = $partnerTypes[$p['partner_type'] ?? 'HOSP'] ?? $partnerTypes['HOSP'];
+                                    $planInfo = getPlanDetails($p['listing_plan']);
+                                ?>
+                                <tr style="border-bottom:1px solid #f1f5f9;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
+                                    <td style="padding:12px; font-family:monospace; font-weight:700; font-size:14px; color:#0A192F;"><?php echo htmlspecialchars($p['partner_id']); ?></td>
+                                    <td style="padding:12px;"><span style="background:<?php echo $pt['color']; ?>15; color:<?php echo $pt['color']; ?>; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:700;"><?php echo $pt['icon'] . ' ' . $pt['label']; ?></span></td>
+                                    <td style="padding:12px; font-weight:600; color:#0A192F; font-size:13px;"><?php echo htmlspecialchars($p['name']); ?></td>
+                                    <td style="padding:12px; color:#64748b; font-size:13px;"><?php echo htmlspecialchars($p['city']); ?></td>
+                                    <td style="padding:12px;"><span style="font-size:12px; font-weight:600;"><?php echo $planInfo['badge'] . ' ' . $planInfo['name']; ?></span></td>
+                                    <td style="padding:12px; color:#64748b; font-size:12px;"><?php echo $p['approved_at'] ? date('M d, Y', strtotime($p['approved_at'])) : '-'; ?></td>
+                                    <td style="padding:12px;"><span style="font-size:11px; font-weight:700; padding:4px 10px; border-radius:20px; background:<?php echo $p['status']==='approved' ? '#D1FAE5' : '#FEF3C7'; ?>; color:<?php echo $p['status']==='approved' ? '#065F46' : '#92400E'; ?>;"><?php echo ucfirst($p['status']); ?></span></td>
                                 </tr>
                                 <?php endforeach; ?>
                             </tbody>

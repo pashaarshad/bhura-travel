@@ -1,24 +1,51 @@
 <?php
 /**
  * BHURARO Partnership ID System — Database Schema & Helpers
- * Supports multiple partner types: Hospital, Clinic, Travel, Entertainment, Wellness, etc.
+ * Supports all Bhuraro verticals: Medical, Flights, Cars, Tours, Hotels, Transfers, Insurance, Cruises, SIM-cards.
+ * Partner types map 1:1 with Travelpayouts connected programs + Medical Tourism.
  */
 require_once __DIR__ . '/config.php';
 
 /**
  * All supported partner types — single source of truth.
- * Add new types here and they instantly appear everywhere.
+ * Mapped to Travelpayouts connected programs + Medical Tourism.
+ * Add new types here and they instantly appear everywhere (registration, dashboard, admin, billing).
  */
 function getPartnerTypes() {
     return [
-        'HOSP' => ['label' => 'Hospital',       'icon' => '🏥', 'color' => '#10B981'],
-        'CLIN' => ['label' => 'Clinic',          'icon' => '🏨', 'color' => '#0EA5E9'],
-        'TRVL' => ['label' => 'Travel Agency',   'icon' => '✈️', 'color' => '#F59E0B'],
-        'ENTR' => ['label' => 'Entertainment',   'icon' => '🎭', 'color' => '#EC4899'],
-        'WELL' => ['label' => 'Wellness & Spa',  'icon' => '🧘', 'color' => '#8B5CF6'],
-        'REHB' => ['label' => 'Rehab Center',    'icon' => '🏋️', 'color' => '#EF4444'],
-        'DNTL' => ['label' => 'Dental',          'icon' => '🦷', 'color' => '#06B6D4'],
-        'COSM' => ['label' => 'Cosmetic/Beauty', 'icon' => '💄', 'color' => '#F472B6'],
+        // ── Medical Tourism Partners ──
+        'HOSP' => ['label' => 'Hospital',              'icon' => '🏥', 'color' => '#10B981', 'group' => 'Medical'],
+        'CLIN' => ['label' => 'Clinic',                'icon' => '🏨', 'color' => '#0EA5E9', 'group' => 'Medical'],
+
+        // ── Flights (Aviasales, AirHelp, Compensair) ──
+        'FLGT' => ['label' => 'Flights',               'icon' => '✈️', 'color' => '#F59E0B', 'group' => 'Travel'],
+
+        // ── Car & Bike Rentals (Economybookings, QEEQ, Localrent, GetRentacar) ──
+        'CARS' => ['label' => 'Car & Bike Rentals',    'icon' => '🚗', 'color' => '#EF4444', 'group' => 'Travel'],
+
+        // ── Tours & Activities (TicketNetwork, Tiqets, Klook, WeGoTrip, SEARADAR) ──
+        'TOUR' => ['label' => 'Tours & Activities',    'icon' => '🗺️', 'color' => '#8B5CF6', 'group' => 'Travel'],
+
+        // ── Hotels & Accommodations ──
+        'HTLS' => ['label' => 'Hotels & Accommodation','icon' => '🏠', 'color' => '#EC4899', 'group' => 'Travel'],
+
+        // ── Transfers & Airport Services (GetTransfer, intui.travel, Kiwitaxi, Welcome Pickups) ──
+        'TRNS' => ['label' => 'Transfers & Airport',   'icon' => '🚐', 'color' => '#06B6D4', 'group' => 'Travel'],
+
+        // ── Insurance (EKTA, Compensair) ──
+        'INSR' => ['label' => 'Insurance',             'icon' => '🛡️', 'color' => '#F97316', 'group' => 'Services'],
+
+        // ── Cruises (SEARADAR) ──
+        'CRUS' => ['label' => 'Cruises',               'icon' => '🚢', 'color' => '#0284C7', 'group' => 'Travel'],
+
+        // ── Trains & Buses (Klook) ──
+        'RAIL' => ['label' => 'Trains & Buses',        'icon' => '🚆', 'color' => '#15803D', 'group' => 'Travel'],
+
+        // ── SIM-cards & eSIM (Drimsim, Yesim, Airalo) ──
+        'TELE' => ['label' => 'SIM-cards & eSIM',      'icon' => '📱', 'color' => '#7C3AED', 'group' => 'Services'],
+
+        // ── Other Services (NordVPN, Radical Storage) ──
+        'OTHR' => ['label' => 'Other Services',        'icon' => '📦', 'color' => '#64748B', 'group' => 'Services'],
     ];
 }
 
