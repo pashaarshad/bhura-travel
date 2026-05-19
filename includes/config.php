@@ -113,12 +113,12 @@ function getDbConnection() {
     if ($pdo === null) {
         if (IS_LOCAL) {
             // ---- LOCAL XAMPP DEVELOPMENT ----
-            // Port 6565 & host 127.0.0.1 per phpMyAdmin config
+            // MySQL 8 running on port 3306
             $host = '127.0.0.1';
-            $port = '6565';
+            $port = '3306';
             $db   = 'bhuraro_local';
             $user = 'root';
-            $pass = '';
+            $pass = 'root';
         } else {
             // ---- PRODUCTION (Hostinger) ----
             $host = env('DB_HOST', 'localhost');

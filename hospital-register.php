@@ -2,6 +2,7 @@
 /**
  * BHURARO — Hospital Registration Page
  * Hospitals fill this form to get listed on Bhuraro medical tourism.
+ * Now includes Partnership Terms acceptance checkbox & partner type.
  */
 $pageTitle = 'List Your Hospital on Bhuraro — Medical Tourism Partner';
 $metaDescription = 'Register your hospital on Bhuraro to receive international patient leads. Free listing available. Reach patients from UK, USA, UAE, and more.';
@@ -25,10 +26,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register_hospital']))
     $address = trim($_POST['address'] ?? '');
     $description = trim($_POST['description'] ?? '');
     $accreditation = trim($_POST['accreditation'] ?? '');
+    $partnerType = $_POST['partner_type'] ?? 'HOSP';
+    $validTypes = array_keys(getPartnerTypes());
+    if (!in_array($partnerType, $validTypes)) $partnerType = 'HOSP';
     $selectedTreatments = $_POST['treatments'] ?? [];
+    $consentAgreed = isset($_POST['consent_agreed']) ? 1 : 0;
 
     if (empty($name) || empty($email) || empty($password) || empty($city) || empty($selectedTreatments)) {
         $error = 'Please fill all required fields.';
+    } elseif (!$consentAgreed) {
+        $error = 'You must agree to the Partnership Terms and Conditions.';
     } else {
         $slug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $name)) . '-' . strtolower($city);
         $hashedPw = password_hash($password, PASSWORD_DEFAULT);
@@ -46,8 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register_hospital']))
         }
 
         try {
-            $stmt = $db->prepare("INSERT INTO hospitals (slug, name, email, phone, whatsapp, password, city, state, address, description, treatments, accreditation, registration_cert, listing_plan, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'free', 'pending')");
-            $stmt->execute([$slug, $name, $email, $phone, $whatsapp, $hashedPw, $city, $state, $address, $description, $treatmentsJson, $accreditation, $certPath]);
+            $stmt = $db->prepare("INSERT INTO hospitals (partner_type, slug, name, email, phone, whatsapp, password, city, state, address, description, treatments, accreditation, registration_cert, listing_plan, status, consent_agreed, consent_date, consent_ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'free', 'pending', ?, ?, ?)");
+            $stmt->execute([
+                $partnerType, $slug, $name, $email, $phone, $whatsapp, $hashedPw, $city, $state, $address, $description, $treatmentsJson, $accreditation, $certPath,
+                $consentAgreed, date('Y-m-d H:i:s'), $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'
+            ]);
             $success = true;
         } catch (PDOException $e) {
             if (strpos($e->getMessage(), 'Duplicate') !== false) {
@@ -76,8 +86,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register_hospital']))
         <div style="max-width:600px; margin:0 auto; text-align:center; padding:60px 30px; background:#F0FDF4; border-radius:20px; border:1px solid #BBF7D0;">
             <div style="font-size:60px; margin-bottom:20px;">✅</div>
             <h2 style="font-size:28px; font-weight:800; color:#15803D; margin:0 0 12px;">Registration Submitted!</h2>
-            <p style="color:#166534; font-size:16px; line-height:1.7; margin:0 0 24px;">
-                Our team will review your hospital details and verify your documents. You'll receive an email notification once your listing is approved (usually within 48 hours).
+            <p style="color:#166534; font-size:16px; line-height:1.7; margin:0 0 12px;">
+                Our team will review your hospital details and verify your documents.
+            </p>
+            <p style="color:#166534; font-size:15px; line-height:1.7; margin:0 0 24px;">
+                Once approved, you'll receive a <strong>unique Partnership ID</strong> (e.g. BHU-HOSP-00142) by email — your key to login, manage leads, and track billing. Approval usually takes 24–48 hours.
             </p>
             <a href="medical-tourism.php" class="med-btn med-btn-primary">← Back to Medical Tourism</a>
         </div>
@@ -91,6 +104,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register_hospital']))
             <?php endif; ?>
 
             <form method="POST" enctype="multipart/form-data">
+                <!-- Partner Type Selection -->
+                <div class="inq-row">
+                    <div class="inq-field full">
+                        <label class="inq-label">Type of Partner *</label>
+                        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                            <?php foreach (getPartnerTypes() as $code => $info): ?>
+                            <label style="display:flex; align-items:center; gap:8px; background:#F8FAFC; padding:12px 18px; border-radius:12px; border:1.5px solid #E2E8F0; cursor:pointer; font-weight:600; font-size:14px; transition:all 0.2s; min-width:140px;">
+                                <input type="radio" name="partner_type" value="<?php echo $code; ?>" <?php echo $code === 'HOSP' ? 'checked' : ''; ?> style="accent-color:<?php echo $info['color']; ?>; width:16px; height:16px;">
+                                <?php echo $info['icon'] . ' ' . htmlspecialchars($info['label']); ?>
+                            </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="inq-row">
                     <div class="inq-field full">
                         <label class="inq-label">Hospital / Clinic Name *</label>
@@ -169,6 +197,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register_hospital']))
                         <textarea name="description" class="inq-textarea" rows="4" placeholder="Brief description of your hospital, specialties, years of experience, number of beds, etc."></textarea>
                     </div>
                 </div>
+
+                <!-- Partnership Agreement Checkbox -->
+                <div style="background:#F0F9FF; padding:20px 24px; border-radius:14px; border:1.5px solid #BAE6FD; margin-top:8px; margin-bottom:16px;">
+                    <label style="display:flex; align-items:flex-start; gap:12px; cursor:pointer; font-size:14px; line-height:1.7; color:#0F172A;">
+                        <input type="checkbox" name="consent_agreed" value="1" required style="accent-color:#00BCD4; width:20px; height:20px; margin-top:3px; flex-shrink:0;">
+                        <span>
+                            I agree to <a href="partnership-terms.php" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:underline;">Bhuraro's Partnership Terms and Conditions</a>, including the lead fee structure and billing terms. I confirm that the information provided is accurate and that my hospital/clinic holds valid medical licenses.
+                        </span>
+                    </label>
+                </div>
+
                 <div style="display:flex; justify-content:flex-end; gap:16px; margin-top:12px;">
                     <a href="medical-tourism.php" style="padding:16px 24px; color:#64748B; text-decoration:none; font-weight:600;">Cancel</a>
                     <button type="submit" name="register_hospital" class="inq-submit">🏥 Submit Registration</button>
