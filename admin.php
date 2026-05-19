@@ -613,7 +613,7 @@ $current_view = $_GET['view'] ?? 'dashboard';
             </div>
             <?php elseif ($current_view === 'hospitals'): ?>
                 <?php
-                // Handle hospital status update
+                // Handle hospital status update + auto-generate Partnership ID on approval
                 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_hospital_status'])) {
                     $hid = (int)$_POST['hospital_id'];
                     $newStatus = $_POST['hospital_status'];
@@ -621,50 +621,111 @@ $current_view = $_GET['view'] ?? 'dashboard';
                     if (in_array($newStatus, $allowed)) {
                         $stmt = $db->prepare("UPDATE hospitals SET status = ? WHERE id = ?");
                         $stmt->execute([$newStatus, $hid]);
-                        $success_msg = 'Hospital status updated to ' . htmlspecialchars($newStatus) . '!';
+
+                        // Auto-generate Partnership ID on first approval
+                        if ($newStatus === 'approved') {
+                            $checkId = $db->prepare("SELECT partner_id, partner_type FROM hospitals WHERE id = ?");
+                            $checkId->execute([$hid]);
+                            $row = $checkId->fetch();
+                            if (empty($row['partner_id'])) {
+                                $ptype = $row['partner_type'] ?: 'HOSP';
+                                $newPid = generatePartnershipId($db, $ptype);
+                                $db->prepare("UPDATE hospitals SET partner_id = ?, approved_at = NOW() WHERE id = ?")->execute([$newPid, $hid]);
+                                $success_msg = 'Hospital approved! Partnership ID generated: <strong>' . $newPid . '</strong>';
+                            } else {
+                                $success_msg = 'Hospital status updated to approved!';
+                            }
+                        } else {
+                            $success_msg = 'Hospital status updated to ' . htmlspecialchars($newStatus) . '!';
+                        }
                     }
                 }
-                $allHospitals = $db->query("SELECT * FROM hospitals WHERE slug != 'bhuraro-general-pool' ORDER BY FIELD(status,'pending','approved','rejected','suspended'), id DESC")->fetchAll();
+                // Handle plan change
+                if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_hospital_plan'])) {
+                    $hid = (int)$_POST['hospital_id'];
+                    $newPlan = $_POST['hospital_plan'];
+                    if (in_array($newPlan, ['free','premium','featured'])) {
+                        $db->prepare("UPDATE hospitals SET listing_plan = ? WHERE id = ?")->execute([$newPlan, $hid]);
+                        $success_msg = 'Hospital plan updated to ' . ucfirst($newPlan) . '!';
+                    }
+                }
+
+                // Search filter
+                $searchPid = trim($_GET['search_pid'] ?? '');
+                if ($searchPid) {
+                    $stmt = $db->prepare("SELECT * FROM hospitals WHERE slug != 'bhuraro-general-pool' AND (partner_id LIKE ? OR name LIKE ?) ORDER BY id DESC");
+                    $stmt->execute(["%$searchPid%", "%$searchPid%"]);
+                    $allHospitals = $stmt->fetchAll();
+                } else {
+                    $allHospitals = $db->query("SELECT * FROM hospitals WHERE slug != 'bhuraro-general-pool' ORDER BY FIELD(status,'pending','approved','rejected','suspended'), id DESC")->fetchAll();
+                }
                 ?>
                 <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 12px 24px rgba(10, 25, 47, 0.04); border: 1px solid #f1f5f9;">
-                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0;">
-                        <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">🏥 Manage Hospitals</h2>
-                        <p style="color:#64748b; margin:0; font-size:15px;">Review, approve, or reject hospital registrations.</p>
+                    <div style="margin-bottom:30px; padding-bottom:20px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+                        <div>
+                            <h2 style="color:#0A192F; font-size:26px; font-weight:800; margin:0 0 8px 0;">🏥 Manage Hospitals</h2>
+                            <p style="color:#64748b; margin:0; font-size:15px;">Review, approve (auto-generates Partnership ID), manage plans.</p>
+                        </div>
+                        <form method="GET" style="display:flex; gap:8px;">
+                            <input type="hidden" name="view" value="hospitals">
+                            <input type="text" name="search_pid" value="<?php echo htmlspecialchars($searchPid); ?>" placeholder="Search by Partner ID or name..." style="padding:8px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; width:240px;">
+                            <button type="submit" style="background:#0284c7; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">🔍 Search</button>
+                            <?php if ($searchPid): ?><a href="?view=hospitals" style="padding:8px 14px; color:#64748b; text-decoration:none; font-size:13px;">Clear</a><?php endif; ?>
+                        </form>
                     </div>
                     <?php if($success_msg): ?>
                         <div style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:18px 24px; border-radius:10px; margin-bottom:25px; font-weight:600;">✅ <?php echo $success_msg; ?></div>
                     <?php endif; ?>
                     <?php if(empty($allHospitals)): ?>
-                        <div style="text-align:center; padding:50px; color:#94a3b8;"><div style="font-size:48px; margin-bottom:15px;">🏥</div><p>No hospitals registered yet.</p></div>
+                        <div style="text-align:center; padding:50px; color:#94a3b8;"><div style="font-size:48px; margin-bottom:15px;">🏥</div><p>No hospitals found.</p></div>
                     <?php else: ?>
                     <div style="overflow-x:auto;">
-                        <table style="width:100%; border-collapse:collapse; min-width:900px;">
+                        <table style="width:100%; border-collapse:collapse; min-width:1100px;">
                             <thead>
                                 <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
-                                    <th style="padding:14px; color:#475569; font-weight:700; font-size:13px; text-align:left;">Hospital</th>
-                                    <th style="padding:14px; color:#475569; font-weight:700; font-size:13px; text-align:left;">City</th>
-                                    <th style="padding:14px; color:#475569; font-weight:700; font-size:13px; text-align:left;">Email</th>
-                                    <th style="padding:14px; color:#475569; font-weight:700; font-size:13px; text-align:left;">Accreditation</th>
-                                    <th style="padding:14px; color:#475569; font-weight:700; font-size:13px; text-align:left;">Status</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Partner ID</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Hospital</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">City</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Email</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Plan</th>
+                                    <th style="padding:12px; color:#475569; font-weight:700; font-size:12px; text-align:left;">Status</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach($allHospitals as $h): ?>
                                 <tr style="border-bottom:1px solid #f1f5f9;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
-                                    <td style="padding:14px; font-weight:600; color:#0A192F; font-size:14px;"><?php echo htmlspecialchars($h['name']); ?></td>
-                                    <td style="padding:14px; color:#64748b; font-size:14px;"><?php echo htmlspecialchars($h['city']); ?></td>
-                                    <td style="padding:14px; font-size:13px;"><a href="mailto:<?php echo htmlspecialchars($h['email']); ?>" style="color:#0ea5e9; text-decoration:none;"><?php echo htmlspecialchars($h['email']); ?></a></td>
-                                    <td style="padding:14px; color:#64748b; font-size:13px;"><?php echo htmlspecialchars($h['accreditation'] ?: '-'); ?></td>
-                                    <td style="padding:14px;">
-                                        <form method="POST" style="display:flex; gap:6px; align-items:center;">
+                                    <td style="padding:12px; font-family:monospace; font-weight:700; font-size:13px; color:<?php echo $h['partner_id'] ? '#0A192F' : '#94a3b8'; ?>;">
+                                        <?php
+                                        $ptypes = getPartnerTypes();
+                                        $ptIcon = $ptypes[$h['partner_type'] ?? 'HOSP']['icon'] ?? '🏥';
+                                        echo $h['partner_id'] ? $ptIcon . ' ' . htmlspecialchars($h['partner_id']) : '—';
+                                        ?>
+                                    </td>
+                                    <td style="padding:12px; font-weight:600; color:#0A192F; font-size:13px;"><?php echo htmlspecialchars($h['name']); ?></td>
+                                    <td style="padding:12px; color:#64748b; font-size:13px;"><?php echo htmlspecialchars($h['city']); ?></td>
+                                    <td style="padding:12px; font-size:12px;"><a href="mailto:<?php echo htmlspecialchars($h['email']); ?>" style="color:#0ea5e9; text-decoration:none;"><?php echo htmlspecialchars($h['email']); ?></a></td>
+                                    <td style="padding:12px;">
+                                        <form method="POST" style="display:flex; gap:4px; align-items:center;">
+                                            <input type="hidden" name="update_hospital_plan" value="1">
+                                            <input type="hidden" name="hospital_id" value="<?php echo $h['id']; ?>">
+                                            <select name="hospital_plan" style="padding:4px 6px; border-radius:5px; border:1px solid #cbd5e1; font-size:11px; font-weight:600;">
+                                                <?php foreach(['free','premium','featured'] as $pl): ?>
+                                                <option value="<?php echo $pl; ?>" <?php echo $h['listing_plan'] === $pl ? 'selected' : ''; ?>><?php echo ucfirst($pl); ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <button type="submit" style="background:#8B5CF6; color:#fff; border:none; padding:4px 8px; border-radius:5px; font-size:10px; font-weight:700; cursor:pointer;">Set</button>
+                                        </form>
+                                    </td>
+                                    <td style="padding:12px;">
+                                        <form method="POST" style="display:flex; gap:4px; align-items:center;">
                                             <input type="hidden" name="update_hospital_status" value="1">
                                             <input type="hidden" name="hospital_id" value="<?php echo $h['id']; ?>">
-                                            <select name="hospital_status" style="padding:5px 8px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px; font-weight:600;">
+                                            <select name="hospital_status" style="padding:4px 6px; border-radius:5px; border:1px solid #cbd5e1; font-size:11px; font-weight:600;">
                                                 <?php foreach(['pending','approved','rejected','suspended'] as $st): ?>
                                                 <option value="<?php echo $st; ?>" <?php echo $h['status'] === $st ? 'selected' : ''; ?>><?php echo ucfirst($st); ?></option>
                                                 <?php endforeach; ?>
                                             </select>
-                                            <button type="submit" style="background:#0284c7; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">Save</button>
+                                            <button type="submit" style="background:#0284c7; color:#fff; border:none; padding:4px 8px; border-radius:5px; font-size:10px; font-weight:700; cursor:pointer;">Save</button>
                                         </form>
                                     </td>
                                 </tr>
