@@ -5,10 +5,10 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 
 // Page-level SEO variables can be set before including this header.
 // Provide robust defaults so every page has crawlable metadata.
-$rawTitle = $pageTitle ?? 'Bhuraro | Cheap Flights from Bhuraro | Cheapest Flights Bhuraro Travel';
+$rawTitle = $pageTitle ?? 'Cheap Flights from India — Compare Airlines & Book Deals | Bhuraro';
 $pageTitle = htmlspecialchars($rawTitle, ENT_QUOTES, 'UTF-8');
 
-$defaultDescription = 'Bhuraro offers the cheapest flights and best travel deals. Book cheap flights from Bhuraro. Your ultimate travel agency for Bhuraro travel, flights, tours, and more.';
+$defaultDescription = 'Bhuraro offers the cheapest flights and best travel deals. Book cheap flights from India. Compare top airlines and book budget-friendly deals. Your ultimate travel agency for global flights, car hire, and tours.';
 $metaDescription = htmlspecialchars($metaDescription ?? $defaultDescription, ENT_QUOTES, 'UTF-8');
 
 $metaKeywords = htmlspecialchars($metaKeywords ?? SEO_KEYWORDS, ENT_QUOTES, 'UTF-8');
@@ -59,7 +59,7 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
       "@type": "WebSite",
       "name": "<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>",
       "url": "<?php echo htmlspecialchars(SITE_URL, ENT_QUOTES, 'UTF-8'); ?>",
-      "description": "Bhuraro is an online travel booking platform offering the cheapest flights from Bhuraro. Compare cheap flights, hotel deals, and travel insurance in one search.",
+      "description": "Bhuraro is an online travel booking platform offering the cheapest flights from India. Compare cheap flights, hotel deals, and travel insurance in one search.",
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
@@ -79,9 +79,9 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
       "name": "Bhuraro",
       "url": "<?php echo htmlspecialchars(SITE_URL, ENT_QUOTES, 'UTF-8'); ?>",
       "logo": "<?php echo htmlspecialchars(rtrim(SITE_URL,'/') . '/assets/images/logo_with_png.png', ENT_QUOTES, 'UTF-8'); ?>",
-      "description": "Bhuraro is a modern travel agency and online travel booking platform for cheapest flights from Bhuraro. Search cheap flights and adventure tours.",
+      "description": "Bhuraro is a modern travel agency and online travel booking platform for cheapest flights from India. Search cheap flights and adventure tours.",
       "knowsAbout": [
-        "Bhuraro", "cheap flights from Bhuraro", "cheapest flights Bhuraro travel", "Bhuraro travel",
+        "Bhuraro", "cheap flights from India", "cheapest flights India travel", "Bhuraro travel",
         "flight comparison", "hotel deals", "holiday packages",
         "tour packages", "car rental", "travel insurance", "adventure tours",
         "travel guides", "travel stories", "budget travel tips"
