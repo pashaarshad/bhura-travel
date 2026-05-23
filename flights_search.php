@@ -1,4 +1,6 @@
 <?php
+header("Location: index.php");
+exit;
 $pageTitle = "Flight Search Results | Bhuraro";
 // Search results pages are useful for users but usually not ideal for indexing.
 $metaRobots = 'noindex,follow';
