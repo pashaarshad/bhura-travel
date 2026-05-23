@@ -383,15 +383,15 @@
         <div class="deals-grid">
             <div class="deal-card" onclick="window.open('https://www.aviasales.com/search/MAA<?php echo $depDate; ?>DXB<?php echo $retDate; ?>1?marker=<?php echo $marker; ?>', '_blank')">
                 <div class="deal-img-wrap"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=400&fit=crop" alt="Dubai"><span class="deal-badge deal-badge-hot">🔥 Hot Deal</span></div>
-                <div class="deal-body"><h3>Dubai</h3><p>Direct flights from Chennai</p><div class="deal-footer"><span class="deal-price">₹15,999</span><button class="deal-cta">View →</button></div></div>
+                <div class="deal-body"><h3>Dubai</h3><p>Direct flights from Chennai</p><div class="deal-footer"><button class="deal-cta" style="width: 100%; justify-content: center;">View Deals →</button></div></div>
             </div>
             <div class="deal-card" onclick="window.open('https://www.aviasales.com/search/DEL<?php echo $depDate; ?>SIN<?php echo $retDate; ?>1?marker=<?php echo $marker; ?>', '_blank')">
                 <div class="deal-img-wrap"><img src="assets/images/affiliate/singapore.png" alt="Singapore"><span class="deal-badge deal-badge-save">Big Savings</span></div>
-                <div class="deal-body"><h3>Singapore</h3><p>Multiple departures</p><div class="deal-footer"><span class="deal-price">₹12,999</span><button class="deal-cta">View →</button></div></div>
+                <div class="deal-body"><h3>Singapore</h3><p>Multiple departures</p><div class="deal-footer"><button class="deal-cta" style="width: 100%; justify-content: center;">View Deals →</button></div></div>
             </div>
             <div class="deal-card" onclick="window.open('https://www.aviasales.com/search/DEL<?php echo $depDate; ?>DPS<?php echo $retDate; ?>1?marker=<?php echo $marker; ?>', '_blank')">
                 <div class="deal-img-wrap"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=400&fit=crop" alt="Bali"><span class="deal-badge deal-badge-special">⭐ Special</span></div>
-                <div class="deal-body"><h3>Bali</h3><p>Island Paradise</p><div class="deal-footer"><span class="deal-price">₹24,999</span><button class="deal-cta">View →</button></div></div>
+                <div class="deal-body"><h3>Bali</h3><p>Island Paradise</p><div class="deal-footer"><button class="deal-cta" style="width: 100%; justify-content: center;">View Deals →</button></div></div>
             </div>
         </div>
     </div>
