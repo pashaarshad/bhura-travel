@@ -107,6 +107,17 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
       })();
     </script>
 
+    <!-- Travelpayouts WL Web Script -->
+    <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
+      (function () {
+            var script = document.createElement("script");
+            script.async = 1;
+            script.type = "module";
+            script.src = "https://tpwdgt.com/wl_web/main.js?wl_id=19544";
+            document.head.appendChild(script);
+          })();
+    </script>
+
     <?php if (!empty($extraCSS)) echo $extraCSS . "\n"; ?>
 </head>
 <body>
@@ -151,6 +162,10 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
                 <a href="travel-stories.php" class="header-nav-link <?php echo $currentPage === 'travel-stories' ? 'active' : ''; ?>">Travel Stories</a>
                 <a href="about.php" class="header-nav-link <?php echo $currentPage === 'about' ? 'active' : ''; ?>">About</a>
                 <a href="help.php" class="header-nav-link <?php echo $currentPage === 'help' ? 'active' : ''; ?>">Help</a>
+                <a href="services.php" target="_blank" class="header-nav-link <?php echo $currentPage === 'services' ? 'active' : ''; ?>" style="font-weight: 700; color: #D4AF37; border: 1.5px solid #D4AF37; padding: 4px 10px; border-radius: 8px; transition: 0.3s; background: rgba(212, 175, 55, 0.05); display: inline-flex; align-items: center; gap: 4px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    All Services
+                </a>
             </nav>
 
             <!-- Right Actions -->
@@ -332,9 +347,9 @@ $canonicalUrl = htmlspecialchars(rtrim(SITE_URL, '/') . $requestPath, ENT_QUOTES
         <a href="blog.php" class="mobile-nav-link <?php echo $currentPage === 'blog' ? 'active' : ''; ?>">Blog</a>
         <a href="travel-stories.php" class="mobile-nav-link <?php echo $currentPage === 'travel-stories' ? 'active' : ''; ?>">Travel Stories</a>
     </div>
-    <div class="mobile-nav-divider"></div>
     <div class="mobile-nav-links">
         <a href="about.php" class="mobile-nav-link <?php echo $currentPage === 'about' ? 'active' : ''; ?>">About</a>
         <a href="help.php" class="mobile-nav-link <?php echo $currentPage === 'help' ? 'active' : ''; ?>">Help & Support</a>
+        <a href="services.php" target="_blank" class="mobile-nav-link <?php echo $currentPage === 'services' ? 'active' : ''; ?>" style="font-weight: 700; color: #D4AF37;">All Services</a>
     </div>
 </div>

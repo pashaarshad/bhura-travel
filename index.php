@@ -177,6 +177,15 @@
         "url": "https://bhuraro.com/help.php"
       }
     }
+    <!-- Travelpayouts WL Web Script -->
+    <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
+      (function () {
+            var script = document.createElement("script");
+            script.async = 1;
+            script.type = "module";
+            script.src = "https://tpwdgt.com/wl_web/main.js?wl_id=19544";
+            document.head.appendChild(script);
+          })();
     </script>
 </head>
 <body>
@@ -218,6 +227,10 @@
                 <a href="travel-stories.php" class="header-nav-link ">Travel Stories</a>
                 <a href="about.php" class="header-nav-link ">About</a>
                 <a href="help.php" class="header-nav-link ">Help</a>
+                <a href="services.php" target="_blank" class="header-nav-link" style="font-weight: 700; color: #D4AF37; border: 1.5px solid #D4AF37; padding: 4px 10px; border-radius: 8px; transition: 0.3s; background: rgba(212, 175, 55, 0.05); display: inline-flex; align-items: center; gap: 4px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    All Services
+                </a>
             </nav>
         <div class="header-actions">
             <!-- User Auth Section -->
@@ -321,12 +334,13 @@
     <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
     <div class="mobile-nav-links">
         <a href="index.php" class="mobile-nav-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Flights</a>
-        <a href="cars.php" class="mobile-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Cars</a>
+        <a href="cars.php" class="mobile-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" stroke="currentColor" stroke-width="2"/><circle cx="5.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg> Cars</a>
         <a href="tours.php" class="mobile-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-7-.5-14.5T799-507q-5 29-27 48t-52 19h-80q-33 0-56.5-23.5T560-520v-40H400v-80q0-33 23.5-56.5T480-720h40q0-23 12.5-40.5T563-789q-20-5-40.5-8t-42.5-3q-134 0-227 93t-93 227h200q66 0 113 47t47 113v40H400v110q20 5 39.5 7.5T480-160Z"/></svg> Tours</a>
         <a href="blog.php" class="mobile-nav-link">Blog</a>
         <a href="travel-stories.php" class="mobile-nav-link">Travel Stories</a>
         <a href="about.php" class="mobile-nav-link">About</a>
         <a href="help.php" class="mobile-nav-link">Help & Support</a>
+        <a href="services.php" target="_blank" class="mobile-nav-link" style="font-weight: 700; color: #D4AF37;">All Services</a>
     </div>
 </div>
 
@@ -349,6 +363,10 @@
                 <a href="tours.php" class="kayak-tab">
                     <svg xmlns="http://www.w3.org/2000/svg" class="tab-icon" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-7-.5-14.5T799-507q-5 29-27 48t-52 19h-80q-33 0-56.5-23.5T560-520v-40H400v-80q0-33 23.5-56.5T480-720h40q0-23 12.5-40.5T563-789q-20-5-40.5-8t-42.5-3q-134 0-227 93t-93 227h200q66 0 113 47t47 113v40H400v110q20 5 39.5 7.5T480-160Z"/></svg>
                     Tours
+                </a>
+                <a href="services.php" target="_blank" class="kayak-tab" style="border: 1.5px solid #D4AF37 !important; background: rgba(212, 175, 55, 0.08) !important; color: #D4AF37 !important; font-weight: 700; transition: 0.3s;">
+                    <svg viewBox="0 0 24 24" fill="none" class="tab-icon" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    All Services
                 </a>
             </div>
 
