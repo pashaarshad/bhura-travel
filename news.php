@@ -13,9 +13,20 @@ if (file_exists($newsFile)) {
     $newsData = json_decode(file_get_contents($newsFile), true);
 }
 
+// Pagination logic
+$itemsPerPage = 15;
+$totalItems = count($newsData);
+$totalPages = ceil($totalItems / $itemsPerPage);
+$currentPage = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+if ($currentPage < 1) $currentPage = 1;
+if ($currentPage > $totalPages && $totalPages > 0) $currentPage = $totalPages;
+
+$offset = ($currentPage - 1) * $itemsPerPage;
+$currentNewsData = array_slice($newsData, $offset, $itemsPerPage);
+
 // Prepare JSON-LD for the latest news
 $schemaNews = [];
-foreach ($newsData as $index => $article) {
+foreach ($currentNewsData as $index => $article) {
     if ($index > 4) break; // Limit schema to top 5 articles
     $schemaNews[] = [
         "@context" => "https://schema.org",
@@ -124,6 +135,29 @@ $extraCSS = '
     font-weight: 600;
     color: #475569;
 }
+.pagination {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+.pagination a {
+    padding: 8px 16px;
+    background: #fff;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    color: #0B3C5D;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.pagination a:hover, .pagination a.active {
+    background: #00BCD4;
+    color: white;
+    border-color: #00BCD4;
+}
 </style>
 ';
 
@@ -143,8 +177,8 @@ include 'includes/header.php';
 </div>
 
 <div class="news-container">
-    <?php if (!empty($newsData)): ?>
-        <?php foreach ($newsData as $article): ?>
+    <?php if (!empty($currentNewsData)): ?>
+        <?php foreach ($currentNewsData as $article): ?>
             <article class="news-card">
                 <img src="<?php echo htmlspecialchars($article['image_url']); ?>" alt="<?php echo htmlspecialchars($article['title']); ?>" class="news-image" loading="lazy">
                 <div class="news-content">
@@ -158,6 +192,27 @@ include 'includes/header.php';
                 </div>
             </article>
         <?php endforeach; ?>
+        
+        <?php if ($totalPages > 1): ?>
+        <div class="pagination">
+            <?php if ($currentPage > 1): ?>
+                <a href="?page=<?php echo $currentPage - 1; ?>">&laquo; Prev</a>
+            <?php endif; ?>
+            
+            <?php 
+            $startPage = max(1, $currentPage - 2);
+            $endPage = min($totalPages, $currentPage + 2);
+            for ($i = $startPage; $i <= $endPage; $i++): 
+            ?>
+                <a href="?page=<?php echo $i; ?>" class="<?php echo $i === $currentPage ? 'active' : ''; ?>"><?php echo $i; ?></a>
+            <?php endfor; ?>
+
+            <?php if ($currentPage < $totalPages): ?>
+                <a href="?page=<?php echo $currentPage + 1; ?>">Next &raquo;</a>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
+        
     <?php else: ?>
         <p style="text-align:center; grid-column: 1/-1; padding: 40px; color:#64748B;">No news articles available at the moment. Please check back later.</p>
     <?php endif; ?>
