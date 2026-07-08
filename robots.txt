@@ -61,6 +61,7 @@ Allow: /privacy.php
 Allow: /blog.php
 Allow: /blog.php?slug=
 Allow: /travel-stories.php
+Allow: /news.php
 Allow: /sitemap.xml
 
 # ---- Allow: Crawlable assets ------------------------------

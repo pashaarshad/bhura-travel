@@ -1,0 +1,62 @@
+[
+    {
+        "id": "news-1",
+        "title": "EASA Extends Airspace Advisories for Middle East Routes",
+        "excerpt": "The European Union Aviation Safety Agency (EASA) has extended its advisory for airlines to avoid the airspace of Iran, Iraq, and Lebanon due to ongoing security risks.",
+        "content": "The European Union Aviation Safety Agency (EASA) has extended its advisory for airlines to avoid the airspace of Iran, Iraq, and Lebanon due to ongoing security risks. The recommendation is currently in effect until August 31, 2026, forcing many international carriers to continue rerouting flights, which may impact travel times and operational costs.",
+        "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80&w=1000",
+        "date": "2026-07-08",
+        "author": "Aviation Safety Desk",
+        "category": "Safety & Alerts"
+    },
+    {
+        "id": "news-2",
+        "title": "Frontier Airlines Rapid Expansion with 38 New Routes",
+        "excerpt": "Frontier Airlines is aggressively expanding its network, adding 38 new routes (33 domestic, 5 international) this July.",
+        "content": "Frontier Airlines is aggressively expanding its network, adding 38 new routes (33 domestic, 5 international) this July, largely by absorbing capacity and demand in markets previously served by Spirit Airlines. This offers passengers an unprecedented variety of ultra-low-cost connections.",
+        "image_url": "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&q=80&w=1000",
+        "date": "2026-07-07",
+        "author": "Route Network Team",
+        "category": "Airline Routes"
+    },
+    {
+        "id": "news-3",
+        "title": "GOL Linhas Aereas Enters Long-Haul Market to New York",
+        "excerpt": "The Brazilian carrier has launched its first nonstop service between Rio de Janeiro and New York (JFK).",
+        "content": "July 2026 has seen significant new route launches. GOL Linhas Aereas, the Brazilian carrier, has officially entered the long-haul market, launching its first nonstop service between Rio de Janeiro and New York (JFK), signaling strong demand for travel between the Americas.",
+        "image_url": "https://images.unsplash.com/photo-1517400508447-f8dd518b86db?auto=format&fit=crop&q=80&w=1000",
+        "date": "2026-07-06",
+        "author": "Global Connectivity",
+        "category": "New Routes"
+    },
+    {
+        "id": "news-4",
+        "title": "Akasa Air Inducts 40th Aircraft Amid Rapid Growth",
+        "excerpt": "India's Akasa Air has reached a milestone by inducting its 40th aircraft, a Boeing 737 MAX 8-200.",
+        "content": "India's Akasa Air has reached a milestone by inducting its 40th aircraft, a Boeing 737 MAX 8-200, continuing one of the fastest fleet growth trajectories in global aviation. This expansion ensures higher flight frequencies and new destinations for Indian domestic and international travelers.",
+        "image_url": "https://images.unsplash.com/photo-1464037866556-68bef5ce2e31?auto=format&fit=crop&q=80&w=1000",
+        "date": "2026-07-05",
+        "author": "Aviation Business",
+        "category": "Fleet Expansion"
+    },
+    {
+        "id": "news-5",
+        "title": "Gulfstream G800 Completes Flight Test on 100% SAF",
+        "excerpt": "Sustainable Aviation Fuel (SAF) remains a priority as Gulfstream and Rolls-Royce successfully completed a flight test.",
+        "content": "Sustainable Aviation Fuel (SAF) remains a massive priority for the aviation industry. In a landmark achievement, Gulfstream and Rolls-Royce successfully completed a flight test of the new Gulfstream G800 using 100% SAF, proving that sustainable zero-emission goals are within reach.",
+        "image_url": "https://images.unsplash.com/photo-1556388158-158ea5ccac40?auto=format&fit=crop&q=80&w=1000",
+        "date": "2026-07-04",
+        "author": "Eco Travel Hub",
+        "category": "Sustainability"
+    },
+    {
+        "id": "news-6",
+        "title": "Airbus Forecasts Robust 20-Year Air Travel Demand",
+        "excerpt": "Airbus released its 2026–2045 Global Market Forecast, noting resilient long-term air travel demand.",
+        "content": "Airbus released its 2026–2045 Global Market Forecast, noting that long-term air travel demand remains resilient and is being driven by urbanization and the emergence of new, economically viable city pairs. Despite minor dips due to geopolitical tensions, global fleet numbers are expected to double.",
+        "image_url": "https://images.unsplash.com/photo-1570710891163-6d2462e92cbb?auto=format&fit=crop&q=80&w=1000",
+        "date": "2026-07-02",
+        "author": "Market Insights",
+        "category": "Industry Trends"
+    }
+]

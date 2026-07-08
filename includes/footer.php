@@ -46,6 +46,7 @@
                 <li><a href="help.php">Help Center</a></li>
                 <li><a href="blog.php">Travel Blog</a></li>
                 <li><a href="articles.php">Latest Articles</a></li>
+                <li><a href="news.php">News</a></li>
             </ul>
         </div>
 

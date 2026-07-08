@@ -76,6 +76,14 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- NEWS HUB — aviation news, flight news, travel news -->
+  <url>
+    <loc>https://www.bhuraro.com/news.php</loc>
+    <lastmod>2026-07-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+
   <!-- BLOG ARTICLE: Island Hopping Thailand — budget travel tips, cheap flights, tour packages -->
   <url>
     <loc>https://www.bhuraro.com/blog.php?slug=island-hopping-thailand-budget-guide</loc>
