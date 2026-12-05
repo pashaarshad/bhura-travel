@@ -1,6 +1,13 @@
-# PHP Environment
-# (Removed from ignore as requested for private repo)
+# Next.js & React
+node_modules/
+.next/
+out/
+build/
+next-env.d.ts
+
+# Logs
 *.log
+npm-debug.log*
 
 # OS files
 .DS_Store

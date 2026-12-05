@@ -1,32 +1,28 @@
-# Bhuraro – One Search. All Travel.
+# Bhuraro – Your World. Without Boundaries.
 
-Bhuraro is a premium travel search engine that helps you find the best deals on flights, hotels, and car rentals.
+Bhuraro is a global travel metasearch & routing platform built with **Next.js (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS**.
 
-## 🚀 Features
-- **Global Flight Search**: Compare 500+ airlines for the best routes and prices.
-- **Hotel Comparison**: Browse over 2 million properties worldwide.
-- **Car Hire & Transfers**: Reliable transportation options at your fingertips.
-- **Modern UI/UX**: A high-end, responsive design with smooth animations.
-- **Fast & Scalable**: Now running on a lightweight PHP backend.
+## ✨ Key Capabilities
+- **Global Flight Comparison (`/flights`)**: Live airport autocomplete (`/api/airports`), Travelpayouts live fare integration (`/api/flights/search`), multi-currency pricing (`USD`, `EUR`, `GBP`, `INR`, `AUD`, `NZD`, `AED`, `SGD`), and instant partner routing.
+- **Interactive Partner Router & Embedded Widgets**: Seamless Express Handoff modal and in-page iframe widget previews across Aviasales, Booking.com, Klook, TourRadar, Kiwitaxi, GetTransfer, EconomyBookings, and Compensair.
+- **Global Route Explorer**: Animated SVG world corridor map highlighting popular intercontinental routes.
+- **Full Travel Verticals**: Hotels (`/hotels`), Car Hire & Transfers (`/cars`), Tours & Activities (`/tours`), Holiday Packages (`/packages`), Travel Insurance (`/insurance`), and All Services Hub (`/services`).
+- **Medical Tourism & Partner Portal**: Treatments (`/medical-tourism`), Verified Hospitals (`/medical-tourism/hospitals`), Medical Visa Guide (`/medical-tourism/visa-guide`), and Partnership ID registration (`/partners`).
+- **Content & SEO**: Blog (`/blog`), Articles & FAQs (`/articles`), Aviation News (`/news`), Community Travel Stories (`/travel-stories`), Bucket List (`/bucket-list`), dynamic `sitemap.xml`, `robots.txt`, and Schema.org JSON-LD.
 
-## 📁 Project Structure
-- `index.php`: Homepage with hero search and featured deals.
-- `flights_search.php`: Dynamic flight search results.
-- `hotels.php`: Hotel comparison landing page.
-- `cars.php`: Car hire and airport transfer options.
-- `about.php`: Our mission and vision ("See Mother Earth").
-- `help.php`: Help Center and FAQs.
-- `api/`: Backend search logic.
-- `assets/`: 
-  - `css/`: Unified styling and design tokens.
-  - `js/`: Autocomplete and search logic.
-  - `images/`: Visual assets and icons.
-- `includes/`: Shared header and footer components.
+## 🚀 Running Locally
+```bash
+npm install
+npm run dev
+```
 
-## 🛠️ Deployment
-1. Upload all files to your PHP-enabled server (e.g., public_html).
-2. Ensure PHP 7.4 or higher is installed.
-3. No build steps required.
+## 🏗️ Production Build
+```bash
+npm run build
+npm run start
+```
 
----
-© Bhuraro 2024 – 2026
+## 🔀 Git Branch Structure
+- `backup-2026-12-05`: Complete snapshot of the legacy PHP codebase as of Dec 5, 2026.
+- `nextjs-react-2026-12-12`: Active Next.js & React.js website branched from `master`.
+- `master`: Base branch preserved for clean version-control merging.

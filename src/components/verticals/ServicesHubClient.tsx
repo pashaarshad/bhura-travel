@@ -1,0 +1,173 @@
+"use client";
+
+import React, { useState } from "react";
+import { Car, Hotel, LayoutGrid, Plane, ShieldCheck } from "lucide-react";
+import { TRAVELPAYOUTS_WIDGETS } from "@/lib/constants";
+import { TravelpayoutsEmbed } from "@/components/TravelpayoutsEmbed";
+
+type TabId = "flights" | "hotels" | "cars" | "compensation";
+
+export function ServicesHubClient() {
+  const [tab, setTab] = useState<TabId>("flights");
+
+  const tabs: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { id: "flights", label: "Flights & Route Maps", icon: Plane },
+    { id: "hotels", label: "Hotels & Map Search", icon: Hotel },
+    { id: "cars", label: "Car Rentals & Transfers", icon: Car },
+    { id: "compensation", label: "Flight Compensation", icon: ShieldCheck },
+  ];
+
+  return (
+    <div className="space-y-12 pb-20">
+      <section className="border-b border-white/10 bg-[#06152b] py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+            <LayoutGrid className="h-3.5 w-3.5" /> Embedded Live Engines
+          </span>
+          <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
+            All Services & <span className="gold-gradient-text">Live Search Hub</span>
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
+            Access every real-time travel search map, low-price calendar, hotel explorer, transfer
+            widget, and flight compensation claim tool directly inside Bhuraro.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-2">
+            {tabs.map((t) => {
+              const Icon = t.icon;
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => setTab(t.id)}
+                  className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold transition sm:text-sm ${
+                    tab === t.id
+                      ? "bg-[#e5c17b] text-[#071426] shadow-lg"
+                      : "border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+        {tab === "flights" && (
+          <div className="space-y-8">
+            <div className="glass-panel rounded-3xl p-6">
+              <h2 className="mb-3 font-display text-2xl font-bold text-white">
+                Global Destination Flights Map
+              </h2>
+              <TravelpayoutsEmbed
+                title="Global Destination Flights Map"
+                scriptSrc={TRAVELPAYOUTS_WIDGETS.flightMap}
+                height={440}
+              />
+            </div>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+              <div className="glass-panel rounded-3xl p-6">
+                <h3 className="mb-3 text-lg font-bold text-white">Popular Flight Routes</h3>
+                <TravelpayoutsEmbed
+                  title="Popular Flight Routes"
+                  scriptSrc={TRAVELPAYOUTS_WIDGETS.popularFlightRoutes}
+                  height={360}
+                />
+              </div>
+              <div className="glass-panel rounded-3xl p-6">
+                <h3 className="mb-3 text-lg font-bold text-white">Low Price Calendar</h3>
+                <TravelpayoutsEmbed
+                  title="Low Price Calendar"
+                  scriptSrc={TRAVELPAYOUTS_WIDGETS.lowPriceCalendar}
+                  height={360}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {tab === "hotels" && (
+          <div className="space-y-8">
+            <div className="glass-panel rounded-3xl p-6">
+              <h2 className="mb-3 font-display text-2xl font-bold text-white">
+                Hotels Map Search
+              </h2>
+              <TravelpayoutsEmbed
+                title="Hotels Map Search"
+                scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelsMap}
+                height={440}
+              />
+            </div>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+              <div className="glass-panel rounded-3xl p-6">
+                <h3 className="mb-3 text-lg font-bold text-white">Best Hotel Selections</h3>
+                <TravelpayoutsEmbed
+                  title="Best Hotel Selections"
+                  scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelsSelection}
+                  height={360}
+                />
+              </div>
+              <div className="glass-panel rounded-3xl p-6">
+                <h3 className="mb-3 text-lg font-bold text-white">Hotel Deals Finder</h3>
+                <TravelpayoutsEmbed
+                  title="Hotel Deals Finder"
+                  scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelDealsFinder}
+                  height={360}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {tab === "cars" && (
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div className="glass-panel rounded-3xl p-6">
+              <h2 className="mb-3 text-lg font-bold text-white">Kiwitaxi Airport Transfers</h2>
+              <TravelpayoutsEmbed
+                title="Kiwitaxi Airport Transfers"
+                scriptSrc={TRAVELPAYOUTS_WIDGETS.kiwitaxiTransfer}
+                height={380}
+              />
+            </div>
+            <div className="glass-panel rounded-3xl p-6">
+              <h2 className="mb-3 text-lg font-bold text-white">EconomyBookings Car Rental</h2>
+              <TravelpayoutsEmbed
+                title="EconomyBookings Car Rental"
+                scriptSrc={TRAVELPAYOUTS_WIDGETS.economyBookings}
+                height={380}
+              />
+            </div>
+            <div className="glass-panel rounded-3xl p-6 lg:col-span-2">
+              <h2 className="mb-3 text-lg font-bold text-white">
+                EconomyBookings Destination Deals
+              </h2>
+              <TravelpayoutsEmbed
+                title="EconomyBookings Destination Deals"
+                scriptSrc={TRAVELPAYOUTS_WIDGETS.economyBookingsCity}
+                height={380}
+              />
+            </div>
+          </div>
+        )}
+
+        {tab === "compensation" && (
+          <div className="glass-panel rounded-3xl p-6 sm:p-8">
+            <h2 className="mb-2 text-center font-display text-2xl font-bold text-white">
+              Claim Flight Delay Compensation
+            </h2>
+            <p className="mb-6 text-center text-sm text-slate-400">
+              Delayed or cancelled flight? Check eligibility for up to €600 using Compensair.
+            </p>
+            <TravelpayoutsEmbed
+              title="Compensair Flight Compensation"
+              scriptSrc={TRAVELPAYOUTS_WIDGETS.compensair}
+              height={400}
+            />
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
