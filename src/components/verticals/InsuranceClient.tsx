@@ -46,10 +46,10 @@ export function InsuranceClient() {
   const { openPartnerRouter } = useApp();
 
   return (
-    <div className="space-y-16 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-16 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <ShieldCheck className="h-3.5 w-3.5" /> Worldwide Protection
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -70,14 +70,14 @@ export function InsuranceClient() {
             return (
               <div
                 key={p.name}
-                className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#e5c17b]/40"
+                className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#00a8e8]/40"
               >
                 <div>
                   <div className="mb-3 flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#e5c17b]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#00a8e8]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#e5c17b]">
+                    <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#00a8e8]">
                       {p.badge}
                     </span>
                   </div>

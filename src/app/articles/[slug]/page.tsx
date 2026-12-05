@@ -39,14 +39,14 @@ export default async function ArticleDetailPage({
   };
 
   return (
-    <article className="mx-auto max-w-4xl space-y-8 px-4 py-14 sm:px-6">
+    <div className="min-h-screen bg-[#090d16] text-white"><article className="mx-auto max-w-4xl space-y-8 px-4 py-14 sm:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Link
         href="/articles"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#e5c17b] hover:underline"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00a8e8] hover:underline"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Articles
       </Link>
@@ -72,16 +72,16 @@ export default async function ArticleDetailPage({
       {art.faqs.length > 0 && (
         <div className="glass-panel space-y-4 rounded-3xl p-8">
           <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-white">
-            <HelpCircle className="h-5 w-5 text-[#e5c17b]" /> Quick Answers
+            <HelpCircle className="h-5 w-5 text-[#00a8e8]" /> Quick Answers
           </h2>
           {art.faqs.map((f, i) => (
             <div key={i} className="border-t border-white/10 pt-4">
-              <h3 className="font-bold text-[#e5c17b]">{f.q}</h3>
+              <h3 className="font-bold text-[#00a8e8]">{f.q}</h3>
               <p className="mt-1 text-sm text-slate-300">{f.a}</p>
             </div>
           ))}
         </div>
       )}
-    </article>
+    </article></div>
   );
 }

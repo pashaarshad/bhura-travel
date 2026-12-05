@@ -45,20 +45,20 @@ export default async function BlogDetailPage({
   };
 
   return (
-    <article className="mx-auto max-w-4xl space-y-8 px-4 py-14 sm:px-6">
+    <div className="min-h-screen bg-[#090d16] text-white"><article className="mx-auto max-w-4xl space-y-8 px-4 py-14 sm:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#e5c17b] hover:underline"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00a8e8] hover:underline"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Travel Blog
       </Link>
 
       <header className="space-y-4">
-        <span className="rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3 py-1 text-xs font-bold text-[#e5c17b]">
+        <span className="rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3 py-1 text-xs font-bold text-[#00a8e8]">
           {post.destination}
         </span>
         <h1 className="font-display text-3xl font-bold text-white sm:text-5xl">{post.title}</h1>
@@ -88,6 +88,6 @@ export default async function BlogDetailPage({
           </Link>
         </div>
       </div>
-    </article>
+    </article></div>
   );
 }

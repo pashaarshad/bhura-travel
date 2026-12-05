@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function FlightsPage() {
   return (
-    <div className="space-y-14 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-14">
+    <div className="space-y-14 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e5c17b]">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00a8e8]">
             Live Partner Search
           </p>
           <h1 className="mt-2 font-display text-4xl font-bold text-white sm:text-5xl">

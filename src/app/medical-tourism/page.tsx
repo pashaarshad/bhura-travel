@@ -25,14 +25,14 @@ export default function MedicalTourismPage() {
   };
 
   return (
-    <div className="space-y-16 pb-20">
+    <div className="space-y-16 bg-[#090d16] text-white pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Hero */}
-      <section className="relative border-b border-white/10 bg-[#06152b] py-16">
+      <section className="relative border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-emerald-300">
@@ -70,11 +70,11 @@ export default function MedicalTourismPage() {
               <Link
                 key={t.slug}
                 href={`/medical-tourism/treatments/${t.slug}`}
-                className="glass-panel rounded-2xl p-5 transition hover:-translate-y-1 hover:border-[#e5c17b]/40"
+                className="glass-panel rounded-2xl p-5 transition hover:-translate-y-1 hover:border-[#00a8e8]/40"
               >
                 <span className="text-3xl">{t.icon}</span>
                 <h2 className="mt-2 text-base font-bold text-white">{t.name}</h2>
-                <p className="mt-1 text-xs font-bold text-[#e5c17b]">{t.cost_range_usd}</p>
+                <p className="mt-1 text-xs font-bold text-[#00a8e8]">{t.cost_range_usd}</p>
                 <p className="mt-0.5 text-[11px] text-emerald-300">Save {t.savings}</p>
               </Link>
             ))}
@@ -86,7 +86,7 @@ export default function MedicalTourismPage() {
       <section id="treatments" className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
               Accredited Specialties
             </p>
             <h2 className="mt-1 font-display text-3xl font-bold text-white">
@@ -102,11 +102,11 @@ export default function MedicalTourismPage() {
           {treatments.map((t) => (
             <div
               key={t.slug}
-              className="glass-panel flex flex-col overflow-hidden rounded-2xl transition hover:border-[#e5c17b]/40"
+              className="glass-panel flex flex-col overflow-hidden rounded-2xl transition hover:border-[#00a8e8]/40"
             >
               <div className="relative h-44">
                 <img src={t.hero_image} alt={t.name} className="h-full w-full object-cover" />
-                <span className="absolute left-3 top-3 rounded-full bg-[#071426]/85 px-3 py-1 text-xs font-bold text-emerald-300">
+                <span className="absolute left-3 top-3 rounded-full bg-[#090d16]/85 px-3 py-1 text-xs font-bold text-emerald-300">
                   Save {t.savings}
                 </span>
               </div>
@@ -115,7 +115,7 @@ export default function MedicalTourismPage() {
                   <h3 className="text-xl font-bold text-white">
                     {t.icon} {t.name}
                   </h3>
-                  <span className="text-sm font-extrabold text-[#e5c17b]">{t.cost_range_usd}</span>
+                  <span className="text-sm font-extrabold text-[#00a8e8]">{t.cost_range_usd}</span>
                 </div>
                 <p className="mt-2 flex-1 text-sm text-slate-300">{t.tagline}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
@@ -130,7 +130,7 @@ export default function MedicalTourismPage() {
                 </div>
                 <Link
                   href={`/medical-tourism/treatments/${t.slug}`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#e5c17b] hover:underline"
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#00a8e8] hover:underline"
                 >
                   Explore Procedures & Clinics <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -167,8 +167,8 @@ export default function MedicalTourismPage() {
                   <span className="rounded-full bg-emerald-500/15 px-3 py-1 font-bold text-emerald-300">
                     {h.accreditation}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#e5c17b]">
-                    <Star className="h-3.5 w-3.5 fill-[#e5c17b]" /> {h.rating}
+                  <span className="inline-flex items-center gap-1 font-bold text-[#00a8e8]">
+                    <Star className="h-3.5 w-3.5 fill-[#00a8e8]" /> {h.rating}
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-white">{h.name}</h3>
@@ -179,7 +179,7 @@ export default function MedicalTourismPage() {
               </div>
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
                 <span className="text-slate-400">From ${h.startingPriceUsd}</span>
-                <a href="#inquiry" className="font-bold text-[#e5c17b] hover:underline">
+                <a href="#inquiry" className="font-bold text-[#00a8e8] hover:underline">
                   Request Quote →
                 </a>
               </div>
@@ -192,7 +192,7 @@ export default function MedicalTourismPage() {
       <section id="inquiry" className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="glass-panel rounded-3xl p-6 sm:p-10">
           <div className="mb-6 text-center">
-            <ShieldCheck className="mx-auto mb-2 h-8 w-8 text-[#e5c17b]" />
+            <ShieldCheck className="mx-auto mb-2 h-8 w-8 text-[#00a8e8]" />
             <h2 className="font-display text-3xl font-bold text-white">
               Get a Free Treatment & Travel Estimate
             </h2>

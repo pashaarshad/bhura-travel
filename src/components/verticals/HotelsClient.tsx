@@ -61,11 +61,11 @@ export function HotelsClient() {
   };
 
   return (
-    <div className="space-y-16 pb-20">
+    <div className="space-y-16 bg-[#090d16] text-white pb-20">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#06152b] py-16">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#090d16] py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <Hotel className="h-3.5 w-3.5" /> Global Accommodations
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -162,11 +162,11 @@ export function HotelsClient() {
           {CURATED_STAYS.map((stay) => (
             <div
               key={stay.name}
-              className="glass-panel flex flex-col overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-[#e5c17b]/40"
+              className="glass-panel flex flex-col overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-[#00a8e8]/40"
             >
               <div className="relative h-48">
                 <img src={stay.img} alt={stay.name} className="h-full w-full object-cover" />
-                <span className="absolute left-3 top-3 rounded-full bg-[#071426]/80 px-3 py-1 text-[11px] font-bold text-[#e5c17b] backdrop-blur">
+                <span className="absolute left-3 top-3 rounded-full bg-[#090d16]/80 px-3 py-1 text-[11px] font-bold text-[#00a8e8] backdrop-blur">
                   {stay.badge}
                 </span>
               </div>
@@ -188,7 +188,7 @@ export function HotelsClient() {
                       )}&aid=${TRAVELPAYOUTS_MARKER}`,
                     })
                   }
-                  className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-lg bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-[#e5c17b] hover:text-[#071426]"
+                  className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-lg bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-[#00a8e8] hover:text-white"
                 >
                   Check Live Rates <ExternalLink className="h-3 w-3" />
                 </button>

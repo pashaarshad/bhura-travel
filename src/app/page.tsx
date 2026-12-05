@@ -11,22 +11,22 @@ export default function HomePage() {
   const stories = getUserStories();
 
   return (
-    <div className="space-y-16">
-      {/* Architectural Luxury Hero with Official In-Frame Search Widget */}
+    <div className="space-y-16 bg-white">
+      {/* Obsidian & White Luxury Hero with Official In-Frame Search Widget */}
       <section
         id="live-flight-search"
-        className="relative overflow-hidden border-b border-white/10"
+        className="relative overflow-hidden border-b border-slate-200 bg-[#090d16]"
       >
         <div className="absolute inset-0">
           <img
             src="/assets/images/news/airplane_sunset_1783521929952.png"
             alt="Global aviation"
-            className="h-full w-full object-cover object-center opacity-40"
+            className="h-full w-full object-cover object-center opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#050f20]/85 via-[#050f20]/75 to-[#050f20]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#090d16]/85 via-[#090d16]/75 to-[#090d16]" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16">
+        <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-16">
           {/* Vertical Switcher */}
           <div className="mb-8 flex flex-wrap items-center gap-2">
             {[
@@ -43,8 +43,8 @@ export default function HomePage() {
                   href={tab.href}
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition sm:text-sm ${
                     tab.active
-                      ? "bg-[#e5c17b] text-[#071426] shadow-md"
-                      : "border border-white/15 bg-white/10 text-slate-100 backdrop-blur-md hover:bg-white/20"
+                      ? "bg-[#00a8e8] text-white shadow-md"
+                      : "border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -57,16 +57,16 @@ export default function HomePage() {
           {/* Headline */}
           <div className="mb-8 max-w-3xl">
             <h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl">
-              Your World. <span className="gold-gradient-text">Without Boundaries.</span>
+              Your World. <span className="brand-gradient-text">Without Boundaries.</span>
             </h1>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
               Search live international flights directly via our official global partner engine—real
               fares, direct booking links, and zero Bhuraro markup.
             </p>
           </div>
 
           {/* Official Travelpayouts / Aviasales In-Frame Search Widget */}
-          <div className="rounded-2xl border border-white/20 bg-white p-4 shadow-2xl sm:p-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-6">
             <TravelpayoutsWidget
               scriptSrc={TRAVELPAYOUTS_WIDGETS.aviasalesSearch}
               minHeight={135}
@@ -75,8 +75,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Global Route Explorer (Purely Interactive Animated Map) */}
-      <section className="mx-auto -mt-8 max-w-7xl px-4 sm:px-6">
+      {/* Global Route Explorer (Interactive Animated Map) */}
+      <section className="mx-auto -mt-12 max-w-7xl px-4 sm:px-6">
         <GlobalRouteExplorer />
       </section>
 

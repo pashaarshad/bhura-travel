@@ -204,7 +204,7 @@ export const GLOBAL_FAQS = [
 ];
 
 export const TRAVELPAYOUTS_WIDGETS = {
-  aviasalesSearch: `https://tpwdgt.com/content?currency=usd&trs=${TRAVELPAYOUTS_TRS}&shmarker=${TRAVELPAYOUTS_MARKER}&show_hotels=true&powered_by=true&locale=en&searchUrl=www.aviasales.com%2Fsearch&primary_override=%230B3C5D&color_button=%230B3C5D&color_icons=%2300A8E8&dark=%231E293B&light=%23FFFFFF&secondary=%23FFFFFF&special=%23CBD5E1&color_focused=%2300A8E8&border_radius=8&plain=false&promo_id=7879&campaign_id=100`,
+  aviasalesSearch: `https://tpwdgt.com/content?currency=usd&trs=${TRAVELPAYOUTS_TRS}&shmarker=${TRAVELPAYOUTS_MARKER}&show_hotels=true&powered_by=true&locale=en&searchUrl=www.aviasales.com%2Fsearch&primary_override=%230099DB&color_button=%23090D16&color_icons=%230099DB&dark=%23090D16&light=%23FFFFFF&secondary=%23FFFFFF&special=%23CBD5E1&color_focused=%230099DB&border_radius=8&plain=false&promo_id=7879&campaign_id=100`,
   flightMap: `https://tpwdgt.com/content?trs=${TRAVELPAYOUTS_TRS}&shmarker=${TRAVELPAYOUTS_MARKER}&lang=en&powered_by=true&campaign_id=120&promo_id=8679`,
   popularFlightRoutes: `https://tpwdgt.com/content?currency=USD&trs=${TRAVELPAYOUTS_TRS}&shmarker=${TRAVELPAYOUTS_MARKER}&language=en&theme=1&powered_by=true&campaign_id=1&promo_id=1486`,
   lowPriceCalendar: `https://tpwdgt.com/content?currency=USD&trs=${TRAVELPAYOUTS_TRS}&shmarker=${TRAVELPAYOUTS_MARKER}&locale=en&from=&to=&country=&powered_by=true&height=&wtype=true&transfers_limit=10&campaign_id=1&promo_id=2949`,

@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 export default function MedicalVisaPage() {
   return (
-    <div className="space-y-12 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-12 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <FileText className="h-3.5 w-3.5" /> Patient Travel Checklist
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -50,7 +50,7 @@ export default function MedicalVisaPage() {
           },
         ].map((item) => (
           <div key={item.step} className="glass-panel flex gap-5 rounded-2xl p-6">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e5c17b] text-base font-extrabold text-[#071426]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#00a8e8] text-base font-extrabold text-[#090d16]">
               {item.step}
             </div>
             <div>

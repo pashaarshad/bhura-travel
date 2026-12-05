@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
@@ -7,6 +6,7 @@ import { AppProvider } from "@/components/providers/AppProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ChatbotWidget } from "@/components/layout/ChatbotWidget";
+import { TravelpayoutsDrive } from "@/components/TravelpayoutsDrive";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -86,22 +86,8 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <head>
-        {/* Travelpayouts Drive Script */}
-        <Script
-          id="tp-drive"
-          src="https://tp-em.com/NDk3ODA4.js?t=497808"
-          strategy="afterInteractive"
-        />
-        {/* Travelpayouts White Label Web Script (enables in-site/in-frame live results) */}
-        <Script
-          id="tp-wl-web"
-          src="https://tpwdgt.com/wl_web/main.js?wl_id=19544"
-          type="module"
-          strategy="afterInteractive"
-        />
-      </head>
-      <body className="flex min-h-screen flex-col antialiased">
+      <body className="flex min-h-screen flex-col bg-white text-slate-900 antialiased">
+        <TravelpayoutsDrive />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

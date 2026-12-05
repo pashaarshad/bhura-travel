@@ -64,9 +64,9 @@ export function ChatbotWidget() {
       {open ? (
         <div className="flex h-[440px] w-[340px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#08172e] text-white shadow-2xl sm:w-[370px]">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#0d2242] px-4 py-3">
+          <div className="flex items-center justify-between border-b border-white/10 bg-[#090d16] px-4 py-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e5c17b] text-[#071426]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#00a8e8] text-white">
                 <Sparkles className="h-4 w-4" />
               </div>
               <div>
@@ -93,7 +93,7 @@ export function ChatbotWidget() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                     m.role === "user"
-                      ? "bg-[#e5c17b] font-medium text-[#071426]"
+                      ? "bg-[#00a8e8] font-medium text-white"
                       : "border border-white/10 bg-white/10 text-slate-100"
                   }`}
                 >

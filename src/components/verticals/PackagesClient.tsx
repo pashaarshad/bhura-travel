@@ -40,10 +40,10 @@ export function PackagesClient() {
   const { openPartnerRouter } = useApp();
 
   return (
-    <div className="space-y-16 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-16 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <Package className="h-3.5 w-3.5" /> Curated Collections
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -61,11 +61,11 @@ export function PackagesClient() {
           {PACKAGES.map((pkg) => (
             <div
               key={pkg.dest}
-              className="glass-panel flex flex-col overflow-hidden rounded-3xl transition hover:-translate-y-1 hover:border-[#e5c17b]/40 sm:flex-row"
+              className="glass-panel flex flex-col overflow-hidden rounded-3xl transition hover:-translate-y-1 hover:border-[#00a8e8]/40 sm:flex-row"
             >
               <div className="relative h-56 shrink-0 sm:h-auto sm:w-56">
                 <img src={pkg.img} alt={pkg.dest} className="h-full w-full object-cover" />
-                <span className="absolute left-3 top-3 rounded-full bg-[#071426]/85 px-3 py-1 text-[11px] font-bold text-[#e5c17b]">
+                <span className="absolute left-3 top-3 rounded-full bg-[#090d16]/85 px-3 py-1 text-[11px] font-bold text-[#00a8e8]">
                   {pkg.badge}
                 </span>
               </div>

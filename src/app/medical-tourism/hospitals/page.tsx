@@ -23,10 +23,10 @@ export default function HospitalsDirectoryPage() {
   }, [cityFilter, treatmentFilter]);
 
   return (
-    <div className="space-y-12 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-14">
+    <div className="space-y-12 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <Building2 className="h-3.5 w-3.5" /> JCI & NABH Partner Network
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -40,7 +40,7 @@ export default function HospitalsDirectoryPage() {
             <select
               value={cityFilter}
               onChange={(e) => setCityFilter(e.target.value)}
-              className="rounded-xl border border-white/15 bg-[#091a34] px-4 py-2.5 text-sm font-semibold text-white"
+              className="rounded-xl border border-white/15 bg-[#111827] px-4 py-2.5 text-sm font-semibold text-white"
             >
               <option value="all">All Cities</option>
               {cities.map((c) => (
@@ -53,7 +53,7 @@ export default function HospitalsDirectoryPage() {
             <select
               value={treatmentFilter}
               onChange={(e) => setTreatmentFilter(e.target.value)}
-              className="rounded-xl border border-white/15 bg-[#091a34] px-4 py-2.5 text-sm font-semibold text-white"
+              className="rounded-xl border border-white/15 bg-[#111827] px-4 py-2.5 text-sm font-semibold text-white"
             >
               <option value="all">All Specialties</option>
               <option value="dental">Dental Treatment</option>
@@ -72,17 +72,17 @@ export default function HospitalsDirectoryPage() {
             <div key={h.id} className="glass-panel flex flex-col overflow-hidden rounded-2xl">
               <div className="relative h-48">
                 <img src={h.image} alt={h.name} className="h-full w-full object-cover" />
-                <span className="absolute left-3 top-3 rounded-full bg-[#071426]/85 px-3 py-1 text-[11px] font-bold text-emerald-300">
+                <span className="absolute left-3 top-3 rounded-full bg-[#090d16]/85 px-3 py-1 text-[11px] font-bold text-emerald-300">
                   {h.accreditation}
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center justify-between text-xs text-slate-400">
                   <span className="flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-[#e5c17b]" /> {h.city}, {h.country}
+                    <MapPin className="h-3.5 w-3.5 text-[#00a8e8]" /> {h.city}, {h.country}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#e5c17b]">
-                    <Star className="h-3.5 w-3.5 fill-[#e5c17b]" /> {h.rating} ({h.reviewsCount})
+                  <span className="inline-flex items-center gap-1 font-bold text-[#00a8e8]">
+                    <Star className="h-3.5 w-3.5 fill-[#00a8e8]" /> {h.rating} ({h.reviewsCount})
                   </span>
                 </div>
                 <h2 className="mt-2 text-lg font-bold text-white">{h.name}</h2>
@@ -93,7 +93,7 @@ export default function HospitalsDirectoryPage() {
                   {h.airportDistance} · Languages: {h.languages.join(", ")}
                 </p>
                 <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                  <span className="text-sm font-extrabold text-[#e5c17b]">
+                  <span className="text-sm font-extrabold text-[#00a8e8]">
                     From ${h.startingPriceUsd}
                   </span>
                   <Link

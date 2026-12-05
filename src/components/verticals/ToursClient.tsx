@@ -31,11 +31,11 @@ export function ToursClient({ deals, destinations, styles }: Props) {
   };
 
   return (
-    <div className="space-y-16 pb-20">
+    <div className="space-y-16 bg-[#090d16] text-white pb-20">
       {/* Hero */}
-      <section className="relative border-b border-white/10 bg-[#06152b] py-16">
+      <section className="relative border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <Compass className="h-3.5 w-3.5" /> 50,000+ Guided Adventures
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -84,17 +84,17 @@ export function ToursClient({ deals, destinations, styles }: Props) {
                   url: d.url,
                 })
               }
-              className="glass-panel group flex items-center justify-between rounded-2xl p-6 text-left transition hover:-translate-y-1 hover:border-[#e5c17b]/40"
+              className="glass-panel group flex items-center justify-between rounded-2xl p-6 text-left transition hover:-translate-y-1 hover:border-[#00a8e8]/40"
             >
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#e5c17b]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#00a8e8]">
                   Limited Deal
                 </p>
-                <h3 className="mt-1 text-xl font-bold text-white group-hover:text-[#e5c17b]">
+                <h3 className="mt-1 text-xl font-bold text-white group-hover:text-[#00a8e8]">
                   {d.name}
                 </h3>
               </div>
-              <ExternalLink className="h-5 w-5 text-slate-400 group-hover:text-[#e5c17b]" />
+              <ExternalLink className="h-5 w-5 text-slate-400 group-hover:text-[#00a8e8]" />
             </button>
           ))}
         </div>
@@ -126,10 +126,10 @@ export function ToursClient({ deals, destinations, styles }: Props) {
                 alt={dest.name}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050f20] via-[#050f20]/25 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090d16] via-[#090d16]/25 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                 <h3 className="font-display text-2xl font-bold text-white">{dest.name}</h3>
-                <span className="rounded-lg bg-[#e5c17b] px-3 py-1 text-xs font-extrabold text-[#071426]">
+                <span className="rounded-lg bg-[#00a8e8] px-3 py-1 text-xs font-extrabold text-[#090d16]">
                   Explore →
                 </span>
               </div>
@@ -164,9 +164,9 @@ export function ToursClient({ deals, destinations, styles }: Props) {
                 alt={st.name}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050f20] via-black/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090d16] via-black/30 to-transparent" />
               <div className="absolute bottom-3 left-3 right-3">
-                <p className="text-sm font-bold text-white group-hover:text-[#e5c17b]">
+                <p className="text-sm font-bold text-white group-hover:text-[#00a8e8]">
                   {st.name} →
                 </p>
               </div>

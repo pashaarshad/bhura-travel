@@ -84,7 +84,7 @@ export default function PartnersPortalPage() {
   if (partner) {
     const typeInfo = PARTNER_TYPES[partner.partnerType] || PARTNER_TYPES.HOSP;
     return (
-      <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+      <div className="min-h-screen bg-[#090d16] px-4 py-16 text-white sm:px-6"><div className="mx-auto max-w-4xl">
         <div className="glass-panel rounded-3xl p-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
             <div>
@@ -97,11 +97,11 @@ export default function PartnersPortalPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#e5c17b]/40 bg-[#071426] px-5 py-4 text-center">
+            <div className="rounded-2xl border border-[#00a8e8]/40 bg-[#090d16] px-5 py-4 text-center">
               <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
                 Bhuraro Partnership ID
               </p>
-              <p className="mt-1 font-mono text-xl font-extrabold text-[#e5c17b]">
+              <p className="mt-1 font-mono text-xl font-extrabold text-[#00a8e8]">
                 {partner.partnerId}
               </p>
               <button
@@ -149,15 +149,15 @@ export default function PartnersPortalPage() {
             </button>
           </div>
         </div>
-      </div>
+      </div></div>
     );
   }
 
   return (
-    <div className="space-y-12 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-14">
+    <div className="space-y-12 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-14">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <Building2 className="h-3.5 w-3.5" /> Bhuraro Partnership ID System
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -175,7 +175,7 @@ export default function PartnersPortalPage() {
                 setError("");
               }}
               className={`rounded-lg px-5 py-2 text-xs font-bold transition ${
-                mode === "register" ? "bg-[#e5c17b] text-[#071426]" : "text-slate-300"
+                mode === "register" ? "bg-[#00a8e8] text-white" : "text-slate-300"
               }`}
             >
               Register New Partner
@@ -186,7 +186,7 @@ export default function PartnersPortalPage() {
                 setError("");
               }}
               className={`rounded-lg px-5 py-2 text-xs font-bold transition ${
-                mode === "login" ? "bg-[#e5c17b] text-[#071426]" : "text-slate-300"
+                mode === "login" ? "bg-[#00a8e8] text-white" : "text-slate-300"
               }`}
             >
               Partner Sign In
@@ -211,12 +211,12 @@ export default function PartnersPortalPage() {
                   placeholder="Organization / Hospital / Brand Name *"
                   value={regForm.name}
                   onChange={(e) => setRegForm({ ...regForm, name: e.target.value })}
-                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
                 />
                 <select
                   value={regForm.partner_type}
                   onChange={(e) => setRegForm({ ...regForm, partner_type: e.target.value })}
-                  className="rounded-xl border border-white/15 bg-[#091a34] px-4 py-3 text-sm text-white focus:border-[#e5c17b] focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-[#111827] px-4 py-3 text-sm text-white focus:border-[#00a8e8] focus:outline-none"
                 >
                   {Object.entries(PARTNER_TYPES).map(([code, info]) => (
                     <option key={code} value={code}>
@@ -230,7 +230,7 @@ export default function PartnersPortalPage() {
                   placeholder="Official Business Email *"
                   value={regForm.email}
                   onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
-                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
                 />
                 <input
                   required
@@ -238,33 +238,33 @@ export default function PartnersPortalPage() {
                   placeholder="Create Portal Password *"
                   value={regForm.password}
                   onChange={(e) => setRegForm({ ...regForm, password: e.target.value })}
-                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
                 />
                 <input
                   required
                   placeholder="City *"
                   value={regForm.city}
                   onChange={(e) => setRegForm({ ...regForm, city: e.target.value })}
-                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
                 />
                 <input
                   required
                   placeholder="Country *"
                   value={regForm.country}
                   onChange={(e) => setRegForm({ ...regForm, country: e.target.value })}
-                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
                 />
                 <input
                   placeholder="Phone / WhatsApp"
                   value={regForm.phone}
                   onChange={(e) => setRegForm({ ...regForm, phone: e.target.value })}
-                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
                 />
                 <input
                   placeholder="Accreditation (JCI, NABH, IATA, etc.)"
                   value={regForm.accreditation}
                   onChange={(e) => setRegForm({ ...regForm, accreditation: e.target.value })}
-                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
                 />
               </div>
 
@@ -273,11 +273,11 @@ export default function PartnersPortalPage() {
                   type="checkbox"
                   checked={regForm.consent_agreed}
                   onChange={(e) => setRegForm({ ...regForm, consent_agreed: e.target.checked })}
-                  className="mt-0.5 accent-[#e5c17b]"
+                  className="mt-0.5 accent-[#00a8e8]"
                 />
                 <span>
                   I accept the{" "}
-                  <Link href="/partnership-terms" className="font-bold text-[#e5c17b] underline">
+                  <Link href="/partnership-terms" className="font-bold text-[#00a8e8] underline">
                     Bhuraro Partnership Terms & Conditions
                   </Link>{" "}
                   and confirm our organization holds valid operating credentials.
@@ -300,7 +300,7 @@ export default function PartnersPortalPage() {
                 placeholder="Email or Partnership ID (e.g. BHU-HOSP-00011)"
                 value={loginForm.identifier}
                 onChange={(e) => setLoginForm({ ...loginForm, identifier: e.target.value })}
-                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
               />
               <input
                 required
@@ -308,7 +308,7 @@ export default function PartnersPortalPage() {
                 placeholder="Password"
                 value={loginForm.password}
                 onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
-                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
               />
               <button
                 type="submit"

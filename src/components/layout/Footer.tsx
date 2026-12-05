@@ -17,20 +17,20 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/10 bg-[#040c1a] text-slate-300">
+    <footer className="border-t border-slate-200 bg-[#090d16] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-6">
-          {/* Brand + Newsletter */}
+          {/* Large Brand Logo + Newsletter */}
           <div className="space-y-5 lg:col-span-2">
-            <Link href="/" className="inline-flex rounded-xl bg-white px-3.5 py-2 shadow-sm">
+            <Link href="/" className="inline-flex rounded-2xl bg-white px-5 py-3.5 shadow-md">
               <img
-                src="/assets/images/logo_with_png.png"
-                alt="Bhuraro"
-                className="h-10 w-auto object-contain"
+                src="/assets/images/logo_header.png"
+                alt="Bhuraro — Travel With Trust"
+                className="h-11 w-auto object-contain"
               />
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
-              <span className="font-semibold text-[#e5c17b]">{SITE_TAGLINE}</span> Bhuraro connects
+              <span className="font-semibold text-[#00a8e8]">{SITE_TAGLINE}</span> Bhuraro connects
               global travellers directly with verified airlines, hotel networks, transfers, tours,
               and accredited medical travel across 190+ countries.
             </p>
@@ -51,12 +51,12 @@ export function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#e5c17b] focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#00a8e8] focus:outline-none"
                   />
                   <button
                     type="submit"
                     aria-label="Subscribe"
-                    className="gold-btn flex h-10 w-11 shrink-0 items-center justify-center rounded-xl"
+                    className="brand-btn flex h-10 w-11 shrink-0 items-center justify-center rounded-xl"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>
@@ -67,7 +67,7 @@ export function Footer() {
 
           {/* Travel */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#e5c17b]">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#00a8e8]">
               Travel
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -83,7 +83,7 @@ export function Footer() {
 
           {/* Medical Tourism */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#e5c17b]">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#00a8e8]">
               Medical Tourism
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -95,9 +95,9 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Editorial */}
+          {/* Explore */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#e5c17b]">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#00a8e8]">
               Explore
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -110,9 +110,9 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Company */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#e5c17b]">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#00a8e8]">
               Company
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -123,10 +123,10 @@ export function Footer() {
             </ul>
             <div className="mt-5 space-y-2 text-xs text-slate-400">
               <p className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-[#e5c17b]" /> {SUPPORT_EMAIL}
+                <Mail className="h-3.5 w-3.5 text-[#00a8e8]" /> {SUPPORT_EMAIL}
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 text-[#e5c17b]" /> {SUPPORT_PHONE}
+                <Phone className="h-3.5 w-3.5 text-[#00a8e8]" /> {SUPPORT_PHONE}
               </p>
             </div>
           </div>
@@ -134,10 +134,9 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} Bhuraro. All rights reserved. Search powered directly
-            by official global travel partners.
+            &copy; {new Date().getFullYear()} Bhuraro. All rights reserved. Travel With Trust.
           </p>
-          <p className="font-display italic text-[#e5c17b]/80">See Mother Earth.</p>
+          <p className="font-display italic text-[#00a8e8]/90">See Mother Earth.</p>
         </div>
       </div>
     </footer>

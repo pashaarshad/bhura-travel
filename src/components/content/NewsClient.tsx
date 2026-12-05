@@ -25,10 +25,10 @@ export function NewsClient({ articles }: { articles: NewsArticle[] }) {
   const current = filtered.slice((page - 1) * perPage, page * perPage);
 
   return (
-    <div className="space-y-12 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-12 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <Newspaper className="h-3.5 w-3.5" /> Aviation & Industry Wire
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -49,7 +49,7 @@ export function NewsClient({ articles }: { articles: NewsArticle[] }) {
                 }}
                 className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
                   selectedCategory === cat
-                    ? "bg-[#e5c17b] text-[#071426]"
+                    ? "bg-[#00a8e8] text-white"
                     : "border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10"
                 }`}
               >
@@ -75,7 +75,7 @@ export function NewsClient({ articles }: { articles: NewsArticle[] }) {
                     alt={item.title}
                     className="h-full w-full object-cover"
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#071426]/85 px-3 py-1 text-[11px] font-bold text-[#e5c17b]">
+                  <span className="absolute left-3 top-3 rounded-full bg-[#090d16]/85 px-3 py-1 text-[11px] font-bold text-[#00a8e8]">
                     {item.category}
                   </span>
                 </div>
@@ -89,7 +89,7 @@ export function NewsClient({ articles }: { articles: NewsArticle[] }) {
                   </p>
                   <button
                     onClick={() => setExpandedId(isOpen ? null : item.id)}
-                    className="mt-4 w-fit text-xs font-bold text-[#e5c17b] hover:underline"
+                    className="mt-4 w-fit text-xs font-bold text-[#00a8e8] hover:underline"
                   >
                     {isOpen ? "Show Less" : "Read Full Dispatch →"}
                   </button>
@@ -107,7 +107,7 @@ export function NewsClient({ articles }: { articles: NewsArticle[] }) {
                 onClick={() => setPage(p)}
                 className={`h-9 w-9 rounded-lg text-xs font-bold transition ${
                   page === p
-                    ? "bg-[#e5c17b] text-[#071426]"
+                    ? "bg-[#00a8e8] text-white"
                     : "border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10"
                 }`}
               >

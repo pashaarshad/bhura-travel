@@ -18,10 +18,10 @@ export function ServicesHubClient() {
   ];
 
   return (
-    <div className="space-y-12 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-14">
+    <div className="space-y-12 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <LayoutGrid className="h-3.5 w-3.5" /> Embedded Live Engines
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -41,7 +41,7 @@ export function ServicesHubClient() {
                   onClick={() => setTab(t.id)}
                   className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold transition sm:text-sm ${
                     tab === t.id
-                      ? "bg-[#e5c17b] text-[#071426] shadow-lg"
+                      ? "bg-[#00a8e8] text-white shadow-lg"
                       : "border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
                   }`}
                 >

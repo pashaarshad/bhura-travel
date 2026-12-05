@@ -42,18 +42,18 @@ export function Header() {
   const [exploreOpen, setExploreOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
-        {/* Authentic Bhuraro Logo */}
-        <Link href="/" className="flex shrink-0 items-center">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        {/* Large Prominent Bhuraro Logo */}
+        <Link href="/" className="flex shrink-0 items-center py-2">
           <img
-            src="/assets/images/logo_with_png.png"
-            alt="Bhuraro"
+            src="/assets/images/logo_header.png"
+            alt="Bhuraro — Travel With Trust"
             className="h-12 w-auto object-contain sm:h-14"
           />
         </Link>
 
-        {/* Clean Navigation */}
+        {/* Clean Monochrome + Bhuraro Cyan Navigation */}
         <nav className="hidden items-center gap-1 lg:flex">
           {PRIMARY_NAV.map((item) => {
             const Icon = item.icon;
@@ -65,24 +65,24 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition ${
                   active
-                    ? "bg-[#0B3C5D] text-white shadow-sm"
-                    : "text-slate-700 hover:bg-slate-100 hover:text-[#0B3C5D]"
+                    ? "bg-[#090d16] text-white shadow-sm"
+                    : "text-slate-700 hover:bg-slate-100 hover:text-[#0086c9]"
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#00a8e8]" : "text-slate-500"}`} />
                 <span>{item.label}</span>
               </Link>
             );
           })}
 
-          {/* Explore Dropdown (Blog, Articles, Stories, News, About, Help) */}
+          {/* Explore Dropdown */}
           <div className="relative">
             <button
               onClick={() => setExploreOpen((v) => !v)}
               onBlur={() => setTimeout(() => setExploreOpen(false), 180)}
-              className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-[#0B3C5D]"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-[#0086c9]"
             >
               <span>Explore</span>
               <ChevronDown className="h-3.5 w-3.5" />
@@ -94,7 +94,7 @@ export function Header() {
                   <Link
                     key={m.href}
                     href={m.href}
-                    className="block rounded-xl px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-[#0B3C5D]"
+                    className="block rounded-xl px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-[#0086c9]"
                   >
                     {m.label}
                   </Link>
@@ -108,7 +108,7 @@ export function Header() {
         <button
           onClick={() => setMobileOpen((v) => !v)}
           aria-label="Toggle navigation menu"
-          className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-800 lg:hidden"
+          className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-slate-900 lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -125,9 +125,9 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800"
+                  className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-900"
                 >
-                  <Icon className="h-4 w-4 text-[#0B3C5D]" />
+                  <Icon className="h-4 w-4 text-[#00a8e8]" />
                   {item.label}
                 </Link>
               );
@@ -139,7 +139,7 @@ export function Header() {
                 key={m.href}
                 href={m.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-2.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-[#0B3C5D]"
+                className="rounded-lg px-2.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-[#0086c9]"
               >
                 {m.label}
               </Link>

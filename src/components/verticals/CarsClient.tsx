@@ -37,10 +37,10 @@ export function CarsClient() {
   const { openPartnerRouter } = useApp();
 
   return (
-    <div className="space-y-16 pb-20">
-      <section className="relative border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-16 bg-[#090d16] text-white pb-20">
+      <section className="relative border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <Car className="h-3.5 w-3.5" /> Worldwide Mobility
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -57,14 +57,14 @@ export function CarsClient() {
               return (
                 <div
                   key={p.name}
-                  className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1 hover:border-[#e5c17b]/40"
+                  className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1 hover:border-[#00a8e8]/40"
                 >
                   <div>
                     <div className="mb-4 flex items-center justify-between">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#e5c17b]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#00a8e8]">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-[#e5c17b]">
+                      <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-[#00a8e8]">
                         {p.badge}
                       </span>
                     </div>
@@ -149,7 +149,7 @@ export function CarsClient() {
             const Icon = item.icon;
             return (
               <div key={item.title} className="glass-panel rounded-2xl p-6">
-                <Icon className="mb-3 h-6 w-6 text-[#e5c17b]" />
+                <Icon className="mb-3 h-6 w-6 text-[#00a8e8]" />
                 <h3 className="text-lg font-bold text-white">{item.title}</h3>
                 <p className="mt-1.5 text-sm text-slate-400">{item.desc}</p>
               </div>

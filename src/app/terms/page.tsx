@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-16 text-slate-300 sm:px-6">
+    <div className="min-h-screen bg-[#090d16] text-white"><div className="mx-auto max-w-4xl space-y-6 px-4 py-16 text-slate-300 sm:px-6">
       <h1 className="font-display text-4xl font-bold text-white">Terms of Service</h1>
       <div className="glass-panel space-y-4 rounded-3xl p-8 text-sm leading-relaxed">
         <p>
@@ -19,6 +19,7 @@ export default function TermsPage() {
           confirmed in real time on the destination partner website at checkout.
         </p>
       </div>
+    </div>
     </div>
   );
 }

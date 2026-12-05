@@ -43,8 +43,8 @@ export function StoriesClient({ initialStories }: { initialStories: UserStory[] 
   };
 
   return (
-    <div className="space-y-14 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-14 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-emerald-300">
             <Sparkles className="h-3.5 w-3.5" /> Global Traveller Voices
@@ -67,8 +67,8 @@ export function StoriesClient({ initialStories }: { initialStories: UserStory[] 
                 <span className="rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-bold text-cyan-300">
                   {s.destination} · {s.trip_type}
                 </span>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#e5c17b]">
-                  <Star className="h-3.5 w-3.5 fill-[#e5c17b]" /> {s.rating}.0 / 5
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#00a8e8]">
+                  <Star className="h-3.5 w-3.5 fill-[#00a8e8]" /> {s.rating}.0 / 5
                 </span>
               </div>
               <h2 className="text-xl font-bold text-white">{s.title}</h2>
@@ -105,20 +105,20 @@ export function StoriesClient({ initialStories }: { initialStories: UserStory[] 
                 placeholder="Your Name *"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
               />
               <input
                 required
                 placeholder="Destination (e.g. Tokyo & Kyoto, Japan) *"
                 value={form.destination}
                 onChange={(e) => setForm({ ...form, destination: e.target.value })}
-                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
               />
               <div className="grid grid-cols-2 gap-3">
                 <select
                   value={form.trip_type}
                   onChange={(e) => setForm({ ...form, trip_type: e.target.value })}
-                  className="rounded-xl border border-white/15 bg-[#091a34] px-3 py-3 text-sm text-white"
+                  className="rounded-xl border border-white/15 bg-[#111827] px-3 py-3 text-sm text-white"
                 >
                   <option>Solo</option>
                   <option>Couple</option>
@@ -128,7 +128,7 @@ export function StoriesClient({ initialStories }: { initialStories: UserStory[] 
                 <select
                   value={form.rating}
                   onChange={(e) => setForm({ ...form, rating: Number(e.target.value) })}
-                  className="rounded-xl border border-white/15 bg-[#091a34] px-3 py-3 text-sm text-white"
+                  className="rounded-xl border border-white/15 bg-[#111827] px-3 py-3 text-sm text-white"
                 >
                   <option value={5}>5 Stars ★★★★★</option>
                   <option value={4}>4 Stars ★★★★</option>
@@ -140,7 +140,7 @@ export function StoriesClient({ initialStories }: { initialStories: UserStory[] 
                 placeholder="Story Headline *"
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
               />
               <textarea
                 required
@@ -148,7 +148,7 @@ export function StoriesClient({ initialStories }: { initialStories: UserStory[] 
                 placeholder="Tell us about your trip (min 30 characters)..."
                 value={form.story}
                 onChange={(e) => setForm({ ...form, story: e.target.value })}
-                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
               />
               <button
                 type="submit"

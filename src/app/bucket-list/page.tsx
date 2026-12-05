@@ -57,10 +57,10 @@ export default function BucketListPage() {
   };
 
   return (
-    <div className="space-y-12 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-12 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <Compass className="h-3.5 w-3.5" /> Dream Trip Planner
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -86,7 +86,7 @@ export default function BucketListPage() {
               placeholder="Your Name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
             />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <input
@@ -94,13 +94,13 @@ export default function BucketListPage() {
                 placeholder="Email (optional)"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
               />
               <input
                 placeholder="WhatsApp / Mobile"
                 value={form.mobile}
                 onChange={(e) => setForm({ ...form, mobile: e.target.value })}
-                className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+                className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
               />
             </div>
             <input
@@ -108,20 +108,20 @@ export default function BucketListPage() {
               placeholder="Dream Destinations (e.g. Kyoto, Swiss Alps, Serengeti) *"
               value={form.destinations}
               onChange={(e) => setForm({ ...form, destinations: e.target.value })}
-              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
             />
             <input
               placeholder="Target Dates / Month (e.g. October 2027)"
               value={form.dates}
               onChange={(e) => setForm({ ...form, dates: e.target.value })}
-              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
             />
             <textarea
               rows={3}
               placeholder="Travel style, cabin preference, or must-do experiences..."
               value={form.preferences}
               onChange={(e) => setForm({ ...form, preferences: e.target.value })}
-              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
             />
             <button
               type="submit"
@@ -147,7 +147,7 @@ export default function BucketListPage() {
                     {item.status}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-[#e5c17b]">
+                <p className="mt-1 text-xs text-[#00a8e8]">
                   Traveler: {item.name} · Target: {item.dates || "Flexible"}
                 </p>
                 {item.preferences && (

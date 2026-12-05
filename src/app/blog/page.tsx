@@ -13,10 +13,10 @@ export default function BlogPage() {
   const posts = getSeededBlogPosts();
 
   return (
-    <div className="space-y-12 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-12 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <BookOpen className="h-3.5 w-3.5" /> Bhuraro Editorial
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -35,7 +35,7 @@ export default function BlogPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="glass-panel group flex flex-col overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-[#e5c17b]/40"
+              className="glass-panel group flex flex-col overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-[#00a8e8]/40"
             >
               <div className="relative h-48 overflow-hidden">
                 <img
@@ -43,7 +43,7 @@ export default function BlogPage() {
                   alt={post.title}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-[#071426]/85 px-3 py-1 text-[11px] font-bold uppercase text-[#e5c17b]">
+                <span className="absolute left-3 top-3 rounded-full bg-[#090d16]/85 px-3 py-1 text-[11px] font-bold uppercase text-[#00a8e8]">
                   {post.destination}
                 </span>
               </div>
@@ -55,7 +55,7 @@ export default function BlogPage() {
                   <span>·</span>
                   <span>{post.read_time}</span>
                 </div>
-                <h2 className="text-lg font-bold text-white group-hover:text-[#e5c17b]">
+                <h2 className="text-lg font-bold text-white group-hover:text-[#00a8e8]">
                   {post.title}
                 </h2>
                 <p className="mt-2 line-clamp-3 flex-1 text-sm text-slate-300">{post.excerpt}</p>
@@ -63,7 +63,7 @@ export default function BlogPage() {
                   <span className="flex items-center gap-1 text-slate-400">
                     <User className="h-3 w-3" /> {post.author}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#e5c17b]">
+                  <span className="inline-flex items-center gap-1 font-bold text-[#00a8e8]">
                     Read Guide <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </div>

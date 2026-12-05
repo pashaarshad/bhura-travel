@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="space-y-16 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-16 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
               <Globe2 className="h-3.5 w-3.5" /> See Mother Earth
             </span>
             <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
@@ -70,7 +70,7 @@ export default function AboutPage() {
             const Icon = c.icon;
             return (
               <div key={c.title} className="glass-panel rounded-2xl p-6">
-                <Icon className="mb-3 h-6 w-6 text-[#e5c17b]" />
+                <Icon className="mb-3 h-6 w-6 text-[#00a8e8]" />
                 <h2 className="text-lg font-bold text-white">{c.title}</h2>
                 <p className="mt-2 text-sm text-slate-300">{c.desc}</p>
               </div>

@@ -46,7 +46,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16 sm:px-6">
+    <div className="min-h-screen bg-[#090d16] py-16 text-white"><div className="mx-auto max-w-md px-4 sm:px-6">
       <div className="glass-panel rounded-3xl p-8">
         <div className="mb-6 text-center">
           <img
@@ -67,7 +67,7 @@ export default function LoginPage() {
             type="button"
             onClick={() => setTab("signin")}
             className={`rounded-lg py-2 text-xs font-bold transition ${
-              tab === "signin" ? "bg-[#e5c17b] text-[#071426]" : "text-slate-300"
+              tab === "signin" ? "bg-[#00a8e8] text-white" : "text-slate-300"
             }`}
           >
             Sign In
@@ -76,7 +76,7 @@ export default function LoginPage() {
             type="button"
             onClick={() => setTab("signup")}
             className={`rounded-lg py-2 text-xs font-bold transition ${
-              tab === "signup" ? "bg-[#e5c17b] text-[#071426]" : "text-slate-300"
+              tab === "signup" ? "bg-[#00a8e8] text-white" : "text-slate-300"
             }`}
           >
             Sign Up
@@ -123,6 +123,6 @@ export default function LoginPage() {
           </button>
         </form>
       </div>
-    </div>
+    </div></div>
   );
 }

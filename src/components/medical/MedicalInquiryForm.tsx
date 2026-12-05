@@ -90,7 +90,7 @@ export function MedicalInquiryForm({
           placeholder="Full Name *"
           value={form.patient_name}
           onChange={(e) => setForm({ ...form, patient_name: e.target.value })}
-          className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+          className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
         />
         <input
           required
@@ -98,25 +98,25 @@ export function MedicalInquiryForm({
           placeholder="Email Address *"
           value={form.patient_email}
           onChange={(e) => setForm({ ...form, patient_email: e.target.value })}
-          className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+          className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
         />
         <input
           placeholder="WhatsApp / Phone (with country code)"
           value={form.patient_whatsapp}
           onChange={(e) => setForm({ ...form, patient_whatsapp: e.target.value })}
-          className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+          className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
         />
         <input
           required
           placeholder="Your Country (e.g. UK, USA, UAE) *"
           value={form.patient_country}
           onChange={(e) => setForm({ ...form, patient_country: e.target.value })}
-          className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+          className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
         />
         <select
           value={form.treatment_slug}
           onChange={(e) => setForm({ ...form, treatment_slug: e.target.value })}
-          className="rounded-xl border border-white/15 bg-[#091a34] px-4 py-3 text-sm text-white focus:border-[#e5c17b] focus:outline-none"
+          className="rounded-xl border border-white/15 bg-[#111827] px-4 py-3 text-sm text-white focus:border-[#00a8e8] focus:outline-none"
         >
           {treatments.map((t) => (
             <option key={t.slug} value={t.slug}>
@@ -127,7 +127,7 @@ export function MedicalInquiryForm({
         <select
           value={form.budget_range}
           onChange={(e) => setForm({ ...form, budget_range: e.target.value })}
-          className="rounded-xl border border-white/15 bg-[#091a34] px-4 py-3 text-sm text-white focus:border-[#e5c17b] focus:outline-none"
+          className="rounded-xl border border-white/15 bg-[#111827] px-4 py-3 text-sm text-white focus:border-[#00a8e8] focus:outline-none"
         >
           <option>Under $1,000</option>
           <option>$1,000 – $5,000</option>
@@ -141,7 +141,7 @@ export function MedicalInquiryForm({
         placeholder="Brief medical history, desired procedure, or preferred travel dates..."
         value={form.medical_history}
         onChange={(e) => setForm({ ...form, medical_history: e.target.value })}
-        className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e5c17b] focus:outline-none"
+        className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00a8e8] focus:outline-none"
       />
 
       <button

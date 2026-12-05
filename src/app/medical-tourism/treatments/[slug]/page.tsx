@@ -36,12 +36,12 @@ export default async function TreatmentDetailPage({
   const matchingHospitals = SEEDED_HOSPITALS.filter((h) => h.treatments.includes(treatment.slug));
 
   return (
-    <div className="space-y-14 pb-20">
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-14 bg-[#090d16] text-white pb-20">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <Link
             href="/medical-tourism"
-            className="mb-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#e5c17b] hover:underline"
+            className="mb-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#00a8e8] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Medical Tourism
           </Link>
@@ -59,7 +59,7 @@ export default async function TreatmentDetailPage({
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="glass-panel rounded-2xl p-4">
               <p className="text-xs text-slate-400">Estimated Cost Range</p>
-              <p className="mt-1 text-xl font-extrabold text-[#e5c17b]">
+              <p className="mt-1 text-xl font-extrabold text-[#00a8e8]">
                 {treatment.cost_range_usd}
               </p>
             </div>
@@ -104,7 +104,7 @@ export default async function TreatmentDetailPage({
               ))}
             </div>
             <p className="mt-4 flex items-center gap-2 text-xs text-slate-400">
-              <ShieldCheck className="h-4 w-4 text-[#e5c17b]" /> {treatment.accreditation_note}
+              <ShieldCheck className="h-4 w-4 text-[#00a8e8]" /> {treatment.accreditation_note}
             </p>
           </div>
 
@@ -125,7 +125,7 @@ export default async function TreatmentDetailPage({
                         {h.city}, {h.country} · {h.accreditation}
                       </p>
                     </div>
-                    <span className="text-xs font-bold text-[#e5c17b]">
+                    <span className="text-xs font-bold text-[#00a8e8]">
                       From ${h.startingPriceUsd}
                     </span>
                   </div>

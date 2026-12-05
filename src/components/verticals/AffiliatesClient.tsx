@@ -34,15 +34,15 @@ export function AffiliatesClient({ deals, destinations, styles }: Props) {
                 url: item.url,
               })
             }
-            className="glass-panel group flex items-center justify-between rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:border-[#e5c17b]/40"
+            className="glass-panel group flex items-center justify-between rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:border-[#00a8e8]/40"
           >
             <div>
               <p className="text-xs font-semibold text-cyan-300">Direct Affiliate Route</p>
-              <h3 className="mt-1 text-lg font-bold text-white group-hover:text-[#e5c17b]">
+              <h3 className="mt-1 text-lg font-bold text-white group-hover:text-[#00a8e8]">
                 {item.name}
               </h3>
             </div>
-            <ExternalLink className="h-4 w-4 text-slate-400 group-hover:text-[#e5c17b]" />
+            <ExternalLink className="h-4 w-4 text-slate-400 group-hover:text-[#00a8e8]" />
           </button>
         ))}
       </div>
@@ -50,10 +50,10 @@ export function AffiliatesClient({ deals, destinations, styles }: Props) {
   );
 
   return (
-    <div className="space-y-14 pb-20">
-      <section className="border-b border-white/10 bg-[#06152b] py-16">
+    <div className="space-y-14 bg-[#090d16] text-white pb-20">
+      <section className="border-b border-white/10 bg-[#090d16] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00a8e8]/30 bg-[#00a8e8]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00a8e8]">
             <Sparkles className="h-3.5 w-3.5" /> Partner Network
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">

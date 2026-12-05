@@ -1,15 +1,14 @@
+@layer tp_wl;
 @import "tailwindcss";
 
 :root {
-  --bg-midnight: #050f20;
-  --bg-navy: #091a34;
-  --bg-navy-elevated: #0e2444;
-  --accent-gold: #e5c17b;
-  --accent-gold-strong: #d4af37;
-  --accent-cyan: #00bcd4;
-  --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-glass: rgba(255, 255, 255, 0.12);
+  --bg-page: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-obsidian: #090d16;
+  --bg-obsidian-card: #111827;
+  --brand-cyan: #00a8e8;
+  --brand-blue: #0086c9;
+  --brand-indigo: #3b4cca;
 }
 
 html {
@@ -17,8 +16,8 @@ html {
 }
 
 body {
-  background-color: var(--bg-midnight);
-  color: var(--text-primary);
+  background-color: #ffffff;
+  color: #0f172a;
   font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
 }
@@ -27,36 +26,42 @@ body {
   font-family: var(--font-playfair), Georgia, serif;
 }
 
+/* White / Light Architectural Card */
+.glass-light {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 32px rgba(9, 13, 22, 0.06);
+}
+
+/* Dark Obsidian Architectural Panel (kept for dark sections / route explorer) */
 .glass-panel {
-  background: rgba(11, 27, 52, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.glass-light {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-}
-
+/* Bhuraro Brand Gradient Text (matches teardrop logo cyan -> indigo) */
+.brand-gradient-text,
 .gold-gradient-text {
-  background: linear-gradient(135deg, #f3dca4 0%, #d4af37 60%, #b88921 100%);
+  background: linear-gradient(135deg, #38bdf8 0%, #00a8e8 50%, #4f46e5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+/* Primary CTA Button (Bhuraro Cyan-Blue) */
+.brand-btn,
 .gold-btn {
-  background: linear-gradient(135deg, #eccb83 0%, #d4af37 100%);
-  color: #071426;
+  background: linear-gradient(135deg, #00a8e8 0%, #0084c7 100%);
+  color: #ffffff;
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
+.brand-btn:hover,
 .gold-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
-  filter: brightness(1.04);
+  box-shadow: 0 10px 24px rgba(0, 168, 232, 0.28);
+  filter: brightness(1.05);
 }
 
 @keyframes routePulse {
@@ -85,18 +90,18 @@ body {
   animation: dashFlow 2.4s linear infinite;
 }
 
-/* Custom thin scrollbar */
+/* Subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #050f20;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e3a5f;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #d4af37;
+  background: #00a8e8;
 }
