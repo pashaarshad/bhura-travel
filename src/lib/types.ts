@@ -60,7 +60,8 @@ export interface RouteDeal {
   fromCode: string;
   toCity: string;
   toCode: string;
-  priceUsd: number;
+  duration: string;
+  distance: string;
   tag: string;
   fromCoords: [number, number]; // SVG coordinates [x, y] on 1000x500 viewBox
   toCoords: [number, number];
@@ -71,7 +72,6 @@ export interface GlobalDestination {
   city: string;
   country: string;
   region: string;
-  priceFromUsd: number;
   bestTime: string;
   image: string;
   airportCode: string;

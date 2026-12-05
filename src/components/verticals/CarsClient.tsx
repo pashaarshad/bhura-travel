@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import { Car, CheckCircle2, Clock, ExternalLink, Shield } from "lucide-react";
+import { Car, CheckCircle2, Clock, ExternalLink, Shield, Train } from "lucide-react";
 import { TRAVELPAYOUTS_WIDGETS } from "@/lib/constants";
 import { useApp } from "@/components/providers/AppProvider";
-import { TravelpayoutsEmbed } from "@/components/TravelpayoutsEmbed";
+import { TravelpayoutsWidget } from "@/components/TravelpayoutsWidget";
 
 const TRANSFER_PARTNERS = [
   {
@@ -12,7 +12,7 @@ const TRANSFER_PARTNERS = [
     desc: "Private airport transfers worldwide with vetted drivers, name-sign meet & greet, and fixed fares.",
     url: "https://kiwitaxi.tpm.li/3fq7J6vI",
     badge: "Recommended",
-    icon: "🚕",
+    icon: Car,
     color: "#22C55E",
   },
   {
@@ -20,7 +20,7 @@ const TRANSFER_PARTNERS = [
     desc: "Compare live bids from local licensed drivers for airport, city, and intercity chauffeur rides.",
     url: "https://gettransfer.tpm.li/Q2InlBCU",
     badge: "Best Value",
-    icon: "🚙",
+    icon: Shield,
     color: "#06B6D4",
   },
   {
@@ -28,7 +28,7 @@ const TRANSFER_PARTNERS = [
     desc: "Book rental cars, high-speed rail tickets, and airport express passes across Europe & Asia.",
     url: "https://klook.tpm.li/87gS6fKW",
     badge: "All-in-One",
-    icon: "🚆",
+    icon: Train,
     color: "#FF5722",
   },
 ];
@@ -38,7 +38,6 @@ export function CarsClient() {
 
   return (
     <div className="space-y-16 pb-20">
-      {/* Hero */}
       <section className="relative border-b border-white/10 bg-[#06152b] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
@@ -48,49 +47,53 @@ export function CarsClient() {
             Car Hire & <span className="gold-gradient-text">Airport Transfers</span>
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
-            Lock in fixed-price airport pickups or compare rental fleets across 150+ countries—no
-            surge pricing, no terminal surprises.
+            Use the official live transfer & rental widgets below or route directly to Kiwitaxi,
+            GetTransfer, and Klook Transport.
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {TRANSFER_PARTNERS.map((p) => (
-              <div
-                key={p.name}
-                className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1 hover:border-[#e5c17b]/40"
-              >
-                <div>
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="text-3xl">{p.icon}</span>
-                    <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-[#e5c17b]">
-                      {p.badge}
-                    </span>
-                  </div>
-                  <h2 className="text-xl font-bold text-white">{p.name}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{p.desc}</p>
-                </div>
-
-                <button
-                  onClick={() =>
-                    openPartnerRouter({
-                      title: `${p.name} — Global Transfers & Rentals`,
-                      subtitle: p.desc,
-                      partnerName: p.name,
-                      partnerColor: p.color,
-                      category: "Cars & Transfers",
-                      url: p.url,
-                    })
-                  }
-                  className="gold-btn mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-extrabold"
+            {TRANSFER_PARTNERS.map((p) => {
+              const Icon = p.icon;
+              return (
+                <div
+                  key={p.name}
+                  className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1 hover:border-[#e5c17b]/40"
                 >
-                  Search with {p.name} <ExternalLink className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            ))}
+                  <div>
+                    <div className="mb-4 flex items-center justify-between">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#e5c17b]">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-[#e5c17b]">
+                        {p.badge}
+                      </span>
+                    </div>
+                    <h2 className="text-xl font-bold text-white">{p.name}</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">{p.desc}</p>
+                  </div>
+
+                  <button
+                    onClick={() =>
+                      openPartnerRouter({
+                        title: `${p.name} — Global Transfers & Rentals`,
+                        subtitle: p.desc,
+                        partnerName: p.name,
+                        partnerColor: p.color,
+                        category: "Cars & Transfers",
+                        url: p.url,
+                      })
+                    }
+                    className="gold-btn mt-6 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-extrabold"
+                  >
+                    Search with {p.name} <ExternalLink className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Embedded Live Transfer & Rental Widgets */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <div className="glass-panel rounded-3xl p-6">
@@ -98,13 +101,14 @@ export function CarsClient() {
               Kiwitaxi Airport Transfers
             </h2>
             <p className="mb-4 text-xs text-slate-400">
-              Live transfer booking widget embedded inside Bhuraro.
+              Official live transfer booking engine embedded inside Bhuraro.
             </p>
-            <TravelpayoutsEmbed
-              title="Kiwitaxi Transfer Search"
-              scriptSrc={TRAVELPAYOUTS_WIDGETS.kiwitaxiTransfer}
-              height={390}
-            />
+            <div className="overflow-hidden rounded-2xl bg-white p-2">
+              <TravelpayoutsWidget
+                scriptSrc={TRAVELPAYOUTS_WIDGETS.kiwitaxiTransfer}
+                minHeight={360}
+              />
+            </div>
           </div>
           <div className="glass-panel rounded-3xl p-6">
             <h2 className="mb-2 font-display text-2xl font-bold text-white">
@@ -113,16 +117,16 @@ export function CarsClient() {
             <p className="mb-4 text-xs text-slate-400">
               Compare 800+ car rental suppliers globally in real time.
             </p>
-            <TravelpayoutsEmbed
-              title="EconomyBookings Car Rental"
-              scriptSrc={TRAVELPAYOUTS_WIDGETS.economyBookings}
-              height={390}
-            />
+            <div className="overflow-hidden rounded-2xl bg-white p-2">
+              <TravelpayoutsWidget
+                scriptSrc={TRAVELPAYOUTS_WIDGETS.economyBookings}
+                minHeight={360}
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Why Section */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {[
@@ -139,7 +143,7 @@ export function CarsClient() {
             {
               icon: CheckCircle2,
               title: "Vetted Global Fleets",
-              desc: "Every driver and rental agency is verified and rated by thousands of international travellers.",
+              desc: "Every driver and rental agency is verified and rated by international travellers.",
             },
           ].map((item) => {
             const Icon = item.icon;

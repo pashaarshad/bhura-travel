@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import { ExternalLink, ShieldCheck } from "lucide-react";
+import { Compass, ExternalLink, Globe2, Plane, ShieldCheck } from "lucide-react";
 import { TRAVELPAYOUTS_WIDGETS } from "@/lib/constants";
 import { useApp } from "@/components/providers/AppProvider";
-import { TravelpayoutsEmbed } from "@/components/TravelpayoutsEmbed";
+import { TravelpayoutsWidget } from "@/components/TravelpayoutsWidget";
 
 const PROVIDERS = [
   {
@@ -12,7 +12,7 @@ const PROVIDERS = [
     badge: "Adventure Ready",
     desc: "Built for international explorers. Covers 200+ adventure activities, emergency medical evacuation, and gear protection.",
     url: "https://www.worldnomads.com/",
-    icon: "🎒",
+    icon: Compass,
     color: "#0EA5E9",
   },
   {
@@ -20,7 +20,7 @@ const PROVIDERS = [
     badge: "Global Leader",
     desc: "Comprehensive single-trip and annual multi-trip policies with 24/7 multilingual emergency medical assistance.",
     url: "https://www.allianztravelinsurance.com/",
-    icon: "🌐",
+    icon: Globe2,
     color: "#1D4ED8",
   },
   {
@@ -28,7 +28,7 @@ const PROVIDERS = [
     badge: "Top Rated",
     desc: "Medical, trip cancellation, luggage delay, and overseas hospital cashless support worldwide.",
     url: "https://www.covermore.com/",
-    icon: "🛡️",
+    icon: ShieldCheck,
     color: "#10B981",
   },
   {
@@ -36,7 +36,7 @@ const PROVIDERS = [
     badge: "Up to €600",
     desc: "Delayed, cancelled, or overbooked flight? Check your air passenger compensation claim in 2 minutes.",
     url: TRAVELPAYOUTS_WIDGETS.compensair,
-    icon: "✈️",
+    icon: Plane,
     color: "#F59E0B",
     embed: true,
   },
@@ -65,39 +65,44 @@ export function InsuranceClient() {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {PROVIDERS.map((p) => (
-            <div
-              key={p.name}
-              className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#e5c17b]/40"
-            >
-              <div>
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-3xl">{p.icon}</span>
-                  <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#e5c17b]">
-                    {p.badge}
-                  </span>
-                </div>
-                <h2 className="text-xl font-bold text-white">{p.name}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{p.desc}</p>
-              </div>
-              <button
-                onClick={() =>
-                  openPartnerRouter({
-                    title: p.name,
-                    subtitle: p.desc,
-                    partnerName: p.name,
-                    partnerColor: p.color,
-                    category: "Insurance",
-                    url: p.url,
-                    embedSupported: Boolean(p.embed),
-                  })
-                }
-                className="gold-btn mt-6 inline-flex w-fit items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-extrabold"
+          {PROVIDERS.map((p) => {
+            const Icon = p.icon;
+            return (
+              <div
+                key={p.name}
+                className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#e5c17b]/40"
               >
-                Get Quote / Check Eligibility <ExternalLink className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          ))}
+                <div>
+                  <div className="mb-3 flex items-center justify-between">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#e5c17b]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#e5c17b]">
+                      {p.badge}
+                    </span>
+                  </div>
+                  <h2 className="text-xl font-bold text-white">{p.name}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{p.desc}</p>
+                </div>
+                <button
+                  onClick={() =>
+                    openPartnerRouter({
+                      title: p.name,
+                      subtitle: p.desc,
+                      partnerName: p.name,
+                      partnerColor: p.color,
+                      category: "Insurance",
+                      url: p.url,
+                      embedSupported: Boolean(p.embed),
+                    })
+                  }
+                  className="gold-btn mt-6 inline-flex w-fit items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-extrabold"
+                >
+                  Check Partner Plans <ExternalLink className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -107,13 +112,11 @@ export function InsuranceClient() {
             Instant Flight Delay & Cancellation Compensation Check
           </h2>
           <p className="mb-6 text-center text-sm text-slate-400">
-            Powered by Compensair inside Bhuraro—verify if you are owed up to €600.
+            Powered by Compensair inside Bhuraro—verify eligibility directly.
           </p>
-          <TravelpayoutsEmbed
-            title="Compensair Flight Delay Claim Widget"
-            scriptSrc={TRAVELPAYOUTS_WIDGETS.compensair}
-            height={380}
-          />
+          <div className="overflow-hidden rounded-2xl bg-white p-2">
+            <TravelpayoutsWidget scriptSrc={TRAVELPAYOUTS_WIDGETS.compensair} minHeight={360} />
+          </div>
         </div>
       </section>
     </div>

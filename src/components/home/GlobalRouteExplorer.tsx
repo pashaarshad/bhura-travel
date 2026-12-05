@@ -1,29 +1,29 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Compass, Plane } from "lucide-react";
-import { POPULAR_GLOBAL_ROUTES, TRAVELPAYOUTS_WIDGETS } from "@/lib/constants";
-import { useApp } from "@/components/providers/AppProvider";
+import { Compass, Plane } from "lucide-react";
+import { POPULAR_GLOBAL_ROUTES } from "@/lib/constants";
 
 export function GlobalRouteExplorer() {
-  const { formatPrice, openPartnerRouter } = useApp();
   const [selectedId, setSelectedId] = useState(POPULAR_GLOBAL_ROUTES[0].id);
+  const selectedRoute =
+    POPULAR_GLOBAL_ROUTES.find((r) => r.id === selectedId) || POPULAR_GLOBAL_ROUTES[0];
 
   return (
-    <div className="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-8">
+    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#07162c] p-6 shadow-2xl sm:p-10">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-        {/* Left Route List */}
-        <div className="space-y-4 lg:col-span-5">
+        {/* Left Interactive Corridor Selector (Purely Animated Explorer) */}
+        <div className="space-y-5 lg:col-span-5">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
-              <Compass className="h-3.5 w-3.5" /> Live Global Network
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#e5c17b]">
+              <Compass className="h-3.5 w-3.5" /> Interactive Network
             </span>
-            <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">
               Global Route Explorer
             </h2>
-            <p className="mt-1 text-sm text-slate-300">
-              Discover trending intercontinental corridors routed with real-time partner pricing.
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+              Select any international corridor below to preview its live animated flight arc
+              across our global network.
             </p>
           </div>
 
@@ -31,20 +31,22 @@ export function GlobalRouteExplorer() {
             {POPULAR_GLOBAL_ROUTES.map((route) => {
               const active = route.id === selectedId;
               return (
-                <Link
+                <button
                   key={route.id}
-                  href={`/flights?origin=${route.fromCode}&destination=${route.toCode}&originLabel=${encodeURIComponent(
-                    `${route.fromCity} (${route.fromCode})`
-                  )}&destLabel=${encodeURIComponent(`${route.toCity} (${route.toCode})`)}`}
-                  onMouseEnter={() => setSelectedId(route.id)}
-                  className={`flex items-center justify-between rounded-xl border px-4 py-3 transition ${
+                  type="button"
+                  onClick={() => setSelectedId(route.id)}
+                  className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition ${
                     active
-                      ? "border-[#e5c17b]/60 bg-white/10 shadow-lg"
-                      : "border-white/10 bg-white/5 hover:border-white/25 hover:bg-white/10"
+                      ? "border-[#e5c17b] bg-white/10 shadow-lg"
+                      : "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.07]"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <Plane className="h-4 w-4 text-[#e5c17b]" />
+                    <Plane
+                      className={`h-4 w-4 transition ${
+                        active ? "text-[#e5c17b]" : "text-slate-400"
+                      }`}
+                    />
                     <div>
                       <p className="text-sm font-bold text-white">
                         {route.fromCity} → {route.toCity}
@@ -55,46 +57,24 @@ export function GlobalRouteExplorer() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="text-sm font-extrabold text-[#e5c17b]">
-                      {formatPrice(route.priceUsd)}
+                    <span
+                      className={`text-xs font-bold ${
+                        active ? "text-[#e5c17b]" : "text-slate-300"
+                      }`}
+                    >
+                      {route.duration}
                     </span>
-                    <p className="text-[10px] text-slate-400">from</p>
+                    <p className="text-[10px] text-slate-400">{route.distance}</p>
                   </div>
-                </Link>
+                </button>
               );
             })}
           </div>
-
-          <div className="flex flex-wrap gap-3 pt-1">
-            <button
-              type="button"
-              onClick={() =>
-                openPartnerRouter({
-                  title: "Interactive Global Flight Price Map",
-                  subtitle: "Explore live airline fares across every continent.",
-                  partnerName: "Travelpayouts Flight Map",
-                  partnerColor: "#00bcd4",
-                  category: "Flights",
-                  url: TRAVELPAYOUTS_WIDGETS.flightMap,
-                  embedSupported: true,
-                })
-              }
-              className="gold-btn inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold"
-            >
-              Explore Live Map <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10"
-            >
-              All Search Tools
-            </Link>
-          </div>
         </div>
 
-        {/* Right Illuminated World Map SVG */}
+        {/* Right Illuminated Animated World Map */}
         <div className="relative lg:col-span-7">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#040d1b] p-4">
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#040c1a] p-4">
             <img
               src="/assets/images/map.png"
               alt="Global Flight Route Network"
@@ -119,40 +99,44 @@ export function GlobalRouteExplorer() {
                 const cy = Math.min(y1, y2) - 70;
                 const active = route.id === selectedId;
                 return (
-                  <g key={route.id}>
+                  <g
+                    key={route.id}
+                    onClick={() => setSelectedId(route.id)}
+                    className="cursor-pointer"
+                  >
                     <path
                       d={`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`}
                       fill="none"
                       stroke={active ? "#e5c17b" : "#38bdf8"}
-                      strokeWidth={active ? 2.6 : 1.3}
-                      strokeOpacity={active ? 0.95 : 0.45}
+                      strokeWidth={active ? 2.8 : 1.2}
+                      strokeOpacity={active ? 0.95 : 0.35}
                       className="route-arc"
                     />
-                    <circle cx={x1} cy={y1} r={active ? 14 : 9} fill="url(#nodeGlow)" />
-                    <circle cx={x1} cy={y1} r={3.5} fill="#e5c17b" />
-                    <circle cx={x2} cy={y2} r={active ? 14 : 9} fill="url(#nodeGlow)" />
-                    <circle cx={x2} cy={y2} r={3.5} fill="#38bdf8" />
+                    <circle cx={x1} cy={y1} r={active ? 15 : 8} fill="url(#nodeGlow)" />
+                    <circle cx={x1} cy={y1} r={active ? 4.5 : 3} fill="#e5c17b" />
+                    <circle cx={x2} cy={y2} r={active ? 15 : 8} fill="url(#nodeGlow)" />
+                    <circle cx={x2} cy={y2} r={active ? 4.5 : 3} fill="#38bdf8" />
                     {active && (
                       <>
                         <text
                           x={x1}
-                          y={y1 - 10}
+                          y={y1 - 12}
                           textAnchor="middle"
                           fill="#ffffff"
                           fontSize="13"
                           fontWeight="700"
                         >
-                          {route.fromCity}
+                          {route.fromCity} ({route.fromCode})
                         </text>
                         <text
                           x={x2}
-                          y={y2 - 10}
+                          y={y2 - 12}
                           textAnchor="middle"
                           fill="#e5c17b"
                           fontSize="13"
                           fontWeight="700"
                         >
-                          {route.toCity}
+                          {route.toCity} ({route.toCode})
                         </text>
                       </>
                     )}
@@ -160,6 +144,20 @@ export function GlobalRouteExplorer() {
                 );
               })}
             </svg>
+
+            {/* Telemetry Overlay Pill */}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs text-slate-300">
+              <span>
+                Active Corridor:{" "}
+                <strong className="text-white">
+                  {selectedRoute.fromCity} ({selectedRoute.fromCode}) → {selectedRoute.toCity} (
+                  {selectedRoute.toCode})
+                </strong>
+              </span>
+              <span className="text-[#e5c17b]">
+                {selectedRoute.duration} · {selectedRoute.distance}
+              </span>
+            </div>
           </div>
         </div>
       </div>

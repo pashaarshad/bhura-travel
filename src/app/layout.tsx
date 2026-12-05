@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
@@ -22,35 +23,34 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bhuraro — Global Flight Comparison, Hotels, Tours & Medical Travel",
+    default: "Bhuraro — Global Flight Search, Hotels, Transfers & Medical Travel",
     template: "%s | Bhuraro",
   },
   description:
-    "Your World. Without Boundaries. Compare global flights across 500+ airlines, discover luxury and budget hotel deals, airport transfers, guided tours, and accredited medical travel on Bhuraro.",
+    "Your World. Without Boundaries. Search global flights, hotels, airport transfers, guided tours, and accredited medical travel directly via verified global partners on Bhuraro.",
   keywords: [
     "Bhuraro",
-    "global flight comparison",
-    "cheap international flights",
-    "hotel deals worldwide",
-    "car rental and airport transfers",
+    "global flight search",
+    "international flights",
+    "hotel comparison worldwide",
+    "car hire and airport transfers",
     "tour packages",
     "travel insurance",
-    "medical tourism platform",
-    "online travel metasearch",
+    "medical tourism",
   ],
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: "Bhuraro — Your World. Without Boundaries.",
     description:
-      "Compare global flights, stays, transfers, tours, and accredited medical travel—routed directly to verified partners with zero markup.",
+      "Search live international flights, stays, transfers, and curated tours across 190+ countries directly in one place.",
     url: SITE_URL,
     images: [{ url: "/assets/images/logo_with_png.png", width: 1200, height: 630, alt: "Bhuraro" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Bhuraro — Your World. Without Boundaries.",
-    description: "One Search. Global Travel. Zero hidden fees.",
+    description: "One Search. Global Travel.",
     images: ["/assets/images/logo_with_png.png"],
   },
   icons: {
@@ -75,7 +75,7 @@ export default function RootLayout({
     url: SITE_URL,
     logo: `${SITE_URL}/assets/images/logo_with_png.png`,
     description:
-      "Global travel metasearch and affiliate routing platform comparing international flights, hotels, car hire, tours, travel insurance, and medical tourism.",
+      "Global travel routing platform connecting travellers directly with official airlines, hotel networks, airport transfers, tours, and accredited medical travel.",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -84,31 +84,27 @@ export default function RootLayout({
     },
   };
 
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Bhuraro",
-    url: SITE_URL,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/flights?origin=JFK&destination={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
-  };
-
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+      <head>
+        {/* Travelpayouts Drive Script */}
+        <Script
+          id="tp-drive"
+          src="https://tp-em.com/NDk3ODA4.js?t=497808"
+          strategy="afterInteractive"
+        />
+        {/* Travelpayouts White Label Web Script (enables in-site/in-frame live results) */}
+        <Script
+          id="tp-wl-web"
+          src="https://tpwdgt.com/wl_web/main.js?wl_id=19544"
+          type="module"
+          strategy="afterInteractive"
+        />
+      </head>
       <body className="flex min-h-screen flex-col antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <AppProvider>
           <Header />

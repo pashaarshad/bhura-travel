@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Car, Hotel, LayoutGrid, Plane, ShieldCheck } from "lucide-react";
 import { TRAVELPAYOUTS_WIDGETS } from "@/lib/constants";
-import { TravelpayoutsEmbed } from "@/components/TravelpayoutsEmbed";
+import { TravelpayoutsWidget } from "@/components/TravelpayoutsWidget";
 
 type TabId = "flights" | "hotels" | "cars" | "compensation";
 
@@ -61,28 +61,28 @@ export function ServicesHubClient() {
               <h2 className="mb-3 font-display text-2xl font-bold text-white">
                 Global Destination Flights Map
               </h2>
-              <TravelpayoutsEmbed
-                title="Global Destination Flights Map"
-                scriptSrc={TRAVELPAYOUTS_WIDGETS.flightMap}
-                height={440}
-              />
+              <div className="overflow-hidden rounded-2xl bg-white p-2">
+                <TravelpayoutsWidget scriptSrc={TRAVELPAYOUTS_WIDGETS.flightMap} minHeight={440} />
+              </div>
             </div>
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
               <div className="glass-panel rounded-3xl p-6">
                 <h3 className="mb-3 text-lg font-bold text-white">Popular Flight Routes</h3>
-                <TravelpayoutsEmbed
-                  title="Popular Flight Routes"
-                  scriptSrc={TRAVELPAYOUTS_WIDGETS.popularFlightRoutes}
-                  height={360}
-                />
+                <div className="overflow-hidden rounded-2xl bg-white p-2">
+                  <TravelpayoutsWidget
+                    scriptSrc={TRAVELPAYOUTS_WIDGETS.popularFlightRoutes}
+                    minHeight={340}
+                  />
+                </div>
               </div>
               <div className="glass-panel rounded-3xl p-6">
                 <h3 className="mb-3 text-lg font-bold text-white">Low Price Calendar</h3>
-                <TravelpayoutsEmbed
-                  title="Low Price Calendar"
-                  scriptSrc={TRAVELPAYOUTS_WIDGETS.lowPriceCalendar}
-                  height={360}
-                />
+                <div className="overflow-hidden rounded-2xl bg-white p-2">
+                  <TravelpayoutsWidget
+                    scriptSrc={TRAVELPAYOUTS_WIDGETS.lowPriceCalendar}
+                    minHeight={340}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -94,28 +94,28 @@ export function ServicesHubClient() {
               <h2 className="mb-3 font-display text-2xl font-bold text-white">
                 Hotels Map Search
               </h2>
-              <TravelpayoutsEmbed
-                title="Hotels Map Search"
-                scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelsMap}
-                height={440}
-              />
+              <div className="overflow-hidden rounded-2xl bg-white p-2">
+                <TravelpayoutsWidget scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelsMap} minHeight={440} />
+              </div>
             </div>
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
               <div className="glass-panel rounded-3xl p-6">
                 <h3 className="mb-3 text-lg font-bold text-white">Best Hotel Selections</h3>
-                <TravelpayoutsEmbed
-                  title="Best Hotel Selections"
-                  scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelsSelection}
-                  height={360}
-                />
+                <div className="overflow-hidden rounded-2xl bg-white p-2">
+                  <TravelpayoutsWidget
+                    scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelsSelection}
+                    minHeight={340}
+                  />
+                </div>
               </div>
               <div className="glass-panel rounded-3xl p-6">
                 <h3 className="mb-3 text-lg font-bold text-white">Hotel Deals Finder</h3>
-                <TravelpayoutsEmbed
-                  title="Hotel Deals Finder"
-                  scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelDealsFinder}
-                  height={360}
-                />
+                <div className="overflow-hidden rounded-2xl bg-white p-2">
+                  <TravelpayoutsWidget
+                    scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelDealsFinder}
+                    minHeight={340}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -125,29 +125,32 @@ export function ServicesHubClient() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <div className="glass-panel rounded-3xl p-6">
               <h2 className="mb-3 text-lg font-bold text-white">Kiwitaxi Airport Transfers</h2>
-              <TravelpayoutsEmbed
-                title="Kiwitaxi Airport Transfers"
-                scriptSrc={TRAVELPAYOUTS_WIDGETS.kiwitaxiTransfer}
-                height={380}
-              />
+              <div className="overflow-hidden rounded-2xl bg-white p-2">
+                <TravelpayoutsWidget
+                  scriptSrc={TRAVELPAYOUTS_WIDGETS.kiwitaxiTransfer}
+                  minHeight={360}
+                />
+              </div>
             </div>
             <div className="glass-panel rounded-3xl p-6">
               <h2 className="mb-3 text-lg font-bold text-white">EconomyBookings Car Rental</h2>
-              <TravelpayoutsEmbed
-                title="EconomyBookings Car Rental"
-                scriptSrc={TRAVELPAYOUTS_WIDGETS.economyBookings}
-                height={380}
-              />
+              <div className="overflow-hidden rounded-2xl bg-white p-2">
+                <TravelpayoutsWidget
+                  scriptSrc={TRAVELPAYOUTS_WIDGETS.economyBookings}
+                  minHeight={360}
+                />
+              </div>
             </div>
             <div className="glass-panel rounded-3xl p-6 lg:col-span-2">
               <h2 className="mb-3 text-lg font-bold text-white">
                 EconomyBookings Destination Deals
               </h2>
-              <TravelpayoutsEmbed
-                title="EconomyBookings Destination Deals"
-                scriptSrc={TRAVELPAYOUTS_WIDGETS.economyBookingsCity}
-                height={380}
-              />
+              <div className="overflow-hidden rounded-2xl bg-white p-2">
+                <TravelpayoutsWidget
+                  scriptSrc={TRAVELPAYOUTS_WIDGETS.economyBookingsCity}
+                  minHeight={360}
+                />
+              </div>
             </div>
           </div>
         )}
@@ -160,11 +163,9 @@ export function ServicesHubClient() {
             <p className="mb-6 text-center text-sm text-slate-400">
               Delayed or cancelled flight? Check eligibility for up to €600 using Compensair.
             </p>
-            <TravelpayoutsEmbed
-              title="Compensair Flight Compensation"
-              scriptSrc={TRAVELPAYOUTS_WIDGETS.compensair}
-              height={400}
-            />
+            <div className="overflow-hidden rounded-2xl bg-white p-2">
+              <TravelpayoutsWidget scriptSrc={TRAVELPAYOUTS_WIDGETS.compensair} minHeight={380} />
+            </div>
           </div>
         )}
       </section>

@@ -1,48 +1,40 @@
 "use client";
 
 import React, { useState } from "react";
-import { Calendar, ExternalLink, Hotel, MapPin, Search, ShieldCheck, Star, Users } from "lucide-react";
+import { Calendar, ExternalLink, Hotel, MapPin, Search, ShieldCheck, Users } from "lucide-react";
 import { TRAVELPAYOUTS_MARKER, TRAVELPAYOUTS_WIDGETS } from "@/lib/constants";
 import { useApp } from "@/components/providers/AppProvider";
-import { TravelpayoutsEmbed } from "@/components/TravelpayoutsEmbed";
+import { TravelpayoutsWidget } from "@/components/TravelpayoutsWidget";
 
-const FEATURED_STAYS = [
+const CURATED_STAYS = [
   {
-    name: "Marina Bay Horizon Suites",
+    name: "Marina Bay Waterfront Stays",
     city: "Singapore",
-    rating: 4.9,
-    priceUsd: 245,
     img: "/assets/images/generated/luxury_hotel.jpg",
-    badge: "Top Pick",
+    badge: "City Skyline",
   },
   {
-    name: "Caldera Sunset Cliff Villas",
+    name: "Caldera Cliffside Villas",
     city: "Santorini, Greece",
-    rating: 4.8,
-    priceUsd: 290,
     img: "/assets/images/generated/resort_pool.jpg",
-    badge: "Oceanfront",
+    badge: "Coastal Sanctuary",
   },
   {
-    name: "Champs-Élysées Boutique Residence",
+    name: "Right Bank Boutique Residences",
     city: "Paris, France",
-    rating: 4.7,
-    priceUsd: 215,
     img: "/assets/images/generated/europe_landmark.jpg",
-    badge: "City Center",
+    badge: "Historic Quarter",
   },
   {
-    name: "Ubud Emerald Sanctuary",
+    name: "Ubud Rainforest Retreats",
     city: "Bali, Indonesia",
-    rating: 4.9,
-    priceUsd: 135,
     img: "/assets/images/generated/hotel_room.jpg",
-    badge: "Best Value",
+    badge: "Wellness & Villas",
   },
 ];
 
 export function HotelsClient() {
-  const { formatPrice, openPartnerRouter } = useApp();
+  const { openPartnerRouter } = useApp();
   const [city, setCity] = useState("Paris, France");
   const [checkin, setCheckin] = useState(
     new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10)
@@ -60,7 +52,7 @@ export function HotelsClient() {
     openPartnerRouter({
       title: `Hotels in ${city}`,
       subtitle: `${checkin} to ${checkout} · ${guests}`,
-      partnerName: "Booking.com & Travelpayouts",
+      partnerName: "Booking.com",
       partnerColor: "#003580",
       category: "Hotels",
       url: bookingUrl,
@@ -72,21 +64,18 @@ export function HotelsClient() {
     <div className="space-y-16 pb-20">
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-white/10 bg-[#06152b] py-16">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(229,193,123,0.14),transparent_55%)]" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
-            <Hotel className="h-3.5 w-3.5" /> 2M+ Global Properties
+            <Hotel className="h-3.5 w-3.5" /> Global Accommodations
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
-            Compare Hotel Deals{" "}
-            <span className="gold-gradient-text">Worldwide</span>
+            Search Global <span className="gold-gradient-text">Hotels & Stays</span>
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
-            From five-star beachfront resorts to boutique city apartments—compare rates and route
-            directly to Booking.com and verified hotel networks.
+            Explore real-time availability directly on the embedded Hotels Map or route your exact
+            dates straight to Booking.com.
           </p>
 
-          {/* Search Bar */}
           <form
             onSubmit={handleHotelSearch}
             className="glass-light mt-8 grid grid-cols-1 gap-3 rounded-2xl p-3 text-slate-900 shadow-2xl md:grid-cols-12 md:items-center"
@@ -135,31 +124,42 @@ export function HotelsClient() {
                 type="submit"
                 className="gold-btn flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-extrabold"
               >
-                <Search className="h-4 w-4" /> Compare Stays
+                <Search className="h-4 w-4" /> Check Live Rates
               </button>
             </div>
           </form>
         </div>
       </section>
 
-      {/* Featured Global Stays */}
+      {/* Live Embedded Hotels Map */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
-              Curated Stays
-            </p>
-            <h2 className="mt-1 font-display text-3xl font-bold text-white">
-              Popular Global Hotels & Resorts
-            </h2>
+        <div className="glass-panel rounded-3xl p-6 sm:p-8">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-white">
+                Interactive Hotels Price Map
+              </h2>
+              <p className="text-sm text-slate-400">
+                Live rates directly from Travelpayouts—no simulated pricing.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs text-emerald-300">
+              <ShieldCheck className="h-4 w-4" /> Live Partner Feed
+            </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs text-emerald-300">
-            <ShieldCheck className="h-4 w-4" /> Free cancellation available on select rates
-          </span>
+          <div className="overflow-hidden rounded-2xl bg-white p-2">
+            <TravelpayoutsWidget scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelsMap} minHeight={440} />
+          </div>
         </div>
+      </section>
 
+      {/* Curated Stays */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 className="mb-6 font-display text-3xl font-bold text-white">
+          Featured Destination Stays
+        </h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURED_STAYS.map((stay) => (
+          {CURATED_STAYS.map((stay) => (
             <div
               key={stay.name}
               className="glass-panel flex flex-col overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-[#e5c17b]/40"
@@ -170,60 +170,31 @@ export function HotelsClient() {
                   {stay.badge}
                 </span>
               </div>
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center justify-between text-xs text-slate-400">
-                  <span>{stay.city}</span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#e5c17b]">
-                    <Star className="h-3.5 w-3.5 fill-[#e5c17b]" /> {stay.rating}
-                  </span>
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <p className="text-xs text-slate-400">{stay.city}</p>
+                  <h3 className="mt-1 text-base font-bold text-white">{stay.name}</h3>
                 </div>
-                <h3 className="mt-1.5 text-base font-bold text-white">{stay.name}</h3>
-                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                  <div>
-                    <span className="text-lg font-extrabold text-[#e5c17b]">
-                      {formatPrice(stay.priceUsd)}
-                    </span>
-                    <span className="text-xs text-slate-400"> / night</span>
-                  </div>
-                  <button
-                    onClick={() =>
-                      openPartnerRouter({
-                        title: stay.name,
-                        subtitle: `${stay.city} · Live Partner Availability`,
-                        partnerName: "Booking.com",
-                        partnerColor: "#003580",
-                        category: "Hotels",
-                        url: `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(
-                          stay.city
-                        )}&aid=${TRAVELPAYOUTS_MARKER}`,
-                        priceLabel: `${formatPrice(stay.priceUsd)}/night`,
-                      })
-                    }
-                    className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#e5c17b] hover:text-[#071426]"
-                  >
-                    View Deal <ExternalLink className="h-3 w-3" />
-                  </button>
-                </div>
+                <button
+                  onClick={() =>
+                    openPartnerRouter({
+                      title: stay.name,
+                      subtitle: `${stay.city} · Live Availability & Rates`,
+                      partnerName: "Booking.com",
+                      partnerColor: "#003580",
+                      category: "Hotels",
+                      url: `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(
+                        stay.city
+                      )}&aid=${TRAVELPAYOUTS_MARKER}`,
+                    })
+                  }
+                  className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-lg bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-[#e5c17b] hover:text-[#071426]"
+                >
+                  Check Live Rates <ExternalLink className="h-3 w-3" />
+                </button>
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Live Embedded Hotels Map */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="glass-panel rounded-3xl p-6 sm:p-8">
-          <h2 className="mb-2 font-display text-2xl font-bold text-white">
-            Interactive Hotels Price Map
-          </h2>
-          <p className="mb-5 text-sm text-slate-400">
-            Explore live hotel prices directly inside Bhuraro powered by Travelpayouts.
-          </p>
-          <TravelpayoutsEmbed
-            title="Bhuraro Live Hotels Map"
-            scriptSrc={TRAVELPAYOUTS_WIDGETS.hotelsMap}
-            height={460}
-          />
         </div>
       </section>
     </div>

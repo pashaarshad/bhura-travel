@@ -7,64 +7,51 @@ import { useApp } from "@/components/providers/AppProvider";
 
 const PACKAGES = [
   {
-    dest: "Dubai Luxury Escape",
+    dest: "Dubai Coastal Escape",
     duration: "7 Nights",
-    priceUsd: 780,
-    wasUsd: 1190,
     img: "/assets/images/generated/luxury_hotel.jpg",
-    includes: "Return Flights + 5★ Resort + Breakfast + Desert Safari",
-    badge: "Best Seller",
-    query: "Dubai",
+    includes: "Return Airfare Options + 5-Star Resort + Desert Experiences",
+    badge: "Flagship",
   },
   {
     dest: "Bali Island & Villas",
     duration: "10 Nights",
-    priceUsd: 890,
-    wasUsd: 1320,
     img: "/assets/images/generated/asia_temple.jpg",
-    includes: "Flights + Private Pool Villa + Ubud Cultural Tours",
+    includes: "Flights + Private Pool Villa + Guided Cultural Circuits",
     badge: "Popular",
-    query: "Bali",
   },
   {
     dest: "Paris & Swiss Alps",
     duration: "8 Nights",
-    priceUsd: 1240,
-    wasUsd: 1750,
     img: "/assets/images/generated/europe_landmark.jpg",
-    includes: "Flights + Boutique Stays + High-Speed Rail Pass",
-    badge: "Great Value",
-    query: "Paris",
+    includes: "Flights + Boutique City Stays + High-Speed Rail Connections",
+    badge: "Europe",
   },
   {
     dest: "Maldives Overwater Retreat",
     duration: "5 Nights",
-    priceUsd: 1590,
-    wasUsd: 2290,
     img: "/assets/images/generated/resort_pool.jpg",
-    includes: "Flights + Water Villa + Speedboat Transfer + All-Inclusive",
+    includes: "Flights + Water Villa + Speedboat Island Transfers",
     badge: "Luxury",
-    query: "Maldives",
   },
 ];
 
 export function PackagesClient() {
-  const { formatPrice, openPartnerRouter } = useApp();
+  const { openPartnerRouter } = useApp();
 
   return (
     <div className="space-y-16 pb-20">
       <section className="border-b border-white/10 bg-[#06152b] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c17b]/30 bg-[#e5c17b]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#e5c17b]">
-            <Package className="h-3.5 w-3.5" /> Flight + Hotel Bundles
+            <Package className="h-3.5 w-3.5" /> Curated Collections
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
-            Save up to 40% with{" "}
-            <span className="gold-gradient-text">Global Holiday Packages</span>
+            Global <span className="gold-gradient-text">Holiday Packages</span>
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
-            Curated multi-night packages pairing international airfares, vetted resorts, and local
-            transfers—routed to trusted global holiday providers.
+            Curated multi-night destination collections routed straight to live partner availability
+            with zero price discrepancies.
           </p>
         </div>
       </section>
@@ -92,16 +79,7 @@ export function PackagesClient() {
                   <p className="mt-2 text-sm text-slate-300">{pkg.includes}</p>
                 </div>
 
-                <div className="mt-6 flex items-end justify-between border-t border-white/10 pt-4">
-                  <div>
-                    <span className="block text-xs text-slate-400 line-through">
-                      {formatPrice(pkg.wasUsd)}
-                    </span>
-                    <span className="text-2xl font-extrabold text-[#e5c17b]">
-                      {formatPrice(pkg.priceUsd)}
-                    </span>
-                    <span className="text-xs text-slate-400"> / person</span>
-                  </div>
+                <div className="mt-6 flex items-center justify-end border-t border-white/10 pt-4">
                   <button
                     onClick={() =>
                       openPartnerRouter({
@@ -111,12 +89,11 @@ export function PackagesClient() {
                         partnerColor: "#FF5722",
                         category: "Packages",
                         url: `https://klook.tpm.li/87gS6fKW?marker=${TRAVELPAYOUTS_MARKER}`,
-                        priceLabel: formatPrice(pkg.priceUsd),
                       })
                     }
                     className="gold-btn inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-extrabold"
                   >
-                    View Package <ExternalLink className="h-3.5 w-3.5" />
+                    Check Live Availability <ExternalLink className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
