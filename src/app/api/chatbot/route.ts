@@ -48,6 +48,17 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    if (/\b(new zealand|nz|auckland|queenstown|rotorua|milford|south island|north island)\b/.test(lower)) {
+      return NextResponse.json({
+        reply:
+          "Explore our Private & Small Group New Zealand Tours—complete with hotels and daily door-to-door pickup across the North & South Islands!",
+        links: [
+          { label: "New Zealand Tours", href: "/nz-tours" },
+          { label: "Request Custom NZ Quote", href: "/custom-trip" },
+        ],
+      });
+    }
+
     if (/\b(tour|tours|activity|safari|cruise|package|holiday)\b/.test(lower)) {
       return NextResponse.json({
         reply:

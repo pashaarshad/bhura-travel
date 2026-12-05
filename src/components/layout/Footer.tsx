@@ -75,6 +75,8 @@ export function Footer() {
               <li><Link href="/hotels" className="hover:text-white">Hotels & Stays</Link></li>
               <li><Link href="/cars" className="hover:text-white">Car Hire & Transfers</Link></li>
               <li><Link href="/tours" className="hover:text-white">Tours & Activities</Link></li>
+              <li><Link href="/nz-tours" className="hover:text-white">New Zealand Tours</Link></li>
+              <li><Link href="/custom-trip" className="hover:text-white">Custom NZ Trip</Link></li>
               <li><Link href="/packages" className="hover:text-white">Holiday Packages</Link></li>
               <li><Link href="/insurance" className="hover:text-white">Travel Insurance</Link></li>
               <li><Link href="/services" className="hover:text-white">All Services Hub</Link></li>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Compass, ExternalLink, Search } from "lucide-react";
 import type { AffiliateLinkItem } from "@/lib/types";
 import { useApp } from "@/components/providers/AppProvider";
@@ -62,6 +63,36 @@ export function ToursClient({ deals, destinations, styles }: Props) {
               Explore Tours
             </button>
           </form>
+        </div>
+      </section>
+
+      {/* Featured New Zealand Private & Small Group Tours */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="glass-panel flex flex-col justify-between gap-6 rounded-3xl border border-[#00a8e8]/30 p-6 sm:p-8 lg:flex-row lg:items-center">
+          <div className="max-w-2xl">
+            <span className="inline-block rounded-full bg-[#00a8e8]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#00a8e8]">
+              Featured Collection · Door-to-Door Included
+            </span>
+            <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+              New Zealand Private &amp; Small Group Tours
+            </h2>
+            <p className="mt-2 text-sm text-slate-300">
+              7-day North Island, 10-day South Island, 14-day Both Islands, and 11 short regional
+              packages—with hotels and daily pickup included for UK, India, Australia &amp; USA
+              guests.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/nz-tours" className="brand-btn rounded-xl px-5 py-3 text-xs font-extrabold">
+              Explore NZ Packages →
+            </Link>
+            <Link
+              href="/custom-trip"
+              className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-xs font-bold text-white hover:bg-white/10"
+            >
+              Custom NZ Quote
+            </Link>
+          </div>
         </div>
       </section>
 

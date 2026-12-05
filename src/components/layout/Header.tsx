@@ -25,6 +25,8 @@ const PRIMARY_NAV = [
 ];
 
 const EXPLORE_NAV = [
+  { href: "/nz-tours", label: "New Zealand Tours" },
+  { href: "/custom-trip", label: "Custom NZ Trip Quote" },
   { href: "/blog", label: "Travel Blog" },
   { href: "/articles", label: "Travel Articles & FAQs" },
   { href: "/news", label: "Aviation News" },
