@@ -1,9 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { Car, Compass, Hotel, LayoutGrid, Plane } from "lucide-react";
-import { TRAVELPAYOUTS_WIDGETS } from "@/lib/constants";
 import { getUserStories } from "@/lib/data";
-import { TravelpayoutsWidget } from "@/components/TravelpayoutsWidget";
+import { HomeFlightWidgetCard } from "@/components/home/HomeFlightWidgetCard";
 import { GlobalRouteExplorer } from "@/components/home/GlobalRouteExplorer";
 import { HomeClientSections } from "@/components/home/HomeClientSections";
 
@@ -66,12 +65,7 @@ export default function HomePage() {
           </div>
 
           {/* Official Travelpayouts / Aviasales In-Frame Search Widget */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-6">
-            <TravelpayoutsWidget
-              scriptSrc={TRAVELPAYOUTS_WIDGETS.aviasalesSearch}
-              minHeight={135}
-            />
-          </div>
+          <HomeFlightWidgetCard />
         </div>
       </section>
 

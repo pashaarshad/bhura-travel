@@ -15,8 +15,10 @@ import {
 } from "lucide-react";
 import { GLOBAL_DESTINATIONS, GLOBAL_FAQS, PARTNER_BRANDS } from "@/lib/constants";
 import type { UserStory } from "@/lib/types";
+import { useApp } from "@/components/providers/AppProvider";
 
 export function HomeClientSections({ stories }: { stories: UserStory[] }) {
+  const { selectDestinationForSearch } = useApp();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
@@ -45,10 +47,11 @@ export function HomeClientSections({ stories }: { stories: UserStory[] }) {
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {GLOBAL_DESTINATIONS.map((dest) => (
-            <a
+            <button
               key={dest.slug}
-              href="#live-flight-search"
-              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#00a8e8] hover:shadow-xl"
+              type="button"
+              onClick={() => selectDestinationForSearch(dest.airportCode)}
+              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#00a8e8] hover:shadow-xl"
             >
               <div className="relative h-60 overflow-hidden">
                 <img
@@ -74,7 +77,7 @@ export function HomeClientSections({ stories }: { stories: UserStory[] }) {
                 <span>Best Season: {dest.bestTime}</span>
                 <span className="font-bold text-[#0086c9]">Search Live Fares ↑</span>
               </div>
-            </a>
+            </button>
           ))}
         </div>
       </section>
